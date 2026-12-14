@@ -1,0 +1,22 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "description": "京华胜景 · 咸丰九年 | 紫禁城 · 乾隆盛景 | 靖云王府 · 四时游",
+  "scripts": {
+    "start": "python -m http.server 3000 --bind 0.0.0.0 --directory capital",
+    "build": "python package-capital.py",
+    "test": "node capital-test.cjs",
+    "test:offline": "node tour-capital.cjs offline map region2 go24 place close key4 mode"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/ma-shan-zheng": "^5.3.2",
+    "@fontsource/noto-serif-sc": "^5.3.2",
+    "playwright": "^1.66.0",
+    "three": "^0.170.0"
+  },
+  "private": true
+}

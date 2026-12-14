@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#153d4a" />
+    <title>白鹭城堡 · 3D 漫游</title>
+    <style>
+      /* STYLES */
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="world" aria-label="白鹭城堡三维场景，可拖动环顾和滚轮缩放"></canvas>
+      <div id="vignette"></div>
+      <header>
+        <div class="identity">
+          <svg
+            id="mark"
+            viewBox="0 0 52 54"
+            fill="none"
+            stroke="currentColor"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <path
+              d="M5 39V21l6-11 6 11v10m18 0V21l6-11 6 11v18M3 21h16m14 0h16M14 38V27h5V16l7-11 7 11v11h5v11M17 16h18M26 5V1l7 1.5L26 4m-15 6V7m30 3V7M22 38v-5a4 4 0 0 1 8 0v5M11 26v4m30-4v4M26 21v3"
+              stroke-width="1.9"
+            />
+            <path d="M2 42Q9 39 17 42T33 42 50 42M7 47q5-2 11 0t15 0 12 0" stroke-width="2.1" />
+          </svg>
+          <div>
+            <h1>白鹭城堡</h1>
+            <div class="latin">HERON CASTLE</div>
+          </div>
+        </div>
+        <div id="tools">
+          <button id="lens" aria-label="切换到船内 · V" data-icon="lens" aria-pressed="false"></button>
+          <button id="time" aria-label="切换至黄昏" data-icon="sun"></button>
+          <button id="sound" aria-label="开启环境音" data-icon="mute" aria-pressed="false"></button>
+          <button id="help" aria-label="操作指南" data-icon="help"></button>
+          <button id="full" aria-label="全屏" data-icon="full"></button>
+        </div>
+      </header>
+      <div id="status" role="status"></div>
+      <button id="door" hidden></button>
+      <div class="footer">
+        <div id="compass" aria-hidden="true">
+          <svg viewBox="-50 -50 100 100">
+            <circle r="46" stroke="#fff4da" stroke-width=".9" fill="none" opacity=".62" />
+            <circle
+              r="40"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-dasharray="1 4.236"
+              fill="none"
+              opacity=".58"
+            />
+            <path
+              d="M0-22 4-4 22 0 4 4 0 22-4 4-22 0-4-4Z"
+              stroke="currentColor"
+              stroke-width="1"
+              fill="none"
+              opacity=".75"
+            />
+            <path d="M0-25 5 0 0-3-5 0Z" fill="#ffdc8e" />
+            <text x="0" y="-29" text-anchor="middle" fill="currentColor" font-size="13">N</text>
+            <circle r="3" fill="#ffe3b3" />
+            <g id="pin"><path d="M0 43 -6 33 6 33Z" stroke="#142f3c" stroke-width=".7" fill="#ffcc78" /></g>
+          </svg>
+        </div>
+        <nav id="views" aria-label="游览地点">
+          <button data-icon="boat" aria-current="true">河上泛舟</button>
+          <button data-icon="garden">喷泉庭院</button>
+          <button data-icon="hall">王座大厅</button>
+          <button data-icon="tower">塔楼露台</button>
+          <button data-icon="air">空中俯瞰</button>
+        </nav>
+        <div class="actions">
+          <div id="paddle">
+            <button id="back" data-icon="left" aria-label="倒划"></button>
+            <button id="forward" data-icon="right" aria-label="向前划"></button>
+          </div>
+          <button id="auto" aria-pressed="false">
+            <span id="play" data-icon="play"></span><span id="autoLabel">自动环游</span>
+          </button>
+        </div>
+      </div>
+      <div id="fade"></div>
+      <div id="loading">
+        <div>白鹭城堡</div>
+        <span>正在铺开山河 …</span>
+      </div>
+      <dialog id="guide">
+        <button id="close" aria-label="关闭" data-icon="close"></button>
+        <h2>游览指南</h2>
+        <p>从底部选择地点，或按数字键 <b>1 – 5</b>。再次选择当前地点可恢复初始视角。</p>
+        <div class="entry">
+          <strong>环顾与切换机位</strong>
+          <p>
+            拖动画面环顾，滚轮或双指缩放，双击复位。按 <b>V</b> 或点击上方相机切换机位，每处都有两种视角。
+          </p>
+        </div>
+        <div class="entry">
+          <strong>河上泛舟</strong>
+          <p>
+            按住 <b>W / S</b> 或 <b>↑ / ↓</b> 前进、倒划，<b>A / D</b> 或
+            <b>← / →</b> 靠近两岸。也可按住屏幕上的左右箭头划船。
+          </p>
+        </div>
+        <div class="entry">
+          <strong>城内漫步</strong>
+          <p>
+            用 <b>W A S D</b> 或方向键在庭院与大厅行走，触屏可用左下摇杆。靠近大门时按
+            <b>E</b> 或点提示穿过门。露台和空中可用方向键环顾。
+          </p>
+        </div>
+        <div class="entry">
+          <strong>自动游览</strong>
+          <p>按 <b>空格</b> 开始或暂停。顶部可以切换昼夜、开关环境音与全屏。按 <b>H</b> 隐藏或恢复界面。</p>
+        </div>
+        <button id="resume">继续游览</button>
+      </dialog>
+      <div id="stick"><div id="thumb"></div></div>
+      <button id="show" data-icon="eye" aria-label="显示操作界面"></button>
+    </main>
+    <!-- LICENSE -->
+    <script>
+      /* GAME */
+    </script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+京华胜景 · 咸丰九年（1859）
+呈现 1860 年圆明三园遭劫焚前的京畿宫苑意境。采用分区建模，各区局部方位、园林布局与山水尺度有艺术调整。紫禁城继承乾隆版，部分建筑借鉴后世重建形制。匾额仅以汉文表现。
+建筑资料
+故宫博物院 · 建筑 https://www.dpm.org.cn/explore/buildings.html
+故宫博物院 · 太和殿 https://www.dpm.org.cn/explore/building/236465.html
+平面布局参考 https://commons.wikimedia.org/wiki/File:Forbidden_city_map_wp_1.png
+3D engine and Reflector / RGBELoader: Three.js, MIT (three-LICENSE)
+Ma Shan Zheng font subset, SIL Open Font License (font-LICENSE)
+Textures & skies: Poly Haven, CC0
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+https://polyhaven.com/a/qwantani_dusk_1_puresky
+https://polyhaven.com/a/grey_plaster_03
+https://polyhaven.com/a/rectangular_paving
+https://polyhaven.com/a/brick_floor_02
+https://polyhaven.com/a/marble_01
+
+九龙壁纹理
+“Beijing Forbidden city glazed-tile nine dragons screen(small)(2008-08).jpg”
+Netopyr-e, Wikimedia Commons, CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Beijing_Forbidden_city_glazed-tile_nine_dragons_screen(small)(2008-08).jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+原图保留。使用时通过三维表面 UV 选取并校直影壁部分，添加起伏和场景光照。该纹理及其改编沿用 CC BY-SA 3.0。
+养心殿史料索引 https://en.wikipedia.org/wiki/Hall_of_Mental_Cultivation
+
+三希堂 · 书案
+东晋王珣《伯远帖》卷，公版影像，Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:The_Calligraphy_Model_Boyuan_by_Wang_Xun.jpg
+书案仅展出其中一段。点击「三希堂」可在介绍中左右滑动查看全卷。
+
+园林参考索引
+https://en.wikipedia.org/wiki/Old_Summer_Palace
+https://en.wikipedia.org/wiki/Xiyang_Lou
+https://en.wikipedia.org/wiki/Summer_Palace
+
+可点阅的图像，Wikimedia Commons。图像文件保留原样。
+《圆明园四十景图》正大光明，沈源、唐岱、汪由敦，CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Hall_of_Rectitude_and_Honor.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+清代西洋楼铜版画，海晏堂与大水法，公版
+https://commons.wikimedia.org/wiki/File:Yuanmingyuan_haiyan.jpg
+https://commons.wikimedia.org/wiki/File:Yuanmingyuan_dashuifa.jpg
+
+总览为装饰性方位图。各区采用局部坐标，西洋楼前庭的朝向和相对间距经过调整。万寿山、玉泉山、香山以及景山远眺所见宫城均压缩了尺度。

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>京华胜景 · 咸丰九年</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Kai;src:url(brush.woff)}
+:root{--paper:#fff4d9;--gold:#ebc689;--edge:#ead09864;--black:#181914cf;--serif:"Songti SC","Noto Serif CJK SC","SimSun",serif}
+*{box-sizing:border-box}
+body{background:#20262b;color:var(--paper);margin:0;overflow:hidden;font-family:var(--serif);user-select:none}
+canvas{display:block;position:fixed;inset:0;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+#shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#1a1c2182,transparent 20%,transparent 73%,#140f0bc2);z-index:1}
+[hidden]{display:none!important}
+header,footer,#side,#brand,#stick,#restore,#bearing,#loader{position:fixed;z-index:3}
+button{font:inherit;border:none;color:inherit;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap;touch-action:manipulation;gap:9px}
+button:hover,button:focus-visible{color:var(--gold);background:#f9dd991e}
+button:active{transform:translateY(1px)}
+svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+#brand{top:32px;left:3.3%;text-shadow:0 2px 9px #18120566;pointer-events:none;text-align:center}
+.logo{display:flex;align-items:center;gap:10px;justify-content:center;font:clamp(44px,4.3vw,72px)/1 Kai;letter-spacing:3px}
+.logo b{font:17px Kai;writing-mode:vertical-rl;padding:4px 3px 3px;background:#ab271b;box-shadow:0 1px 5px #50261166;border:1px solid #f5c89e;outline:1px solid #e9ac7d;outline-offset:-4px;border-radius:4px;letter-spacing:1px}
+#brand small,#loader small{display:block;letter-spacing:.31em;font:11px Georgia,serif;letter-spacing:.265em;margin-top:9px;color:#fff0d1}
+header{top:35px;right:3.3%;display:flex;align-items:center;gap:10px}
+.glass{background:var(--black);border:1px solid var(--edge);backdrop-filter:blur(12px);box-shadow:0 4px 18px #130e0728,inset 0 0 0 3px #fbedcf08}
+.round{width:44px;height:44px;border-radius:100%}
+.round:hover,.pill:hover{background-color:#372920dd}
+#seasons{display:flex;align-items:center;border-radius:28px;padding:4px;gap:2px;margin-right:9px}
+#seasons button{border-radius:40px;width:38px;height:36px;font-family:Kai;font-size:21px}
+#seasons button.active{background:linear-gradient(145deg,#ffebbc,#cf9f57);color:#311e11;box-shadow:inset 0 0 0 2px #ffe5a8,inset 0 0 0 3px #76582a85}
+#side{right:3.3%;bottom:9%;display:grid;gap:12px}
+#side .round{color:#ffe4ac}#flags[aria-pressed=false]{color:#d9d5cc}#flags[aria-pressed=true] svg{fill:#dc7a414d}
+#bearing{left:3.3%;bottom:8.7%;display:grid;justify-items:center;font-size:12px;letter-spacing:2px;text-shadow:0px 1px 5px #120900}
+#bearing svg{height:62px;width:62px;stroke-width:1;color:#f9dc9e;filter:drop-shadow(0 2px 5px #150c08)}
+footer{bottom:max(3.4%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.tray,.pager,.pill{display:flex;align-items:center;justify-content:center}
+.tray{gap:14px}
+.pill,.pager{border-radius:40px}
+.pill{height:52px;padding:0 22px;letter-spacing:2px;gap:11px;font-size:16px}
+.pill svg{color:var(--gold);width:23px;height:23px}
+.pager{height:66px;padding:0 8px;gap:8px;box-shadow:0 4px 20px #10060055,inset 0 0 0 3px #1d1716,inset 0 0 0 4px #f3ce811f}
+.pager button{height:44px;border-radius:50%;width:44px}
+#place{flex-direction:column;width:158px;gap:4px;border-radius:0;border-inline:1px solid #efcc883d;height:37px}
+#place span{font:27px/1 Kai;letter-spacing:5px;text-indent:5px}
+#place small{letter-spacing:3px;font:11px/1.1 var(--serif);letter-spacing:2.5px;color:#f8d89f}
+#hint{margin:19px 0 0;color:#fffae6;font:13px/1.6 sans-serif;letter-spacing:1px;text-shadow:0 1px 6px #181410}
+#restore{right:3.3%;bottom:5%;opacity:.46}
+#restore:hover{opacity:1}
+#stick{display:none;bottom:150px;left:24px;width:96px;height:96px;touch-action:none;border-radius:50%;border:1px solid #fbe5aec0;background:#261b123f}
+#stick i{width:40px;height:40px;display:block;margin:27px;border-radius:50%;background:#ffe5aed4;box-shadow:0 1px 6px #23160c38}
+dialog{border:1px solid #bfa373;background:linear-gradient(140deg,#282824fa,#171a1afa);color:#f5e3bd;border-radius:14px;width:min(92vw,520px);max-height:86dvh;padding:28px;box-shadow:inset 0 0 0 5px #221f19,inset 0 0 0 6px #cda76b50,0 10px 50px #1d130d70;line-height:1.95;overscroll-behavior:contain}
+dialog::backdrop{background:#14141170;backdrop-filter:blur(4px)}
+dialog h2{margin:0 0 16px;color:#ffdb93;font:32px Kai;letter-spacing:3px}
+dialog p{font-size:15px;margin:10px 0}
+dialog button{border-radius:6px;padding:8px 14px}
+dialog a{color:var(--gold)}
+#close{position:absolute;right:13px;top:14px;font:24px serif}
+#panel .caption{font-size:12px;color:#d5bd92;letter-spacing:1px}
+#panel .action{border:1px solid #ab8d5e;margin:20px auto 0;letter-spacing:3px;color:var(--gold)}
+#panel .current{color:#ffeabb;background:#73301f}
+.mapview{display:grid;grid-template-columns:45% 55%;align-items:start;gap:6px}
+.mapview svg{width:100%;height:auto;stroke-width:1.3}
+.stops{display:grid;gap:1px}
+.reel{overflow-x:auto;overscroll-behavior:contain;scrollbar-color:#c19761 #27221a;cursor:grab}
+.reel img{height:min(34vh,280px);display:block}
+.overview{position:sticky;top:0}
+#panel .overview button{font-size:14px;padding:6px 11px}
+.stops button{line-height:1.5;padding:3px 10px;justify-content:flex-start;gap:12px;letter-spacing:2px;font-size:15px}
+.stops button em{font:12px Georgia;color:#c6a473}
+#loader{z-index:6;inset:0;background:radial-gradient(ellipse at 50% 45%,#652a20,#2b1817);display:flex;justify-content:center;align-items:center;flex-direction:column;transition:opacity .5s;text-align:center}
+#loader .line{height:1px;margin:30px 0 16px;width:245px;background:#b0895355}
+#bar{height:100%;background:#ffe5a2;width:7%;transition:width .27s}
+#phase{letter-spacing:4px;font-size:14px}
+@media(pointer:coarse){#stick.walk{display:block}#bearing{display:none}}
+@media(max-width:820px){
+#brand{top:22px}.logo{font-size:37px;gap:4px;letter-spacing:1px}.logo b{font-size:12px}#brand small{font-size:8px;letter-spacing:1.4px;margin-top:6px}header{top:22px;gap:6px}.round{width:38px;height:38px}
+#seasons button{width:31px;height:29px;font-size:18px}
+.tray{gap:8px}.pill{height:47px;padding:0 15px;letter-spacing:1px}.pager{height:58px;gap:2px;padding:0 5px}#place{width:130px}#place span{font-size:23px}#place small{letter-spacing:1px}#hint{font-size:11px;margin-top:14px}#bearing{display:none}
+}
+@media(max-width:630px){
+header{top:19px}#brand{top:18px}#seasons{position:fixed;right:3.3%;top:74px;margin:0;flex-direction:column}#seasons button{width:29px}
+.pill{font-size:0;gap:0;padding:0 12px}.pager button{width:34px}#side{bottom:134px;gap:9px}#hint{letter-spacing:0}dialog{padding:23px 18px}#stick{left:15px;bottom:125px}
+}
+@media(max-height:530px){
+header,#brand{top:12px}#hint,#brand small,#bearing{display:none}#side{bottom:73px;display:grid;gap:4px}#side .round{height:31px;width:31px}#stick{bottom:14px;left:8px}.pill{font-size:0;gap:0;padding:0 11px}.pager{height:51px}#seasons{top:64px}.logo{font-size:33px}
+}
+#brand{pointer-events:auto;cursor:pointer}
+dialog.atlas{width:min(95vw,1140px);padding:9px;max-height:95dvh}
+.atlas #panel{display:grid;grid-template-columns:2fr 1fr}
+#close{z-index:5;background:#24251ffa;padding:3px 11px}
+.scrollMap{position:relative;isolation:isolate;align-self:center;aspect-ratio:7/6;background:radial-gradient(ellipse,#f4e7c6,#d9bc88);border-radius:7px;overflow:hidden;container-type:inline-size;color:#523d25}
+.scrollMap svg{display:block;width:100%;height:auto;stroke:none;stroke-width:1}
+.scrollMap:after{content:"";position:absolute;inset:1.25%;box-shadow:0 0 0 1px #79512477,0 0 0 4px #dfc895,0 0 0 5px #79512477;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='139' height='139'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.56' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0H139V139H0Z' filter='url(%23g)' opacity='.37'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+.scrollMap>span{position:absolute;bottom:4%;left:6%;font-size:2.2cqw}
+.pin{position:absolute;transform:translate(-50%,10%);font:3.2cqw Kai;padding:.8cqw 1.65cqw;background:#342d22f5;color:#ffe8bb;border:1px solid #f3d6a4;box-shadow:0 2px 5px #3016094a;border-radius:3px;letter-spacing:.22cqw;z-index:1}
+.pin:active{transform:translate(-50%,10%)}.pin[aria-pressed=true],.pin:hover{background:#9f2919;color:white;outline:1px solid #9a3b21}
+#guide{padding:5% 7%;min-height:0;display:flex;flex-direction:column;height:min(63vw / 1.1667,640px);max-height:91dvh}
+#guide h2{margin:14px 0 0;font-size:36px}
+.tag{font-size:14px;letter-spacing:3px}
+#guide p{color:#efe4ce;line-height:1.8;font-size:14px}
+.choices{display:flex;gap:8px;margin:6px 0 16px}
+.choices button{flex:1;padding:8px 4px;border:1px solid #bea16a;color:#f3d696;letter-spacing:2px;font-size:14px}
+#enter{background:#86331e;color:white}
+#guide .stops{overflow:auto;scrollbar-color:#b0976e transparent;min-height:55px;margin-top:8px}
+#guide .stops button{border-top:1px solid #ebd3a224;padding:7px}
+.stops b{margin-left:auto;color:#dabe89;font:11px var(--serif)}
+figure{margin:15px 0}
+#enlarge,#painting{width:100%;padding:0;cursor:zoom-in}
+dialog.expanded{width:min(95vw,1500px);max-height:94dvh}
+.expanded #painting{cursor:zoom-out}
+@media(max-width:850px),(max-height:500px){
+.atlas #panel{display:block}
+dialog.atlas{width:min(95vw,560px)}
+#guide{padding:12px 12px 6px;height:auto;max-height:none}
+#guide h2{font-size:27px;margin:5px 0;display:inline}
+#guide .tag{display:inline;margin-left:14px}
+#guide .caption:first-child{display:none}
+#guide p{margin:4px 0;line-height:1.5;font-size:13px}
+#guide .stops{grid-template-columns:1fr 1fr;overflow:visible}
+#guide .stops button{font-size:13px;letter-spacing:1px;gap:6px}
+.pin{font-size:3.8cqw;padding:1.25cqw 1.7cqw}
+.choices{margin-bottom:6px}
+.atlas #close{position:absolute;top:11px;right:11px;min-width:32px;font-size:21px;padding:3px 6px}
+}
+#whole{position:absolute;left:10%;bottom:10%;font:3.2cqw Kai;background:#84331f;color:#fff1c9;box-shadow:0 2px 5px #6a513e4d;letter-spacing:.2cqw;border:1px solid #dfc88d;z-index:2;padding:1.1cqw 2.5cqw}
+#whole:hover{background:#a43a21}
+#sites{position:fixed;inset:0;pointer-events:none;z-index:2}
+#sites button{position:absolute;pointer-events:auto;background:#281f16df;border:1px solid #e2bf79;padding:6px 13px;font:21px Kai;letter-spacing:2px;transform:translate(-50%,-100%);border-radius:6px;box-shadow:0 4px 12px #0004}
+#sites button:hover{background:#872e1d}
+#sites button:after{content:"";position:absolute;height:var(--post);transform:translateX(var(--pinX));border-left:1px solid #ffdfa2;top:100%}
+#sites button:before{content:"";position:absolute;width:6px;height:6px;top:calc(100% + var(--post) - 3px);transform:translateX(var(--pinX));background:#ffe3a1;border-radius:50%;box-shadow:0 0 0 3px #4e2d0f77}
+@media(max-width:650px){#sites button{font-size:14px;letter-spacing:0;padding:5px 7px}#whole{font-size:3.9cqw}}
+</style>
+<div id="loader"><div class="logo">京华胜景<b>大清</b></div><small>咸丰九年　·　一八五九</small><div class="line"><div id="bar"></div></div><div id="phase">铺展京畿舆图</div></div>
+<div id="ui">
+<div id="shade"></div>
+<div id="brand" title="打开京畿总览"><div class="logo">京华胜景<b>大清</b></div><small>咸丰九年　·　一八五九</small></div>
+<header><div class="glass" id="seasons"></div><button id="audio" class="glass round" title="音乐"></button><button id="help" class="glass round" title="游览指南"></button><button id="full" class="glass round" title="全屏"></button></header>
+<div id="side"><button id="flags" aria-pressed="true" title="收起太和殿仪仗旗 · F" class="glass round"></button><button id="sunlight" class="glass round" title="切换日照"></button><button id="clean" class="glass round" title="隐藏界面 · H"></button></div>
+<div id="bearing"><svg viewBox="-36 -36 72 72"><g id="dial"><circle r="26" opacity=".6"/><circle r="29" stroke-dasharray="1 4.06"/><path d="M0-20L5 0L0 20L-5 0Z" fill="#30231777"/><path d="M0-20L5 0L0-3L-5 0Z" fill="currentColor"/><text x="0" y="-25" text-anchor="middle" fill="#fff0c0" stroke="none" style="font:11px serif">北</text></g></svg></div>
+<footer><div class="tray"><button id="map" class="glass pill" title="京畿总览"></button><div class="glass pager"><button id="prev" title="上一景"></button><button id="place" title="查看此处的建筑介绍"></button><button id="next" title="下一景"></button></div><button id="mode" class="glass pill" title="切换视角"></button></div><div id="hint"></div></footer>
+<div id="stick"><i></i></div></div>
+<button id="restore" hidden class="glass round" title="显示界面"></button>
+<dialog><button id="close" aria-label="关闭">×</button><section id="panel"></section></dialog>
+<script type="module" src="city.js"></script>
+</html>

@@ -4,7 +4,7 @@
   "next_batch": 9,
   "next_task": "中和殿内景与三殿侧阶校核",
   "next_prompt": "../评审结果/下一步制作提示词.md",
-  "input_revision": "d3962bafd04ea36695db3a33251b4bbe19613ae0",
+  "input_revision": "cd7840f84eb1666ca8d21f3a80af46a1d02fcc6a",
   "assets": [
     "blender/宫城_结构校核.blend",
     "scenes/北京城_对位.blend"
@@ -66,5 +66,21 @@
     "三台整体排水坡度、明沟和水系接续",
     "太和殿正吻拼缝、斗栱彩画与脊饰细雕",
     "三殿侧阶与全城坐标套合、其他园亭及院落"
-  ]
+  ],
+  "engineering_batch": "8.5",
+  "model_input_revision": "d3962bafd04ea36695db3a33251b4bbe19613ae0",
+  "module_layout": {
+    "config": "layout/palace.json",
+    "manifest": "modules/palace/manifest.json",
+    "files": 14,
+    "max_file_mib": 40,
+    "report": "references/第8.5批工程说明.md",
+    "check": "scripts/check_modules.py",
+    "assembly_checks": 37,
+    "garden_trial": {
+      "config": "layout/yuanmingyuan.json",
+      "checks": 14,
+      "mode": "按需生成，保留 v10 原件"
+    }
+  }
 }

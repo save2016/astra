@@ -1,7 +1,10 @@
 """Build from the two unmodified v10 inputs. Run with Blender --background."""
 
+import argparse
+import shutil
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import bpy
 from mathutils import Vector
@@ -19,7 +22,11 @@ import ritual
 import river
 import terrace
 import yangxin
+from fidelity import compare, read, snapshot
 from geometry import material
+from layout_files import files, layout, load, manifest, relative, sha
+
+from modules import save_as, split
 
 SOURCE = ROOT.parent / "models/v10"
 PALACE = ROOT / "blender/宫城_结构校核.blend"
@@ -39,29 +46,13 @@ def open_scene(folder):
     return bpy.context.scene
 
 
-def save(scene, dest):
-    dest.parent.mkdir(exist_ok=True)
-    bpy.context.preferences.filepaths.save_version = 0
-    bpy.data.use_autopack = False
-    # Change Blender's base file before converting font and library paths.
-    # Otherwise Blender may resolve them against v10 while evaluating the save.
-    bpy.ops.wm.save_as_mainfile(filepath=str(dest), compress=True)
-    for f in bpy.data.fonts:
-        if f.filepath != "<builtin>" and not f.library:
-            f.filepath = bpy.path.relpath(f.filepath, start=str(dest.parent))
-    scene.render.filepath = "//../preview/" + dest.stem + "/"
-    for lib in bpy.data.libraries:
-        lib.filepath = bpy.path.relpath(bpy.path.abspath(lib.filepath), start=str(dest.parent))
-    bpy.ops.wm.save_as_mainfile(filepath=str(dest), compress=True, relative_remap=False)
-
-
 def group(parent, name):
     c = bpy.data.collections.new(name)
     parent.children.link(c)
     return c
 
 
-def palace():
+def palace(output):
     scene = open_scene("scene")
     master = group(scene.collection, MASTER)
     for c in list(scene.collection.children):
@@ -85,10 +76,45 @@ def palace():
     qianqing.apply(master, group)
     yangxin.apply(master, group)
     garden.apply(master, group)
-    save(scene, PALACE)
+    scene.render.filepath = "//../preview/" + PALACE.stem + "/"
+    split(scene, "palace", output)
 
 
-def city():
+def city(output):
+    dest = output / relative(CITY)
+    palace_file = output / relative(PALACE)
+    saved = None
+    if dest.is_file():
+        saved = snapshot(read(dest))
+        if len([l for l in bpy.data.libraries if not l.parent]) != 1 or not any(
+            not lib.parent and lib.filepath == "//../blender/" + PALACE.name
+            for lib in bpy.data.libraries
+        ):
+            saved = None
+    scene = city_base(palace_file)
+    current = snapshot(scene)
+    if saved == current:
+        print("REUSE city", flush=True)
+        return
+
+    # Linking the fully populated assembly into a new file can make its nested
+    # collections direct libraries. Serialize just the single parent ID first,
+    # then resolve it to the actual assembly. Never replace the real palace.
+    with TemporaryDirectory(dir=output) as temp:
+        stub = Path(temp) / PALACE.name
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        ref = bpy.data.collections.new(MASTER)
+        bpy.data.libraries.write(str(stub), {ref}, fake_user=True)
+        minimal = city_base(stub)
+        minimal.collection.children[MASTER].library.filepath = str(palace_file)
+        save_as(dest)
+    check = read(dest)
+    assert len([l for l in bpy.data.libraries if not l.parent]) == 1
+    assert check.collection.children[MASTER].library.filepath == "//../blender/" + PALACE.name
+    compare(current, snapshot(check))
+
+
+def city_base(palace_file):
     scene = open_scene("surroundings/jingshan_huangcheng_beijing")
     # Retain the Beijing-only vegetation even where the source collection is shared.
     for c in list(scene.collection.children):
@@ -101,15 +127,69 @@ def city():
                 )
                 if abs(centre.x) < 398 and abs(centre.y) < 502:
                     c.objects.unlink(obj)
-    with bpy.data.libraries.load(str(PALACE), link=True) as (src, dst):
+    with bpy.data.libraries.load(str(palace_file), link=True) as (src, dst):
         assert MASTER in src.collections
         dst.collections = [MASTER]
     scene.collection.children.link(dst.collections[0])
-    save(scene, CITY)
+    bpy.context.view_layer.update()
+    scene.render.filepath = "//../preview/" + CITY.stem + "/"
+    return scene
+
+
+def publish(key, replace, replace_manual=False):
+    """Generate into a sibling folder. Only publish changed files after re-open."""
+    outputs = files(key)
+    if key == "palace":
+        outputs.append(CITY)
+    outputs.append(manifest(key))
+    if not replace and any(p.exists() for p in outputs):
+        raise FileExistsError("已有工程。请在工作副本内重建并显式追加 --replace-generated。")
+    prior = load(key).get("files", {})
+    for name, rec in prior.items():
+        path = ROOT / name
+        if (
+            path.is_file()
+            and (rec["input"] == "manual" or sha(path) != rec["sha256"])
+            and not replace_manual
+        ):
+            raise FileExistsError(
+                f"检测到手动保存 {name}，请先保护手改。如需在副本中丢弃手改从源生成，加 --replace-manual。"
+            )
+    config = layout(key)[0]
+    if key != "palace" and "source" not in config:
+        raise ValueError("独立园林清单必须指定 source")
+    # Source fonts are relative to ROOT.parent; mirror exactly that depth.
+    with TemporaryDirectory(prefix=".stage-", dir=ROOT.parent) as td:
+        stage = Path(td)
+        for original in outputs:
+            target = stage / relative(original)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if original.is_file():
+                shutil.copy2(original, target)
+        if key == "palace":
+            palace(stage)
+            city(stage)
+        else:
+            source = (ROOT / config["source"]).resolve(strict=True)
+            if not source.is_relative_to(SOURCE):
+                raise ValueError("园林输入必须在 models/v10")
+            split(read(source), key, stage)
+        # Every library and assembly is fully checked before touching the target.
+        changed = []
+        for dest in outputs:
+            generated = stage / relative(dest)
+            if not dest.exists() or sha(dest) != sha(generated):
+                changed.append(dest)
+        for dest in changed:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            (stage / relative(dest)).replace(dest)
+        print("PUBLISHED", key, [relative(p) for p in changed], flush=True)
 
 
 if __name__ == "__main__":
-    if (PALACE.exists() or CITY.exists()) and "--replace-generated" not in sys.argv:
-        raise FileExistsError("保留已生成工程。另建工作目录或显式指定 --replace-generated。")
-    palace()
-    city()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--site", default="palace")
+    parser.add_argument("--replace-generated", action="store_true")
+    parser.add_argument("--replace-manual", action="store_true")
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else [])
+    publish(args.site, args.replace_generated, args.replace_manual)

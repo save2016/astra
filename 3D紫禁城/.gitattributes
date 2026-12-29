@@ -1,0 +1,4 @@
+# Track self-contained working modules as binary files without external filters.
+*.blend binary
+*.png binary
+*.ttc binary

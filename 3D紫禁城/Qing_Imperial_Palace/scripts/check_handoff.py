@@ -7,6 +7,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+from layout_files import check_files, files, relative
+from layout_files import manifest as module_manifest
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -134,6 +137,21 @@ def verify(root, staged=False):
         if len(rows) != count or not all(row and row[-1] == "通过" for row in rows):
             errors.append(f"复测结果与交接记录不一致 {log}")
         total += len(rows)
+    lock = check_files("palace")
+    for path in files("palace"):
+        if relative(path) not in readme:
+            errors.append(f"工程索引缺少 {path.name}")
+    if latest == 8 and state.get("engineering_batch") == "8.5":
+        for item in (
+            "8.5",
+            "scripts/check_modules.py",
+            "modules/palace/manifest.json",
+            "layout/yuanmingyuan.json",
+        ):
+            if item not in task:
+                errors.append(f"工程交接缺少 {item}")
+        if state["module_layout"]["files"] != len(lock["files"]):
+            errors.append("模块总数与进度不符")
     if staged:
         # Deliberately use the index only. Never query commit history.
         changed = (
@@ -145,6 +163,28 @@ def verify(root, staged=False):
             .split(chr(0))
         )
         paths = {(root.parent / p).resolve() for p in changed if p}
+        managed = {*files("palace"), module_manifest("palace"), root / "layout/palace.json"}
+        if paths & managed:
+            if module_manifest("palace") not in paths and paths & set(files("palace")):
+                errors.append("模块变化后需同步分区清单")
+            # Verify the actual index bytes, not just the working tree.
+            for p in managed:
+                rel = p.relative_to(root.parent).as_posix()
+                entry = subprocess.check_output(
+                    ["git", "ls-files", "-s", "--", rel], cwd=root.parent
+                ).split()
+                blob = subprocess.check_output(
+                    ["git", "hash-object", "--no-filters", "--", rel], cwd=root.parent
+                ).strip()
+                if len(entry) < 2 or entry[1] != blob:
+                    errors.append(f"文件未完整暂存 {rel}")
+        for p in paths:
+            if p.is_file() and p.stat().st_size > 40 * 1024**2:
+                errors.append(f"超过 40 MiB 的新增或修改文件需先分区 {p.name}")
+            if p.suffix.lower() in (".zip", ".7z", ".rar") or re.search(
+                r"\.blend[0-9@~]+$", p.name
+            ):
+                errors.append(f"请将交付包或自动备份移出暂存区 {p.name}")
         if any(p.suffix == ".blend" for p in paths):
             for required in [brief, root / "progress.json", root / "README.md"]:
                 if required not in paths:

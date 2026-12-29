@@ -1,0 +1,156 @@
+{
+  "config": "cafb1364ff758337a6990cf8dfd40288200287c42de4b1fb058d8cedcfeb5b97",
+  "files": {
+    "blender/宫城_结构校核.blend": {
+      "bytes": 2497113,
+      "input": "a42e67a5b7c455d674b161586a1e92ea90a69b80ea593947a62ead519bb419a5",
+      "sha256": "b1d47767c539ac374ef2c7451d4224f8531aef313c8fc954552e417d42d50863"
+    },
+    "modules/palace/三台与礼器.blend": {
+      "bytes": 1237156,
+      "input": "81cac4d0182432de3d711a6913152ca1a4e4c55274bcf33c4e0fa0e9e2d63cc0",
+      "sha256": "7e82efc46b264660896932e72593e0e27c12901ef7a5b7c99f7d8b38e330dd24"
+    },
+    "modules/palace/三殿御路.blend": {
+      "bytes": 21413335,
+      "input": "bdfd649bddd6f40a24a3aae8ddca70a26a0c1df864f935c6ebb3ac171bcad292",
+      "sha256": "2bdaa007c78956384743298cb67d8f2ed1f839144b31d5f5b817c51988131e83"
+    },
+    "modules/palace/中和殿.blend": {
+      "bytes": 782142,
+      "input": "9e9621bcfb75081b7d7711919604042814ced181b75be1b46aa6d39b3837930c",
+      "sha256": "43e50ce3e361cbf01d6a2449d4ceb37be3a9265bb63e477cecb23dd1cbaafb3b"
+    },
+    "modules/palace/乾清宫.blend": {
+      "bytes": 813924,
+      "input": "320004ac3f3a6de543bd0a749807e26e13820f55d282952e995d571764dd64ae",
+      "sha256": "0bbc71cb30981896534723f741ea5abb55964bbcda081707f4b6bbe42336e336"
+    },
+    "modules/palace/保和殿.blend": {
+      "bytes": 4254255,
+      "input": "7e1e9804ef1fc5dd59d4dd07805972b89e6217b68fbba01d390db9fcb9657f2e",
+      "sha256": "211e1ea609b6ab86deb50002e8d097eac7b2fc4ec6341be752615766601da0c9"
+    },
+    "modules/palace/共享材质与构件.blend": {
+      "bytes": 644084,
+      "input": "a90cae979ee23c8d1aa45ced0f16fbfdc5474d5b4e0a74fc2831c2b6e25e305d",
+      "sha256": "4c5ff1ed3638314a39c06092c9a6bd7576f64495f7064402e59d8aeca43bb054"
+    },
+    "modules/palace/养心殿.blend": {
+      "bytes": 2079470,
+      "input": "2eccb28a917117b2ee2825a26d85c4c6f6e11d927ffba1de61d9c789aaacf1b9",
+      "sha256": "f34b796059d8dfc84d84fb0d3496481d0e7e7a6b1922bf3025b9be81237a155b"
+    },
+    "modules/palace/城门角楼与金水河.blend": {
+      "bytes": 678313,
+      "input": "98044c43dc6657694bef22a07fada66320c9753c8a56906c7ff17c5fc99aedcf",
+      "sha256": "5d106afcfd7c929e73f622fe46b7058a621af39ab95f3abd5d780933031e791a"
+    },
+    "modules/palace/太和殿内景.blend": {
+      "bytes": 2998306,
+      "input": "f156bfe9384b3f7a577778035be5b9e8f27103bc66018a9f8bd1d71a1ab16fcd",
+      "sha256": "15408df21e5c6b42599c4749a50f2470d2e1cab832e8a7fe15083a9093f56544"
+    },
+    "modules/palace/太和殿外檐.blend": {
+      "bytes": 5477138,
+      "input": "9439bdcf3f3108d2cf46f03b1caefe5478a5464c791b727c4b2081fcffff686d",
+      "sha256": "5df01757c49c89fc14c3750515ab4d2cb7b70da8ace121ea121aca19e9c2c8ad"
+    },
+    "modules/palace/御花园建筑.blend": {
+      "bytes": 3791290,
+      "input": "c452ebeae79c8658e274399047cdd93473aafafefd511a460a9decf316677524",
+      "sha256": "d7daae2696ba0084ab1b9679540b4f4dec3802c461b500a33ebc9687c6e0fcde"
+    },
+    "modules/palace/御花园植物铺地.blend": {
+      "bytes": 12043143,
+      "input": "3a5b15c57d8641993805062d03d2fe645caf312af96e0aa733cfe60193871727",
+      "sha256": "f6a676195adbcf19ffd8af56932359cbe15d30f9ade4d5a95edf22aeaa5b48a5"
+    },
+    "modules/palace/文华殿区.blend": {
+      "bytes": 5743969,
+      "input": "1b2fa2b110defb5d48a52bb15e93d3b9cfbd33e871981900b8e68752c8d7deff",
+      "sha256": "47fd61d708c50f4b7cad08e851ceb47abbbfbecb706d86072dbfa92c6bcb93d6"
+    }
+  },
+  "snapshot": {
+    "active_camera": "Cam_IG_01_Palace_Aerial",
+    "collections": {
+      "": "36f7ac51c68cd129cf991e7e9dc00bffe68a7a261b79fa9ab8a349d3263e4b4d",
+      "/Cameras": "b2566c0c6a055b8714ee91c3d7a2342d3c8c32fc2ebdcdc6fc9ba7ed175e0c81",
+      "/Lighting": "6d2ae5e575c19db69569e81f77958a144e64fd2f26792e16bde13ad64c51b76a",
+      "/宫城母版": "36f7ac51c68cd129cf991e7e9dc00bffe68a7a261b79fa9ab8a349d3263e4b4d",
+      "/宫城母版/01_OuterDefenses_Moat_Walls": "286977e041848c27926bd498bfc3efaea2e1084a3170a025e3099fb42e135b68",
+      "/宫城母版/02_OuterCourt_ThreeGreatHalls": "9d6730b572461681ad4c5e7db8360a002c933f4e5aa93f47f14cf4fa64d962ac",
+      "/宫城母版/03_InnerCourt_Palaces": "d616af7dbf3cdd1d8cf9f2bc6acf41cb6e8a9d5f9ddae75f21132411f57d1c14",
+      "/宫城母版/04_ImperialGarden": "2a25b7ef330689b22e8e47f7755f76b284939b74ba14ee91143188a35456c4b5",
+      "/宫城母版/05_Interiors": "fcd4746d35ff49230d9f33595053bc8b8078a396134f9a5c23f15283df167fbd",
+      "/宫城母版/09_InnerGardens": "d37daccd864dc9038782e5a96209afe086a37a09b66936dbd8f732531d7314c6",
+      "/宫城母版/10_城门与接墙": "9008d7dce7a1167b49297f5249b0f49c8dc415be5f4d9740628423b5e186fc92",
+      "/宫城母版/11_金水河与石桥": "83fcb9860722f0c3bded6b6ecac6f792a3ae8ff32c66b5ae3af6dfe55409910d",
+      "/宫城母版/12_三台": "36f7ac51c68cd129cf991e7e9dc00bffe68a7a261b79fa9ab8a349d3263e4b4d",
+      "/宫城母版/13_内廷与门厅": "2f091ea5fed2c4ea44d6e84c68ec16d5bd8dca62f9d8818112da217ac96f46b3",
+      "/宫城母版/20_保和殿": "1746914c6b868e5504f5b169bb38ef9349b787111d1e083413cf88c0ea6df629",
+      "/宫城母版/21_钦安殿": "072cbc08f5aca5734f5e41b24741803527035e402dbcdbe51b5b06e34afdcb44",
+      "/宫城母版/22_养心殿": "de533697281643f7094c2c940fbabcc39199a068ea06ff27d37b6f2be39cbda6",
+      "/宫城母版/23_文华殿区": "7c49d310a6413804ffb3591b4a0014686c7c2a0c1576d19d5c4e42737205ee6c",
+      "/宫城母版/30_太和殿檐脊": "a67fee1685f41029379204e66d9cb541921f9e48ebe3bf40c50e98b41e17f83a",
+      "/宫城母版/31_中和殿四面": "79dae62143bc993ed47ef31b519a007f4f414597d241a7d9c0a0773c187af6ff",
+      "/宫城母版/40_三殿御路": "1393cc04d8204be6965136748358b29c44427b71d5b0c5090147fde7530d3da9",
+      "/宫城母版/41_三台石作": "a7fbf0a81eb840554603f8e74cc5e67c73becc4b301755996a9dad4b050c8d09",
+      "/宫城母版/42_月台礼器": "a9066b7bc1a5aef7fa846ac11db6e532e1968fd56c5f7351928766cc7d5ce78f",
+      "/宫城母版/50_太和殿柱网与门窗": "5904fdbec8a0cbc2d67a6020e1ce3dc00cf18d67cb5e978b810261eb07b53fa3",
+      "/宫城母版/51_御座与地平": "89b79fac64166f9134652fb05ef781ac169f7be6d4fc26ecc5887fd568ceddaa",
+      "/宫城母版/52_七扇围屏": "eee4fac6d32d81776999ee4e6b331899cc1aef7fdd9ea7281b7ab240b3b8d1d6",
+      "/宫城母版/53_殿内礼器": "c93af6ca3186cf09d028526f06fe26ebd81c233442781fd930caebcd0b00340e",
+      "/宫城母版/54_天花与藻井": "daa36564ead66e741c2cd32529bf1545882ebc9a4ecc6bfba64ac2b94f0b05a0",
+      "/宫城母版/60_乾清宫柱网门窗": "7dc597fbbb4a8eb8b099ec7c9f22648f3bdd82894cb3b22120f9abf38831d6ef",
+      "/宫城母版/61_乾清宫陈设": "f0e719f2cb4407e2054811d41964ca0557d845c46d52655b6f0741d72e09435a",
+      "/宫城母版/70_养心明间": "845beab1d1cbffefc476297386553e86fb56e09a3ac1a8135ff7efef05ad8c4e",
+      "/宫城母版/71_前殿暖阁": "138f54b3a26434e4f231c0d3fe0887e268fa3ebde0dba7aed79770586e5a0c5d",
+      "/宫城母版/72_后寝": "668b237fb92ff167abf40ef7dc6aa18f9ca9edfe97649482a1fd486ca5377d59",
+      "/宫城母版/80_天一门": "a1852f88a4f87b54ba41879d48d116fb29cbe6c54911641143277f8434363e95",
+      "/宫城母版/81_堆秀山": "d7399e3ae8ab5abc2dd4afdbca0cbcdbea545bcbaa61e7a5bd2d218081d28e26",
+      "/宫城母版/82_御景亭": "ba20623a12fbb3df91360bf96b0ab4b1a978466037e5ccbd1a2577799ec09973",
+      "/宫城母版/83_御园花木": "068bfd0fae7e3a6e0a7278499ea707b69d5086d7e0e035eefe971c0ed96aaa00",
+      "/宫城母版/84_花石子路": "227f6536ffb426acd42d45edb96e1376e893831faa291c94277f631d17f144ef",
+      "/宫城母版/V10_CornerTowers": "015aafbf425fcd7049a8792fff570010270addf8d731ed4167550b53458f6be1",
+      "/宫城母版/V10_Interiors": "d237c2c27753e460c0114a50f3c824be63325fbe33923e81b442278104a76ad6",
+      "/宫城母版/V10_TaihedianDetail": "36f7ac51c68cd129cf991e7e9dc00bffe68a7a261b79fa9ab8a349d3263e4b4d",
+      "/宫城母版/V4_Vegetation": "4c8f6803f47263f063f2556bf2e1c788b27f1277e620ec982233d863963c9720",
+      "/宫城母版/V6_Vegetation": "2583ed542d7aad89c14d68440160f7df671f65a9b2508121e38f0d077e92b26f"
+    },
+    "color": {
+      "exposure": -1.649999976158142,
+      "gamma": 1.0,
+      "look": "AgX - Medium High Contrast",
+      "view_transform": "AgX"
+    },
+    "counts": {
+      "CAMERA": 15,
+      "EMPTY": 28,
+      "FONT": 36,
+      "LIGHT": 17,
+      "MESH": 5584
+    },
+    "distinct_meshes": 356,
+    "instances": {
+      "edges": 16934306,
+      "loops": 33833038,
+      "polygons": 8217368,
+      "vertices": 9230889
+    },
+    "material_count": 112,
+    "materials": "a99ce8518dbc1062f5be34a1b9147d62a661d6bb64204ccfaabbbf21ededca91",
+    "render": {
+      "engine": "BLENDER_EEVEE_NEXT",
+      "fps": 24,
+      "fps_base": 1.0,
+      "resolution_percentage": 100,
+      "resolution_x": 1920,
+      "resolution_y": 1080
+    },
+    "unique_faces": 2778935,
+    "unique_meshes": 356,
+    "world": "a6b642a4d52a2ece4bf4810346aa64fd590088d65808a4a5f40533b1dcc3ec6c"
+  }
+}

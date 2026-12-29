@@ -1,0 +1,12 @@
+{
+  "name":"圆明三园",
+  "source":"../models/v10/gardens/yuanmingyuan/yuanmingyuan_refined.blend",
+  "scene":"scenes/圆明三园_总装.blend",
+  "parent":null,
+  "directory":"modules/yuanmingyuan",
+  "local":["00_Ground","Lighting","Cameras"],
+  "modules":{
+    "三园建筑水系":["01_Yuanmingyuan","V4_ArchDetail"],
+    "三园植被":["V4_Vegetation","V5_Vegetation"]
+  }
+}

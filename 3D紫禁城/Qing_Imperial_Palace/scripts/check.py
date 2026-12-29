@@ -13,7 +13,10 @@ import itertools
 
 from build import CITY, MASTER, PALACE, ROOT
 from gates import GATES
+from layout_files import files, layout
 from river import BRIDGES, centre
+
+from modules import library_file
 
 log = []
 
@@ -29,6 +32,31 @@ def load(path, cameras):
     bpy.ops.wm.open_mainfile(filepath=str(path), load_ui=False, use_scripts=False)
     scene = bpy.context.scene
     graph = bpy.context.evaluated_depsgraph_get()
+    # A city must have exactly one direct link to the palace assembly.
+    # Geometry can now be owned by that assembly or by a declared library.
+    libs = {library_file(lib): lib for lib in bpy.data.libraries}
+    expected = set(files("palace"))
+    if path == PALACE:
+        expected.remove(PALACE)
+    assert set(libs) == expected and len(libs) == len(bpy.data.libraries)
+    assert all(
+        lib.filepath.startswith("//") and not lib.is_missing and file.is_file()
+        for file, lib in libs.items()
+    )
+    if path == CITY:
+        assert [lib for lib in bpy.data.libraries if not lib.parent] == [libs[PALACE]]
+        assert scene.collection.children[MASTER].library == libs[PALACE]
+    else:
+        assert not scene.collection.children[MASTER].library
+    config, folder, _ = layout("palace")
+    owner = {
+        c: libs[folder / (k + ".blend")] for k, cols in config["modules"].items() for c in cols
+    }
+    for group in scene.collection.children[MASTER].children:
+        target = owner.get(group.name, libs.get(PALACE))
+        assert group.library == target and all(o.library == target for o in group.objects), (
+            group.name
+        )
     n = sum(o.type == "CAMERA" for o in scene.objects)
     check(path.stem, "原机位数", n, n == cameras)
     for font in bpy.data.fonts:
@@ -67,7 +95,13 @@ def load(path, cameras):
         ok, v, _, _, obj, _ = scene.ray_cast(graph, (x, y, 60), (0, 0, -1), distance=61)
         assert ok
         heights.append(round(v.z, 4))
-        check(path.stem, f"({x},{y}) 顶高", heights[-1], bool(obj.library) == (path == CITY))
+        check(
+            path.stem,
+            f"({x},{y}) 顶高",
+            heights[-1],
+            obj.library == owner.get(obj.users_collection[0].name, libs.get(PALACE))
+            and obj in scene.collection.children[MASTER].all_objects.values(),
+        )
     return heights
 
 
@@ -249,7 +283,7 @@ check(
     main == city,
 )
 test_passage("北京城午门", (0, -510, 1.65), (0, -451, 1.65))
-assert len(bpy.data.libraries) == 1 and bpy.data.libraries[0].filepath.startswith("//")
+
 (ROOT / "logs").mkdir(exist_ok=True)
 with (ROOT / "logs/几何复测.csv").open("w", encoding="utf-8-sig", newline="") as f:
     writer = csv.writer(f, lineterminator="\n")

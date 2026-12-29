@@ -1,6 +1,29 @@
 # 盛世紫禁城 · 宫城与北京城模型
 
-从 [宫城母版](blender/宫城_结构校核.blend) 开始编辑。在 [北京城](scenes/北京城_对位.blend) 检查周边和宫城对位。北京城直接链接母版中的“宫城母版”集合，修改其中建筑请回母版保存，再重新载入北京城。保留两份文件的相对位置及同级项目目录下的 [字体与许可](../models/v10/fonts/)。使用 Blender 4.3.2，打开时可禁用自动执行，无需运行制作脚本。
+## 第 8.5 批 · 分区工程与无损复测
+
+**从 [宫城总装](blender/宫城_结构校核.blend) 查看，从下表对应模块编辑。** [北京城对位](scenes/北京城_对位.blend)仍只直接引用“宫城母版”。保留 modules/palace 和同级项目目录下的[字体与许可](../models/v10/fonts/)。仅复制两份入口文件会缺少建筑。使用 Blender 4.3.2，打开时禁用自动执行。
+
+[工程说明与操作命令](references/第8.5批工程说明.md) · [机器清单](modules/palace/manifest.json) · [宫城复测](logs/palace拆分复测.csv) · [圆明三园试拆](logs/yuanmingyuan拆分复测.csv) · [下一批制作提示词](../评审结果/下一步制作提示词.md)
+
+| 编辑入口 | 内容 | MiB |
+|---|---|---:|
+| [宫城_结构校核](blender/宫城_结构校核.blend) | 保留原机位、基础组合对象和文字，链接下列分区 | 2.38 |
+| [三台与礼器](modules/palace/三台与礼器.blend) | 41_三台石作、42_月台礼器 | 1.18 |
+| [三殿御路](modules/palace/三殿御路.blend) | 40_三殿御路 | 20.42 |
+| [中和殿](modules/palace/中和殿.blend) | 31_中和殿四面 | 0.75 |
+| [乾清宫](modules/palace/乾清宫.blend) | 60_乾清宫柱网门窗、61_乾清宫陈设 | 0.78 |
+| [保和殿](modules/palace/保和殿.blend) | 20_保和殿 | 4.06 |
+| [共享材质与构件](modules/palace/共享材质与构件.blend) | 112 种材质、4 份跨区网格。修改后会影响引用它们的分区 | 0.61 |
+| [养心殿](modules/palace/养心殿.blend) | 22_养心殿、70_养心明间、71_前殿暖阁、72_后寝 | 1.98 |
+| [城门角楼与金水河](modules/palace/城门角楼与金水河.blend) | 10_城门与接墙、11_金水河与石桥、V10_CornerTowers | 0.65 |
+| [太和殿内景](modules/palace/太和殿内景.blend) | 50_太和殿柱网与门窗、51_御座与地平、52_七扇围屏、53_殿内礼器、54_天花与藻井 | 2.86 |
+| [太和殿外檐](modules/palace/太和殿外檐.blend) | 30_太和殿檐脊 | 5.22 |
+| [御花园建筑](modules/palace/御花园建筑.blend) | 21_钦安殿、80_天一门、81_堆秀山、82_御景亭 | 3.62 |
+| [御花园植物铺地](modules/palace/御花园植物铺地.blend) | 83_御园花木、84_花石子路 | 11.49 |
+| [文华殿区](modules/palace/文华殿区.blend) | 23_文华殿区 | 5.48 |
+
+新的分区归属由 [palace.json](layout/palace.json) 控制。园林按 [yuanmingyuan.json](layout/yuanmingyuan.json) 的示例在工作副本中另建。第九批重点是中和殿和侧阶。下文按原出图批次留档。8.5 没有增加分镜或修改建筑。
 
 ## 第八批 · 御花园堆秀山、古柏与铺地
 
@@ -233,6 +256,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_qianqing.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_yangxin.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_garden.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_modules.py -- --standalone
 python scripts/check_handoff.py
 blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_stone.py
 blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_architecture.py
@@ -256,7 +280,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 
 **保持制作提示词同步**　每批完成后，在 `progress.json` 登记本批输入、图号、实测和下一批主题，同时更新项目首页、本页与 [Bot 提示词](../评审结果/下一步制作提示词.md)。交接脚本检查文件、链接、日志和下一批标题。暂存模型后执行 `python scripts/check_handoff.py --staged`，额外核对同次提交包含本页、进度和提示词。脚本只读，不会自动改写或提交。
 
-重建需要完整仓库中的 `models/v10` 原始资产。先复制工作目录保护手工编辑。默认若检测到已生成的任一工程则停止。只在确认要重建的副本内显式追加 `-- --replace-generated` 才会替换两份工作文件。
+重建需要完整仓库中的 `models/v10` 原始资产。先复制工作目录保护手工编辑。默认若检测到已生成的任一工程则停止。只在确认要重建的副本内显式追加 `-- --replace-generated` 才会更新有变化的总装、模块和清单。手工保存过的模块请先参阅第 8.5 批工程说明。
 
 ```sh
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/build.py

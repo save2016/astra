@@ -4,3 +4,12 @@
 # Python 运行缓存
 __pycache__/
 *.pyc
+
+# Local Blender staging, exports and temporary files. Keep the published modules.
+*.blend@
+*.blend~
+.ruff_cache/
+/.stage-*/
+/Qing_Imperial_Palace/cache/
+/Qing_Imperial_Palace/exports/
+/Qing_Imperial_Palace/preview/*/

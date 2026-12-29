@@ -43,7 +43,7 @@ def steps(g, name, T, width):
     part(m, g, name, T, "踏跺")
 
 
-def wall(g, name, T, w, h, mode):
+def wall(g, name, T, w, h, mode, leaf_gap=0.024):
     m = Mesh()
     for s in (-1, 1):
         m.box(RED, s * (w * 0.5 - 0.081), 0, 0, 0.162, 0.294, h)
@@ -86,7 +86,7 @@ def wall(g, name, T, w, h, mode):
                     RED,
                     j == 0 and mode == "开",
                     True,
-                    0.024,
+                    leaf_gap,
                 )
     part(m, g, name + "·槛墙", T, mode)
 

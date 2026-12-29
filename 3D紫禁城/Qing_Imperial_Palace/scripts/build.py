@@ -17,6 +17,7 @@ import garden
 import gates
 import halls
 import imperial_hall
+import ningshou
 import outer_halls
 import qianqing
 import rear_halls
@@ -84,6 +85,7 @@ def palace(output):
     baohe.apply(master, group)
     rear_halls.apply(master, group)
     six_courts.apply(master, group)
+    ningshou.apply(master, group)
     scene.render.filepath = "//../preview/" + PALACE.stem + "/"
     split(scene, "palace", output)
 

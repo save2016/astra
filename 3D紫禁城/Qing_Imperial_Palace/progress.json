@@ -1,17 +1,17 @@
 {
   "stage": "整体模型",
-  "completed_batch": 12,
-  "next_batch": 13,
-  "next_task": "宁寿宫区中轴、九龙壁与畅音阁",
+  "completed_batch": 13,
+  "next_batch": 14,
+  "next_task": "慈宁宫花园、建福宫花园与乾隆花园",
   "next_prompt": "../评审结果/下一步制作提示词.md",
-  "input_revision": "3ed579f321a232ba5cd47648e390cc0041d17168",
+  "input_revision": "fff75b2a011e088b7bbf0b5198197d879ac91d82",
   "assets": [
     "blender/宫城_结构校核.blend",
     "scenes/北京城_对位.blend"
   ],
   "preview_range": [
-    207,
-    222
+    223,
+    235
   ],
   "checks": [
     [
@@ -73,11 +73,17 @@
       "scripts/check_six.py",
       "logs/专项12.csv",
       387
+    ],
+    [
+      "scripts/check_ningshou.py",
+      "logs/专项13.csv",
+      199
     ]
   ],
-  "evidence": "references/第12批依据.md",
+  "evidence": "references/第13批依据.md",
   "pending": [
-    "宁寿宫区中轴、九龙壁与畅音阁",
+    "慈宁宫花园、建福宫花园与乾隆花园",
+    "外檐未逐件彩绘。门殿总图、八字墙、铜狮、舞台暗井与升降设施、寝宫内陈设、九龙壁逐砖釉色和龙纹仍需校图。宁寿后区中路与乾隆花园须一起校界。",
     "沿用现有不对称院址，未将乾隆京城全图按比例配准。具体面阔尺寸、部分影壁材料、井亭落位、晚清前门窗及逐院纹饰仍需细校，未做室内陈设或地下排水。",
     "交泰殿火灾前尺度、宝盝逐件次序、坤宁宫分隔及上层、炕灶和屋脊细部仍属推演。未复原烟道、全部祭器和暗梁。乾清宫与两宫之间的绝对位置仍待同基准测图。",
     "九间各开间暂按等距，金柱坐标、座屏扇数、毗卢帽雕样和宴仪净区仍待清代尺样核定。现为常设状态，不铺宴桌。",
@@ -92,20 +98,20 @@
     "三殿侧阶与全城坐标套合、其他园亭及院落"
   ],
   "engineering_batch": "8.5",
-  "model_input_revision": "3ed579f321a232ba5cd47648e390cc0041d17168",
+  "model_input_revision": "fff75b2a011e088b7bbf0b5198197d879ac91d82",
   "module_layout": {
     "config": "layout/palace.json",
     "manifest": "modules/palace/manifest.json",
-    "files": 19,
+    "files": 22,
     "max_file_mib": 40,
     "report": "references/第8.5批工程说明.md",
     "check": "scripts/check_modules.py",
-    "assembly_checks": 40,
+    "assembly_checks": 43,
     "garden_trial": {
       "config": "layout/yuanmingyuan.json",
       "checks": 14,
       "mode": "按需生成，保留 v10 原件"
     },
-    "latest_report": "logs/模块12.csv"
+    "latest_report": "logs/模块13.csv"
   }
 }

@@ -8,27 +8,46 @@
 
 | 编辑入口 | 内容 | MiB |
 |---|---|---:|
-| [宫城_结构校核](blender/宫城_结构校核.blend) | 保留原机位、基础组合对象和文字，链接下列分区 | 1.61 |
+| [宫城_结构校核](blender/宫城_结构校核.blend) | 保留原机位、基础组合对象和文字，链接下列分区 | 1.52 |
 | [三台与礼器](modules/palace/三台与礼器.blend) | 41_三台石作、42_月台礼器 | 1.18 |
 | [三殿御路](modules/palace/三殿御路.blend) | 40_三殿御路 | 20.42 |
 | [东六宫](modules/palace/东六宫.blend) | B0_东六宫 | 0.48 |
 | [中和殿](modules/palace/中和殿.blend) | 31_中和殿四面、90_中和殿明间 | 1.06 |
+| [九龙壁](modules/palace/九龙壁.blend) | B3_九龙壁 | 1.46 |
 | [乾清宫](modules/palace/乾清宫.blend) | 60_乾清宫柱网门窗、61_乾清宫陈设 | 0.78 |
 | [交泰殿](modules/palace/交泰殿.blend) | A1_交泰殿 | 0.97 |
 | [保和殿](modules/palace/保和殿.blend) | 20_保和殿、A0_保和殿减柱与陈设 | 4.84 |
-| [共享材质与构件](modules/palace/共享材质与构件.blend) | 共享材质及跨区网格 (112, 19) | 3.73 |
+| [共享材质与构件](modules/palace/共享材质与构件.blend) | 共享材质及跨区网格 (116, 19) | 3.73 |
 | [养心殿](modules/palace/养心殿.blend) | 22_养心殿、70_养心明间、71_前殿暖阁、72_后寝 | 1.98 |
 | [后三宫连台](modules/palace/后三宫连台.blend) | A3_后三宫连台 | 0.09 |
 | [坤宁宫](modules/palace/坤宁宫.blend) | A2_坤宁宫 | 2.21 |
 | [城门角楼与金水河](modules/palace/城门角楼与金水河.blend) | 10_城门与接墙、11_金水河与石桥、V10_CornerTowers | 0.65 |
 | [太和殿内景](modules/palace/太和殿内景.blend) | 50_太和殿柱网与门窗、51_御座与地平、52_七扇围屏、53_殿内礼器、54_天花与藻井 | 2.86 |
 | [太和殿外檐](modules/palace/太和殿外檐.blend) | 30_太和殿檐脊 | 5.22 |
+| [宁寿前区](modules/palace/宁寿前区.blend) | B2_宁寿前区 | 5.21 |
 | [御花园建筑](modules/palace/御花园建筑.blend) | 21_钦安殿、80_天一门、81_堆秀山、82_御景亭 | 3.62 |
 | [御花园植物铺地](modules/palace/御花园植物铺地.blend) | 83_御园花木、84_花石子路 | 11.49 |
 | [文华殿区](modules/palace/文华殿区.blend) | 23_文华殿区 | 5.48 |
+| [畅音阁与阅是楼](modules/palace/畅音阁与阅是楼.blend) | B4_畅音阁与阅是楼 | 2.38 |
 | [西六宫](modules/palace/西六宫.blend) | B1_西六宫 | 0.20 |
 
-当前含 17 个编辑分区，单独共享库和宫城入口，合计 68.84 MiB。工程按 [palace.json](layout/palace.json) 归属，园林可沿用 [yuanmingyuan.json](layout/yuanmingyuan.json)。下文保留各批出图时的记录。
+当前含 20 个编辑分区，单独共享库和宫城入口，合计 77.81 MiB。工程按 [palace.json](layout/palace.json) 归属，园林可沿用 [yuanmingyuan.json](layout/yuanmingyuan.json)。下文保留各批出图时的记录。
+
+## 第 13 批 · 宁寿宫区中轴、九龙壁与畅音阁
+
+重建皇极门三券七楼、九龙壁、宁寿门、皇极殿和宁寿宫，补连台、甬路与月台器物。畅音阁与阅是楼分置戏院南北，保留北向三层台与看楼前月台。 外檐未逐件彩绘。门殿总图、八字墙、铜狮、舞台暗井与升降设施、寝宫内陈设、九龙壁逐砖釉色和龙纹仍需校图。宁寿后区中路与乾隆花园须一起校界。
+
+[史料与尺寸](references/第13批依据.md) · [专项 199 项](logs/专项13.csv) · [模块复测](logs/模块13.csv) · [机位](logs/机位13.json) · [亮度](logs/亮度13.csv) · [累计 2253 项](progress.json)
+
+用 `blender -b --factory-startup --disable-autoexec blender/宫城_结构校核.blend --python-exit-code 1 -P scripts/stills_court.py -- 13` 复出图 223–235。
+
+[223 宁寿区门殿次序](preview/223_宁寿区门殿次序.png) · [224 九龙壁正投影](preview/224_九龙壁正投影.png) · [225 正龙与海水](preview/225_正龙与海水.png) · [226 九龙壁灰模](preview/226_九龙壁灰模.png)
+
+[227 皇极门三券](preview/227_皇极门三券.png) · [228 从皇极门看宁寿门](preview/228_从皇极门看宁寿门.png) · [229 宁寿门内望皇极殿](preview/229_宁寿门内望皇极殿.png) · [230 皇极月台与器物](preview/230_皇极月台与器物.png)
+
+[231 两殿纵剖](preview/231_两殿纵剖.png) · [232 宁寿宫东次间入口](preview/232_宁寿宫东次间入口.png) · [233 畅音阁三层台](preview/233_畅音阁三层台.png) · [234 寿台回望阅是楼](preview/234_寿台回望阅是楼.png)
+
+[235 戏楼与西侧园界](preview/235_戏楼与西侧园界.png)
 
 ## 第 12 批 · 东西六宫院落与夹道
 
@@ -331,6 +350,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_baohe.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_rear_halls.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_six.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_ningshou.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_modules.py -- --standalone
 python scripts/check_handoff.py
 blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_stone.py

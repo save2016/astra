@@ -1,28 +1,26 @@
-# v10 随附脚本索引
+# 场景制作与检查脚本
 
-[返回模型目录](../) · [查看 v9 与 v10 同名机位](../../../评审资料/v10对照索引.md)
+[模型与检查图](../) · [项目首页](../../../)
 
-共 260 个 Python 文件，包含不同阶段的建模、修改、诊断与渲染脚本。原目录和文件名保留，便于追踪导入关系。只查看模型时直接打开对应的 Blender 文件即可。
+## 查看与核验
 
-## 本轮修改涉及的 47 个脚本
+打开成品直接使用 `.blend`。以下检查脚本从当前场景读取数据，建议在独立的临时工作目录中运行。
 
-| 位置 | 数量 | 常用文件 |
-|---|---:|---|
-| [宫城建筑与内景](refine/v10/palace/) | 5 | [分阶段处理](refine/v10/palace/apply_v10_palace.py) · [太和殿](refine/v10/palace/stage2_taihedian.py) · [三处内景](refine/v10/palace/stage3_interiors.py) |
-| [角楼细化](refine/v10/palace/tower2/) | 29 | [最终角楼建模](refine/v10/palace/tower2/tower2.py) · [角楼检查](refine/v10/palace/tower2/verify.py) |
-| [园林与周边](refine/v10/scripts/) | 13 | [批量修改](refine/v10/scripts/apply_all_v10.py) · [桥梁检查](refine/v10/scripts/diag_bridges_v2.py) · [生成检查图](refine/v10/scripts/install_and_render_stills.py) |
+| 检查项 | 脚本 | 输入与输出 |
+|---|---|---|
+| 字体、中文文字几何 | [check_v10_fonts.py](../../../scripts/check_v10_fonts.py) | 全部场景，打印检查结果 |
+| 紫禁城 | [inspect_scene.py](refine/v10/palace/inspect_scene.py) · [角楼检查](refine/v10/palace/tower2/verify.py) | 需先打开紫禁城主模型 |
+| 园林及周边 | [inspect_all.py](refine/v10/scripts/inspect_all.py) | 自动定位 9 个场景，在工作目录输出 inspect_report.json |
+| 桥梁 | [diag_bridges_v2.py](refine/v10/scripts/diag_bridges_v2.py) | 自动定位园林及周边模型，打印几何检查结果 |
+| 辅助视图 | [render_verify.py](refine/v10/scripts/render_verify.py) | 渲染指定机位、俯视及侧视图，输出到工作目录的 refine/v10/renders/ |
 
-## 初始建模和历次修改
+## 制作源码
 
-| 位置 | 数量 | 主要内容 |
-|---|---:|---|
-| [scripts](scripts/) | 6 | [初始紫禁城](scripts/build_forbidden_city.py)、[太和殿](scripts/build_taihedian.py)、渲染和音频 |
-| [gardens](gardens/) | 8 | [园林共用构件](gardens/garden_kit.py)、各园生成、修补和出图 |
-| [surroundings](surroundings/) | 12 | [宫内花园](surroundings/build_inner_gardens.py)、京城、南苑及承德建模和检查 |
-| [refine](refine/) 内 v10 以外的文件 | 187 | 早期试验、桥拱、水岸、植被、相机和标签等历次调整 |
+| 范围 | 代码 |
+|---|---|
+| 紫禁城与影片 | [建模、灯光、出图、语音](scripts/) |
+| 园林与周边 | [园林共用构件与场景生成](gardens/) · [京城、宫内花园、南苑和承德](surroundings/) |
+| 宫城细化 | [分阶段处理](refine/v10/palace/apply_v10_palace.py) · [太和殿](refine/v10/palace/stage2_taihedian.py) · [三处内景](refine/v10/palace/stage3_interiors.py) · [角楼](refine/v10/palace/tower2/tower2.py) |
+| 园林细化 | [批量处理](refine/v10/scripts/apply_all_v10.py) · [细化与检查](refine/v10/scripts/polish_and_verify.py) · [安装与出图](refine/v10/scripts/install_and_render_stills.py) |
 
-## 复用前检查
-
-- 部分文件引用原机目录 `/workspace/Qing_Imperial_Palace/` 或依赖 `refine/v10/before/`、`refine/v10/work/` 下的中间文件。当前交付未包含这些工作目录。
-- `apply_v10_palace.py` 等脚本会保存场景，`install_and_render_stills.py` 还会写入模型和检查图。运行前检查输入、输出和字体路径，使用独立副本。
-- 本次对全部脚本做了 Python 语法检查，没有执行批量建模或渲染流程。
+制作脚本中有原制作机路径，部分步骤需要另备中间输入，如 `refine/v10/before/` 和 `refine/v10/work/`。运行前核对输入、输出和依赖。安装与建模脚本可能覆盖场景和图片，请仅在工作副本中使用。语音生成代码不代表已交付录音。

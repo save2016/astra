@@ -1,6 +1,9 @@
+from pathlib import Path
 import bpy, bmesh, os, math
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+
+MODELS = Path(__file__).resolve().parents[4]
 
 def get_comps(obj):
     bm = bmesh.new()
@@ -82,19 +85,13 @@ def dist_to_land(bvh_w, bvh_l, x, y, dx_dir, dy_dir, max_d=120.0):
     return None
 
 SCENES = [
-    ("beihai_xiyuan", "refine/v10/before/beihai_xiyuan_refined.blend"),
-    ("changchunyuan", "refine/v10/before/changchunyuan_refined.blend"),
-    ("chengde_bishushanzhuang", "refine/v10/before/chengde_bishushanzhuang_refined.blend"),
-    ("jingmingyuan_yuquanshan", "refine/v10/before/jingmingyuan_yuquanshan_refined.blend"),
-    ("jingshan_huangcheng_beijing", "refine/v10/before/jingshan_huangcheng_beijing_refined.blend"),
-    ("jingyiyuan_xiangshan", "refine/v10/before/jingyiyuan_xiangshan_refined.blend"),
-    ("nanyuan", "refine/v10/before/nanyuan_refined.blend"),
-    ("qingyiyuan", "refine/v10/before/qingyiyuan_refined.blend"),
-    ("yuanmingyuan", "refine/v10/before/yuanmingyuan_refined.blend"),
+    (path.parent.name, path)
+    for group in ("gardens", "surroundings")
+    for path in sorted((MODELS / group).glob("*/*_refined.blend"))
 ]
 
 for sname, spath in SCENES:
-    bpy.ops.wm.open_mainfile(filepath=os.path.abspath(spath))
+    bpy.ops.wm.open_mainfile(filepath=str(spath), load_ui=False, use_scripts=False)
     water_objs = [o for o in bpy.data.objects if o.type=='MESH' and ("water" in o.name.lower() or any("water" in m.name.lower() for m in o.data.materials if m))]
     land_objs = [o for o in bpy.data.objects if o.type=='MESH' and not any("Vegetation" in c.name for c in o.users_collection) and any(k in o.name.lower() for k in ["lawn","hill","grass","ground"])]
     ds_objs = [o for o in bpy.data.objects if o.type=='MESH' and "dark_stone" in o.name.lower() and not any(k in c.name for c in o.users_collection for k in ["Vegetation","V4_ArchDetail","08_Beijing"])]

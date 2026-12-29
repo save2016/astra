@@ -1,3 +1,4 @@
+import re
 import bpy, bmesh, os, math
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -51,7 +52,7 @@ bpy.ops.wm.open_mainfile(filepath=os.path.abspath("refine/v10/work/qingyiyuan_v1
 col = bpy.data.collections.get("V7_Vegetation")
 removed_prom = 0
 if col:
-    prom = [o for o in col.objects if o.name.startswith(("V8", "V9")) and -180 <= o.location.x <= 180 and o.location.y <= 32.0]
+    prom = [o for o in col.objects if re.match(r"^V[89]", o.name) and -180 <= o.location.x <= 180 and o.location.y <= 32.0]
     prom.sort(key=lambda o: (round(o.location.x, 1), round(o.location.y, 1), o.name))
     # Remove every 2nd object on the promontory (up to 65) so it stays clustered with lawn breathing room
     for i, o in enumerate(prom):

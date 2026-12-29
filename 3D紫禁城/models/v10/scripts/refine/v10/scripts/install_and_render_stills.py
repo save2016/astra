@@ -20,13 +20,7 @@ if lbl:
     lbl.location = Vector((50.0, -370.0, 0.5))
 bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath("refine/v10/work/changchunyuan_v10.blend"))
 
-# 2. Check exact final v8/v9 count in qingyiyuan
-bpy.ops.wm.open_mainfile(filepath=os.path.abspath("refine/v10/work/qingyiyuan_v10.blend"))
-col = bpy.data.collections.get("V7_Vegetation")
-v89_rem = len([o for o in col.objects if o.name.startswith(("V8", "V9"))]) if col else 0
-print(f"QINGYIYUAN_FINAL_V89: remaining={v89_rem} (removed={924 - v89_rem} / 924 = {100.0*(924-v89_rem)/924:.1f}%)")
-
-# 3. Install into live *_refined.blend and render all stills_refined/
+# 2. Install into live *_refined.blend and render all stills_refined/
 total_rendered = 0
 for sname, live_blend, stills_dir in TARGETS:
     src = os.path.abspath(f"refine/v10/work/{sname}_v10.blend")

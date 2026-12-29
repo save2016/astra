@@ -1,9 +1,11 @@
+from pathlib import Path
 import bpy, bmesh, os, math, json
 from mathutils import Vector, Euler
 from mathutils.bvhtree import BVHTree
 
-os.makedirs("refine/v10/renders/before", exist_ok=True)
-os.makedirs("refine/v10/renders/after", exist_ok=True)
+MODELS = Path(__file__).resolve().parents[4]
+
+os.makedirs("refine/v10/renders/cameras", exist_ok=True)
 os.makedirs("refine/v10/renders/topdown", exist_ok=True)
 os.makedirs("refine/v10/renders/side", exist_ok=True)
 os.makedirs("refine/v10/renders/nolabel", exist_ok=True)
@@ -42,15 +44,15 @@ def hide_fonts(hide=True):
             o.hide_render = hide
             o.hide_viewport = hide
 
-# Key existing cameras to render before & after
-BEFORE_AFTER = {
+# Selected cameras in the delivered scenes
+CAMERA_NAMES = {
     "beihai_xiyuan": ["Cam_BH_03_NorthShore"],
     "changchunyuan": ["Cam_CC_02_Danningju"],
     "chengde_bishushanzhuang": ["Cam_CD_03_Lakes"],
     "nanyuan": ["Cam_NY_02_NanHongmen", "Cam_NY_04_Lakes"],
-    "qingyiyuan": ["Cam_QY_02_FrontHill", "Cam_QY_03_17ArchBridge"],
+    "qingyiyuan": ["Cam_QY_02_FrontHill", "Cam_QY_03_Lake_Bridge"],
     "yuanmingyuan": ["Cam_YM_02_Jiuzhou", "Cam_YM_03_Fuhai"],
-    "jingshan_huangcheng_beijing": ["Cam_BJ_01_Aerial"],
+    "jingshan_huangcheng_beijing": ["Cam_SB_01_Beijing_Aerial"],
 }
 
 # Bridge top-down & low side views (scene -> list of (tag, top_loc, top_scale, side_loc, side_target))
@@ -90,33 +92,17 @@ NOLABEL_TOP = {
     "yuanmingyuan": (100, 0, 2700),
 }
 
-# 1. Render BEFORE images (only for cameras in BEFORE_AFTER)
-for sname, cams in BEFORE_AFTER.items():
-    bpy.ops.wm.open_mainfile(filepath=os.path.abspath(f"refine/v10/before/{sname}_refined.blend"))
-    all_cams = {o.name: o for o in bpy.data.objects if o.type == 'CAMERA'}
-    for cname in cams:
-        # fallback substring match if exact name differs
-        co = all_cams.get(cname)
-        if co is None:
-            for k, v in all_cams.items():
-                if cname.split("_")[2].lower() in k.lower():
-                    co = v; break
-        if co:
-            render_cam(co, f"refine/v10/renders/before/{sname}_{co.name}.png")
-
-# 2. Render AFTER, TOPDOWN, SIDE, and NOLABEL images from work/*_v10.blend
-for sname in NOLABEL_TOP.keys():
-    bpy.ops.wm.open_mainfile(filepath=os.path.abspath(f"refine/v10/work/{sname}_v10.blend"))
+# Render views from the delivered scenes, with outputs under the working directory.
+scenes = {
+    path.parent.name: path
+    for group in ("gardens", "surroundings")
+    for path in (MODELS / group).glob("*/*_refined.blend")
+}
+for sname in NOLABEL_TOP:
+    bpy.ops.wm.open_mainfile(filepath=str(scenes[sname]), load_ui=False, use_scripts=False)
     bpy.context.view_layer.update()
-    all_cams = {o.name: o for o in bpy.data.objects if o.type == 'CAMERA'}
-    for cname in BEFORE_AFTER.get(sname, []):
-        co = all_cams.get(cname)
-        if co is None:
-            for k, v in all_cams.items():
-                if cname.split("_")[2].lower() in k.lower():
-                    co = v; break
-        if co:
-            render_cam(co, f"refine/v10/renders/after/{sname}_{co.name}.png")
+    for cname in CAMERA_NAMES.get(sname, []):
+        render_cam(bpy.data.objects[cname], f"refine/v10/renders/cameras/{sname}_{cname}.png")
 
     # Bridge topdown + side views
     for tag, tloc, tscale, sloc, stgt in BRIDGE_VIEWS.get(sname, []):
@@ -135,9 +121,9 @@ for sname in NOLABEL_TOP.keys():
     bpy.data.objects.remove(nc, do_unlink=True)
     hide_fonts(False)
 
-# 3. Also render pkg_v9 palace ortho top view at exact same camera as jingshan_huangcheng_beijing nolabel (0, 100, scale=1400) for overlay check!
-bpy.ops.wm.open_mainfile(filepath=os.path.abspath("delivery_refined/pkg_v9/scene/forbidden_city_with_gardens_refined.blend"))
+# 3. Also render the palace ortho top view at exact same camera as jingshan_huangcheng_beijing nolabel (0, 100, scale=1400) for overlay check!
+bpy.ops.wm.open_mainfile(filepath=str(MODELS / "scene/forbidden_city_with_gardens_refined.blend"), load_ui=False, use_scripts=False)
 hide_fonts(True)
 nc = make_temp_cam("_tmp_fc", (0, 100, 2000), (0, 100, 0), ortho=True, ortho_scale=1400)
-render_cam(nc, "refine/v10/renders/nolabel/pkg_v9_palace_top.png")
+render_cam(nc, "refine/v10/renders/nolabel/palace_top.png")
 print("ALL VERIFY RENDERS COMPLETE")

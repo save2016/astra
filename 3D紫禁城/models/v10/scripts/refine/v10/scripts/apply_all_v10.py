@@ -1,6 +1,10 @@
+import re
+from pathlib import Path
 import bpy, bmesh, os, json, math, hashlib
 from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
+
+MODELS = Path(__file__).resolve().parents[4]
 
 SCENES = [
     ("beihai_xiyuan", "refine/v10/before/beihai_xiyuan_refined.blend", "refine/v10/work/beihai_xiyuan_v10.blend"),
@@ -324,8 +328,8 @@ for sname, src, dst in SCENES:
         sinfo["bridges_fixed"].append("西苑北桥(-1010, 1008->1026): 向北延接18m至北岸")
         sinfo["bridges_fixed"].append("南海栈桥(-760, -198): 增设码头收头")
 
-        # Task 4: Sync palace with pkg_v9/scene/forbidden_city_with_gardens_refined.blend
-        fc_path = os.path.abspath("delivery_refined/pkg_v9/scene/forbidden_city_with_gardens_refined.blend")
+        # Task 4: Import garden collections and inner-court meshes from the bundled palace.
+        fc_path = str(MODELS / "scene/forbidden_city_with_gardens_refined.blend")
         # 1) Append 09_InnerGardens and V6_Vegetation collections
         with bpy.data.libraries.load(fc_path, link=False) as (data_from, data_to):
             data_to.collections = [c for c in ["09_InnerGardens", "V6_Vegetation"] if c in data_from.collections]
@@ -352,7 +356,7 @@ for sname, src, dst in SCENES:
                     bpy.data.meshes.remove(old_me)
                     diff_names.append(orig_name)
                 bpy.data.objects.remove(new_o, do_unlink=True)
-        sinfo["special"].append(f"宫城同步(pkg_v9): 追加 {', '.join(added_cols)}; 更新 03_InnerCourt_Palaces 差异网格 {len(diff_names)} 项 ({diff_names})")
+        sinfo["special"].append(f"宫城同步: 追加 {', '.join(added_cols)}; 更新 03_InnerCourt_Palaces 差异网格 {len(diff_names)} 项 ({diff_names})")
 
     elif sname == "jingyiyuan_xiangshan":
         lbl = bpy.data.objects.get("Label_碧云寺")
@@ -412,21 +416,21 @@ for sname, src, dst in SCENES:
             sinfo["labels_moved"].append(f"Label_南苑: {old}->[78.0, -1750.0, 0.4]")
 
     elif sname == "qingyiyuan":
-        # Task 8: Thin v8/v9 flower clusters on front hill by ~1/3, keeping central approach readable & no bare large lawn
+        # Task 8: Thin flower clusters on front hill by ~1/3, keeping central approach readable & no bare large lawn
         col = bpy.data.collections.get("V7_Vegetation")
         if col:
-            v89 = [o for o in col.objects if o.name.startswith(("V8", "V9"))]
-            target_del = int(round(len(v89) / 3.0))
+            front_plants = [o for o in col.objects if re.match(r"^V[89]", o.name)]
+            target_del = int(round(len(front_plants) / 3.0))
             to_remove = []
             remaining = []
             # Step 1: Clear central climbing approach between corridor and Paiyundian (|x| < 12, 20 <= y <= 185)
-            for o in v89:
+            for o in front_plants:
                 x, y, z = o.location
                 if abs(x) < 12.0 and 20.0 <= y <= 185.0:
                     to_remove.append(o)
                 else:
                     remaining.append(o)
-            # Step 2: Spatial grid thinning on remaining v8/v9 (prioritize densest cells on promontory & mid slope)
+            # Step 2: Spatial grid thinning on remaining (prioritize densest cells on promontory & mid slope)
             cell_size = 10.0
             cells = {}
             for o in remaining:
@@ -448,7 +452,7 @@ for sname, src, dst in SCENES:
                     to_remove.append(cells[k].pop())
             for o in to_remove:
                 bpy.data.objects.remove(o, do_unlink=True)
-            sinfo["special"].append(f"清漪园前山花丛降密: v8/v9 原 {len(v89)} 株, 移除 {len(to_remove)} 株 ({100.0*len(to_remove)/len(v89):.1f}%), 保留中轴登山通道并避免成片裸坪")
+            sinfo["special"].append(f"清漪园前山花丛降密: 原 {len(front_plants)} 株, 移除 {len(to_remove)} 株 ({100.0*len(to_remove)/max(1, len(front_plants)):.1f}%), 保留中轴登山通道并避免成片裸坪")
 
     elif sname == "yuanmingyuan":
         bm_o = bpy.data.objects["Yuanmingyuan_marble"]

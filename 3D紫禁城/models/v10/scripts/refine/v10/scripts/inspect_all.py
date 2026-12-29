@@ -1,16 +1,13 @@
+from pathlib import Path
 import bpy, bmesh, math, json, os, hashlib
 from mathutils import Vector, Matrix
 
+MODELS = Path(__file__).resolve().parents[4]
+
 SCENES = [
-    ("beihai_xiyuan", "refine/v10/before/beihai_xiyuan_refined.blend"),
-    ("changchunyuan", "refine/v10/before/changchunyuan_refined.blend"),
-    ("chengde_bishushanzhuang", "refine/v10/before/chengde_bishushanzhuang_refined.blend"),
-    ("jingmingyuan_yuquanshan", "refine/v10/before/jingmingyuan_yuquanshan_refined.blend"),
-    ("jingshan_huangcheng_beijing", "refine/v10/before/jingshan_huangcheng_beijing_refined.blend"),
-    ("jingyiyuan_xiangshan", "refine/v10/before/jingyiyuan_xiangshan_refined.blend"),
-    ("nanyuan", "refine/v10/before/nanyuan_refined.blend"),
-    ("qingyiyuan", "refine/v10/before/qingyiyuan_refined.blend"),
-    ("yuanmingyuan", "refine/v10/before/yuanmingyuan_refined.blend"),
+    (path.parent.name, path)
+    for group in ("gardens", "surroundings")
+    for path in sorted((MODELS / group).glob("*/*_refined.blend"))
 ]
 
 def mesh_sig(obj):
@@ -36,7 +33,7 @@ def mesh_sig(obj):
 report = {}
 
 for name, path in SCENES:
-    bpy.ops.wm.open_mainfile(filepath=os.path.abspath(path))
+    bpy.ops.wm.open_mainfile(filepath=str(path), load_ui=False, use_scripts=False)
     info = {
         "collections": {},
         "cameras": [],
@@ -123,7 +120,7 @@ for name, path in SCENES:
 
     report[name] = info
 
-with open("refine/v10/work/inspect_report.json", "w") as f:
+with open("inspect_report.json", "w", encoding="utf-8") as f:
     json.dump(report, f, ensure_ascii=False, indent=2)
 
 # Print compact summary

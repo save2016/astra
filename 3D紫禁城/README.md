@@ -1,12 +1,12 @@
 # 3D紫禁城
 
-## 第 9 批 · 中和殿内景与三殿侧阶校核
+## 第 10 批 · 保和殿内景与宴仪空间
 
-[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 161–177 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第9批依据.md)
+[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 178–190 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第10批依据.md)
 
-中和殿补内四柱、井口天花、梁枋、地平宝座、五联地屏、承足及御题匾联，四面补八处阶侧象眼和边带。保留东西殿门与连台侧阶 6.5 米的南北错位。 内柱位置、屏扇数、地平与象眼尺度均为工程推演。和玺、龙纹与御笔字形仍需原状资料。三台总高、各段确切级数和全城坐标待校。
+保和殿清除旧实墙，保留九间五进深及两重歇山檐，补减柱大厅、前后门窗、两梢间暖阁、六架天花梁、金漆宝座和御题匾联。 九间各开间暂按等距，金柱坐标、座屏扇数、毗卢帽雕样和宴仪净区仍待清代尺样核定。现为常设状态，不铺宴桌。
 
-宫城 12 个编辑分区、共享库与入口合计 61.81 MiB。完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 1319 项模型复测](Qing_Imperial_Palace/progress.json)。[第 10 批提示词 · 保和殿内景与宴仪空间](评审结果/下一步制作提示词.md)。仅模型。
+宫城 12 个编辑分区、共享库与入口合计 62.59 MiB。完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 1442 项模型复测](Qing_Imperial_Palace/progress.json)。[第 11 批提示词 · 后三宫衔接、交泰殿与坤宁宫](评审结果/下一步制作提示词.md)。仅模型。
 
 ## 原始场景与制作资料
 

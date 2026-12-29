@@ -8,13 +8,13 @@
 
 | 编辑入口 | 内容 | MiB |
 |---|---|---:|
-| [宫城_结构校核](blender/宫城_结构校核.blend) | 保留原机位、基础组合对象和文字，链接下列分区 | 2.39 |
+| [宫城_结构校核](blender/宫城_结构校核.blend) | 保留原机位、基础组合对象和文字，链接下列分区 | 2.40 |
 | [三台与礼器](modules/palace/三台与礼器.blend) | 41_三台石作、42_月台礼器 | 1.18 |
 | [三殿御路](modules/palace/三殿御路.blend) | 40_三殿御路 | 20.42 |
-| [中和殿](modules/palace/中和殿.blend) | 31_中和殿四面、90_中和殿明间 | 1.07 |
+| [中和殿](modules/palace/中和殿.blend) | 31_中和殿四面、90_中和殿明间 | 1.06 |
 | [乾清宫](modules/palace/乾清宫.blend) | 60_乾清宫柱网门窗、61_乾清宫陈设 | 0.78 |
-| [保和殿](modules/palace/保和殿.blend) | 20_保和殿 | 4.06 |
-| [共享材质与构件](modules/palace/共享材质与构件.blend) | 共享材质及跨区网格 (112, 4) | 0.62 |
+| [保和殿](modules/palace/保和殿.blend) | 20_保和殿、A0_保和殿减柱与陈设 | 4.84 |
+| [共享材质与构件](modules/palace/共享材质与构件.blend) | 共享材质及跨区网格 (112, 7) | 0.63 |
 | [养心殿](modules/palace/养心殿.blend) | 22_养心殿、70_养心明间、71_前殿暖阁、72_后寝 | 1.98 |
 | [城门角楼与金水河](modules/palace/城门角楼与金水河.blend) | 10_城门与接墙、11_金水河与石桥、V10_CornerTowers | 0.65 |
 | [太和殿内景](modules/palace/太和殿内景.blend) | 50_太和殿柱网与门窗、51_御座与地平、52_七扇围屏、53_殿内礼器、54_天花与藻井 | 2.86 |
@@ -23,7 +23,23 @@
 | [御花园植物铺地](modules/palace/御花园植物铺地.blend) | 83_御园花木、84_花石子路 | 11.49 |
 | [文华殿区](modules/palace/文华殿区.blend) | 23_文华殿区 | 5.48 |
 
-当前含 12 个编辑分区，单独共享库和宫城入口，合计 61.81 MiB。工程按 [palace.json](layout/palace.json) 归属，园林可沿用 [yuanmingyuan.json](layout/yuanmingyuan.json)。下文保留各批出图时的记录。
+当前含 12 个编辑分区，单独共享库和宫城入口，合计 62.59 MiB。工程按 [palace.json](layout/palace.json) 归属，园林可沿用 [yuanmingyuan.json](layout/yuanmingyuan.json)。下文保留各批出图时的记录。
+
+## 第 10 批 · 保和殿内景与宴仪空间
+
+保和殿清除旧实墙，保留九间五进深及两重歇山檐，补减柱大厅、前后门窗、两梢间暖阁、六架天花梁、金漆宝座和御题匾联。 九间各开间暂按等距，金柱坐标、座屏扇数、毗卢帽雕样和宴仪净区仍待清代尺样核定。现为常设状态，不铺宴桌。
+
+[史料与尺寸](references/第10批依据.md) · [专项 123 项](logs/专项10.csv) · [模块复测](logs/模块10.csv) · [机位](logs/机位10.json) · [亮度](logs/亮度10.csv) · [累计 1442 项](progress.json)
+
+用 `blender -b --factory-startup --disable-autoexec blender/宫城_结构校核.blend --python-exit-code 1 -P scripts/stills_court.py -- 10` 复出图 178–190。
+
+[178 保和正中](preview/178_保和正中.png) · [179 减柱后横向空间](preview/179_减柱后横向空间.png) · [180 保和座屏](preview/180_保和座屏.png) · [181 保和座屏灰模](preview/181_保和座屏灰模.png)
+
+[182 东暖阁板门](preview/182_东暖阁板门.png) · [183 西暖阁回望](preview/183_西暖阁回望.png) · [184 保和天花梁](preview/184_保和天花梁.png) · [185 保和窗光](preview/185_保和窗光.png)
+
+[186 保和柱网俯视](preview/186_保和柱网俯视.png) · [187 保和纵剖](preview/187_保和纵剖.png) · [188 保和横剖](preview/188_保和横剖.png) · [189 中和殿后望保和](preview/189_中和殿后望保和.png)
+
+[190 保和殿后御路](preview/190_保和殿后御路.png)
 
 ## 第 9 批 · 中和殿内景与三殿侧阶校核
 

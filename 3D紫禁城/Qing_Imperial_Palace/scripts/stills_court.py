@@ -152,7 +152,8 @@ for n, (title, eye, aim, opt, scope) in enumerate(v.VIEWS, v.FIRST):
                 show = False
             elif max(vals) > 0.0001:
                 cuts[o] = section(o, axis, at, sign)
-        o.hide_render = not show
+        if o.hide_render == show:
+            o.hide_render = not show
         if show and "灰模" in title and o.data not in mats:
             mats[o.data] = list(o.data.materials)
             for k in range(len(o.data.materials)):

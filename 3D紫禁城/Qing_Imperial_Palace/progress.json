@@ -1,17 +1,17 @@
 {
   "stage": "整体模型",
-  "completed_batch": 9,
-  "next_batch": 10,
-  "next_task": "保和殿内景与宴仪空间",
+  "completed_batch": 10,
+  "next_batch": 11,
+  "next_task": "后三宫衔接、交泰殿与坤宁宫",
   "next_prompt": "../评审结果/下一步制作提示词.md",
-  "input_revision": "b87e99c7790c187d67ac74d1a6d14ce011e5240a",
+  "input_revision": "139aa6c0ac6e41f81f47cb5e5c3830b105c4bacb",
   "assets": [
     "blender/宫城_结构校核.blend",
     "scenes/北京城_对位.blend"
   ],
   "preview_range": [
-    161,
-    177
+    178,
+    190
   ],
   "checks": [
     [
@@ -58,11 +58,17 @@
       "scripts/check_zhonghe.py",
       "logs/专项9.csv",
       129
+    ],
+    [
+      "scripts/check_baohe.py",
+      "logs/专项10.csv",
+      123
     ]
   ],
-  "evidence": "references/第9批依据.md",
+  "evidence": "references/第10批依据.md",
   "pending": [
-    "保和殿内景与宴仪空间",
+    "后三宫衔接、交泰殿与坤宁宫",
+    "九间各开间暂按等距，金柱坐标、座屏扇数、毗卢帽雕样和宴仪净区仍待清代尺样核定。现为常设状态，不铺宴桌。",
     "内柱位置、屏扇数、地平与象眼尺度均为工程推演。和玺、龙纹与御笔字形仍需原状资料。三台总高、各段确切级数和全城坐标待校。",
     "山石、登道级数、株位和石子纹样属推演，水法只建可见构件。旧园墙、其他亭阁、全园尺寸和植物精细度仍待校准。",
     "乾隆朝后寝隔断、两侧寝具与西暖阁细部仍为推演。前殿主柱、方柱和抱厦按第二批定位保留。",
@@ -74,7 +80,7 @@
     "三殿侧阶与全城坐标套合、其他园亭及院落"
   ],
   "engineering_batch": "8.5",
-  "model_input_revision": "b87e99c7790c187d67ac74d1a6d14ce011e5240a",
+  "model_input_revision": "139aa6c0ac6e41f81f47cb5e5c3830b105c4bacb",
   "module_layout": {
     "config": "layout/palace.json",
     "manifest": "modules/palace/manifest.json",
@@ -88,6 +94,6 @@
       "checks": 14,
       "mode": "按需生成，保留 v10 原件"
     },
-    "latest_report": "logs/模块9.csv"
+    "latest_report": "logs/模块10.csv"
   }
 }

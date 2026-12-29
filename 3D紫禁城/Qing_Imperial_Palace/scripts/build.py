@@ -11,6 +11,7 @@ from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import baohe
 import courts
 import garden
 import gates
@@ -78,6 +79,7 @@ def palace(output):
     yangxin.apply(master, group)
     garden.apply(master, group)
     zhonghe.apply(master, group)
+    baohe.apply(master, group)
     scene.render.filepath = "//../preview/" + PALACE.stem + "/"
     split(scene, "palace", output)
 

@@ -105,7 +105,17 @@ def waterworks(group):
     for side in (-1, 1):
         soil.box("DarkStone", side * 387.25, 0, -1.5, 21.5, 1004, 1.5)
         soil.box("DarkStone", 0, side * 491.25, -1.5, 753, 21.5, 1.5)
-        soil.box("CourtyardStone", side * 257.25, 0, -1.5, 238.5, 961, 1.5)
+        if side < 0:
+            soil.box("CourtyardStone", side * 257.25, 0, -1.5, 238.5, 961, 1.5)
+        else:
+            # Reserve the actual 30 x 10 metre pond opening south of Wenyuan.
+            for a, b, c, d in [
+                (138, 240, -480.5, 480.5),
+                (270, 376.5, -480.5, 480.5),
+                (240, 270, -480.5, -188),
+                (240, 270, -178, 480.5),
+            ]:
+                soil.box("CourtyardStone", (a + b) / 2, (c + d) / 2, -1.5, b - a, d - c, 1.5)
     # A single strip per bank, with a true void through the full ground thickness.
     edge = sorted(
         set(

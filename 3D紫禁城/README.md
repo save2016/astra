@@ -1,10 +1,10 @@
 # 3D紫禁城
 
-## 整体模型 · 第一批结构修复
+## 整体模型 · 第二批建筑形制修复
 
-[宫城母版](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城链接场景](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [修复说明与静态检查图](Qing_Imperial_Palace/README.md) · [几何复测](Qing_Imperial_Palace/logs/几何复测.csv)
+[宫城母版](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城链接场景](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [两批修复说明与检查图](Qing_Imperial_Palace/README.md) · [几何复测](Qing_Imperial_Palace/logs/几何复测.csv)
 
-请先打开宫城母版。北京城通过相对路径链接母版，两份工程均需保留 `models/v10/fonts/`。这一批处理门墙、金水桥、三台和养心殿支承，未完成全城历史定型和材质精修。
+请先打开宫城母版。北京城通过相对路径链接母版，两份工程均需保留 `models/v10/fonts/`。本批处理保和殿、钦安殿屋顶，文华殿院组及养心殿前殿柱网。对照[第二批史料与推演](Qing_Imperial_Palace/references/第二批依据.md)及[形制复测](Qing_Imperial_Palace/logs/第二批形制复测.csv)查看。全城历史定型与材质精修仍未完成。
 
 ## 原始场景与制作资料
 

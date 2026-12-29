@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import courts
 import gates
+import halls
 import river
 from geometry import material
 
@@ -68,6 +69,7 @@ def palace():
     river.waterworks(group(master, "11_金水河与石桥"))
     courts.terraces(group(master, "12_三台"))
     courts.inner(group(master, "13_内廷与门厅"))
+    halls.apply(master, group)
     save(scene, PALACE)
 
 

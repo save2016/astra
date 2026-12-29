@@ -374,7 +374,7 @@ def taihe(group):
     for i, (w, d, iw, idp, z, h, kick) in enumerate(TAIHE):
         level = "上" if i else "下"
         tiles = Mesh()
-        skirt(tiles, w, d, iw, idp, z, h, kick)
+        skirt(tiles, w, d, iw, idp, z, h, kick, open_centre=(i == 0))
         tiles.finish("太和殿·" + level + "檐瓦面", group, T)
         animals = Mesh()
         for sx in (-1, 1):
@@ -425,8 +425,12 @@ def taihe(group):
                     )
         ends.finish("太和殿·" + level + "檐瓦当滴水", group, T)
     loft = Mesh()
-    loft.box(RED, 0, 0, 20.58, 53, 26, 2.1)
-    loft.box(DARK, 0, 0, 17.15, 60.25, 32.6, 1.2)
+    # The red upper enclosure and eave soffit are perimeter members.
+    for s in (-1, 1):
+        loft.box(RED, 0, s * 12.88, 20.58, 53, 0.24, 2.1)
+        loft.box(RED, s * 26.38, 0, 20.58, 0.24, 25.52, 2.1)
+        loft.box(DARK, 0, s * 14.58, 17.15, 60.25, 3.44, 1.2)
+        loft.box(DARK, s * 28.24, 0, 17.15, 3.77, 25.72, 1.2)
     for sx in (-1, 1):
         for j in range(1, 5):
             column(loft, sx * 30, -16 + 6.4 * j, 8.55, 17.03, 0.451)

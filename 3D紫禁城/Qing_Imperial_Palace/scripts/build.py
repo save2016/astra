@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import courts
 import gates
 import halls
+import imperial_hall
 import outer_halls
 import ritual
 import river
@@ -77,6 +78,7 @@ def palace():
     outer_halls.apply(master, group)
     terrace.apply(master, group)
     ritual.apply(group(master, "42_月台礼器"))
+    imperial_hall.apply(master, group)
     save(scene, PALACE)
 
 

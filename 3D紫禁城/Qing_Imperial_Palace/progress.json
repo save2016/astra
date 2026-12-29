@@ -1,17 +1,17 @@
 {
   "stage": "整体模型",
-  "completed_batch": 4,
-  "next_batch": 5,
-  "next_task": "太和殿内景与礼制陈设",
+  "completed_batch": 5,
+  "next_batch": 6,
+  "next_task": "乾清宫内景与门窗陈设",
   "next_prompt": "../评审结果/下一步制作提示词.md",
-  "input_revision": "cc0c378cbb62bf8abf6fb2bb051e65f9d0128c52",
+  "input_revision": "11443aff5a06956d6a827e9e6dedafb3440ed838",
   "assets": [
     "blender/宫城_结构校核.blend",
     "scenes/北京城_对位.blend"
   ],
   "preview_range": [
-    39,
-    77
+    78,
+    105
   ],
   "checks": [
     [
@@ -33,15 +33,20 @@
       "scripts/check_stone.py",
       "logs/第四批石作复测.csv",
       244
+    ],
+    [
+      "scripts/check_interior.py",
+      "logs/第五批内景复测.csv",
+      156
     ]
   ],
-  "evidence": "references/第四批依据.md",
+  "evidence": "references/第五批依据.md",
   "pending": [
-    "太和殿柱网与门槛、地屏宝座、雕龙屏风、盘龙金柱、天花藻井及窗光",
+    "乾清宫火灾前形制、南门窗和隔断、御座、匾额、宫灯与帷幔",
+    "太和殿两山柱位、斗栱和梁架套合，座屏雕饰、槅扇糊饰、匾联、礼器摆位与真实窗光",
     "三台高度与阶数、御路雕深和纹样、螭首分层、嘉量形制与炉缸摆位待核",
     "三台整体排水坡度、明沟和水系接续",
     "太和殿正吻拼缝、斗栱彩画与脊饰细雕",
-    "中和殿地屏宝座与天花",
-    "内廷三处陈设、御花园山石植物和总图套合"
+    "中和殿地屏宝座与天花、养心殿理政起居空间、御花园山石植物和总图套合"
   ]
 }

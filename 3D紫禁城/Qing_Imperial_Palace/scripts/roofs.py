@@ -88,7 +88,7 @@ def finial(m, x, y, z, scale=1):
     turn(m, "GildedGold", x, y, [(z + h * scale, r * scale) for h, r in profile], 32)
 
 
-def skirt(m, w, d, iw, idp, z, h, kick=0.53, animals=None):
+def skirt(m, w, d, iw, idp, z, h, kick=0.53, animals=None, open_centre=False):
     """Four slopes around a rectangular top. All arguments are half-spans.
     The hips, rolled tiles and soffit share the same eave and pitch function.
     """
@@ -113,12 +113,19 @@ def skirt(m, w, d, iw, idp, z, h, kick=0.53, animals=None):
     # A planar inner seat avoids triangulating a non-planar ngon's underside.
     seat = [(x * (w - 1.36) / w, y * (d - 1.36) / d, z - 0.37) for x, y, _ in ring(0)]
     before = len(m.indices)
-    m.loft(TILE, [seat, ring(0, 0.20)] + [ring(i / 10) for i in range(11)])
+    rings = [seat, ring(0, 0.20)] + [ring(i / 10) for i in range(11)]
+    if open_centre:
+        # Return the skirt to the inner face. The central hall rises through it.
+        rings.append([(x, y, z - 0.37) for x, y, _ in ring(1)])
+    m.loft(TILE, rings, loop=open_centre)
     if DARK not in m.slots:
         m.slots.append(DARK)
     for index in range(before, before + len(seat)):
         m.indices[index] = m.slots.index(DARK)
-    m.indices[-2] = m.slots.index(DARK)
+    if open_centre:
+        m.indices[-2 * len(seat) :] = [m.slots.index(DARK)] * (2 * len(seat))
+    else:
+        m.indices[-2] = m.slots.index(DARK)
     for side in range(4):
         span, top = (w, iw) if side % 2 == 0 else (d, idp)
         n = round(span / 0.255)

@@ -2,9 +2,43 @@
 
 从 [宫城母版](blender/宫城_结构校核.blend) 开始编辑。在 [北京城](scenes/北京城_对位.blend) 检查周边和宫城对位。北京城直接链接母版中的“宫城母版”集合，修改其中建筑请回母版保存，再重新载入北京城。保留两份文件的相对位置及同级项目目录下的 [字体与许可](../models/v10/fonts/)。使用 Blender 4.3.2，打开时可禁用自动执行，无需运行制作脚本。
 
+## 第五批 · 太和殿内景与礼制陈设
+
+当前工程基于 `11443aff5a06956d6a827e9e6dedafb3440ed838` 制作。先开上方两份工作工程。查看 [第五批史料与推演](references/第五批依据.md) · [156 项专项复测](logs/第五批内景复测.csv) · [进度](progress.json) · [第六批制作提示词](../评审结果/下一步制作提示词.md)
+
+| 南门望向宝座 | 由下仰看藻井 |
+|---|---|
+| ![南门望内](preview/78_南门望内.png) | ![藻井](preview/98_蟠龙藻井实材.png) |
+
+在母版集合中按以下分组编辑。原合并内景、重复门窗和实心封顶已替换，原相机与既有外朝模型保留。
+
+| 集合 | 范围 |
+|---|---|
+| 50_太和殿柱网与门窗 | [72 根柱测点](logs/太和殿柱网.csv)含第三批保留的八根侧柱。重排前后檐柱与内柱，六根金柱各附沥粉云龙，前后 40 扇金扉、16 扇窗，南面中央开启两扇。保留匾额及南北檐的共用梁枋 |
+| 51_御座与地平 | 三路七级地平、髹金椅及承足。金砖 Z=8.67，台面 Z=10.63，硬座面 Z=11.12 |
+| 52_七扇围屏、53_殿内礼器 | 每扇正背独立龙饰，四对宝象、甪端、仙鹤、香亭。[50 个承面采样点](logs/殿内落座.csv) |
+| 54_天花与藻井 | 团花天花、方井、八角与圆井、俯首蟠龙和悬珠。井顶与上檐中央间距 0.232 m |
+
+### 图 78–105
+
+| 位置 | 静态检查图 |
+|---|---|
+| 门内外与照明 | [78 南门望内](preview/78_南门望内.png) · [79 原机位窗光](preview/79_原机位窗光.png) · [80 原机位辅光](preview/80_原机位辅光.png) · [81 偏轴窗光](preview/81_偏轴窗光.png) · [82 偏轴辅光](preview/82_偏轴辅光.png) |
+| 柱网、剖面和地平 | [83 柱网俯视](preview/83_柱网俯视.png) · [84 中轴纵剖](preview/84_中轴纵剖.png) · [85 御座横剖](preview/85_御座横剖.png) · [86 门槛剖面](preview/86_门槛剖面.png) · [87 地平接地](preview/87_地平接地.png) |
+| 御座与承足 | [88 宝座正面实材](preview/88_宝座正面实材.png) · [89 宝座正面灰模](preview/89_宝座正面灰模.png) · [90 宝座侧面实材](preview/90_宝座侧面实材.png) · [91 宝座侧面灰模](preview/91_宝座侧面灰模.png) · [92 宝座背面实材](preview/92_宝座背面实材.png) · [93 宝座背面灰模](preview/93_宝座背面灰模.png) |
+| 围屏与礼器 | [94 七扇围屏实材](preview/94_七扇围屏实材.png) · [95 七扇围屏灰模](preview/95_七扇围屏灰模.png) · [104 围屏背面](preview/104_围屏背面.png) · [100 礼器与御座实材](preview/100_礼器与御座实材.png) · [101 礼器与御座灰模](preview/101_礼器与御座灰模.png) |
+| 柱龙与藻井 | [96 盘龙金柱实材](preview/96_盘龙金柱实材.png) · [97 盘龙金柱灰模](preview/97_盘龙金柱灰模.png) · [98 蟠龙藻井实材](preview/98_蟠龙藻井实材.png) · [99 蟠龙藻井灰模](preview/99_蟠龙藻井灰模.png) |
+| 外部与机位关系 | [102 殿顶与月台](preview/102_殿顶与月台.png) · [103 门内仰视](preview/103_门内仰视.png) · [105 右侧柱列](preview/105_右侧柱列.png) |
+
+[机位、光照与剖切记录](logs/第五批机位.json) · [PNG 亮度统计](logs/第五批亮度.csv) · [内殿建模](scripts/imperial_hall.py) · [沥粉与雕饰](scripts/dragonwork.py)
+
+EEVEE Next，1088 × 704，3 采样。78、102 使用全场。内景隔离太和殿室内、下檐瓦面、侧柱与原石台，单件照保留台座。83 临时在 Z=14.82 水平切开，84 取 X=0，85 取 Y=−74.28。赭色表示临时截面。86 仅显示南阶、台座、地砖与门槛，浅黄为接阶、棕色为台明、蓝绿为砖、红色为槛。79–82 比较原机位和偏轴窗光，辅光图临时关闭点光阴影。88–101 每双数图与随后灰模同机位、同光向。
+
+五批共 710 项检查。原框宽深与参考测绘仍有偏差，侧檐八柱和内柱轴线尚未完全套合。七扇折角、礼器摆位、藻井相对座心偏移属推演。低采样阴影、贴金、木纹、门窗和雕饰仍需打磨。未进行视频或声音制作。
+
 ## 第四批 · 三殿御路、汉白玉栏板、螭首与月台礼器
 
-从本批两份工程继续制作。输入提交为 `cc0c378cbb62bf8abf6fb2bb051e65f9d0128c52`。只更新整体模型与静态检查资料。[第五批制作提示词 · 太和殿内景与礼制陈设](../评审结果/下一步制作提示词.md) · [进度](progress.json) · [乾隆朝依据与推演](references/第四批依据.md)
+以下记录第四批出图时的状态。[乾隆朝依据与推演](references/第四批依据.md)
 
 | 保和北九龙石 | 三台转角 |
 |---|---|
@@ -119,10 +153,18 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_architecture.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_outer_halls.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_stone.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_interior.py
 python scripts/check_handoff.py
 blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_stone.py
 blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_architecture.py
 blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills.py
+```
+
+第五批出图在副本中按下列命令执行。第一行可追加 `-- 88 89` 等图号单独重拍，再重算亮度。渲染时 CPU 软件驱动可能报告 EGL 提示，请核对每个 PNG 及机位清单。剖切只作用于临时副本。
+
+```sh
+blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_interior.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/interior_exposure.py
 ```
 
 第四批用 `stills_stone.py`，不指定图号会重拍 39–77，末尾加 `-- 41 42` 可只拍九龙石斜光与灰模并更新机位清单。只重拍第三批时，在 `stills_architecture.py` 的命令末尾加 `-- 28 29 30 31 32 33 34 35 36 37 38`。未指定图号会重拍 16–38。若要保留各批原图，请在工作副本中重拍。

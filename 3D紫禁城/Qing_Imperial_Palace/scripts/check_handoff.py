@@ -67,6 +67,36 @@ def verify(root, staged=False):
                 rows = list(csv.DictReader(f))
             if len(rows) != count or any(r.get("判定", "通过") != "通过" for r in rows):
                 errors.append(f"第四批明细缺行或有失败项 {detail}")
+    if latest >= 5:
+        views = json.loads((root / "logs/第五批机位.json").read_text(encoding="utf-8"))
+        if set(views) != {str(i) for i in range(78, 106)}:
+            errors.append("第五批需要图 78–105 的机位")
+        for i, r in views.items():
+            if (
+                not r["image"].startswith(i + "_")
+                or not (root / "preview" / (r["image"] + ".png")).is_file()
+            ):
+                errors.append(f"第五批检查图不对应 {i}")
+        for n in (79, 81, *range(88, 102, 2)):
+            if str(n) not in views or str(n + 1) not in views:
+                continue
+            a, b = views[str(n)], views[str(n + 1)]
+            keys = ("scope", "cut", "eye", "rotation", "lens_mm", "ortho_m", "sun", "exposure")
+            if any(a[k] != b[k] for k in keys):
+                errors.append(f"第五批图 {n} 与 {n + 1} 的机位、曝光或光向不同")
+            if n >= 88:
+                if a["gray"] or not b["gray"] or a["lights"] != b["lights"]:
+                    errors.append(f"第五批灰模对照不符 {n}")
+            elif set(a["lights"]) != {"MorningSun"} or not {
+                "V10_Light_THD_Throne",
+                "V10_Light_THD_Caisson",
+            } <= set(b["lights"]):
+                errors.append(f"第五批辅光对照不符 {n}")
+        for detail, count in [("太和殿柱网", 72), ("殿内落座", 50), ("第五批亮度", 28)]:
+            with (root / "logs" / (detail + ".csv")).open(encoding="utf-8-sig", newline="") as f:
+                rows = list(csv.DictReader(f))
+            if len(rows) != count or len({tuple(row.values()) for row in rows}) != count:
+                errors.append(f"第五批明细缺行或重复 {detail}")
     total = 0
     for script, log, count in state["checks"]:
         if not (root / script).is_file() or script not in task:

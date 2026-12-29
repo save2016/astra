@@ -2,6 +2,32 @@
 
 从 [宫城母版](blender/宫城_结构校核.blend) 开始编辑。在 [北京城](scenes/北京城_对位.blend) 检查周边和宫城对位。北京城直接链接母版中的“宫城母版”集合，修改其中建筑请回母版保存，再重新载入北京城。保留两份文件的相对位置及同级项目目录下的 [字体与许可](../models/v10/fonts/)。使用 Blender 4.3.2，打开时可禁用自动执行，无需运行制作脚本。
 
+## 第八批 · 御花园堆秀山、古柏与铺地
+
+御花园已重做天一门与两侧便门、堆秀山岩洞和东西磴道、御景亭、古柏花木及花石子路。三批静态图按乾清宫 106–126、养心殿 127–143、御花园 144–160 排列。
+
+**仍需核实**　山石、登道级数、株位和石子纹样属推演，水法只建可见构件。旧园墙、其他亭阁、全园尺寸和植物精细度仍待校准。
+
+[史料与推演](references/第八批依据.md) · [专项复测](logs/专项8.csv) · [机位及光照](logs/机位8.json) · [图像亮度](logs/亮度8.csv) · [进度](progress.json)
+
+[第六至八批离线图册](第六至八批检查图册.html)　含三批共 55 张检查图，保留 preview 目录后打开。重新出图后可执行 `python scripts/court_gallery.py` 更新索引。
+
+| 堆秀山正面 | 连理柏与钦安殿 |
+|---|---|
+| ![146](preview/146_堆秀山正面.png) | ![154](preview/154_连理柏与钦安殿.png) |
+
+[144 御花园全览](preview/144_御花园全览.png) · [145 天一门外](preview/145_天一门外.png) · [146 堆秀山正面](preview/146_堆秀山正面.png) · [147 柏下望亭](preview/147_柏下望亭.png)
+
+[148 洞口与水法](preview/148_洞口与水法.png) · [149 山洞中剖](preview/149_山洞中剖.png) · [150 御景亭瓦面](preview/150_御景亭瓦面.png) · [151 御景亭灰模](preview/151_御景亭灰模.png)
+
+[152 东磴道](preview/152_东磴道.png) · [153 西磴道](preview/153_西磴道.png) · [154 连理柏与钦安殿](preview/154_连理柏与钦安殿.png) · [155 古柏根干](preview/155_古柏根干.png)
+
+[156 花石子甬道](preview/156_花石子甬道.png) · [157 花石子灰模](preview/157_花石子灰模.png) · [158 门钉与券脚](preview/158_门钉与券脚.png) · [159 洞内仰视](preview/159_洞内仰视.png)
+
+[160 花木近看](preview/160_花木近看.png)
+
+输入 `d3962bafd04ea36695db3a33251b4bbe19613ae0`，本批 198 项，累计 1190 项。EEVEE Next 静帧 960 × 612，仅作内容检查。机位清单的 optics 正数为毫米焦距，负数绝对值为米制正交宽度。亮度按 PNG 编码值统计。下方早期图片仅对应各自出图时的状态。
+
 ## 第七批 · 养心殿理政与起居空间
 
 养心殿按政寝分区修复。明间重设御案、宝座与匾额，西暖阁分出读书炕与案几，东侧设榻，穿堂以北补两间寝室、架子床和随墙格。
@@ -206,6 +232,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_interior.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_qianqing.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_yangxin.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_garden.py
 python scripts/check_handoff.py
 blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_stone.py
 blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_architecture.py
@@ -215,6 +242,8 @@ blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.ble
 第六批在副本中执行 `blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_court.py -- 6`，末尾可增加空格分隔的图号。
 
 第七批在副本中执行 `blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_court.py -- 7`，末尾可增加空格分隔的图号。
+
+第八批在副本中执行 `blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_court.py -- 8`，末尾可增加空格分隔的图号。
 
 第五批出图在副本中按下列命令执行。第一行可追加 `-- 88 89` 等图号单独重拍，再重算亮度。渲染时 CPU 软件驱动可能报告 EGL 提示，请核对每个 PNG 及机位清单。剖切只作用于临时副本。
 

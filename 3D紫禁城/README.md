@@ -1,12 +1,12 @@
 # 3D紫禁城
 
-## 整体模型 · 第七批 · 养心殿理政与起居空间
+## 整体模型 · 第八批 · 御花园堆秀山、古柏与铺地
 
-[宫城母版](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城链接场景](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 127–143 与复建说明](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第七批依据.md)
+[宫城母版](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城链接场景](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 144–160 与复建说明](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第八批依据.md)
 
-养心殿按政寝分区修复。明间重设御案、宝座与匾额，西暖阁分出读书炕与案几，东侧设榻，穿堂以北补两间寝室、架子床和随墙格。 乾隆朝后寝隔断、两侧寝具与西暖阁细部仍为推演。前殿主柱、方柱和抱厦按第二批定位保留。
+御花园已重做天一门与两侧便门、堆秀山岩洞和东西磴道、御景亭、古柏花木及花石子路。三批静态图按乾清宫 106–126、养心殿 127–143、御花园 144–160 排列。 山石、登道级数、株位和石子纹样属推演，水法只建可见构件。旧园墙、其他亭阁、全园尺寸和植物精细度仍待校准。
 
-先开宫城母版，保留两工程相对路径和 models/v10/fonts/。仅制作模型。累计 992 项复测，参阅[进度](Qing_Imperial_Palace/progress.json)和[第八批制作提示词 · 御花园堆秀山、古柏与铺地](评审结果/下一步制作提示词.md)。
+先开宫城母版，保留两工程相对路径和 models/v10/fonts/。仅制作模型。累计 1190 项复测，参阅[进度](Qing_Imperial_Palace/progress.json)和[第九批制作提示词 · 中和殿内景与三殿侧阶校核](评审结果/下一步制作提示词.md)。
 
 ## 原始场景与制作资料
 

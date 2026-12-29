@@ -9,6 +9,7 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import courts
+import garden
 import gates
 import halls
 import imperial_hall
@@ -83,6 +84,7 @@ def palace():
     imperial_hall.apply(master, group)
     qianqing.apply(master, group)
     yangxin.apply(master, group)
+    garden.apply(master, group)
     save(scene, PALACE)
 
 

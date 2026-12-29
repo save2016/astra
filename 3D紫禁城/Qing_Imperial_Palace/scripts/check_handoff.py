@@ -43,6 +43,30 @@ def verify(root, staged=False):
         images = list((root / "preview").glob(f"{index:02d}_*.png"))
         if len(images) != 1 or images[0].name not in readme:
             errors.append(f"检查图 {index} 缺失、重复或没有索引")
+    if not (root / state["evidence"]).is_file():
+        errors.append("缺少本批依据文件")
+    if latest >= 4:
+        records = json.loads((root / "logs/第四批机位.json").read_text(encoding="utf-8"))
+        shots = {int(r["image"].split("_")[0]): r for r in records}
+        if len(records) != 39 or set(shots) != set(range(39, 78)):
+            errors.append("第四批机位需要逐一对应图 39–77")
+        for r in records:
+            if not (root / "preview" / (r["image"] + ".png")).is_file():
+                errors.append(f"缺少检查图 {r['image']}")
+        pairs = [(41, 42), (45, 69), (46, 71), (47, 72), (49, 73)]
+        pairs.extend((n, n + 1) for n in range(54, 66, 2))
+        for a, b in pairs:
+            if a not in shots or b not in shots:
+                continue
+            real, gray = shots[a], shots[b]
+            keys = ("eye", "aim", "mm", "ortho_m", "sun", "scope", "target")
+            if real["neutral"] or not gray["neutral"] or any(real[k] != gray[k] for k in keys):
+                errors.append(f"图 {a} 和 {b} 的灰模与实材对照不一致")
+        for detail, count in [("螭首通道", 1142), ("月台器物清单", 28), ("御路剖线", 2904)]:
+            with (root / "logs" / (detail + ".csv")).open(encoding="utf-8-sig", newline="") as f:
+                rows = list(csv.DictReader(f))
+            if len(rows) != count or any(r.get("判定", "通过") != "通过" for r in rows):
+                errors.append(f"第四批明细缺行或有失败项 {detail}")
     total = 0
     for script, log, count in state["checks"]:
         if not (root / script).is_file() or script not in task:

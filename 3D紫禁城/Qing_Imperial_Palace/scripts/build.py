@@ -12,7 +12,9 @@ import courts
 import gates
 import halls
 import outer_halls
+import ritual
 import river
+import terrace
 from geometry import material
 
 SOURCE = ROOT.parent / "models/v10"
@@ -73,6 +75,8 @@ def palace():
     outer_halls.glaze()
     halls.apply(master, group)
     outer_halls.apply(master, group)
+    terrace.apply(master, group)
+    ritual.apply(group(master, "42_月台礼器"))
     save(scene, PALACE)
 
 

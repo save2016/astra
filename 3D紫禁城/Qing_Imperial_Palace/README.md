@@ -2,9 +2,39 @@
 
 从 [宫城母版](blender/宫城_结构校核.blend) 开始编辑。在 [北京城](scenes/北京城_对位.blend) 检查周边和宫城对位。北京城直接链接母版中的“宫城母版”集合，修改其中建筑请回母版保存，再重新载入北京城。保留两份文件的相对位置及同级项目目录下的 [字体与许可](../models/v10/fonts/)。使用 Blender 4.3.2，打开时可禁用自动执行，无需运行制作脚本。
 
+## 第四批 · 三殿御路、汉白玉栏板、螭首与月台礼器
+
+从本批两份工程继续制作。输入提交为 `cc0c378cbb62bf8abf6fb2bb051e65f9d0128c52`。只更新整体模型与静态检查资料。[第五批制作提示词 · 太和殿内景与礼制陈设](../评审结果/下一步制作提示词.md) · [进度](progress.json) · [乾隆朝依据与推演](references/第四批依据.md)
+
+| 保和北九龙石 | 三台转角 |
+|---|---|
+| ![斜光看浮雕](preview/41_九龙石斜光.png) | ![三台转角](preview/53_三台转角.png) |
+| ![太和殿月台](preview/66_太和月台陈设.png) | ![龟甲和石座](preview/56_铜龟实材.png) |
+
+- **40_三殿御路**　8 块独立御路石。保和殿北下段按露明斜长 16.57 m、宽 3.07 m 建九立龙浮雕。太和殿南、中和殿南北分别建模。同步调整踏跺、垂带、接阶和地面御道收口。[御路剖线](logs/御路剖线.csv)
+- **41_三台石作**　1,208 跨栏板，望柱下设 1,142 个螭首，带台面入口、斜槽和中空出口。逐口验证几何通道，未做水流模拟。[螭首通道](logs/螭首通道.csv)
+- **42_月台礼器**　十八件鼎式香炉、铜龟铜鹤各一对、四缸、东晷西量，共 28 件独立对象。每件保留原座、摆位和标高记录。[器物清单](logs/月台器物清单.csv)
+- **复验**　[第四批专项 244 项](logs/第四批石作复测.csv)加前三批 310 项，共 554 项。三台高度沿用 8.00 m，与公开 8.13 m 有差异。太和南分段龙数、螭首逐层数、炉缸位置、嘉量方圆均留待档案校准。雕刻、金属和石纹仍需精修。
+
+### 本批 39 张检查图
+
+EEVEE Next，5 采样，1088 × 704，图 40 为 688 × 1232。图 39、44、48、66、67 使用完整场景，其他图为局部、剖切或单件照。图 43 取北御路轴向薄片，青色为御路石，赭色为承台。图 52 沿 X=20 m 剖开螭首与柱座，赭色标注截面。灰模与对应实材使用同机位同光照。临时操作不保存至工程。[相机与光向记录](logs/第四批机位.json) · [出图脚本](scripts/stills_stone.py)
+
+| 范围 | 静态图 |
+|---|---|
+| 整组关系 | [67 三台全景](preview/67_三台全景.png) · [66 太和月台陈设](preview/66_太和月台陈设.png) · [48 中和东接阶](preview/48_中和东接阶.png) |
+| 保和北 | [39 保和北仰视](preview/39_保和北仰视.png) · [40 保和北正投影](preview/40_保和北正投影.png) · [41 九龙石斜光](preview/41_九龙石斜光.png) · [42 九龙石灰模](preview/42_九龙石灰模.png) · [43 保和北侧剖](preview/43_保和北侧剖.png) |
+| 太和南 | [44 太和殿南御路](preview/44_太和殿南御路.png) · [68 太和南正投影](preview/68_太和南正投影.png) · [74 太和南仰视](preview/74_太和南仰视.png) · [45 太和南上层](preview/45_太和南上层.png) · [69 太和南灰模](preview/69_太和南灰模.png) |
+| 中和南 | [46 中和殿南御路](preview/46_中和殿南御路.png) · [70 中和南正投影](preview/70_中和南正投影.png) · [75 中和南低视](preview/75_中和南低视.png) · [71 中和南灰模](preview/71_中和南灰模.png) |
+| 中和北 | [47 中和殿北御路](preview/47_中和殿北御路.png) · [76 中和北正投影](preview/76_中和北正投影.png) · [77 中和北低视](preview/77_中和北低视.png) · [72 中和北灰模](preview/72_中和北灰模.png) |
+| 汉白玉栏板 | [49 石栏外立面](preview/49_石栏外立面.png) · [50 石栏内立面](preview/50_石栏内立面.png) · [73 石栏灰模](preview/73_石栏灰模.png) · [53 三台转角](preview/53_三台转角.png) |
+| 排水 | [51 螭首出水口](preview/51_螭首出水口.png) · [52 螭首纵剖](preview/52_螭首纵剖.png) |
+| 鼎、龟、鹤 | [54 鼎式香炉实材](preview/54_鼎式香炉实材.png) · [55 鼎式香炉灰模](preview/55_鼎式香炉灰模.png) · [56 铜龟实材](preview/56_铜龟实材.png) · [57 铜龟灰模](preview/57_铜龟灰模.png) · [58 铜鹤实材](preview/58_铜鹤实材.png) · [59 铜鹤灰模](preview/59_铜鹤灰模.png) |
+| 缸、日晷、嘉量 | [60 铜缸实材](preview/60_铜缸实材.png) · [61 铜缸灰模](preview/61_铜缸灰模.png) · [62 日晷实材](preview/62_日晷实材.png) · [63 日晷灰模](preview/63_日晷灰模.png) · [64 嘉量实材](preview/64_嘉量实材.png) · [65 嘉量灰模](preview/65_嘉量灰模.png) |
+
 ## 第三批 · 外朝三殿檐脊与门窗
 
-当前工作母版在第二批成果上继续建模，输入提交为 `055b5d2868c0f8688e9f61ad189939fc35ed64c7`。本批只出静态检查图。[第四批制作提示词](../评审结果/下一步制作提示词.md)已转向外朝石作与礼器。请从这里的工作工程继续，保留原有两份 v10 输入。
+以下 28–38 图记录第三批出图时的形制。三台和陈设以第四批工程为准。
 
 [第三批依据与推演](references/第三批依据.md) · [外朝专项复测](logs/第三批外朝复测.csv) · [当前进度](progress.json)
 
@@ -88,12 +118,14 @@
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_architecture.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_outer_halls.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_stone.py
 python scripts/check_handoff.py
+blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_stone.py
 blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_architecture.py
 blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills.py
 ```
 
-只重拍第三批时，在 `stills_architecture.py` 的命令末尾加 `-- 28 29 30 31 32 33 34 35 36 37 38`。未指定图号会重拍 16–38。若要保留各批原图，请在工作副本中重拍。
+第四批用 `stills_stone.py`，不指定图号会重拍 39–77，末尾加 `-- 41 42` 可只拍九龙石斜光与灰模并更新机位清单。只重拍第三批时，在 `stills_architecture.py` 的命令末尾加 `-- 28 29 30 31 32 33 34 35 36 37 38`。未指定图号会重拍 16–38。若要保留各批原图，请在工作副本中重拍。
 
 **保持制作提示词同步**　每批完成后，在 `progress.json` 登记本批输入、图号、实测和下一批主题，同时更新项目首页、本页与 [Bot 提示词](../评审结果/下一步制作提示词.md)。交接脚本检查文件、链接、日志和下一批标题。暂存模型后执行 `python scripts/check_handoff.py --staged`，额外核对同次提交包含本页、进度和提示词。脚本只读，不会自动改写或提交。
 

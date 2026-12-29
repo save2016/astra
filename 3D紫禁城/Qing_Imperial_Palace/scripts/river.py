@@ -160,6 +160,36 @@ def waterworks(group):
         # Ease the last two metres down to the zero-height bridge landing.
         inner, outer = (b, a) if b < 0 else (a, b)
         toward = 1 if outer > inner else -1
+        if a == -375:
+            # Terminate the axial pavement at the new processional stair toes.
+            for y0, y1, h0, h1 in [
+                (-375, -373, 0, 0.10),
+                (-373, -121, 0.1, 0.1),
+                (-121, -117.4, 0.1, 0),
+                (87.354, 91, 0, 0.1),
+                (91, 498, 0.1, 0.1),
+                (498, 500, 0.1, 0.2),
+            ]:
+                yz_strip(
+                    soil,
+                    "RoyalWalkway",
+                    0,
+                    10.5,
+                    [y0, y1],
+                    lambda y: -0.06,
+                    lambda y, a=y0, b=y1, u=h0, v=h1: u + (v - u) * (y - a) / (b - a),
+                )
+                for x in (-5.5, 5.5):
+                    yz_strip(
+                        soil,
+                        STONE,
+                        x,
+                        0.5,
+                        [y0, y1],
+                        lambda y: -0.06,
+                        lambda y, a=y0, b=y1, u=h0, v=h1: 1.6 * (u + (v - u) * (y - a) / (b - a)),
+                    )
+            continue
         yz_strip(
             soil,
             "RoyalWalkway",

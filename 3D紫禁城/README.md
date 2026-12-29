@@ -1,12 +1,12 @@
 # 3D紫禁城
 
-## 整体模型 · 第三批外朝三殿修复
+## 整体模型 · 第四批外朝石作与礼器
 
-[宫城母版](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城链接场景](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [三批修复说明与检查图](Qing_Imperial_Palace/README.md) · [几何复测](Qing_Imperial_Palace/logs/几何复测.csv)
+[宫城母版](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城链接场景](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [修复说明与检查图 39–77](Qing_Imperial_Palace/README.md) · [第四批复测](Qing_Imperial_Palace/logs/第四批石作复测.csv)
 
-请先打开宫城母版。北京城通过相对路径链接母版，两份工程均需保留 `models/v10/fonts/`。本批更新太和殿檐脊和彩画、中和殿四面槅扇、太和与保和两殿走兽。对照[第三批依据](Qing_Imperial_Palace/references/第三批依据.md)与[外朝复测](Qing_Imperial_Palace/logs/第三批外朝复测.csv)查看。全城历史定型与材质精修仍未完成。
+先打开宫城母版。北京城通过相对路径链接母版，保留 `models/v10/fonts/` 及两份工程的目录关系。本批更新三殿云龙御路、三台汉白玉栏板、排水螭首与太和殿月台陈设。全程只做模型与静态检查。三台高度、雕纹、礼器形制与具体摆位的依据及限制见[第四批依据](Qing_Imperial_Palace/references/第四批依据.md)。
 
-**制作交接**　[第四批制作提示词 · 外朝石作与礼器](评审结果/下一步制作提示词.md) · [当前进度](Qing_Imperial_Palace/progress.json)
+**制作交接**　[第五批制作提示词 · 太和殿内景与礼制陈设](评审结果/下一步制作提示词.md) · [当前进度](Qing_Imperial_Palace/progress.json)
 
 ## 原始场景与制作资料
 

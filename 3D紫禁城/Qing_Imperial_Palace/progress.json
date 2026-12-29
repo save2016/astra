@@ -1,17 +1,17 @@
 {
   "stage": "整体模型",
-  "completed_batch": 3,
-  "next_batch": 4,
-  "next_task": "外朝石作与礼器",
+  "completed_batch": 4,
+  "next_batch": 5,
+  "next_task": "太和殿内景与礼制陈设",
   "next_prompt": "../评审结果/下一步制作提示词.md",
-  "input_revision": "055b5d2868c0f8688e9f61ad189939fc35ed64c7",
+  "input_revision": "cc0c378cbb62bf8abf6fb2bb051e65f9d0128c52",
   "assets": [
     "blender/宫城_结构校核.blend",
     "scenes/北京城_对位.blend"
   ],
   "preview_range": [
-    28,
-    38
+    39,
+    77
   ],
   "checks": [
     [
@@ -28,14 +28,19 @@
       "scripts/check_outer_halls.py",
       "logs/第三批外朝复测.csv",
       81
+    ],
+    [
+      "scripts/check_stone.py",
+      "logs/第四批石作复测.csv",
+      244
     ]
   ],
-  "evidence": "references/第三批依据.md",
+  "evidence": "references/第四批依据.md",
   "pending": [
-    "保和殿北御路石与三殿踏步",
-    "三台栏板与排水螭首",
-    "太和殿月台陈设",
-    "太和殿柱距、正吻拼缝和脊饰细雕",
+    "太和殿柱网与门槛、地屏宝座、雕龙屏风、盘龙金柱、天花藻井及窗光",
+    "三台高度与阶数、御路雕深和纹样、螭首分层、嘉量形制与炉缸摆位待核",
+    "三台整体排水坡度、明沟和水系接续",
+    "太和殿正吻拼缝、斗栱彩画与脊饰细雕",
     "中和殿地屏宝座与天花",
     "内廷三处陈设、御花园山石植物和总图套合"
   ]

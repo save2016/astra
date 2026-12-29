@@ -262,7 +262,7 @@ def yangxin(group):
     for s in (-1, 1):
         m.box(WALL, s * 17.36, 0.2, 1.75, 0.44, 12.45, 5.55)
         m.box(WALL, s * 16.55, 6.42, 1.75, 2.18, 0.87, 5.55)
-    lattice(m, Y_X, -5.65, 1.75, 5.4, skip=(4,))
+    # The seventh pass installs independently hinged leaves after fitting the floor.
     brackets(m, 18, 6, 8.45, 1.42, 1.32)
     m.box(DARK, 0, 0, 7.17, 36.2, 12.3, 0.21)
     m.finish("养心殿·前殿隔扇及梁枋", group, place)

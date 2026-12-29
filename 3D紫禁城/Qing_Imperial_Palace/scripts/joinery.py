@@ -149,9 +149,9 @@ def leaf(w, h, wood, flower=True):
     return m
 
 
-def pairs(g, label, T, span, h, wood=WOOD, opened=False, flower=True):
+def pairs(g, label, T, span, h, wood=WOOD, opened=False, flower=True, gap=0.012):
     w = span / 2
-    m = leaf(w - 0.012, h, wood, flower)
+    m = leaf(w - gap, h, wood, flower)
     for s, key in [(-1, "左"), (1, "右")]:
         trans = T @ Matrix.Translation((s * w, 0.086, 0))
         A = trans @ Matrix.Rotation(-s * pi / 2 if opened else 0, 4, "Z")

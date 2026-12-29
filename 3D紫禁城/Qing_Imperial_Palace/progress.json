@@ -1,17 +1,17 @@
 {
   "stage": "整体模型",
-  "completed_batch": 6,
-  "next_batch": 7,
-  "next_task": "养心殿理政与起居空间",
+  "completed_batch": 7,
+  "next_batch": 8,
+  "next_task": "御花园堆秀山、古柏与铺地",
   "next_prompt": "../评审结果/下一步制作提示词.md",
-  "input_revision": "8f0ed4b9f9260ec9153742ff1ad0b4191346bd83",
+  "input_revision": "455727b834890a71964590b871f670019e950bc3",
   "assets": [
     "blender/宫城_结构校核.blend",
     "scenes/北京城_对位.blend"
   ],
   "preview_range": [
-    106,
-    126
+    127,
+    143
   ],
   "checks": [
     [
@@ -43,11 +43,17 @@
       "scripts/check_qianqing.py",
       "logs/专项6.csv",
       181
+    ],
+    [
+      "scripts/check_yangxin.py",
+      "logs/专项7.csv",
+      101
     ]
   ],
-  "evidence": "references/第六批依据.md",
+  "evidence": "references/第七批依据.md",
   "pending": [
-    "养心殿理政与起居空间",
+    "御花园堆秀山、古柏与铺地",
+    "乾隆朝后寝隔断、两侧寝具与西暖阁细部仍为推演。前殿主柱、方柱和抱厦按第二批定位保留。",
     "乾清宫现殿为 1798 年重建。减柱、暖阁、仙楼、屏扇数和器物摆位均须以火灾前资料再核。匾文有据，字形未摹原笔。",
     "太和殿两山柱位、斗栱和梁架套合，座屏雕饰、槅扇糊饰、匾联、礼器摆位与真实窗光",
     "三台高度与阶数、御路雕深和纹样、螭首分层、嘉量形制与炉缸摆位待核",

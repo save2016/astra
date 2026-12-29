@@ -17,6 +17,7 @@ import qianqing
 import ritual
 import river
 import terrace
+import yangxin
 from geometry import material
 
 SOURCE = ROOT.parent / "models/v10"
@@ -81,6 +82,7 @@ def palace():
     ritual.apply(group(master, "42_月台礼器"))
     imperial_hall.apply(master, group)
     qianqing.apply(master, group)
+    yangxin.apply(master, group)
     save(scene, PALACE)
 
 

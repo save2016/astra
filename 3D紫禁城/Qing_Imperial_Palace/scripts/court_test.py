@@ -123,6 +123,23 @@ class Review:
                         [f.vertices[:] for f in ob.data.polygons],
                     )
             if meshes[a].overlap(meshes[b]):
+                # A volume standing inside a shelf has coplanar contact with
+                # the shelf. Check that both the seat and the space above it
+                # are clear: retain any penetration and check the verticals.
+                shelf, book = (a, b) if a.get("类别") == "书格" else (b, a)
+                if shelf.get("类别") == "书格" and book.name.startswith(shelf.name + "·册"):
+                    x, y, z = book.location
+                    h = self.level(shelf.name, x, y, z + 0.02, -0.04)
+                    if near(h, bounds(book)[2][0], 0.00001):
+                        raised = BVHTree.FromPolygons(
+                            [
+                                book.matrix_world @ v.co + Vector((0, 0, 0.0001))
+                                for v in book.data.vertices
+                            ],
+                            [p.vertices[:] for p in book.data.polygons],
+                        )
+                        if not meshes[shelf].overlap(raised):
+                            continue
                 conflicts.append((a.name, b.name))
         self.check(
             "陈设",

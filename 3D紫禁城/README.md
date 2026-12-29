@@ -1,6 +1,14 @@
 # 3D紫禁城
 
-[紫禁城主模型](models/v10/scene/forbidden_city_with_gardens_refined.blend) · [宫内 15 张检查图](models/v10/scene/stills_refined/) · [全部场景](models/v10/) · [脚本](models/v10/scripts/)
+## 整体模型 · 第一批结构修复
+
+[宫城母版](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城链接场景](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [修复说明与静态检查图](Qing_Imperial_Palace/README.md) · [几何复测](Qing_Imperial_Palace/logs/几何复测.csv)
+
+请先打开宫城母版。北京城通过相对路径链接母版，两份工程均需保留 `models/v10/fonts/`。这一批处理门墙、金水桥、三台和养心殿支承，未完成全城历史定型和材质精修。
+
+## 原始场景与制作资料
+
+[原始紫禁城模型](models/v10/scene/forbidden_city_with_gardens_refined.blend) · [宫内 15 张检查图](models/v10/scene/stills_refined/) · [全部场景](models/v10/) · [脚本](models/v10/scripts/)
 
 ## 《盛世紫禁城》成品评审
 
@@ -11,7 +19,7 @@
 
 ## 使用模型
 
-当前交付目录为 `models/v10/`，包含 10 个独立场景及 48 张 PNG 检查图。使用 Blender 4.3.2 打开所需的 `.blend`，无需先执行脚本。
+原始资产目录为 `models/v10/`，包含 10 个独立场景及 48 张 PNG 检查图。使用 Blender 4.3.2 打开所需的 `.blend`，无需先执行脚本。
 
 - **中文字体**　复制时保留 [fonts/](models/v10/fonts/) 与模型的相对位置。可用[字体检查脚本](scripts/check_v10_fonts.py)核对引用。
 - **渲染**　请先在副本中设置本机输出目录。清漪园保存的渲染比例为 65%，如需原生 1920 × 1080，请改为 100%。

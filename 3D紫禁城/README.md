@@ -1,12 +1,12 @@
 # 3D紫禁城
 
-## 第 13 批 · 宁寿宫区中轴、九龙壁与畅音阁
+## 第 14 批 · 慈宁宫花园、建福宫花园与乾隆花园
 
-[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 223–235 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第13批依据.md)
+[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 236–251 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第14批依据.md)
 
-重建皇极门三券七楼、九龙壁、宁寿门、皇极殿和宁寿宫，补连台、甬路与月台器物。畅音阁与阅是楼分置戏院南北，保留北向三层台与看楼前月台。 外檐未逐件彩绘。门殿总图、八字墙、铜狮、舞台暗井与升降设施、寝宫内陈设、九龙壁逐砖釉色和龙纹仍需校图。宁寿后区中路与乾隆花园须一起校界。
+三处花园按各自格局重建。慈宁宫花园调为南北向，宝相楼归东、吉云楼归西，补横池、单券桥与临溪亭。建福宫花园分东、西两路，乾隆花园重组为四进。宁寿后区中路另建模块，衔接西园与东路戏院。 三处方亭楼阁同高为临时参数。园界精确定位、园石逐块形态、植物史实与密度、叠山磴道、廊路、局部剪边与窗饰，以及三园室内陈设仍待考证。桥池与流杯渠为静态几何，未模拟水力。三园工作边界须在全城套合时复核。
 
-宫城 20 个编辑分区、共享库与入口合计 77.81 MiB。完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 2253 项模型复测](Qing_Imperial_Palace/progress.json)。[第 14 批提示词 · 慈宁宫花园、建福宫花园与乾隆花园](评审结果/下一步制作提示词.md)。仅模型。
+宫城 24 个编辑分区、共享库与入口合计 98.10 MiB。完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 2511 项模型复测](Qing_Imperial_Palace/progress.json)。[第 15 批提示词 · 宫城外围、城墙与护城河](评审结果/下一步制作提示词.md)。仅模型。
 
 ## 原始场景与制作资料
 

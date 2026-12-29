@@ -135,7 +135,11 @@ for n, (title, eye, aim, opt, scope) in enumerate(v.VIEWS, v.FIRST):
     for light in lights:
         light.hide_render = not (
             light == sun
-            or ("窗光" not in title and light.name.startswith("V10_Light_" + v.LIGHT + "_"))
+            or (
+                "窗光" not in title
+                and light.name.startswith("V10_Light_" + v.LIGHT + "_")
+                and (not hasattr(v, "FILL_VIEWS") or n in v.FILL_VIEWS)
+            )
         )
     x, y, z = v.CENTRE
     clipping = {"柱网": (2, z, 1), "纵剖": (0, x, 1), "横剖": (1, y, -1), "门槛": (0, x, 1)}.get(

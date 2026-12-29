@@ -8,16 +8,17 @@
 
 | 编辑入口 | 内容 | MiB |
 |---|---|---:|
-| [宫城_结构校核](blender/宫城_结构校核.blend) | 保留原机位、基础组合对象和文字，链接下列分区 | 1.52 |
+| [宫城_结构校核](blender/宫城_结构校核.blend) | 保留原机位、基础组合对象和文字，链接下列分区 | 1.35 |
 | [三台与礼器](modules/palace/三台与礼器.blend) | 41_三台石作、42_月台礼器 | 1.18 |
 | [三殿御路](modules/palace/三殿御路.blend) | 40_三殿御路 | 20.42 |
 | [东六宫](modules/palace/东六宫.blend) | B0_东六宫 | 0.48 |
 | [中和殿](modules/palace/中和殿.blend) | 31_中和殿四面、90_中和殿明间 | 1.06 |
 | [九龙壁](modules/palace/九龙壁.blend) | B3_九龙壁 | 1.46 |
 | [乾清宫](modules/palace/乾清宫.blend) | 60_乾清宫柱网门窗、61_乾清宫陈设 | 0.78 |
+| [乾隆花园](modules/palace/乾隆花园.blend) | B7_乾隆花园 | 4.51 |
 | [交泰殿](modules/palace/交泰殿.blend) | A1_交泰殿 | 0.97 |
 | [保和殿](modules/palace/保和殿.blend) | 20_保和殿、A0_保和殿减柱与陈设 | 4.84 |
-| [共享材质与构件](modules/palace/共享材质与构件.blend) | 共享材质及跨区网格 (116, 19) | 3.73 |
+| [共享材质与构件](modules/palace/共享材质与构件.blend) | 共享材质及跨区网格 (105, 20) | 3.71 |
 | [养心殿](modules/palace/养心殿.blend) | 22_养心殿、70_养心明间、71_前殿暖阁、72_后寝 | 1.98 |
 | [后三宫连台](modules/palace/后三宫连台.blend) | A3_后三宫连台 | 0.09 |
 | [坤宁宫](modules/palace/坤宁宫.blend) | A2_坤宁宫 | 2.21 |
@@ -25,13 +26,32 @@
 | [太和殿内景](modules/palace/太和殿内景.blend) | 50_太和殿柱网与门窗、51_御座与地平、52_七扇围屏、53_殿内礼器、54_天花与藻井 | 2.86 |
 | [太和殿外檐](modules/palace/太和殿外檐.blend) | 30_太和殿檐脊 | 5.22 |
 | [宁寿前区](modules/palace/宁寿前区.blend) | B2_宁寿前区 | 5.21 |
+| [宁寿后寝](modules/palace/宁寿后寝.blend) | B8_宁寿后寝 | 5.52 |
+| [建福宫花园](modules/palace/建福宫花园.blend) | B6_建福宫花园 | 5.93 |
 | [御花园建筑](modules/palace/御花园建筑.blend) | 21_钦安殿、80_天一门、81_堆秀山、82_御景亭 | 3.62 |
 | [御花园植物铺地](modules/palace/御花园植物铺地.blend) | 83_御园花木、84_花石子路 | 11.49 |
+| [慈宁宫花园](modules/palace/慈宁宫花园.blend) | B5_慈宁宫花园 | 4.51 |
 | [文华殿区](modules/palace/文华殿区.blend) | 23_文华殿区 | 5.48 |
 | [畅音阁与阅是楼](modules/palace/畅音阁与阅是楼.blend) | B4_畅音阁与阅是楼 | 2.38 |
 | [西六宫](modules/palace/西六宫.blend) | B1_西六宫 | 0.20 |
 
-当前含 20 个编辑分区，单独共享库和宫城入口，合计 77.81 MiB。工程按 [palace.json](layout/palace.json) 归属，园林可沿用 [yuanmingyuan.json](layout/yuanmingyuan.json)。下文保留各批出图时的记录。
+当前含 24 个编辑分区，单独共享库和宫城入口，合计 98.10 MiB。工程按 [palace.json](layout/palace.json) 归属，园林可沿用 [yuanmingyuan.json](layout/yuanmingyuan.json)。下文保留各批出图时的记录。
+
+## 第 14 批 · 慈宁宫花园、建福宫花园与乾隆花园
+
+三处花园按各自格局重建。慈宁宫花园调为南北向，宝相楼归东、吉云楼归西，补横池、单券桥与临溪亭。建福宫花园分东、西两路，乾隆花园重组为四进。宁寿后区中路另建模块，衔接西园与东路戏院。 三处方亭楼阁同高为临时参数。园界精确定位、园石逐块形态、植物史实与密度、叠山磴道、廊路、局部剪边与窗饰，以及三园室内陈设仍待考证。桥池与流杯渠为静态几何，未模拟水力。三园工作边界须在全城套合时复核。
+
+[史料与尺寸](references/第14批依据.md) · [专项 258 项](logs/专项14.csv) · [模块复测](logs/模块14.csv) · [机位](logs/机位14.json) · [亮度](logs/亮度14.csv) · [累计 2511 项](progress.json)
+
+用 `blender -b --factory-startup --disable-autoexec blender/宫城_结构校核.blend --python-exit-code 1 -P scripts/stills_court.py -- 14` 复出图 236–251。
+
+[236 慈宁园南北格局](preview/236_慈宁园南北格局.png) · [237 宝相与吉云两配楼](preview/237_宝相与吉云两配楼.png) · [238 临溪亭与横池](preview/238_临溪亭与横池.png) · [239 贴水看单券](preview/239_贴水看单券.png)
+
+[240 临溪亭纵剖](preview/240_临溪亭纵剖.png) · [241 建福宫东西两路](preview/241_建福宫东西两路.png) · [242 延春阁与南山](preview/242_延春阁与南山.png) · [243 惠风亭紫瓦蓝边](preview/243_惠风亭紫瓦蓝边.png)
+
+[244 乾隆园四进俯视](preview/244_乾隆园四进俯视.png) · [245 古华轩与禊赏亭](preview/245_古华轩与禊赏亭.png) · [246 流杯渠近看](preview/246_流杯渠近看.png) · [247 流杯渠灰模](preview/247_流杯渠灰模.png)
+
+[248 遂初堂门廊](preview/248_遂初堂门廊.png) · [249 符望阁与倦勤斋](preview/249_符望阁与倦勤斋.png) · [250 后寝中路与穿廊](preview/250_后寝中路与穿廊.png) · [251 宁寿三路边界](preview/251_宁寿三路边界.png)
 
 ## 第 13 批 · 宁寿宫区中轴、九龙壁与畅音阁
 
@@ -351,6 +371,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_rear_halls.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_six.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_ningshou.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_gardens.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_modules.py -- --standalone
 python scripts/check_handoff.py
 blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_stone.py

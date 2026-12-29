@@ -172,7 +172,20 @@ def verify(root, staged=False):
                 for r in points
             ):
                 errors.append(f"第 {n} 批接触点缺失或支承偏离")
-        for table in ["侧阶9", "后三宫通道11"]:
+        if latest >= 12:
+            with (root / "logs/院落定位12.csv").open(encoding="utf-8-sig", newline="") as stream:
+                courts = list(csv.DictReader(stream))
+            if (
+                len(courts) != 12
+                or len({c["院名"] for c in courts}) != 12
+                or len({(c["轴X"], c["院中Y"]) for c in courts}) != 12
+            ):
+                errors.append("东西六宫定位缺项或重复")
+        for table in [
+            "侧阶9",
+            "后三宫通道11",
+            *(f"走行{n}" for n in range(12, min(14, latest) + 1)),
+        ]:
             if table.endswith("11") and latest < 11:
                 continue
             with (root / "logs" / (table + ".csv")).open(encoding="utf-8-sig", newline="") as f:

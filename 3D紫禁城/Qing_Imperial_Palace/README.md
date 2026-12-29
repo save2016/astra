@@ -8,14 +8,15 @@
 
 | 编辑入口 | 内容 | MiB |
 |---|---|---:|
-| [宫城_结构校核](blender/宫城_结构校核.blend) | 保留原机位、基础组合对象和文字，链接下列分区 | 2.39 |
+| [宫城_结构校核](blender/宫城_结构校核.blend) | 保留原机位、基础组合对象和文字，链接下列分区 | 1.61 |
 | [三台与礼器](modules/palace/三台与礼器.blend) | 41_三台石作、42_月台礼器 | 1.18 |
 | [三殿御路](modules/palace/三殿御路.blend) | 40_三殿御路 | 20.42 |
+| [东六宫](modules/palace/东六宫.blend) | B0_东六宫 | 0.48 |
 | [中和殿](modules/palace/中和殿.blend) | 31_中和殿四面、90_中和殿明间 | 1.06 |
 | [乾清宫](modules/palace/乾清宫.blend) | 60_乾清宫柱网门窗、61_乾清宫陈设 | 0.78 |
 | [交泰殿](modules/palace/交泰殿.blend) | A1_交泰殿 | 0.97 |
 | [保和殿](modules/palace/保和殿.blend) | 20_保和殿、A0_保和殿减柱与陈设 | 4.84 |
-| [共享材质与构件](modules/palace/共享材质与构件.blend) | 共享材质及跨区网格 (112, 7) | 0.63 |
+| [共享材质与构件](modules/palace/共享材质与构件.blend) | 共享材质及跨区网格 (112, 19) | 3.73 |
 | [养心殿](modules/palace/养心殿.blend) | 22_养心殿、70_养心明间、71_前殿暖阁、72_后寝 | 1.98 |
 | [后三宫连台](modules/palace/后三宫连台.blend) | A3_后三宫连台 | 0.09 |
 | [坤宁宫](modules/palace/坤宁宫.blend) | A2_坤宁宫 | 2.21 |
@@ -25,8 +26,25 @@
 | [御花园建筑](modules/palace/御花园建筑.blend) | 21_钦安殿、80_天一门、81_堆秀山、82_御景亭 | 3.62 |
 | [御花园植物铺地](modules/palace/御花园植物铺地.blend) | 83_御园花木、84_花石子路 | 11.49 |
 | [文华殿区](modules/palace/文华殿区.blend) | 23_文华殿区 | 5.48 |
+| [西六宫](modules/palace/西六宫.blend) | B1_西六宫 | 0.20 |
 
-当前含 15 个编辑分区，单独共享库和宫城入口，合计 65.85 MiB。工程按 [palace.json](layout/palace.json) 归属，园林可沿用 [yuanmingyuan.json](layout/yuanmingyuan.json)。下文保留各批出图时的记录。
+当前含 17 个编辑分区，单独共享库和宫城入口，合计 68.84 MiB。工程按 [palace.json](layout/palace.json) 归属，园林可沿用 [yuanmingyuan.json](layout/yuanmingyuan.json)。下文保留各批出图时的记录。
+
+## 第 12 批 · 东西六宫院落与夹道
+
+十二院重建为前后两进，按东、西分库。恢复独立长春门与储秀门，修正景阳、咸福三间庑殿顶，补永和宫抱厦、井亭、院门及影壁。三处横向通道接回内廷。 沿用现有不对称院址，未将乾隆京城全图按比例配准。具体面阔尺寸、部分影壁材料、井亭落位、晚清前门窗及逐院纹饰仍需细校，未做室内陈设或地下排水。
+
+[史料与尺寸](references/第12批依据.md) · [专项 387 项](logs/专项12.csv) · [模块复测](logs/模块12.csv) · [机位](logs/机位12.json) · [亮度](logs/亮度12.csv) · [累计 2054 项](progress.json)
+
+用 `blender -b --factory-startup --disable-autoexec blender/宫城_结构校核.blend --python-exit-code 1 -P scripts/stills_court.py -- 12` 复出图 207–222。
+
+[207 东六宫总平](preview/207_东六宫总平.png) · [208 西六宫总平](preview/208_西六宫总平.png) · [209 景仁宫南立面](preview/209_景仁宫南立面.png) · [210 永寿宫南立面](preview/210_永寿宫南立面.png)
+
+[211 景仁石影壁](preview/211_景仁石影壁.png) · [212 景仁石影壁灰模](preview/212_景仁石影壁灰模.png) · [213 景仁宫纵剖](preview/213_景仁宫纵剖.png) · [214 景仁宫横剖](preview/214_景仁宫横剖.png)
+
+[215 东二长街](preview/215_东二长街.png) · [216 东二长街灰模](preview/216_东二长街灰模.png) · [217 延禧与永和](preview/217_延禧与永和.png) · [218 景阳庑殿与学诗堂](preview/218_景阳庑殿与学诗堂.png)
+
+[219 翊坤与储秀分院](preview/219_翊坤与储秀分院.png) · [220 启祥与长春分院](preview/220_启祥与长春分院.png) · [221 内廷东侧出巷](preview/221_内廷东侧出巷.png) · [222 内廷西侧出巷](preview/222_内廷西侧出巷.png)
 
 ## 第 11 批 · 后三宫衔接、交泰殿与坤宁宫
 
@@ -312,6 +330,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_zhonghe.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_baohe.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_rear_halls.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_six.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_modules.py -- --standalone
 python scripts/check_handoff.py
 blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_stone.py

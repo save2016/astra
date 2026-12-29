@@ -22,6 +22,7 @@ import qianqing
 import rear_halls
 import ritual
 import river
+import six_courts
 import terrace
 import yangxin
 import zhonghe
@@ -82,6 +83,7 @@ def palace(output):
     zhonghe.apply(master, group)
     baohe.apply(master, group)
     rear_halls.apply(master, group)
+    six_courts.apply(master, group)
     scene.render.filepath = "//../preview/" + PALACE.stem + "/"
     split(scene, "palace", output)
 

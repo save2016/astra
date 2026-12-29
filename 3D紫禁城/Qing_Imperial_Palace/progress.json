@@ -1,17 +1,17 @@
 {
   "stage": "整体模型",
-  "completed_batch": 11,
-  "next_batch": 12,
-  "next_task": "东西六宫院落与夹道",
+  "completed_batch": 12,
+  "next_batch": 13,
+  "next_task": "宁寿宫区中轴、九龙壁与畅音阁",
   "next_prompt": "../评审结果/下一步制作提示词.md",
-  "input_revision": "566d5d379a4e32c0800c30e04b1833eedbc397ba",
+  "input_revision": "3ed579f321a232ba5cd47648e390cc0041d17168",
   "assets": [
     "blender/宫城_结构校核.blend",
     "scenes/北京城_对位.blend"
   ],
   "preview_range": [
-    191,
-    206
+    207,
+    222
   ],
   "checks": [
     [
@@ -68,11 +68,17 @@
       "scripts/check_rear_halls.py",
       "logs/专项11.csv",
       225
+    ],
+    [
+      "scripts/check_six.py",
+      "logs/专项12.csv",
+      387
     ]
   ],
-  "evidence": "references/第11批依据.md",
+  "evidence": "references/第12批依据.md",
   "pending": [
-    "东西六宫院落与夹道",
+    "宁寿宫区中轴、九龙壁与畅音阁",
+    "沿用现有不对称院址，未将乾隆京城全图按比例配准。具体面阔尺寸、部分影壁材料、井亭落位、晚清前门窗及逐院纹饰仍需细校，未做室内陈设或地下排水。",
     "交泰殿火灾前尺度、宝盝逐件次序、坤宁宫分隔及上层、炕灶和屋脊细部仍属推演。未复原烟道、全部祭器和暗梁。乾清宫与两宫之间的绝对位置仍待同基准测图。",
     "九间各开间暂按等距，金柱坐标、座屏扇数、毗卢帽雕样和宴仪净区仍待清代尺样核定。现为常设状态，不铺宴桌。",
     "内柱位置、屏扇数、地平与象眼尺度均为工程推演。和玺、龙纹与御笔字形仍需原状资料。三台总高、各段确切级数和全城坐标待校。",
@@ -86,20 +92,20 @@
     "三殿侧阶与全城坐标套合、其他园亭及院落"
   ],
   "engineering_batch": "8.5",
-  "model_input_revision": "566d5d379a4e32c0800c30e04b1833eedbc397ba",
+  "model_input_revision": "3ed579f321a232ba5cd47648e390cc0041d17168",
   "module_layout": {
     "config": "layout/palace.json",
     "manifest": "modules/palace/manifest.json",
-    "files": 17,
+    "files": 19,
     "max_file_mib": 40,
     "report": "references/第8.5批工程说明.md",
     "check": "scripts/check_modules.py",
-    "assembly_checks": 38,
+    "assembly_checks": 40,
     "garden_trial": {
       "config": "layout/yuanmingyuan.json",
       "checks": 14,
       "mode": "按需生成，保留 v10 原件"
     },
-    "latest_report": "logs/模块11.csv"
+    "latest_report": "logs/模块12.csv"
   }
 }

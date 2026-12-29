@@ -1,12 +1,12 @@
 # 3D紫禁城
 
-## 第 11 批 · 后三宫衔接、交泰殿与坤宁宫
+## 第 12 批 · 东西六宫院落与夹道
 
-[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 191–206 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第11批依据.md)
+[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 207–222 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第12批依据.md)
 
-交泰殿、坤宁宫与后三宫连台分成三个独立模块。交泰殿补单板座屏、二十五宝盝与东西计时器。坤宁宫改东次间板门、直棂吊搭窗、三面炕、后檐三锅灶与东暖阁，打通原先横栏封堵的连台。 交泰殿火灾前尺度、宝盝逐件次序、坤宁宫分隔及上层、炕灶和屋脊细部仍属推演。未复原烟道、全部祭器和暗梁。乾清宫与两宫之间的绝对位置仍待同基准测图。
+十二院重建为前后两进，按东、西分库。恢复独立长春门与储秀门，修正景阳、咸福三间庑殿顶，补永和宫抱厦、井亭、院门及影壁。三处横向通道接回内廷。 沿用现有不对称院址，未将乾隆京城全图按比例配准。具体面阔尺寸、部分影壁材料、井亭落位、晚清前门窗及逐院纹饰仍需细校，未做室内陈设或地下排水。
 
-宫城 15 个编辑分区、共享库与入口合计 65.85 MiB。完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 1667 项模型复测](Qing_Imperial_Palace/progress.json)。[第 12 批提示词 · 东西六宫院落与夹道](评审结果/下一步制作提示词.md)。仅模型。
+宫城 17 个编辑分区、共享库与入口合计 68.84 MiB。完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 2054 项模型复测](Qing_Imperial_Palace/progress.json)。[第 13 批提示词 · 宁寿宫区中轴、九龙壁与畅音阁](评审结果/下一步制作提示词.md)。仅模型。
 
 ## 原始场景与制作资料
 

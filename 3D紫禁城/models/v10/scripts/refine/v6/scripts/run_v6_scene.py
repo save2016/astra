@@ -1,3 +1,4 @@
+from pathlib import Path
 import bpy, sys, os, time, json
 sys.path.insert(0, "/workspace/Qing_Imperial_Palace/refine/v6/scripts")
 sys.path.insert(0, "/workspace/Qing_Imperial_Palace/refine/v5/scripts")
@@ -28,7 +29,7 @@ seed_map = {
 seed = seed_map.get(scene_key, 650)
 
 # Fix font cleanly without altering label transforms or sizes
-font_path = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"
+font_path = str(Path(__file__).resolve().parents[4] / "fonts" / "NotoSerifCJK-Bold.ttc")
 if os.path.exists(font_path):
     fnt = bpy.data.fonts.load(font_path, check_existing=True)
     for o in bpy.data.objects:

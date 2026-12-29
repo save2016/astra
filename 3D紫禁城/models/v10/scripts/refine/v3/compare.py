@@ -6,7 +6,7 @@ root=Path('/workspace/Qing_Imperial_Palace')
 work=root/'refine/v3'
 out=work/'comparisons'
 out.mkdir(exist_ok=True)
-font=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc',24)
+font=ImageFont.truetype(str(Path(__file__).resolve().parents[3] / "fonts" / "NotoSerifCJK-Bold.ttc"),24)
 dirs={
 'qingyiyuan':'gardens/qingyiyuan',
 'beihai_xiyuan':'gardens/beihai_xiyuan',

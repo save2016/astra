@@ -32,9 +32,9 @@
 
 使用 **Blender 4.x**（建议 4.2 或更高版本；制作时使用 4.3.2）打开所需的 `.blend`。各场景独立保存，可单独打开。渲染引擎为 **EEVEE Next**。按 F12 可渲染当前相机；按数字键盘 0 可切换到相机视图。建议在打开文件时禁用自动执行脚本。
 
-模型引用外部字体 `/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc`。其他电脑如缺字，请使用「文件 → 外部数据 → 查找缺失的文件」，选择本目录下的 `fonts/`，再另存副本。渲染前请将输出路径改为本机可写目录。
+全部场景通过 Blender 相对路径引用 [fonts/](fonts/) 中的 Noto Serif CJK Bold，无需安装系统字体。移动项目时请保留场景和字体目录之间的相对位置。渲染前请将输出路径改为本机可写目录。
 
-随附脚本包含初始生成、历次修改和检查脚本，并非一个可一键运行的流程。部分脚本保存了原制作机的绝对路径，或依赖未上传的中间文件。重新运行前，请先调整项目路径和字体路径，并在模型副本上操作。
+随附脚本包含初始生成、历次修改和检查脚本，并非一个可一键运行的流程。部分脚本保存了原制作机的绝对路径，或依赖未上传的中间文件。重新运行前，请先核对项目路径和输入输出目录，并在模型副本上操作。
 
 ## 归档核验
 
@@ -63,17 +63,19 @@
 
 ## 模型校验值
 
+下表对应字体路径修正后的模型。原始交付校验值可在 Git 提交 `fe0dc38` 中查看。模型解压后仅字体路径字段变化。
+
 在本目录运行 `md5sum scene/*_refined.blend gardens/*/*_refined.blend surroundings/*/*_refined.blend` 可核对文件。
 
 | 文件 | 大小（字节） | MD5 |
 |---|---:|---|
-| [scene/forbidden_city_with_gardens_refined.blend](scene/forbidden_city_with_gardens_refined.blend) | 4,035,131 | `f2b85e8af9b7a736e616f5bc10024c76` |
-| [surroundings/jingshan_huangcheng_beijing/jingshan_huangcheng_beijing_refined.blend](surroundings/jingshan_huangcheng_beijing/jingshan_huangcheng_beijing_refined.blend) | 8,516,720 | `453083c90d916e5df9b3385018045b29` |
-| [gardens/beihai_xiyuan/beihai_xiyuan_refined.blend](gardens/beihai_xiyuan/beihai_xiyuan_refined.blend) | 1,990,621 | `d7bc61b038b53ec0eed3d73c527a81b8` |
-| [gardens/yuanmingyuan/yuanmingyuan_refined.blend](gardens/yuanmingyuan/yuanmingyuan_refined.blend) | 9,015,860 | `fd8b103359e82590370551bdf67ce202` |
-| [gardens/changchunyuan/changchunyuan_refined.blend](gardens/changchunyuan/changchunyuan_refined.blend) | 2,889,819 | `cb5e0d7a4388646492dd8ae5bb185b2f` |
-| [gardens/qingyiyuan/qingyiyuan_refined.blend](gardens/qingyiyuan/qingyiyuan_refined.blend) | 2,489,544 | `7057556f276d377ff6d05fddee06ee2a` |
-| [gardens/jingmingyuan_yuquanshan/jingmingyuan_yuquanshan_refined.blend](gardens/jingmingyuan_yuquanshan/jingmingyuan_yuquanshan_refined.blend) | 1,797,942 | `fe28a2e4207c233b441bbe9c1a17cefe` |
-| [gardens/jingyiyuan_xiangshan/jingyiyuan_xiangshan_refined.blend](gardens/jingyiyuan_xiangshan/jingyiyuan_xiangshan_refined.blend) | 2,038,955 | `c5d6227c33594bf52c9d2a9337e78e3b` |
-| [surroundings/nanyuan/nanyuan_refined.blend](surroundings/nanyuan/nanyuan_refined.blend) | 1,968,670 | `d7655723f493c76b049db002567fabfb` |
-| [surroundings/chengde_bishushanzhuang/chengde_bishushanzhuang_refined.blend](surroundings/chengde_bishushanzhuang/chengde_bishushanzhuang_refined.blend) | 1,867,768 | `9a9e35a2d320b66e83f7d04701fa12e2` |
+| [scene/forbidden_city_with_gardens_refined.blend](scene/forbidden_city_with_gardens_refined.blend) | 4,035,112 | `6829d9c0c4952f901cdba12bced6dce0` |
+| [surroundings/jingshan_huangcheng_beijing/jingshan_huangcheng_beijing_refined.blend](surroundings/jingshan_huangcheng_beijing/jingshan_huangcheng_beijing_refined.blend) | 8,516,708 | `6292a55eb66d58f4e2f5e170a3a5cf93` |
+| [gardens/beihai_xiyuan/beihai_xiyuan_refined.blend](gardens/beihai_xiyuan/beihai_xiyuan_refined.blend) | 1,990,602 | `d9af769e5f3c04ad63f25709eb7ed5ce` |
+| [gardens/yuanmingyuan/yuanmingyuan_refined.blend](gardens/yuanmingyuan/yuanmingyuan_refined.blend) | 9,015,841 | `cc312432920a614a1fd675e04eb5643e` |
+| [gardens/changchunyuan/changchunyuan_refined.blend](gardens/changchunyuan/changchunyuan_refined.blend) | 2,889,800 | `c324c62c0552b966449bc35ab0353496` |
+| [gardens/qingyiyuan/qingyiyuan_refined.blend](gardens/qingyiyuan/qingyiyuan_refined.blend) | 2,489,525 | `cf9b85a02b1eeca78e0d8cb0ea244c93` |
+| [gardens/jingmingyuan_yuquanshan/jingmingyuan_yuquanshan_refined.blend](gardens/jingmingyuan_yuquanshan/jingmingyuan_yuquanshan_refined.blend) | 1,797,923 | `cb8a72f516d22e732e1f6744d9d420d9` |
+| [gardens/jingyiyuan_xiangshan/jingyiyuan_xiangshan_refined.blend](gardens/jingyiyuan_xiangshan/jingyiyuan_xiangshan_refined.blend) | 2,038,937 | `27f6887deeb38f3538f86a55f7e1d49c` |
+| [surroundings/nanyuan/nanyuan_refined.blend](surroundings/nanyuan/nanyuan_refined.blend) | 1,968,652 | `ab3f90c5526fcd0240a7e6c59ae35adf` |
+| [surroundings/chengde_bishushanzhuang/chengde_bishushanzhuang_refined.blend](surroundings/chengde_bishushanzhuang/chengde_bishushanzhuang_refined.blend) | 1,867,749 | `ba442cc59347311b3bec9b3097bf3d24` |

@@ -1,10 +1,11 @@
 
+from pathlib import Path
 import bpy, sys, os
 argv = sys.argv[sys.argv.index("--") + 1:]
 out_dir = argv[0]
 cams = argv[1:]
 os.makedirs(out_dir, exist_ok=True)
-font_path = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"
+font_path = str(Path(__file__).resolve().parents[4] / "fonts" / "NotoSerifCJK-Bold.ttc")
 if os.path.exists(font_path):
     fnt = bpy.data.fonts.load(font_path, check_existing=True)
     for o in bpy.data.objects:

@@ -1,3 +1,4 @@
+from pathlib import Path
 import bpy
 import bmesh
 import math
@@ -12,7 +13,7 @@ from mathutils import Vector, Matrix
 # Coordinate convention: +X = East, -X = West, +Y = North, -Y = South, +Z = Up
 # ===========================================================================
 
-FONT_PATH = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"
+FONT_PATH = str(Path(__file__).resolve().parents[2] / "fonts" / "NotoSerifCJK-Bold.ttc")
 _CACHED_FONT = None
 
 def get_cjk_font():

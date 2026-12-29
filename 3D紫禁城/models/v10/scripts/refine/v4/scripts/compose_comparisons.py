@@ -1,11 +1,12 @@
 
+from pathlib import Path
 import os
 from PIL import Image, ImageDraw, ImageFont
 
 V4 = "/workspace/Qing_Imperial_Palace/refine/v4"
 os.makedirs(f"{V4}/comparisons", exist_ok=True)
 
-font_path = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"
+font_path = str(Path(__file__).resolve().parents[4] / "fonts" / "NotoSerifCJK-Bold.ttc")
 f_title = ImageFont.truetype(font_path, 26)
 f_sub = ImageFont.truetype(font_path, 18)
 

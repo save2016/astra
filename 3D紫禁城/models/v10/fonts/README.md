@@ -1,6 +1,6 @@
 # 字体与许可
 
-`NotoSerifCJK-Bold.ttc` 来自 Google 与 Adobe 的 **Noto Serif CJK**（思源宋体 / Source Han Serif）。上游项目：[notofonts/noto-cjk](https://github.com/notofonts/noto-cjk)。本文件是原制作机 `/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc` 的未修改副本，也是全部 10 个场景和随附脚本使用的外部字体。
+`NotoSerifCJK-Bold.ttc` 来自 Google 与 Adobe 的 **Noto Serif CJK**（思源宋体 / Source Han Serif）。上游项目：[notofonts/noto-cjk](https://github.com/notofonts/noto-cjk)。10 个场景使用这份未修改的字体，随附 Python 脚本依据脚本所在目录定位字体。
 
 MD5：`24debfef8b35411a1088379e6e6b8979`
 
@@ -12,7 +12,15 @@ Copyright 2010-2012, Google Corporation.
 
 ## 使用方法
 
-在 Blender 中打开模型后，如出现字体缺失，可在「文件 → 外部数据 → 查找缺失的文件」（File → External Data → Find Missing Files）中选择本目录，然后另存副本。重新运行脚本前，请把脚本中的原字体路径改为本机字体路径，或将字体安装到原路径。
+请连同 `fonts/` 一起复制 `models/v10/`。紫禁城主场景使用 `//../fonts/NotoSerifCJK-Bold.ttc`，园林与周边场景使用 `//../../fonts/NotoSerifCJK-Bold.ttc`。开头的 `//` 代表当前 Blender 文件所在目录。
+
+若单独移动了模型，请在 Blender 的「文件 → 外部数据 → 查找缺失的文件」中选择字体目录，再将路径改为相对路径并另存副本。只下载单个模型不会带上字体。
+
+在 `3D紫禁城/` 下运行以下命令，可只读检查字体引用并验证含中文的文字对象能生成几何体。
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python scripts/check_v10_fonts.py
+```
 
 ## SIL OPEN FONT LICENSE Version 1.1
 

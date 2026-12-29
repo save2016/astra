@@ -1,4 +1,5 @@
 
+from pathlib import Path
 import bpy, sys, os, time, json
 sys.path.insert(0, "/workspace/Qing_Imperial_Palace/refine/v4/scripts")
 import v4_lakes
@@ -29,7 +30,7 @@ seed = seed_map.get(scene_key, 450)
 # Fix any relative font path broken by loading from refine/v4/before/
 for fnt in bpy.data.fonts:
     if "NotoSerifCJK" in fnt.filepath:
-        fnt.filepath = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"
+        fnt.filepath = str(Path(__file__).resolve().parents[4] / "fonts" / "NotoSerifCJK-Bold.ttc")
 
 # 1. Lakes (reshape circular/elliptical lakes, preserve bridges/islands/buildings/matte water)
 water_polys, n_lakes = v4_lakes.reshape_scene_lakes(scene_key, seed_base=seed)

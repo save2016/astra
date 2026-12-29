@@ -1,3 +1,4 @@
+from pathlib import Path
 import bpy
 import bmesh
 import math
@@ -850,7 +851,7 @@ def build_taihedian(col, mats):
     font_curve.size = 0.88
     font_curve.extrude = 0.03
     try:
-        font_curve.font = bpy.data.fonts.load("/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc")
+        font_curve.font = bpy.data.fonts.load(str(Path(__file__).resolve().parents[2] / "fonts" / "NotoSerifCJK-Bold.ttc"))
     except Exception:
         pass
     txt_obj = bpy.data.objects.new("TaihedianPlaqueText", font_curve)

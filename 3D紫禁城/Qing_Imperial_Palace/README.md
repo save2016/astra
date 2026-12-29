@@ -2,6 +2,32 @@
 
 从 [宫城母版](blender/宫城_结构校核.blend) 开始编辑。在 [北京城](scenes/北京城_对位.blend) 检查周边和宫城对位。北京城直接链接母版中的“宫城母版”集合，修改其中建筑请回母版保存，再重新载入北京城。保留两份文件的相对位置及同级项目目录下的 [字体与许可](../models/v10/fonts/)。使用 Blender 4.3.2，打开时可禁用自动执行，无需运行制作脚本。
 
+## 第六批 · 乾清宫内景与门窗陈设
+
+乾清宫按召见、受贺用途重建，保留重檐庑殿外形，改造前后槅扇、58 柱与平顶、明间御座、五扇座屏、暖阁隔断、灯帘和后穿堂。图 106–126 在当前工程静态出图。
+
+**仍需核实**　乾清宫现殿为 1798 年重建。减柱、暖阁、仙楼、屏扇数和器物摆位均须以火灾前资料再核。匾文有据，字形未摹原笔。
+
+[史料与推演](references/第六批依据.md) · [专项复测](logs/专项6.csv) · [机位及光照](logs/机位6.json) · [图像亮度](logs/亮度6.csv) · [进度](progress.json)
+
+| 南门望内 | 东侧图史与宫灯 |
+|---|---|
+| ![107](preview/107_南门望内.png) | ![125](preview/125_东侧图史与宫灯.png) |
+
+[106 后三宫关系](preview/106_后三宫关系.png) · [107 南门望内](preview/107_南门望内.png) · [108 原机窗光](preview/108_原机窗光.png) · [109 原机辅光](preview/109_原机辅光.png)
+
+[110 偏轴窗光](preview/110_偏轴窗光.png) · [111 偏轴辅光](preview/111_偏轴辅光.png) · [112 柱网俯视](preview/112_柱网俯视.png) · [113 中轴纵剖](preview/113_中轴纵剖.png)
+
+[114 过座横剖](preview/114_过座横剖.png) · [115 南槛剖面](preview/115_南槛剖面.png) · [116 槅扇外侧](preview/116_槅扇外侧.png) · [117 槅扇灰模](preview/117_槅扇灰模.png)
+
+[118 窗内望外](preview/118_窗内望外.png) · [119 御座正面](preview/119_御座正面.png) · [120 御座侧面](preview/120_御座侧面.png) · [121 御座背面](preview/121_御座背面.png)
+
+[122 匾额与座屏](preview/122_匾额与座屏.png) · [123 西暖阁帷幔](preview/123_西暖阁帷幔.png) · [124 灯帘灰模](preview/124_灯帘灰模.png) · [125 东侧图史与宫灯](preview/125_东侧图史与宫灯.png)
+
+[126 座屏背面与穿堂](preview/126_座屏背面与穿堂.png)
+
+输入 `8f0ed4b9f9260ec9153742ff1ad0b4191346bd83`，本批 181 项，累计 891 项。EEVEE Next 静帧 960 × 612，仅作内容检查。机位清单的 optics 正数为毫米焦距，负数绝对值为米制正交宽度。亮度按 PNG 编码值统计。下方早期图片仅对应各自出图时的状态。
+
 ## 第五批 · 太和殿内景与礼制陈设
 
 当前工程基于 `11443aff5a06956d6a827e9e6dedafb3440ed838` 制作。先开上方两份工作工程。查看 [第五批史料与推演](references/第五批依据.md) · [156 项专项复测](logs/第五批内景复测.csv) · [进度](progress.json) · [第六批制作提示词](../评审结果/下一步制作提示词.md)
@@ -154,11 +180,14 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_outer_halls.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_stone.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_interior.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_qianqing.py
 python scripts/check_handoff.py
 blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_stone.py
 blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_architecture.py
 blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills.py
 ```
+
+第六批在副本中执行 `blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_court.py -- 6`，末尾可增加空格分隔的图号。
 
 第五批出图在副本中按下列命令执行。第一行可追加 `-- 88 89` 等图号单独重拍，再重算亮度。渲染时 CPU 软件驱动可能报告 EGL 提示，请核对每个 PNG 及机位清单。剖切只作用于临时副本。
 

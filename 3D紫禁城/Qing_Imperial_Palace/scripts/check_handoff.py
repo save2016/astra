@@ -97,6 +97,32 @@ def verify(root, staged=False):
                 rows = list(csv.DictReader(f))
             if len(rows) != count or len({tuple(row.values()) for row in rows}) != count:
                 errors.append(f"第五批明细缺行或重复 {detail}")
+    for n in range(6, latest + 1):
+        manifest = root / "logs" / f"机位{n}.json"
+        if not manifest.exists():
+            errors.append(f"缺少第 {n} 批机位")
+            continue
+        shots = json.loads(manifest.read_text(encoding="utf-8"))
+        if n == latest and set(shots) != set(map(str, range(first, last + 1))):
+            errors.append("当批机位与图号不一致")
+        for key, r in shots.items():
+            if (
+                not r["image"].startswith(key + "_")
+                or not (root / "preview" / (r["image"] + ".png")).is_file()
+            ):
+                errors.append("图像与机位不对应 " + key)
+            if r["image"].endswith(("灰模", "辅光")):
+                a = shots.get(str(int(key) - 1), {})
+                if any(
+                    r[k] != a.get(k)
+                    for k in ("scope", "eye", "angles", "optics", "sun", "exposure", "cut")
+                ):
+                    errors.append("相机或曝光不匹配 " + key)
+                if r["image"].endswith("灰模") != (a.get("lights") == r["lights"]):
+                    errors.append("灯光对照不匹配 " + key)
+        with (root / "logs" / f"亮度{n}.csv").open(encoding="utf-8-sig") as f:
+            if {r["图号"] for r in csv.DictReader(f)} != set(shots):
+                errors.append("亮度记录不全")
     total = 0
     for script, log, count in state["checks"]:
         if not (root / script).is_file() or script not in task:

@@ -13,6 +13,7 @@ import gates
 import halls
 import imperial_hall
 import outer_halls
+import qianqing
 import ritual
 import river
 import terrace
@@ -79,6 +80,7 @@ def palace():
     terrace.apply(master, group)
     ritual.apply(group(master, "42_月台礼器"))
     imperial_hall.apply(master, group)
+    qianqing.apply(master, group)
     save(scene, PALACE)
 
 

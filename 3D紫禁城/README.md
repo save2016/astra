@@ -1,12 +1,12 @@
 # 3D紫禁城
 
-## 整体模型 · 第五批太和殿内景
+## 整体模型 · 第六批 · 乾清宫内景与门窗陈设
 
-[宫城母版](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城链接场景](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [28 张静态检查图及工程说明](Qing_Imperial_Palace/README.md) · [第五批专项复测](Qing_Imperial_Palace/logs/第五批内景复测.csv)
+[宫城母版](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城链接场景](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 106–126 与复建说明](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第六批依据.md)
 
-先打开宫城母版。北京城按相对路径链接母版，保留同级 `models/v10/fonts/`。本批处理太和殿门窗及柱网、金砖地、三路七级地平、御座与围屏、殿内四对礼器、盘龙金柱和藻井。两山柱线、铭文、器物摆位及精雕待考，见[史料与推演](Qing_Imperial_Palace/references/第五批依据.md)。当前仅制作模型。
+乾清宫按召见、受贺用途重建，保留重檐庑殿外形，改造前后槅扇、58 柱与平顶、明间御座、五扇座屏、暖阁隔断、灯帘和后穿堂。图 106–126 在当前工程静态出图。 乾清宫现殿为 1798 年重建。减柱、暖阁、仙楼、屏扇数和器物摆位均须以火灾前资料再核。匾文有据，字形未摹原笔。
 
-**制作交接**　[第六批制作提示词 · 乾清宫内景与门窗陈设](评审结果/下一步制作提示词.md) · [当前进度](Qing_Imperial_Palace/progress.json)
+先开宫城母版，保留两工程相对路径和 models/v10/fonts/。仅制作模型。累计 891 项复测，参阅[进度](Qing_Imperial_Palace/progress.json)和[第七批制作提示词 · 养心殿理政与起居空间](评审结果/下一步制作提示词.md)。
 
 ## 原始场景与制作资料
 

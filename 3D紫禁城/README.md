@@ -1,12 +1,12 @@
 # 3D紫禁城
 
-## 第 10 批 · 保和殿内景与宴仪空间
+## 第 11 批 · 后三宫衔接、交泰殿与坤宁宫
 
-[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 178–190 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第10批依据.md)
+[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 191–206 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第11批依据.md)
 
-保和殿清除旧实墙，保留九间五进深及两重歇山檐，补减柱大厅、前后门窗、两梢间暖阁、六架天花梁、金漆宝座和御题匾联。 九间各开间暂按等距，金柱坐标、座屏扇数、毗卢帽雕样和宴仪净区仍待清代尺样核定。现为常设状态，不铺宴桌。
+交泰殿、坤宁宫与后三宫连台分成三个独立模块。交泰殿补单板座屏、二十五宝盝与东西计时器。坤宁宫改东次间板门、直棂吊搭窗、三面炕、后檐三锅灶与东暖阁，打通原先横栏封堵的连台。 交泰殿火灾前尺度、宝盝逐件次序、坤宁宫分隔及上层、炕灶和屋脊细部仍属推演。未复原烟道、全部祭器和暗梁。乾清宫与两宫之间的绝对位置仍待同基准测图。
 
-宫城 12 个编辑分区、共享库与入口合计 62.59 MiB。完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 1442 项模型复测](Qing_Imperial_Palace/progress.json)。[第 11 批提示词 · 后三宫衔接、交泰殿与坤宁宫](评审结果/下一步制作提示词.md)。仅模型。
+宫城 15 个编辑分区、共享库与入口合计 65.85 MiB。完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 1667 项模型复测](Qing_Imperial_Palace/progress.json)。[第 12 批提示词 · 东西六宫院落与夹道](评审结果/下一步制作提示词.md)。仅模型。
 
 ## 原始场景与制作资料
 

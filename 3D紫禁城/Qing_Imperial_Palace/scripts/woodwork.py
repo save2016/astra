@@ -74,7 +74,7 @@ def wall(g, name, T, w, h, mode):
         m.box(RED, 0, 0, 0, inside, 0.31, 0.115)
         m.box(BRASS, 0, 0, 0.115, inside, 0.32, 0.021)
         if mode == "板门":
-            board(g, name, T @ pose(0, 0, 0.147), inside - 0.04, h - 0.836, True)
+            board(g, name, T @ pose(0, 0, 0.147), inside - 0.24, h - 0.836, True)
         else:
             for j in [-1, 0, 1]:
                 pairs(

@@ -141,7 +141,7 @@ def verify(root, staged=False):
     for path in files("palace"):
         if relative(path) not in readme:
             errors.append(f"工程索引缺少 {path.name}")
-    if latest == 8 and state.get("engineering_batch") == "8.5":
+    if latest >= 8 and state.get("engineering_batch") == "8.5":
         for item in (
             "8.5",
             "scripts/check_modules.py",
@@ -152,6 +152,33 @@ def verify(root, staged=False):
                 errors.append(f"工程交接缺少 {item}")
         if state["module_layout"]["files"] != len(lock["files"]):
             errors.append("模块总数与进度不符")
+    if latest >= 9:
+        report = root / state["module_layout"]["latest_report"]
+        with report.open(encoding="utf-8-sig", newline="") as f:
+            records = list(csv.DictReader(f))
+        if len(records) != state["module_layout"]["assembly_checks"] or not all(
+            row["结果"] == "通过" for row in records
+        ):
+            errors.append("分区校核缺项或失败")
+        tested = {r["文件"] for r in records}
+        if not {Path(path).name for path in [*lock["files"], *state["assets"]]} <= tested:
+            errors.append("分区校核未覆盖全部工程")
+        for n in range(9, latest + 1):
+            with (root / "logs" / f"接触点{n}.csv").open(encoding="utf-8-sig", newline="") as f:
+                points = list(csv.DictReader(f))
+            if not points or any(
+                max(abs(float(r[field]) - float(r["基准Z"])) for field in ("物件Z", "接触Z"))
+                >= 0.0002
+                for r in points
+            ):
+                errors.append(f"第 {n} 批接触点缺失或支承偏离")
+        for table in ["侧阶9", "后三宫通道11"]:
+            if table.endswith("11") and latest < 11:
+                continue
+            with (root / "logs" / (table + ".csv")).open(encoding="utf-8-sig", newline="") as f:
+                probes = list(csv.DictReader(f))
+            if not probes or any(r["判定"] != "通过" for r in probes):
+                errors.append(table + "走行检测有误")
     if staged:
         # Deliberately use the index only. Never query commit history.
         changed = (

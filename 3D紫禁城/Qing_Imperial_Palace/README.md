@@ -8,14 +8,17 @@
 
 | 编辑入口 | 内容 | MiB |
 |---|---|---:|
-| [宫城_结构校核](blender/宫城_结构校核.blend) | 保留原机位、基础组合对象和文字，链接下列分区 | 2.40 |
+| [宫城_结构校核](blender/宫城_结构校核.blend) | 保留原机位、基础组合对象和文字，链接下列分区 | 2.39 |
 | [三台与礼器](modules/palace/三台与礼器.blend) | 41_三台石作、42_月台礼器 | 1.18 |
 | [三殿御路](modules/palace/三殿御路.blend) | 40_三殿御路 | 20.42 |
 | [中和殿](modules/palace/中和殿.blend) | 31_中和殿四面、90_中和殿明间 | 1.06 |
 | [乾清宫](modules/palace/乾清宫.blend) | 60_乾清宫柱网门窗、61_乾清宫陈设 | 0.78 |
+| [交泰殿](modules/palace/交泰殿.blend) | A1_交泰殿 | 0.97 |
 | [保和殿](modules/palace/保和殿.blend) | 20_保和殿、A0_保和殿减柱与陈设 | 4.84 |
 | [共享材质与构件](modules/palace/共享材质与构件.blend) | 共享材质及跨区网格 (112, 7) | 0.63 |
 | [养心殿](modules/palace/养心殿.blend) | 22_养心殿、70_养心明间、71_前殿暖阁、72_后寝 | 1.98 |
+| [后三宫连台](modules/palace/后三宫连台.blend) | A3_后三宫连台 | 0.09 |
+| [坤宁宫](modules/palace/坤宁宫.blend) | A2_坤宁宫 | 2.21 |
 | [城门角楼与金水河](modules/palace/城门角楼与金水河.blend) | 10_城门与接墙、11_金水河与石桥、V10_CornerTowers | 0.65 |
 | [太和殿内景](modules/palace/太和殿内景.blend) | 50_太和殿柱网与门窗、51_御座与地平、52_七扇围屏、53_殿内礼器、54_天花与藻井 | 2.86 |
 | [太和殿外檐](modules/palace/太和殿外檐.blend) | 30_太和殿檐脊 | 5.22 |
@@ -23,7 +26,23 @@
 | [御花园植物铺地](modules/palace/御花园植物铺地.blend) | 83_御园花木、84_花石子路 | 11.49 |
 | [文华殿区](modules/palace/文华殿区.blend) | 23_文华殿区 | 5.48 |
 
-当前含 12 个编辑分区，单独共享库和宫城入口，合计 62.59 MiB。工程按 [palace.json](layout/palace.json) 归属，园林可沿用 [yuanmingyuan.json](layout/yuanmingyuan.json)。下文保留各批出图时的记录。
+当前含 15 个编辑分区，单独共享库和宫城入口，合计 65.85 MiB。工程按 [palace.json](layout/palace.json) 归属，园林可沿用 [yuanmingyuan.json](layout/yuanmingyuan.json)。下文保留各批出图时的记录。
+
+## 第 11 批 · 后三宫衔接、交泰殿与坤宁宫
+
+交泰殿、坤宁宫与后三宫连台分成三个独立模块。交泰殿补单板座屏、二十五宝盝与东西计时器。坤宁宫改东次间板门、直棂吊搭窗、三面炕、后檐三锅灶与东暖阁，打通原先横栏封堵的连台。 交泰殿火灾前尺度、宝盝逐件次序、坤宁宫分隔及上层、炕灶和屋脊细部仍属推演。未复原烟道、全部祭器和暗梁。乾清宫与两宫之间的绝对位置仍待同基准测图。
+
+[史料与尺寸](references/第11批依据.md) · [专项 225 项](logs/专项11.csv) · [模块复测](logs/模块11.csv) · [机位](logs/机位11.json) · [亮度](logs/亮度11.csv) · [累计 1667 项](progress.json)
+
+用 `blender -b --factory-startup --disable-autoexec blender/宫城_结构校核.blend --python-exit-code 1 -P scripts/stills_court.py -- 11` 复出图 191–206。
+
+[191 后三宫中轴](preview/191_后三宫中轴.png) · [192 乾清宫后望交泰](preview/192_乾清宫后望交泰.png) · [193 交泰殿明间](preview/193_交泰殿明间.png) · [194 无为匾与单板屏](preview/194_无为匾与单板屏.png)
+
+[195 宝盝与漆案](preview/195_宝盝与漆案.png) · [196 宝盝灰模](preview/196_宝盝灰模.png) · [197 铜壶刻漏](preview/197_铜壶刻漏.png) · [198 西次间自鸣钟](preview/198_西次间自鸣钟.png)
+
+[199 交泰与坤宁平面](preview/199_交泰与坤宁平面.png) · [200 坤宁宫南面](preview/200_坤宁宫南面.png) · [201 东次间板门与吊搭窗](preview/201_东次间板门与吊搭窗.png) · [202 三面炕与西南榻](preview/202_三面炕与西南榻.png)
+
+[203 后檐三锅灶](preview/203_后檐三锅灶.png) · [204 东暖阁与阁额](preview/204_东暖阁与阁额.png) · [205 坤宁宫横剖](preview/205_坤宁宫横剖.png) · [206 北廊至坤宁门](preview/206_北廊至坤宁门.png)
 
 ## 第 10 批 · 保和殿内景与宴仪空间
 
@@ -290,6 +309,9 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_qianqing.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_yangxin.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_garden.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_zhonghe.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_baohe.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_rear_halls.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_modules.py -- --standalone
 python scripts/check_handoff.py
 blender -b --factory-startup --disable-autoexec "blender/宫城_结构校核.blend" --python-exit-code 1 -P scripts/stills_stone.py

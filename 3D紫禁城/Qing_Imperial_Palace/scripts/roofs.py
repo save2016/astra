@@ -88,34 +88,6 @@ def finial(m, x, y, z, scale=1):
     turn(m, "GildedGold", x, y, [(z + h * scale, r * scale) for h, r in profile], 32)
 
 
-def beast(m, x, y, z, sx, sy):
-    """Scale and spacing proxies only, without an attribution to a particular animal."""
-    turn(
-        m,
-        RIDGE,
-        x,
-        y,
-        [(z, 0.14), (z + 0.08, 0.16), (z + 0.19, 0.105), (z + 0.30, 0.138), (z + 0.34, 0.07)],
-        8,
-    )
-    turn(
-        m,
-        CAP,
-        x + sx * 0.09,
-        y + sy * 0.09,
-        [(z + 0.22, 0.055), (z + 0.36, 0.108), (z + 0.43, 0.065), (z + 0.49, 0.03)],
-        8,
-    )
-    turn(
-        m,
-        RIDGE,
-        x - sx * 0.086,
-        y - sy * 0.086,
-        [(z + 0.1, 0.065), (z + 0.35, 0.075), (z + 0.45, 0.02)],
-        6,
-    )
-
-
 def skirt(m, w, d, iw, idp, z, h, kick=0.53, animals=None):
     """Four slopes around a rectangular top. All arguments are half-spans.
     The hips, rolled tiles and soffit share the same eave and pitch function.
@@ -162,9 +134,10 @@ def skirt(m, w, d, iw, idp, z, h, kick=0.53, animals=None):
         pts = [point(side, j / 16, -1) for j in range(17)]
         tube(m, RIDGE, [(x, y, a + 0.084) for x, y, a in pts], 0.185, 8)
         if animals is not None:
-            for i in range(9):
-                x, y, a = point(side, 0.065 + 0.097 * i, -1)
-                beast(animals, x, y, a + 0.242, 1 if x > 0 else -1, 1 if y > 0 else -1)
+            from ceramics import row
+
+            sx, sy, _ = pts[0]
+            row(animals, 1 if sx > 0 else -1, 1 if sy > 0 else -1, w, d, iw, idp, z, h, kick, 9)
 
 
 def saddle(m, w, d, z, h, rolled=False, library=False, joined=False):

@@ -1,0 +1,42 @@
+{
+  "stage": "整体模型",
+  "completed_batch": 3,
+  "next_batch": 4,
+  "next_task": "外朝石作与礼器",
+  "next_prompt": "../评审结果/下一步制作提示词.md",
+  "input_revision": "055b5d2868c0f8688e9f61ad189939fc35ed64c7",
+  "assets": [
+    "blender/宫城_结构校核.blend",
+    "scenes/北京城_对位.blend"
+  ],
+  "preview_range": [
+    28,
+    38
+  ],
+  "checks": [
+    [
+      "scripts/check.py",
+      "logs/几何复测.csv",
+      155
+    ],
+    [
+      "scripts/check_architecture.py",
+      "logs/第二批形制复测.csv",
+      74
+    ],
+    [
+      "scripts/check_outer_halls.py",
+      "logs/第三批外朝复测.csv",
+      81
+    ]
+  ],
+  "evidence": "references/第三批依据.md",
+  "pending": [
+    "保和殿北御路石与三殿踏步",
+    "三台栏板与排水螭首",
+    "太和殿月台陈设",
+    "太和殿柱距、正吻拼缝和脊饰细雕",
+    "中和殿地屏宝座与天花",
+    "内廷三处陈设、御花园山石植物和总图套合"
+  ]
+}

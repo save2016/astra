@@ -1,6 +1,6 @@
 # v9 模型与检查图
 
-[紫禁城主场景](scene/forbidden_city_with_gardens_refined.blend) · [原始交付说明](README_v9.txt) · [四个原始分卷](../../archives/v9/) · [阶段评审](../../README.md)
+[紫禁城主场景](scene/forbidden_city_with_gardens_refined.blend) · [原始交付说明](README_v9.txt) · [四个原始分卷](../../archives/v9/) · [阶段评审](../../v9阶段评审.md)
 
 本目录保留交付包的原始文件名和层级。用 Blender 4.3.2 打开所需的 `.blend`。各场景独立保存，紫禁城主场景含 15 个机位。每个场景旁的 `stills_refined/` 保存对应的 PNG。
 

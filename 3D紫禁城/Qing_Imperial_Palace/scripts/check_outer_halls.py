@@ -199,12 +199,18 @@ def zhonghe():
         ray((x, -15 + y, 30), (x, -15 + y, 10))[1] for x, y in [(6, 0), (0, 6), (-6, 0), (0, -6)]
     ]
     check("中和殿", "四面同半径屋坡高度", levels, max(levels) - min(levels) < 0.01)
+    # Keep all three probes on the original brick surface beneath the new dais.
+    floor = scene.objects["中和殿·四廊与金砖地"]
+    tree = BVHTree.FromObject(floor, graph)
     for x, y in [(0, -15), (5, -15), (0, -11)]:
+        origin = floor.matrix_world.inverted() @ Vector((x, y, 9))
+        point = tree.ray_cast(origin, (0, 0, -1), 2)[0]
+        height = round((floor.matrix_world @ point).z, 4) if point is not None else None
         check(
             "中和殿",
             f"地坪接地 {x},{y}",
-            ray((x, y, 9), (x, y, 7)),
-            ray((x, y, 9), (x, y, 7))[1] == 8.484,
+            (floor.name, height),
+            height == 8.484,
         )
 
 

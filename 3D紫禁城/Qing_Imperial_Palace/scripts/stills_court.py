@@ -36,10 +36,20 @@ sun.data.angle = 0.021
 sun.data.color = (1, 0.875, 0.698)
 direction = (-0.41, 1, -0.59)
 sun.rotation_euler = Vector(direction).to_track_quat("-Z", "Y").to_euler()
+# Only survey lights, never written to the asset. Native sky/sun isolated in 窗光.
+for j, (x, y, z, energy, width) in enumerate(getattr(v, "FILL", ())):
+    key = f"V10_Light_{v.LIGHT}_检查{j}"
+    lamp = bpy.data.lights.new(key, "AREA")
+    lamp.energy = energy
+    lamp.size = width
+    lamp.color = (1, 0.843, 0.686)
+    obj = bpy.data.objects.new(key, lamp)
+    s.collection.objects.link(obj)
+    obj.location = x, y, z
 lights = [o for o in s.objects if o.type == "LIGHT"]
 for light in lights:
     if light != sun:
-        light.data.use_shadow = False
+        light.data.use_shadow = "检查" in light.name
 cam = s.camera
 orig = s.objects[v.CAM]
 matrix, lens = orig.matrix_world.copy(), orig.data.lens

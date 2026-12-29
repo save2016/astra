@@ -1,14 +1,12 @@
 # 3D紫禁城
 
-## 第 8.5 批 · 宫城分区总装
+## 第 9 批 · 中和殿内景与三殿侧阶校核
 
-[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城链接场景](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 144–160 与复建说明](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第八批依据.md)
+[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 161–177 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第9批依据.md)
 
-宫城已按集合分为 12 个编辑分区和 1 个共享库。总装入口约 2.38 MiB，含依赖的宫城二进制约 61.47 MiB。修改建筑请从[模块索引](Qing_Imperial_Palace/README.md)找到对应源文件。详见[无损拆分、Git 和园林复用说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)。[圆明三园模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)按需生成，不覆盖原场景。
+中和殿补内四柱、井口天花、梁枋、地平宝座、五联地屏、承足及御题匾联，四面补八处阶侧象眼和边带。保留东西殿门与连台侧阶 6.5 米的南北错位。 内柱位置、屏扇数、地平与象眼尺度均为工程推演。和玺、龙纹与御笔字形仍需原状资料。三台总高、各段确切级数和全城坐标待校。
 
-御花园已重做天一门与两侧便门、堆秀山岩洞和东西磴道、御景亭、古柏花木及花石子路。三批静态图按乾清宫 106–126、养心殿 127–143、御花园 144–160 排列。 山石、登道级数、株位和石子纹样属推演，水法只建可见构件。旧园墙、其他亭阁、全园尺寸和植物精细度仍待校准。
-
-先开宫城总装。保留 Qing_Imperial_Palace/modules/palace/、两份工程相对路径及 models/v10/fonts/。仅制作模型。累计 1190 项复测，参阅[进度](Qing_Imperial_Palace/progress.json)和[第九批制作提示词 · 中和殿内景与三殿侧阶校核](评审结果/下一步制作提示词.md)。
+宫城 12 个编辑分区、共享库与入口合计 61.81 MiB。完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 1319 项模型复测](Qing_Imperial_Palace/progress.json)。[第 10 批提示词 · 保和殿内景与宴仪空间](评审结果/下一步制作提示词.md)。仅模型。
 
 ## 原始场景与制作资料
 

@@ -22,6 +22,7 @@ import ritual
 import river
 import terrace
 import yangxin
+import zhonghe
 from fidelity import compare, read, snapshot
 from geometry import material
 from layout_files import files, layout, load, manifest, relative, sha
@@ -76,6 +77,7 @@ def palace(output):
     qianqing.apply(master, group)
     yangxin.apply(master, group)
     garden.apply(master, group)
+    zhonghe.apply(master, group)
     scene.render.filepath = "//../preview/" + PALACE.stem + "/"
     split(scene, "palace", output)
 

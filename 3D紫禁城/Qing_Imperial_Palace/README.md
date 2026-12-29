@@ -1,20 +1,20 @@
 # 盛世紫禁城 · 宫城与北京城模型
 
-## 第 8.5 批 · 分区工程与无损复测
+## 当前分区总装
 
 **从 [宫城总装](blender/宫城_结构校核.blend) 查看，从下表对应模块编辑。** [北京城对位](scenes/北京城_对位.blend)仍只直接引用“宫城母版”。保留 modules/palace 和同级项目目录下的[字体与许可](../models/v10/fonts/)。仅复制两份入口文件会缺少建筑。使用 Blender 4.3.2，打开时禁用自动执行。
 
-[工程说明与操作命令](references/第8.5批工程说明.md) · [机器清单](modules/palace/manifest.json) · [宫城复测](logs/palace拆分复测.csv) · [圆明三园试拆](logs/yuanmingyuan拆分复测.csv) · [下一批制作提示词](../评审结果/下一步制作提示词.md)
+[工程说明与操作命令](references/第8.5批工程说明.md) · [机器清单](modules/palace/manifest.json) · [8.5 拆分复测](logs/palace拆分复测.csv) · [圆明三园试拆](logs/yuanmingyuan拆分复测.csv) · [下一批制作提示词](../评审结果/下一步制作提示词.md)
 
 | 编辑入口 | 内容 | MiB |
 |---|---|---:|
-| [宫城_结构校核](blender/宫城_结构校核.blend) | 保留原机位、基础组合对象和文字，链接下列分区 | 2.38 |
+| [宫城_结构校核](blender/宫城_结构校核.blend) | 保留原机位、基础组合对象和文字，链接下列分区 | 2.39 |
 | [三台与礼器](modules/palace/三台与礼器.blend) | 41_三台石作、42_月台礼器 | 1.18 |
 | [三殿御路](modules/palace/三殿御路.blend) | 40_三殿御路 | 20.42 |
-| [中和殿](modules/palace/中和殿.blend) | 31_中和殿四面 | 0.75 |
+| [中和殿](modules/palace/中和殿.blend) | 31_中和殿四面、90_中和殿明间 | 1.07 |
 | [乾清宫](modules/palace/乾清宫.blend) | 60_乾清宫柱网门窗、61_乾清宫陈设 | 0.78 |
 | [保和殿](modules/palace/保和殿.blend) | 20_保和殿 | 4.06 |
-| [共享材质与构件](modules/palace/共享材质与构件.blend) | 112 种材质、4 份跨区网格。修改后会影响引用它们的分区 | 0.61 |
+| [共享材质与构件](modules/palace/共享材质与构件.blend) | 共享材质及跨区网格 (112, 4) | 0.62 |
 | [养心殿](modules/palace/养心殿.blend) | 22_养心殿、70_养心明间、71_前殿暖阁、72_后寝 | 1.98 |
 | [城门角楼与金水河](modules/palace/城门角楼与金水河.blend) | 10_城门与接墙、11_金水河与石桥、V10_CornerTowers | 0.65 |
 | [太和殿内景](modules/palace/太和殿内景.blend) | 50_太和殿柱网与门窗、51_御座与地平、52_七扇围屏、53_殿内礼器、54_天花与藻井 | 2.86 |
@@ -23,7 +23,25 @@
 | [御花园植物铺地](modules/palace/御花园植物铺地.blend) | 83_御园花木、84_花石子路 | 11.49 |
 | [文华殿区](modules/palace/文华殿区.blend) | 23_文华殿区 | 5.48 |
 
-新的分区归属由 [palace.json](layout/palace.json) 控制。园林按 [yuanmingyuan.json](layout/yuanmingyuan.json) 的示例在工作副本中另建。第九批重点是中和殿和侧阶。下文按原出图批次留档。8.5 没有增加分镜或修改建筑。
+当前含 12 个编辑分区，单独共享库和宫城入口，合计 61.81 MiB。工程按 [palace.json](layout/palace.json) 归属，园林可沿用 [yuanmingyuan.json](layout/yuanmingyuan.json)。下文保留各批出图时的记录。
+
+## 第 9 批 · 中和殿内景与三殿侧阶校核
+
+中和殿补内四柱、井口天花、梁枋、地平宝座、五联地屏、承足及御题匾联，四面补八处阶侧象眼和边带。保留东西殿门与连台侧阶 6.5 米的南北错位。 内柱位置、屏扇数、地平与象眼尺度均为工程推演。和玺、龙纹与御笔字形仍需原状资料。三台总高、各段确切级数和全城坐标待校。
+
+[史料与尺寸](references/第9批依据.md) · [专项 129 项](logs/专项9.csv) · [模块复测](logs/模块9.csv) · [机位](logs/机位9.json) · [亮度](logs/亮度9.csv) · [累计 1319 项](progress.json)
+
+用 `blender -b --factory-startup --disable-autoexec blender/宫城_结构校核.blend --python-exit-code 1 -P scripts/stills_court.py -- 9` 复出图 161–177。
+
+[161 南门望座](preview/161_南门望座.png) · [162 东门向西](preview/162_东门向西.png) · [163 北门看座后](preview/163_北门看座后.png) · [164 西门向东](preview/164_西门向东.png)
+
+[165 地屏与承足](preview/165_地屏与承足.png) · [166 地屏灰模](preview/166_地屏灰模.png) · [167 明间仰视](preview/167_明间仰视.png) · [168 南门窗光](preview/168_南门窗光.png)
+
+[169 四廊平面](preview/169_四廊平面.png) · [170 殿身纵剖](preview/170_殿身纵剖.png) · [171 殿身横剖](preview/171_殿身横剖.png) · [172 三殿连台](preview/172_三殿连台.png)
+
+[173 东门与偏南登道](preview/173_东门与偏南登道.png) · [174 西门与偏南登道](preview/174_西门与偏南登道.png) · [175 东侧踏跺接地](preview/175_东侧踏跺接地.png) · [176 东侧踏跺灰模](preview/176_东侧踏跺灰模.png)
+
+[177 北御路回望](preview/177_北御路回望.png)
 
 ## 第八批 · 御花园堆秀山、古柏与铺地
 

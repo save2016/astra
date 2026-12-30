@@ -192,8 +192,9 @@ def _build_ritual_pedestal_details(col):
 
 def apply(master, group):
     _ensure_materials()
+    col_eave = group(master, "C2a_太和殿外檐细部")
     col = group(master, COL_NAME)
-    _build_taihe_ridge_and_chiwen(col)
-    _build_taihe_hexi_trim(col)
+    _build_taihe_ridge_and_chiwen(col_eave)
+    _build_taihe_hexi_trim(col_eave)
     _build_terrace_drainage(col)
     _build_ritual_pedestal_details(col)

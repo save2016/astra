@@ -235,8 +235,7 @@ def _build_zhonghe_details(col):
 
 def apply(master, group):
     _ensure_materials()
-    col = group(master, COL_NAME)
-    _build_six_courts_group(col, 1)
-    _build_six_courts_group(col, -1)
-    _build_baohe_details(col)
-    _build_zhonghe_details(col)
+    _build_six_courts_group(group(master, "C4a_东六宫细部"), 1)
+    _build_six_courts_group(group(master, "C4b_西六宫细部"), -1)
+    _build_baohe_details(group(master, "C4c_保和殿细部"))
+    _build_zhonghe_details(group(master, COL_NAME))

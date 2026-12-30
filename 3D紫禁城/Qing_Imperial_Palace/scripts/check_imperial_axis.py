@@ -3,9 +3,13 @@
 import csv
 from pathlib import Path
 
+import sys
 import bpy
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from measure_support import inset_five_points, measure_support_pair
 
 ROOT = Path(__file__).resolve().parents[1]
 CITY = ROOT / "scenes/北京城_对位.blend"
@@ -110,7 +114,7 @@ for bname in ["东朝房北段", "东朝房南段", "西朝房北段", "西朝�
     hits = BVHTree.FromObject(ob, depsgraph).overlap(moat_bvh)
     check(tag, f"{bname} 与筒子河零交叠", len(hits), len(hits) == 0)
 
-# 8. Write logs/接触点17.csv (required by check_handoff.py)
+# 8. Independent ray-cast support verification (>=5 points per building = 40 points) & logs/接触点17.csv
 contact_rows = []
 for cname, typ, base, zref in [
     ("东朝房北段", "朝房", "午门端门广场铺地", 0.0),
@@ -122,8 +126,13 @@ for cname, typ, base, zref in [
     ("神武门东下马碑座", "碑座", "神武门北广场铺地", 0.0),
     ("神武门西下马碑座", "碑座", "神武门北广场铺地", 0.0),
 ]:
-    b = bbox_world(bpy.data.objects[cname])
-    contact_rows.append([cname, typ, base, round((b[0]+b[1])/2, 3), round((b[2]+b[3])/2, 3), zref, round(b[4], 5), zref])
+    pts = inset_five_points(bpy.data.objects[cname], inset_ratio=0.20)
+    diffs = []
+    for px, py in pts:
+        m = measure_support_pair(depsgraph, cname, base, px, py, zref, tol=0.0002)
+        diffs.append(abs(m["diff"]))
+        contact_rows.append([cname, typ, base, m["x"], m["y"], m["z_ref"], m["comp_z"], m["base_z"]])
+    check(tag, f"{cname} 独立五点支承实测(<0.2mm)", round(max(diffs), 6), max(diffs) < 0.0002)
 
 with (ROOT / "logs/接触点17.csv").open("w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f)

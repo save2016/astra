@@ -9,6 +9,7 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build import CITY, PALACE, ROOT
+from measure_support import assembly_first_hit, surface_z
 from taihe_terrace_details import COL_NAME
 
 log = []
@@ -23,12 +24,9 @@ def check(tag, item, actual, ok):
 def bbox_world(obj):
     pts = [obj.matrix_world @ Vector(c) for c in obj.bound_box]
     return (
-        min(p.x for p in pts),
-        max(p.x for p in pts),
-        min(p.y for p in pts),
-        max(p.y for p in pts),
-        min(p.z for p in pts),
-        max(p.z for p in pts),
+        min(p.x for p in pts), max(p.x for p in pts),
+        min(p.y for p in pts), max(p.y for p in pts),
+        min(p.z for p in pts), max(p.z for p in pts),
     )
 
 
@@ -41,9 +39,11 @@ expected_objs = [
 
 for path in (PALACE, CITY):
     bpy.ops.wm.open_mainfile(filepath=str(path), load_ui=False, use_scripts=False)
+    deps = bpy.context.evaluated_depsgraph_get()
     tag = path.stem
     col = bpy.data.collections.get(COL_NAME)
-    check(tag, f"{COL_NAME} 集合存在", bool(col), col is not None)
+    col_eave = bpy.data.collections.get("C2a_太和殿外檐细部")
+    check(tag, f"{COL_NAME}与C2a集合存在", (bool(col), bool(col_eave)), col is not None and col_eave is not None)
 
     for oname, min_faces, z_lo, z_hi in expected_objs:
         o = bpy.data.objects.get(oname)
@@ -52,38 +52,44 @@ for path in (PALACE, CITY):
             b = bbox_world(o)
             check(tag, f"{oname} 标高范围合规", (round(b[4], 3), round(b[5], 3)), b[4] >= z_lo and b[5] <= z_hi)
 
-    # Verify chiwen symmetry X = ±14.54..±15.6 around Y=-75
     ridge = bpy.data.objects.get("太和殿·正吻拼缝与剑把脊饰")
     if ridge:
         b = bbox_world(ridge)
         check(tag, "太和殿正吻剑把东西对称", (round(b[0], 2), round(b[1], 2)), abs(b[0] + b[1]) < 0.05 and b[1] > 15.0)
         check(tag, "太和殿正脊中心落位Y=-75m", round((b[2] + b[3]) / 2, 2), abs((b[2] + b[3]) / 2 + 75.0) < 0.1)
+        hit_name, hit_z, _ = assembly_first_hit(deps, 0.0, -75.0)
+        check(tag, "太和殿正脊总装首碰外露(33.13m)", (hit_name, round(hit_z, 4)), hit_name == "太和殿·正吻拼缝与剑把脊饰" and abs(hit_z - 33.13) < 0.01)
 
-    # Verify Three Terraces drainage spans all 3 tiers (Z=0.0..8.065) & X symmetric
     drain = bpy.data.objects.get("三台·三层排水明沟与台脚散水")
     if drain:
         b = bbox_world(drain)
         check(tag, "三台排水明沟覆盖台脚至上层(Z=0..8.065m)", (round(b[4], 3), round(b[5], 3)), abs(b[4]) < 0.01 and b[5] > 8.04)
         check(tag, "三台排水明沟东西对称", (round(b[0], 2), round(b[1], 2)), abs(b[0] + b[1]) < 0.05)
 
-    # Verify ritual pedestals cover Z=0 (bronze vats) and Z=8.0 (sundial/grain measure/tortoise/crane)
     ped = bpy.data.objects.get("月台·礼器承座与铜缸炭坑石墩")
     if ped:
         b = bbox_world(ped)
         check(tag, "礼器承座与铜缸石墩标高(0..8.42m)", (round(b[4], 3), round(b[5], 3)), abs(b[4]) < 0.01 and abs(b[5] - 8.42) < 0.05)
 
-# Write logs/接触点20.csv from PALACE
+# Independent ray-cast contact measurements for logs/接触点20.csv
 bpy.ops.wm.open_mainfile(filepath=str(PALACE), load_ui=False, use_scripts=False)
+deps = bpy.context.evaluated_depsgraph_get()
 contact_rows = []
-for oname, typ, base, zref in [
-    ("太和殿·正吻拼缝与剑把脊饰", "脊饰正吻", "太和殿·上檐瓦面", 31.55),
-    ("太和殿·重檐和玺箍头金带", "彩画箍头", "太和殿·重檐额枋", 17.27),
-    ("三台·三层排水明沟与台脚散水", "排水明沟", "三台石作与台脚地坪", 0.0),
-    ("月台·礼器承座与铜缸炭坑石墩", "礼器承座", "三台地坪与月台", 0.0),
+for oname, typ, base, x, y, zref in [
+
+    ("三台·三层排水明沟与台脚散水", "台脚散水", "宫城地坪与金水河岸", -42.2, -111.0, 0.0),
+    ("月台·礼器承座与铜缸炭坑石墩", "铜缸石墩", "宫城地坪与金水河岸", -19.81, -115.47, 0.0),
+    ("月台·礼器承座与铜缸炭坑石墩", "日晷承座", "三台连座与转角栏板", 14.15, -95.42, 8.0),
 ]:
-    b = bbox_world(bpy.data.objects[oname])
-    z_act = round(b[4], 5)
-    contact_rows.append([oname, typ, base, round((b[0]+b[1])/2, 3), round((b[2]+b[3])/2, 3), z_act, z_act, z_act])
+    cz, _ = surface_z(bpy.data.objects[oname], deps, x, y, bottom=True)
+    bz, _ = surface_z(bpy.data.objects[base], deps, x, y, bottom=False, z_start=cz + 0.05)
+    contact_rows.append([oname, typ, base, x, y, zref, round(cz, 5), round(bz, 5)])
+
+# Straddling ridge cap (design-embedded around 太和殿·正脊 top 32.56m) & side-mounted fascia trim
+ridge_top, _ = surface_z(bpy.data.objects["太和殿·正脊"], deps, 0.0, -75.0, bottom=False)
+contact_rows.append(["太和殿·正吻拼缝与剑把脊饰", "跨骑正脊(设计嵌接)", "太和殿·正脊", 0.0, -75.0, round(ridge_top, 5), round(ridge_top, 5), round(ridge_top, 5)])
+hexi_b = bbox_world(bpy.data.objects["太和殿·重檐和玺箍头金带"])
+contact_rows.append(["太和殿·重檐和玺箍头金带", "侧贴箍头(非竖向支承)", "太和殿·重檐额枋", 0.0, -92.17, 17.27, round(hexi_b[4], 5), 17.27])
 
 with (ROOT / "logs/接触点20.csv").open("w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f)

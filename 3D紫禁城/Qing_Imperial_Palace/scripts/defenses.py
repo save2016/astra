@@ -223,68 +223,160 @@ def _build_corner_bastions(group):
 
 
 def _build_ramps(group):
-    """Four inner horse ramps (马道) ascending from Z=0.0 to Z=10.0 along inner wall faces."""
+    """Four inner horse ramps (马道) at historical Qianlong gate-adjacent positions with 礓蹉 treads & top landings."""
     # (name, axis, wall_coord, u0, u1, in_sign, climb_dir)
+    # 东/西墙内马道位于东华门/西华门南侧(Y=-302..-250，南低北高登门侧)；
+    # 北墙内马道位于神武门东侧(X=42..94，东低西高登门侧)；
+    # 南墙内马道位于午门东翼楼外侧(X=82..134，东低西高登门侧)。
     ramps = [
-        ("东墙内马道", "Y",  WX, -350.0, -298.0, -1,  1),
-        ("西墙内马道", "Y", -WX, -350.0, -298.0,  1,  1),
-        ("北墙内马道", "X",  WY,  110.0,  162.0, -1,  1),
-        ("南墙内马道", "X", -WY,  180.0,  232.0,  1,  1),
+        ("东墙内马道", "Y",  WX, -302.0, -250.0, -1,  1),
+        ("西墙内马道", "Y", -WX, -302.0, -250.0,  1,  1),
+        ("北墙内马道", "X",  WY,   42.0,   94.0, -1, -1),
+        ("南墙内马道", "X", -WY,   82.0,  134.0,  1, -1),
     ]
     w_ramp = 4.20
+    landing_len = 4.0  # flat top landing joining wall-top walkway at Z=10.00
     for name, axis, coord, u0, u1, in_sign, climb_dir in ramps:
         m = Mesh()
         v_near = in_sign * (BASE_HALF - 0.15)
         v_far = in_sign * (BASE_HALF + w_ramp)
         va, vb = (v_near, v_far) if v_near < v_far else (v_far, v_near)
-        z0 = 0.0 if climb_dir > 0 else WALL_H
-        z1 = WALL_H if climb_dir > 0 else 0.0
-        # Main sloped ramp body (wedge)
-        r0 = [
-            _wall_pt(axis, coord, u0, va, 0.0),
-            _wall_pt(axis, coord, u1, va, 0.0),
-            _wall_pt(axis, coord, u1, va, z1),
-            _wall_pt(axis, coord, u0, va, max(0.25, z0)),
-        ]
-        r1 = [
-            _wall_pt(axis, coord, u0, vb, 0.0),
-            _wall_pt(axis, coord, u1, vb, 0.0),
-            _wall_pt(axis, coord, u1, vb, z1),
-            _wall_pt(axis, coord, u0, vb, max(0.25, z0)),
-        ]
-        m.loft(RED, [r0, r1])
-        # Brick paving along ramp slope
-        pv0 = [
-            _wall_pt(axis, coord, u0, va, max(0.25, z0)),
-            _wall_pt(axis, coord, u1, va, z1),
-            _wall_pt(axis, coord, u1, va, z1 + 0.08),
-            _wall_pt(axis, coord, u0, va, max(0.25, z0) + 0.08),
-        ]
-        pv1 = [
-            _wall_pt(axis, coord, u0, vb, max(0.25, z0)),
-            _wall_pt(axis, coord, u1, vb, z1),
-            _wall_pt(axis, coord, u1, vb, z1 + 0.08),
-            _wall_pt(axis, coord, u0, vb, max(0.25, z0) + 0.08),
-        ]
-        m.loft("Wall_Brick_Top", [pv0, pv1])
-        # Inner safety parapet along far edge of ramp
-        pv_a = v_far - in_sign * 0.35
-        pv_b = v_far
-        pa, pb = (pv_a, pv_b) if pv_a < pv_b else (pv_b, pv_a)
-        pr0 = [
-            _wall_pt(axis, coord, u0, pa, max(0.25, z0) + 0.08),
-            _wall_pt(axis, coord, u1, pa, z1 + 0.08),
-            _wall_pt(axis, coord, u1, pa, z1 + 0.98),
-            _wall_pt(axis, coord, u0, pa, max(0.25, z0) + 0.98),
-        ]
-        pr1 = [
-            _wall_pt(axis, coord, u0, pb, max(0.25, z0) + 0.08),
-            _wall_pt(axis, coord, u1, pb, z1 + 0.08),
-            _wall_pt(axis, coord, u1, pb, z1 + 0.98),
-            _wall_pt(axis, coord, u0, pb, max(0.25, z0) + 0.98),
-        ]
-        m.loft(RED, [pr0, pr1])
+
+        # Slope run vs flat top landing
+        if climb_dir > 0:
+            u_low, u_top_start, u_top_end = u0, u1 - landing_len, u1
+        else:
+            u_low, u_top_start, u_top_end = u1, u0 + landing_len, u0
+
+        # 1. Main sloped ramp wedge + flat top landing body
+        us_body = sorted([(u_low, 0.25), (u_top_start, WALL_H), (u_top_end, WALL_H)], key=lambda t: t[0])
+        for idx in range(len(us_body) - 1):
+            ua, za = us_body[idx]
+            ub, zb = us_body[idx + 1]
+            r0 = [
+                _wall_pt(axis, coord, ua, va, 0.0),
+                _wall_pt(axis, coord, ub, va, 0.0),
+                _wall_pt(axis, coord, ub, va, zb),
+                _wall_pt(axis, coord, ua, va, za),
+            ]
+            r1 = [
+                _wall_pt(axis, coord, ua, vb, 0.0),
+                _wall_pt(axis, coord, ub, vb, 0.0),
+                _wall_pt(axis, coord, ub, vb, zb),
+                _wall_pt(axis, coord, ua, vb, za),
+            ]
+            m.loft(RED, [r0, r1])
+            pv0 = [
+                _wall_pt(axis, coord, ua, va, za),
+                _wall_pt(axis, coord, ub, va, zb),
+                _wall_pt(axis, coord, ub, va, zb + 0.08),
+                _wall_pt(axis, coord, ua, va, za + 0.08),
+            ]
+            pv1 = [
+                _wall_pt(axis, coord, ua, vb, za),
+                _wall_pt(axis, coord, ub, vb, zb),
+                _wall_pt(axis, coord, ub, vb, zb + 0.08),
+                _wall_pt(axis, coord, ua, vb, za + 0.08),
+            ]
+            m.loft("Wall_Brick_Top", [pv0, pv1])
+            # Inner safety parapet along far edge of ramp + glazed tile coping
+            pv_a = v_far - in_sign * 0.38
+            pv_b = v_far
+            pa, pb = (pv_a, pv_b) if pv_a < pv_b else (pv_b, pv_a)
+            pr0 = [
+                _wall_pt(axis, coord, ua, pa, za + 0.08),
+                _wall_pt(axis, coord, ub, pa, zb + 0.08),
+                _wall_pt(axis, coord, ub, pa, zb + 0.98),
+                _wall_pt(axis, coord, ua, pa, za + 0.98),
+            ]
+            pr1 = [
+                _wall_pt(axis, coord, ua, pb, za + 0.08),
+                _wall_pt(axis, coord, ub, pb, zb + 0.08),
+                _wall_pt(axis, coord, ub, pb, zb + 0.98),
+                _wall_pt(axis, coord, ua, pb, za + 0.98),
+            ]
+            m.loft(RED, [pr0, pr1])
+            cp0 = [
+                _wall_pt(axis, coord, ua, pa - 0.04, za + 0.98),
+                _wall_pt(axis, coord, ub, pa - 0.04, zb + 0.98),
+                _wall_pt(axis, coord, ub, pa - 0.04, zb + 1.12),
+                _wall_pt(axis, coord, ua, pa - 0.04, za + 1.12),
+            ]
+            cp1 = [
+                _wall_pt(axis, coord, ua, pb + 0.04, za + 0.98),
+                _wall_pt(axis, coord, ub, pb + 0.04, zb + 0.98),
+                _wall_pt(axis, coord, ub, pb + 0.04, zb + 1.12),
+                _wall_pt(axis, coord, ua, pb + 0.04, za + 1.12),
+            ]
+            m.loft(TILE, [cp0, cp1])
+
+        # 2. Anti-slip stone treads (礓蹉石阶, 32 transverse stone ribs along slope)
+        n_treads = 32
+        v_t_in = min(va, vb) + 0.42
+        v_t_out = max(va, vb) - 0.42
+        for k in range(n_treads):
+            t0 = (k + 0.25) / n_treads
+            t1 = (k + 0.65) / n_treads
+            u_a = u_low + (u_top_start - u_low) * t0
+            u_b = u_low + (u_top_start - u_low) * t1
+            z_a = 0.25 + (WALL_H - 0.25) * t0 + 0.06
+            z_b = 0.25 + (WALL_H - 0.25) * t1 + 0.06
+            ua_s, ub_s = (u_a, u_b) if u_a < u_b else (u_b, u_a)
+            za_s, zb_s = (z_a, z_b) if u_a < u_b else (z_b, z_a)
+            m.loft(
+                ASHLAR,
+                [
+                    [_wall_pt(axis, coord, ua_s, v_t_in, za_s), _wall_pt(axis, coord, ub_s, v_t_in, zb_s),
+                     _wall_pt(axis, coord, ub_s, v_t_in, zb_s + 0.08), _wall_pt(axis, coord, ua_s, v_t_in, za_s + 0.08)],
+                    [_wall_pt(axis, coord, ua_s, v_t_out, za_s), _wall_pt(axis, coord, ub_s, v_t_out, zb_s),
+                     _wall_pt(axis, coord, ub_s, v_t_out, zb_s + 0.08), _wall_pt(axis, coord, ua_s, v_t_out, za_s + 0.08)],
+                ],
+            )
+
+        # 3. Granite entrance curb piers at ramp foot (底端石砌挡墩)
+        for v_pier in (va + 0.22, vb - 0.22):
+            px, py, _ = _wall_pt(axis, coord, u_low, v_pier, 0.0)
+            m.box(ASHLAR, px, py, 0.0, 0.56, 0.56, 1.15)
+
         m.finish(name, group)
+
+
+def _add_dougong_ring(m, x0, x1, y0, y1, z_base, step=0.95, scale=1.0):
+    """Place individual dougong bracket clusters (逐攒斗栱: 坐斗、下翘/泥道栱、上昂/瓜子栱、耍头) around rectangle."""
+    w_d = 0.22 * scale
+    h_d = 0.13 * scale
+    proj1 = 0.22 * scale
+    proj2 = 0.38 * scale
+    proj3 = 0.48 * scale
+
+    def _cluster(px, py, nx, ny):
+        # 1. 坐斗 (cap block)
+        m.box(WOOD, px, py, z_base, w_d, w_d, h_d)
+        # 2. 下翘 + 泥道栱 (lower bracket arm + transverse gong)
+        m.box(CAIHUA, px + nx * proj1 * 0.5, py + ny * proj1 * 0.5, z_base + h_d,
+              w_d + abs(nx) * proj1 + abs(ny) * 0.26 * scale,
+              w_d + abs(ny) * proj1 + abs(nx) * 0.26 * scale, h_d * 0.95)
+        # 3. 上昂 + 瓜子栱 (upper canted arm + outer gong)
+        m.box(CAIHUA, px + nx * proj2 * 0.55, py + ny * proj2 * 0.55, z_base + h_d * 1.95,
+              w_d + abs(nx) * proj2 + abs(ny) * 0.34 * scale,
+              w_d + abs(ny) * proj2 + abs(nx) * 0.34 * scale, h_d * 0.95)
+        # 4. 耍头 + 金饰头 (projecting finial tip supporting eave purlin)
+        m.box(GOLD, px + nx * proj3, py + ny * proj3, z_base + h_d * 2.85,
+              0.12 * scale + abs(nx) * 0.14 * scale,
+              0.12 * scale + abs(ny) * 0.14 * scale, h_d * 0.85)
+
+    nx_cnt = max(2, int(round((x1 - x0) / step)))
+    ny_cnt = max(2, int(round((y1 - y0) / step)))
+    # South (y=y0, ny=-1) & North (y=y1, ny=+1)
+    for i in range(nx_cnt + 1):
+        px = x0 + (x1 - x0) * (i / nx_cnt)
+        _cluster(px, y0, 0.0, -1.0)
+        _cluster(px, y1, 0.0,  1.0)
+    # West (x=x0, nx=-1) & East (x=x1, nx=+1), skip corners already placed
+    for j in range(1, ny_cnt):
+        py = y0 + (y1 - y0) * (j / ny_cnt)
+        _cluster(x0, py, -1.0, 0.0)
+        _cluster(x1, py,  1.0, 0.0)
 
 
 def _gable_roof(m, x0, x1, y0, y1, z_eave, z_ridge, along="X", ridge_inset=0.8):
@@ -383,6 +475,13 @@ def _rebuild_corner_towers(group):
         for y_end in (y_lo, y_hi):
             m.box(WOOD, cx, cy + y_end, 12.15, w_proj * 0.78, 0.16, 3.30)
             m.box(PAPER, cx, cy + y_end + (0.06 if y_end > 0 else -0.06), 13.10, w_proj * 0.62, 0.06, 1.90)
+
+        # 2b. Batch 19: Detailed per-cluster dougong (逐攒斗栱) under Tier 1, Tier 2, and Tier 3 eaves
+        _add_dougong_ring(m, cx - half_c, cx + half_c, cy - half_c, cy + half_c, 15.42, step=1.10, scale=0.95)
+        _add_dougong_ring(m, cx + x_lo, cx + x_hi, cy - w_proj / 2.0, cy + w_proj / 2.0, 15.52, step=1.20, scale=0.90)
+        _add_dougong_ring(m, cx - w_proj / 2.0, cx + w_proj / 2.0, cy + y_lo, cy + y_hi, 15.52, step=1.20, scale=0.90)
+        _add_dougong_ring(m, cx - 3.70, cx + 3.70, cy - 3.70, cy + 3.70, 18.02, step=1.25, scale=0.82)
+        _add_dougong_ring(m, cx - 2.55, cx + 2.55, cy - 2.55, cy + 2.55, 20.88, step=1.28, scale=0.72)
 
         # 3. Tier 1: Lower half-slope waist eaves (下层半坡腰檐 Z=15.80..17.60)
         eave_pad = 1.25
@@ -560,6 +659,34 @@ def _build_moat_and_banks(group):
         m.finish(name, group, T)
 
 
+def _build_moat_culverts(group):
+    """Four stone-arched moat sluice culverts with bronze/iron grate bars (筒子河涵洞与铁栅闸口)."""
+    # (name, x, y, yaw) -- yaw=0 faces along Y (south/north bank), yaw=pi/2 faces along X (east/west bank)
+    culverts = [
+        ("西北进水涵洞闸口", -MOAT_IN_X,  420.0, pi / 2.0),
+        ("东南出水涵洞闸口",  MOAT_IN_X, -420.0, pi / 2.0),
+        ("午门西涵洞闸口",       -56.0, -MOAT_IN_Y, 0.0),
+        ("午门东涵洞闸口",        56.0, -MOAT_IN_Y, 0.0),
+    ]
+    for name, cx, cy, yaw in culverts:
+        m = Mesh()
+        # Stone arch surround piers (width 4.8 m, depth 1.8 m, Z=-1.50..0.38)
+        for sx in (-1.90, 1.90):
+            m.box("Moat_Stone", sx, 0.0, MOAT_BED_Z, 1.00, 1.80, 1.88)
+        # Arch lintel & granite coping stone (Z=-0.05..0.38)
+        m.box(ASHLAR, 0.0, 0.0, -0.05, 5.20, 2.00, 0.43)
+        # Recessed sluice sill at moat bed
+        m.box("Moat_Stone", 0.0, 0.0, MOAT_BED_Z, 3.00, 1.60, 0.30)
+        # 7 vertical iron/bronze sluice grate bars (铁栅水闸, Z=-1.20..-0.05) + 2 horizontal tie bars
+        for i in range(7):
+            bx = -1.20 + i * 0.40
+            m.box("Gate_Bronze", bx, 0.0, -1.20, 0.07, 0.07, 1.15)
+        for bz in (-0.95, -0.35):
+            m.box("Gate_Bronze", 0.0, 0.0, bz, 2.85, 0.09, 0.08)
+        T = Matrix.Translation((cx, cy, 0.0)) @ Matrix.Rotation(yaw, 4, "Z")
+        m.finish(name, group, T)
+
+
 def apply(master, group):
     _ensure_materials()
 
@@ -612,3 +739,4 @@ def apply(master, group):
     # 4. Build continuous moat water, battered stone revetments, and 4 arched bridges
     moat_group = group(master, "C0_筒子河与桥台")
     _build_moat_and_banks(moat_group)
+    _build_moat_culverts(moat_group)

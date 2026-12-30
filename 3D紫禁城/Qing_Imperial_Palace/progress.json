@@ -1,8 +1,8 @@
 {
   "stage": "整体模型",
-  "completed_batch": 17,
-  "next_batch": 18,
-  "next_task": "总装终验与全库交付校核",
+  "completed_batch": 18,
+  "next_batch": 19,
+  "next_task": "细部深化或影像渲染前置评测",
   "next_prompt": "../评审结果/下一步制作提示词.md",
   "input_revision": "4b0a6beae2ecfce3f4e42dea0662a28fb7955071",
   "assets": [
@@ -10,8 +10,8 @@
     "scenes/北京城_对位.blend"
   ],
   "preview_range": [
-    277,
-    286
+    287,
+    294
   ],
   "checks": [
     [
@@ -98,9 +98,14 @@
       "scripts/check_imperial_axis.py",
       "logs/专项17.csv",
       37
+    ],
+    [
+      "scripts/check_final_delivery.py",
+      "logs/专项18.csv",
+      41
     ]
   ],
-  "evidence": "references/第17批依据.md",
+  "evidence": "references/第18批依据.md",
   "pending": [
     "上城马道精确历史落位、角楼斗栱逐攒木作、端门广场两侧朝房及金水桥外涵洞闸口细部仍待后续批次细考（东西墙中 753 m / 南北外基 961.4 m 双口径与午门南桥—端门御道衔接已于第 16 批核定闭合）。",
     "宫城外围、城墙与护城河",
@@ -134,6 +139,6 @@
       "checks": 14,
       "mode": "按需生成，保留 v10 原件"
     },
-    "latest_report": "logs/模块17.csv"
+    "latest_report": "logs/模块18.csv"
   }
 }

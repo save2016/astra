@@ -1,12 +1,12 @@
 # 3D紫禁城
 
-## 第 15 批 · 宫城外围、城墙与护城河
+## 第 16 批 · 总图套合与跨区碰撞
 
-[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 252–265 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第15批依据.md)
+[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 266–276 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第16批依据.md)
 
-重建八段 10% 收分城墙、衬脚石、品字垛口、内侧宇墙、排水坡与吐水石嘴、四角收分墩台及四面内侧马道；四座角楼按《角楼》史料重建为外侧抱厦 1.60 m、内侧抱厦 3.98 m 的不对称十字三层檐形制（宝顶高 27.50 m）；筒子河改为单网格连续水体（宽 52 m，水面 Z=-0.750 m，区分内金水河 -0.830 m），补内外石砌收分驳岸与四门三券石拱桥。核对慈宁园西距 4.853 m、宁寿区东距 6.300 m、建福园北距 21.853 m 均无碰撞。
+全量扫描宫城 26 个分区与 `北京城_对位.blend` 的三维网格交叠与高程接缝：清理御花园内与重建建筑/古柏冲突的 33 件旧版 V4/V6 花木残留（冲突归零）；将北京城外围底板微降 0.02 m 消除 5200×5200 m 共面闪烁；将端门广场御道北端由 Y=-560.0 m 延伸至 Y=-555.5 m 无缝衔接午门南护城河桥与石砌驳岸；核定东西墙中 753.0 m 与南北核心外基 961.4 m 双口径及五处周界夹道净距。
 
-宫城 26 个编辑分区、共享库与入口合计 111.82 MiB。完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 2663 项模型复测](Qing_Imperial_Palace/progress.json)。[第 16 批提示词 · 总图套合与跨区碰撞](评审结果/下一步制作提示词.md)。仅模型。
+宫城 26 个编辑分区、共享库与入口完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 2760 项模型复测](Qing_Imperial_Palace/progress.json)。[第 17 批提示词 · 皇城中轴与周边衔接深化](评审结果/下一步制作提示词.md)。仅模型。
 
 ## 原始场景与制作资料
 

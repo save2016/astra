@@ -2,9 +2,9 @@
   "config": "bfe613cb269632770ad040b512c35e105eaddd7cc9ae0df60854f0091c300f47",
   "files": {
     "blender/宫城_结构校核.blend": {
-      "bytes": 1598735,
-      "input": "dcb738fb60bd741c699a95c37537a3d7f6f0b8dcb5c3fcfeb0b1b77998dd3a99",
-      "sha256": "1428e4682108757b863554d148ff9b465ce17050363816d43a289c184b548afa"
+      "bytes": 1598162,
+      "input": "9f7095907e1a6ec5a2930bdb91bafc31755f7bf74c9e245e25b29dfb35bea004",
+      "sha256": "bfa7c668abd4173d9cea201aa7c961c0c57fd1b11e37ab431218fc11a3dbd911"
     },
     "modules/palace/三台与礼器.blend": {
       "bytes": 1345880,
@@ -202,8 +202,8 @@
       "/宫城母版/V10_CornerTowers": "02d8130a6d8e56607c9a34ca2a97ada67a20d2542da5c4c7c6852f12a7184cf9",
       "/宫城母版/V10_Interiors": "d237c2c27753e460c0114a50f3c824be63325fbe33923e81b442278104a76ad6",
       "/宫城母版/V10_TaihedianDetail": "36f7ac51c68cd129cf991e7e9dc00bffe68a7a261b79fa9ab8a349d3263e4b4d",
-      "/宫城母版/V4_Vegetation": "ae0e555c0e6374b250e35b58e0b42c4d05905193ab56a9df7102e23417985f52",
-      "/宫城母版/V6_Vegetation": "37a32046de11df51452dce59fcfb5ef018f52b2daea10869760722dbe9d935bc"
+      "/宫城母版/V4_Vegetation": "317b1b9dd44a1f1a7451f6f11e2ee0a35cd15ad0e1d9c8641f32b45090469f5e",
+      "/宫城母版/V6_Vegetation": "274cb9043d68112d0ba6f2c0e8c13edcbc50e02211c57428f94c4c8f17efee77"
     },
     "color": {
       "exposure": -1.649999976158142,
@@ -216,14 +216,14 @@
       "EMPTY": 28,
       "FONT": 36,
       "LIGHT": 17,
-      "MESH": 7602
+      "MESH": 7569
     },
     "distinct_meshes": 599,
     "instances": {
-      "edges": 26637284,
-      "loops": 53201768,
-      "polygons": 12943605,
-      "vertices": 14509541
+      "edges": 26608625,
+      "loops": 53144450,
+      "polygons": 12924996,
+      "vertices": 14497531
     },
     "material_count": 111,
     "materials": "f73c41523ca015d83f295e52b903ecd0d77248662d4a3d07adb4f20ec1b85187",

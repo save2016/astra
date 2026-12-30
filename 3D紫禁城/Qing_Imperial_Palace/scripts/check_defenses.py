@@ -155,6 +155,33 @@ def verify_scene(path):
 verify_scene(PALACE)
 verify_scene(CITY)
 
+
+# Write 接触点15.csv for check_handoff.py
+contact_rows = []
+bpy.ops.wm.open_mainfile(filepath=str(PALACE), load_ui=False, use_scripts=False)
+for name, axis, coord, start, end, out_sign in WALL_RUNS:
+    obj = bpy.data.objects[name]
+    b = bbox_world(obj)
+    um = (start + end) / 2.0
+    cx, cy = (coord, um) if axis == "Y" else (um, coord)
+    contact_rows.append([name, "城墙", "宫城地坪与金水河岸", round(cx, 3), round(cy, 3), 0.0, round(b[4], 5), 0.0])
+for ctag, sx, sy in [("SW", -1, -1), ("SE", 1, -1), ("NW", -1, 1), ("NE", 1, 1)]:
+    obj = bpy.data.objects[f"角楼_{ctag}"]
+    b = bbox_world(obj)
+    contact_rows.append([f"角楼_{ctag}", "角楼", f"角楼墩台_{ctag}", round(sx * WX, 3), round(sy * WY, 3), 11.0, round(b[4], 5), 11.0])
+for rname in ["东墙内马道", "西墙内马道", "北墙内马道", "南墙内马道"]:
+    obj = bpy.data.objects[rname]
+    b = bbox_world(obj)
+    contact_rows.append([rname, "马道", "宫城地坪与金水河岸", round((b[0]+b[1])/2, 3), round((b[2]+b[3])/2, 3), 0.0, round(b[4], 5), 0.0])
+for bname, bx, by in [("神武门护城河桥", 0.0, 528.0), ("午门南护城河桥", 0.0, -528.0), ("东华门护城河桥", 424.0, -220.0), ("西华门护城河桥", -424.0, -220.0)]:
+    obj = bpy.data.objects[bname]
+    b = bbox_world(obj)
+    contact_rows.append([bname, "护城河桥", "筒子河石砌驳岸", bx, by, -1.5, round(b[4], 5), -1.5])
+with (ROOT / "logs/接触点15.csv").open("w", newline="", encoding="utf-8-sig") as f:
+    w = csv.writer(f)
+    w.writerow(["构件", "类型", "承体", "X", "Y", "基准Z", "物件Z", "接触Z"])
+    w.writerows(contact_rows)
+
 out_csv = ROOT / "logs/专项15.csv"
 out_csv.parent.mkdir(parents=True, exist_ok=True)
 with out_csv.open("w", newline="", encoding="utf-8-sig") as f:

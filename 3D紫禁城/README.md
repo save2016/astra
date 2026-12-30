@@ -1,12 +1,12 @@
 # 3D紫禁城
 
-## 第 14 批 · 慈宁宫花园、建福宫花园与乾隆花园
+## 第 15 批 · 宫城外围、城墙与护城河
 
-[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 236–251 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第14批依据.md)
+[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 252–265 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第15批依据.md)
 
-三处花园按各自格局重建。慈宁宫花园调为南北向，宝相楼归东、吉云楼归西，补横池、单券桥与临溪亭。建福宫花园分东、西两路，乾隆花园重组为四进。宁寿后区中路另建模块，衔接西园与东路戏院。 三处方亭楼阁同高为临时参数。园界精确定位、园石逐块形态、植物史实与密度、叠山磴道、廊路、局部剪边与窗饰，以及三园室内陈设仍待考证。桥池与流杯渠为静态几何，未模拟水力。三园工作边界须在全城套合时复核。
+重建八段 10% 收分城墙、衬脚石、品字垛口、内侧宇墙、排水坡与吐水石嘴、四角收分墩台及四面内侧马道；四座角楼按《角楼》史料重建为外侧抱厦 1.60 m、内侧抱厦 3.98 m 的不对称十字三层檐形制（宝顶高 27.50 m）；筒子河改为单网格连续水体（宽 52 m，水面 Z=-0.750 m，区分内金水河 -0.830 m），补内外石砌收分驳岸与四门三券石拱桥。核对慈宁园西距 4.853 m、宁寿区东距 6.300 m、建福园北距 21.853 m 均无碰撞。
 
-宫城 24 个编辑分区、共享库与入口合计 98.10 MiB。完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 2511 项模型复测](Qing_Imperial_Palace/progress.json)。[第 15 批提示词 · 宫城外围、城墙与护城河](评审结果/下一步制作提示词.md)。仅模型。
+宫城 26 个编辑分区、共享库与入口合计 111.82 MiB。完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 2663 项模型复测](Qing_Imperial_Palace/progress.json)。[第 16 批提示词 · 总图套合与跨区碰撞](评审结果/下一步制作提示词.md)。仅模型。
 
 ## 原始场景与制作资料
 

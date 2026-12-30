@@ -1,17 +1,17 @@
 {
   "stage": "整体模型",
-  "completed_batch": 14,
-  "next_batch": 15,
-  "next_task": "宫城外围、城墙与护城河",
+  "completed_batch": 15,
+  "next_batch": 16,
+  "next_task": "总图套合与跨区碰撞",
   "next_prompt": "../评审结果/下一步制作提示词.md",
-  "input_revision": "4db444893cae181704af258ac725d24f24a63c20",
+  "input_revision": "4b0a6beae2ecfce3f4e42dea0662a28fb7955071",
   "assets": [
     "blender/宫城_结构校核.blend",
     "scenes/北京城_对位.blend"
   ],
   "preview_range": [
-    236,
-    251
+    252,
+    265
   ],
   "checks": [
     [
@@ -83,10 +83,16 @@
       "scripts/check_gardens.py",
       "logs/专项14.csv",
       258
+    ],
+    [
+      "scripts/check_defenses.py",
+      "logs/专项15.csv",
+      152
     ]
   ],
-  "evidence": "references/第14批依据.md",
+  "evidence": "references/第15批依据.md",
   "pending": [
+    "东西城垣墙中 753 m 与南北垣外 961.4 m 口径差异、午门南侧护城河与端门广场史实衔接、上城马道精确历史落位及角楼斗栱逐攒木作仍待第 16 批总图套合与细考。",
     "宫城外围、城墙与护城河",
     "三处方亭楼阁同高为临时参数。园界精确定位、园石逐块形态、植物史实与密度、叠山磴道、廊路、局部剪边与窗饰，以及三园室内陈设仍待考证。桥池与流杯渠为静态几何，未模拟水力。三园工作边界须在全城套合时复核。",
     "外檐未逐件彩绘。门殿总图、八字墙、铜狮、舞台暗井与升降设施、寝宫内陈设、九龙壁逐砖釉色和龙纹仍需校图。宁寿后区中路与乾隆花园须一起校界。",
@@ -108,16 +114,16 @@
   "module_layout": {
     "config": "layout/palace.json",
     "manifest": "modules/palace/manifest.json",
-    "files": 26,
+    "files": 28,
     "max_file_mib": 40,
     "report": "references/第8.5批工程说明.md",
     "check": "scripts/check_modules.py",
-    "assembly_checks": 47,
+    "assembly_checks": 49,
     "garden_trial": {
       "config": "layout/yuanmingyuan.json",
       "checks": 14,
       "mode": "按需生成，保留 v10 原件"
     },
-    "latest_report": "logs/模块14.csv"
+    "latest_report": "logs/模块15.csv"
   }
 }

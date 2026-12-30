@@ -11,6 +11,7 @@ from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import alignment
 import baohe
 import courts
 import garden
@@ -90,6 +91,7 @@ def palace(output):
     ningshou.apply(master, group)
     gardens.apply(master, group)
     defenses.apply(master, group)
+    alignment.apply(master, group)
     scene.render.filepath = "//../preview/" + PALACE.stem + "/"
     split(scene, "palace", output)
 
@@ -145,6 +147,7 @@ def city_base(palace_file):
         assert MASTER in src.collections
         dst.collections = [MASTER]
     scene.collection.children.link(dst.collections[0])
+    alignment.fix_city_seams(scene)
     bpy.context.view_layer.update()
     scene.render.filepath = "//../preview/" + CITY.stem + "/"
     return scene

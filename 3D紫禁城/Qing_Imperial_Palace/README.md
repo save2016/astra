@@ -2,42 +2,44 @@
 
 ## 当前分区总装
 
+[第 15–24 批执行评审](../评审结果/第15至24批执行评审.md) · [后续批次与验收](../评审结果/第25至32批任务.md) · [跨区对象复核表](../评审结果/跨区对象复核表.csv)
+
 **从 [宫城总装](blender/宫城_结构校核.blend) 查看，从下表对应模块编辑。** [北京城对位](scenes/北京城_对位.blend)仍只直接引用“宫城母版”。保留 modules/palace 和同级项目目录下的[字体与许可](../models/v10/fonts/)。仅复制两份入口文件会缺少建筑。使用 Blender 4.3.2，打开时禁用自动执行。
 
 [工程说明与操作命令](references/第8.5批工程说明.md) · [机器清单](modules/palace/manifest.json) · [8.5 拆分复测](logs/palace拆分复测.csv) · [圆明三园试拆](logs/yuanmingyuan拆分复测.csv) · [下一批制作提示词](../评审结果/下一步制作提示词.md)
 
 | 编辑入口 | 内容 | MiB |
 |---|---|---:|
-| [宫城_结构校核](blender/宫城_结构校核.blend) | 保留原机位、基础组合对象和文字，链接下列分区 | 1.35 |
-| [三台与礼器](modules/palace/三台与礼器.blend) | 41_三台石作、42_月台礼器 | 1.18 |
-| [三殿御路](modules/palace/三殿御路.blend) | 40_三殿御路 | 20.42 |
-| [东六宫](modules/palace/东六宫.blend) | B0_东六宫 | 0.48 |
-| [中和殿](modules/palace/中和殿.blend) | 31_中和殿四面、90_中和殿明间 | 1.06 |
-| [九龙壁](modules/palace/九龙壁.blend) | B3_九龙壁 | 1.46 |
-| [乾清宫](modules/palace/乾清宫.blend) | 60_乾清宫柱网门窗、61_乾清宫陈设 | 0.78 |
-| [乾隆花园](modules/palace/乾隆花园.blend) | B7_乾隆花园 | 4.51 |
-| [交泰殿](modules/palace/交泰殿.blend) | A1_交泰殿 | 0.97 |
-| [保和殿](modules/palace/保和殿.blend) | 20_保和殿、A0_保和殿减柱与陈设 | 4.84 |
-| [共享材质与构件](modules/palace/共享材质与构件.blend) | 共享材质及跨区网格 (105, 20) | 3.71 |
-| [养心殿](modules/palace/养心殿.blend) | 22_养心殿、70_养心明间、71_前殿暖阁、72_后寝 | 1.98 |
-| [后三宫连台](modules/palace/后三宫连台.blend) | A3_后三宫连台 | 0.09 |
-| [坤宁宫](modules/palace/坤宁宫.blend) | A2_坤宁宫 | 2.21 |
-| [城垣与马道](modules/palace/城垣与马道.blend) | B9_城墙与马道 | 0.28 |
+| [宫城_结构校核](blender/宫城_结构校核.blend) | 保留原机位、基础组合对象和文字，链接下列分区 | 1.52 |
+| [三台与礼器](modules/palace/三台与礼器.blend) | 41_三台石作、42_月台礼器、C2_太和三台细部 | 1.32 |
+| [三殿御路](modules/palace/三殿御路.blend) | 40_三殿御路 | 23.04 |
+| [东六宫](modules/palace/东六宫.blend) | B0_东六宫 | 0.52 |
+| [中和殿](modules/palace/中和殿.blend) | 31_中和殿四面、90_中和殿明间、C4_六宫保和中和细部 | 1.23 |
+| [九龙壁](modules/palace/九龙壁.blend) | B3_九龙壁 | 1.60 |
+| [乾清宫](modules/palace/乾清宫.blend) | 60_乾清宫柱网门窗、61_乾清宫陈设、C5_乾清养心御园细部 | 0.89 |
+| [乾隆花园](modules/palace/乾隆花园.blend) | B7_乾隆花园 | 4.95 |
+| [交泰殿](modules/palace/交泰殿.blend) | A1_交泰殿 | 1.05 |
+| [保和殿](modules/palace/保和殿.blend) | 20_保和殿、A0_保和殿减柱与陈设 | 5.09 |
+| [共享材质与构件](modules/palace/共享材质与构件.blend) | 共享材质及跨区网格 (112, 20) | 4.14 |
+| [养心殿](modules/palace/养心殿.blend) | 22_养心殿、70_养心明间、71_前殿暖阁、72_后寝 | 2.34 |
+| [后三宫连台](modules/palace/后三宫连台.blend) | A3_后三宫连台、C3_后宫宁寿三园细部 | 0.10 |
+| [坤宁宫](modules/palace/坤宁宫.blend) | A2_坤宁宫 | 2.23 |
+| [城垣与马道](modules/palace/城垣与马道.blend) | B9_城墙与马道 | 0.29 |
 | [护城河与驳岸](modules/palace/护城河与驳岸.blend) | C0_筒子河与桥台 | 0.10 |
-| [城门角楼与金水河](modules/palace/城门角楼与金水河.blend) | 10_城门与接墙、11_金水河与石桥、V10_CornerTowers | 0.65 |
-| [太和殿内景](modules/palace/太和殿内景.blend) | 50_太和殿柱网与门窗、51_御座与地平、52_七扇围屏、53_殿内礼器、54_天花与藻井 | 2.86 |
-| [太和殿外檐](modules/palace/太和殿外檐.blend) | 30_太和殿檐脊 | 5.22 |
-| [宁寿前区](modules/palace/宁寿前区.blend) | B2_宁寿前区 | 5.21 |
-| [宁寿后寝](modules/palace/宁寿后寝.blend) | B8_宁寿后寝 | 5.52 |
-| [建福宫花园](modules/palace/建福宫花园.blend) | B6_建福宫花园 | 5.93 |
-| [御花园建筑](modules/palace/御花园建筑.blend) | 21_钦安殿、80_天一门、81_堆秀山、82_御景亭 | 3.62 |
-| [御花园植物铺地](modules/palace/御花园植物铺地.blend) | 83_御园花木、84_花石子路 | 11.49 |
-| [慈宁宫花园](modules/palace/慈宁宫花园.blend) | B5_慈宁宫花园 | 4.51 |
-| [文华殿区](modules/palace/文华殿区.blend) | 23_文华殿区 | 5.48 |
-| [畅音阁与阅是楼](modules/palace/畅音阁与阅是楼.blend) | B4_畅音阁与阅是楼 | 2.38 |
-| [西六宫](modules/palace/西六宫.blend) | B1_西六宫 | 0.20 |
+| [城门角楼与金水河](modules/palace/城门角楼与金水河.blend) | 10_城门与接墙、11_金水河与石桥、V10_CornerTowers | 0.90 |
+| [太和殿内景](modules/palace/太和殿内景.blend) | 50_太和殿柱网与门窗、51_御座与地平、52_七扇围屏、53_殿内礼器、54_天花与藻井 | 3.17 |
+| [太和殿外檐](modules/palace/太和殿外檐.blend) | 30_太和殿檐脊 | 5.49 |
+| [宁寿前区](modules/palace/宁寿前区.blend) | B2_宁寿前区 | 5.53 |
+| [宁寿后寝](modules/palace/宁寿后寝.blend) | B8_宁寿后寝 | 5.83 |
+| [建福宫花园](modules/palace/建福宫花园.blend) | B6_建福宫花园 | 6.49 |
+| [御花园建筑](modules/palace/御花园建筑.blend) | 21_钦安殿、80_天一门、81_堆秀山、82_御景亭 | 4.13 |
+| [御花园植物铺地](modules/palace/御花园植物铺地.blend) | 83_御园花木、84_花石子路 | 16.05 |
+| [慈宁宫花园](modules/palace/慈宁宫花园.blend) | B5_慈宁宫花园 | 4.90 |
+| [文华殿区](modules/palace/文华殿区.blend) | 23_文华殿区 | 6.07 |
+| [畅音阁与阅是楼](modules/palace/畅音阁与阅是楼.blend) | B4_畅音阁与阅是楼、C6_外朝文华畅音细部 | 2.88 |
+| [西六宫](modules/palace/西六宫.blend) | B1_西六宫 | 0.22 |
 
-当前含 26 个编辑分区，单独共享库和宫城入口，合计 111.82 MiB。工程按 [palace.json](layout/palace.json) 归属，园林可沿用 [yuanmingyuan.json](layout/yuanmingyuan.json)。下文保留各批出图时的记录。
+当前含 26 个编辑分区，单独共享库和宫城入口，合计 112.06 MiB，另有北京城入口 8.15 MiB。工程按 [palace.json](layout/palace.json) 归属，园林可沿用 [yuanmingyuan.json](layout/yuanmingyuan.json)。C2–C6 各含跨地点细部，请按集合名找源文件。下文保留各批出图时的记录。
 
 
 ## 第 24 批 · 太和殿内檐梁架、文华殿区与宁寿宫畅音阁戏台细部核校（图 337–344）
@@ -116,7 +118,7 @@
 
 [第 18 批依据](references/第18批依据.md) · [专项复测 41 项](logs/专项18.csv) · [全库资产台账](logs/全库资产终验台账18.csv) · [模块校核 49 项](logs/模块18.csv) · [机位 18](logs/机位18.json) · [亮度 18](logs/亮度18.csv) · [累计 2838 项](progress.json)
 
-完成全部 29 个受控工程文件（合计 119.93 MiB，单件 ≤ 40 MiB）的 SHA-256、相对链接、字体许可、材质槽与相机裁切终验封板，累计 **2838 项** 模型复测全过。
+当批检查 29 个工程文件（合计 119.93 MiB，单件 ≤ 40 MiB）的体积、相对链接、字体许可、材质槽与相机裁切参数，其中 28 个宫城文件另有 SHA-256 比对，累计 **2838 项** 模型复测全过。
 
 用 `blender -b --factory-startup --disable-autoexec blender/宫城_结构校核.blend --python-exit-code 1 -P scripts/stills_court.py -- 18` 复出图 287–294。
 

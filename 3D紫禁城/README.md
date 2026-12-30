@@ -1,5 +1,9 @@
 # 3D紫禁城
 
+[第 15–24 批执行评审](评审结果/第15至24批执行评审.md) · [第 25–32 批任务与验收](评审结果/第25至32批任务.md) · [第 25 批执行单](评审结果/下一步制作提示词.md)
+
+第 24 批模型可继续编辑。复测发现北京城 8 处支承间隙和部分屋面遮挡，近景定稿前需按批整改。
+
 ## 第 24 批 · 太和殿内檐梁架、文华殿区与宁寿宫畅音阁戏台细部核校
 
 [宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 337–344 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第24批依据.md)

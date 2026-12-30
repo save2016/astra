@@ -97,7 +97,7 @@
     [
       "scripts/check_imperial_axis.py",
       "logs/专项17.csv",
-      37
+      45
     ],
     [
       "scripts/check_final_delivery.py",
@@ -107,32 +107,32 @@
     [
       "scripts/check_defense_details.py",
       "logs/专项19.csv",
-      44
+      48
     ],
     [
       "scripts/check_taihe_terrace_details.py",
       "logs/专项20.csv",
-      28
+      30
     ],
     [
       "scripts/check_inner_garden_details.py",
       "logs/专项21.csv",
-      38
+      49
     ],
     [
       "scripts/check_six_baohe_zhonghe_details.py",
       "logs/专项22.csv",
-      36
+      40
     ],
     [
       "scripts/check_qianqing_yangxin_garden_details.py",
       "logs/专项23.csv",
-      30
+      36
     ],
     [
       "scripts/check_outer_wenhua_changyin_details.py",
       "logs/专项24.csv",
-      22
+      29
     ]
   ],
   "evidence": "references/第24批依据.md",
@@ -167,5 +167,18 @@
       "mode": "按需生成，保留 v10 原件"
     },
     "latest_report": "logs/模块24.csv"
+  },
+  "phase_a_fix": {
+    "status": "completed",
+    "checks_total": 3078,
+    "stills_range": [
+      345,
+      356
+    ],
+    "cross_zone_new_pairs": 0,
+    "support_gaps_fixed": 8,
+    "roofs_fixed": 6,
+    "ledger": "logs/跨区对象复核工作台账.csv",
+    "release_digests": "logs/发布摘要.json"
   }
 }

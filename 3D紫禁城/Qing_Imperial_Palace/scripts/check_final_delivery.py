@@ -56,8 +56,12 @@ for rel_path, rec in sorted(MANIFEST["files"].items()):
 
 city_size = CITY.stat().st_size
 city_mib = round(city_size / (1024 * 1024), 2)
-check("全库文件", "北京城_对位.blend存在且<=40MiB", f"{city_mib}MiB", CITY.is_file() and city_size <= MAX_BYTES)
-asset_rows.append(["scenes/北京城_对位.blend", city_mib, "通过", "通过" if city_size <= MAX_BYTES else "失败"])
+city_sha = sha256_file(CITY) if CITY.is_file() else ""
+pub_path = ROOT / "logs/发布摘要.json"
+pub_sha = json.loads(pub_path.read_text(encoding="utf-8")).get("scenes/北京城_对位.blend", {}).get("sha256", "") if pub_path.is_file() else ""
+city_digest_ok = bool(city_sha and pub_sha and city_sha == pub_sha)
+check("全库文件", "北京城_对位.blend存在且<=40MiB与SHA-256一致", f"{city_mib}MiB/{city_sha[:12]}", CITY.is_file() and city_size <= MAX_BYTES and city_digest_ok)
+asset_rows.append(["scenes/北京城_对位.blend", city_mib, "通过" if city_digest_ok else "失败", "通过" if city_size <= MAX_BYTES else "失败"])
 
 # 2. Verify font & license files
 font_file = ROOT.parent / "models/v10/fonts/NotoSerifCJK-Bold.ttc"

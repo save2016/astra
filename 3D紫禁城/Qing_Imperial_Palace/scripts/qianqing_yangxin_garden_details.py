@@ -149,9 +149,9 @@ def _build_yangxin_details(col):
 
 def _build_imperial_garden_details(col):
     """Imperial Garden: Tianyimen gilt-bronze unicorns/lions, Qinan balustrades, Yujingting finial, and Qianqiu/Wanchun pavilions."""
-    # 1. Tianyimen gilt-bronze lions/unicorns (天一门鎏金铜獬豸) & Qinan terrace finials
+    # 1. Tianyimen gilt-bronze lions/unicorns (天一门鎏金铜獬豸) & Qinan terrace finials (seated on 宫城地坪 Z=0.10)
     m1 = Mesh()
-    z0 = 0.16
+    z0 = 0.10
     for s in (-1, 1):
         lx, ly = s * 4.40, 363.20
         m1.box(MARBLE, lx, ly, z0, 1.56, 1.88, 0.96)
@@ -180,23 +180,24 @@ def _build_imperial_garden_details(col):
         _oct(m2, ASHLAR, gx, gy, z0 + 2.08, z0 + 2.48, 0.52, 0.08)
     m2.finish("御花园·堆秀山御景亭宝顶与石灯细部", col)
 
-    # 3. Paired Imperial Garden ceremonial bronze censers, stone pagodas & marble bench plinths flanking Qianqiuting & Wanchunting (X=±24.5, Y=374..398, zero overlap with existing pavilions)
+    # 3. Paired Imperial Garden ceremonial bronze censers, stone pagodas & marble bench plinths flanking Qianqiuting & Wanchunting (seated on 宫城地坪 Z=0.00)
     m3 = Mesh()
+    z0_qw = 0.0
     for sx in (-1, 1):
         # Ceremonial gilt-bronze incense burner (御园鎏金铜鼎炉) at (±24.5, 375.5)
         px, py = sx * 24.5, 375.5
-        m3.box(MARBLE, px, py, z0, 2.80, 2.80, 0.42)
-        _oct(m3, MARBLE, px, py, z0 + 0.42, z0 + 1.12, 0.96, 0.84)
-        _oct(m3, BRONZE, px, py, z0 + 1.12, z0 + 2.25, 0.62, 0.76)
-        _oct(m3, GOLD, px, py, z0 + 2.25, z0 + 2.95, 0.72, 0.14)
-        _oct(m3, GOLD, px, py, z0 + 2.95, z0 + 3.25, 0.16, 0.03)
+        m3.box(MARBLE, px, py, z0_qw, 2.80, 2.80, 0.42)
+        _oct(m3, MARBLE, px, py, z0_qw + 0.42, z0_qw + 1.12, 0.96, 0.84)
+        _oct(m3, BRONZE, px, py, z0_qw + 1.12, z0_qw + 2.25, 0.62, 0.76)
+        _oct(m3, GOLD, px, py, z0_qw + 2.25, z0_qw + 2.95, 0.72, 0.14)
+        _oct(m3, GOLD, px, py, z0_qw + 2.95, z0_qw + 3.25, 0.16, 0.03)
         # Flanking carved stone garden lanterns (御园六角石灯幢) at (±24.5, 396.5) & (±20.5, 386.0)
         for lx, ly in ((sx * 24.5, 396.5), (sx * 20.5, 386.0)):
-            m3.box(MARBLE, lx, ly, z0, 1.40, 1.40, 0.34)
-            _oct(m3, ASHLAR, lx, ly, z0 + 0.34, z0 + 1.75, 0.34, 0.28)
-            _oct(m3, MARBLE, lx, ly, z0 + 1.75, z0 + 2.45, 0.56, 0.56)
-            _oct(m3, TILE, lx, ly, z0 + 2.45, z0 + 3.10, 0.74, 0.18)
-            _oct(m3, GOLD, lx, ly, z0 + 3.10, z0 + 3.42, 0.16, 0.03)
+            m3.box(MARBLE, lx, ly, z0_qw, 1.40, 1.40, 0.34)
+            _oct(m3, ASHLAR, lx, ly, z0_qw + 0.34, z0_qw + 1.75, 0.34, 0.28)
+            _oct(m3, MARBLE, lx, ly, z0_qw + 1.75, z0_qw + 2.45, 0.56, 0.56)
+            _oct(m3, TILE, lx, ly, z0_qw + 2.45, z0_qw + 3.10, 0.74, 0.18)
+            _oct(m3, GOLD, lx, ly, z0_qw + 3.10, z0_qw + 3.42, 0.16, 0.03)
     m3.finish("御花园·千秋亭与万春亭细部", col)
 
 

@@ -4,8 +4,12 @@ import csv
 import sys
 from pathlib import Path
 
+import sys
 import bpy
 from mathutils import Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from measure_support import inset_five_points, measure_support_pair
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -113,8 +117,11 @@ for gname in ["东朝房北段", "东朝房南段", "西朝房北段", "西朝�
     check(tag_c, f"{gname} 窗纸与彩画材质齐备", sorted(mats & {"Axis_Window_Paper", "Axis_Caihua", "Axis_Red_Wood"}),
           {"Axis_Window_Paper", "Axis_Caihua", "Axis_Red_Wood"} <= mats)
     if o:
-        b = bbox_world(o)
-        contact_rows.append([gname, "朝房细部", "午门端门广场铺地", round((b[0]+b[1])/2, 3), round((b[2]+b[3])/2, 3), 0.0, round(b[4], 5), 0.0])
+        deps_c = bpy.context.evaluated_depsgraph_get()
+        pts = inset_five_points(o, inset_ratio=0.20)
+        m = measure_support_pair(deps_c, gname, "午门端门广场铺地", pts[0][0], pts[0][1], 0.0, tol=0.0002)
+        check(tag_c, f"{gname} 独立支承实测(<0.2mm)", m["diff"], m["ok"])
+        contact_rows.append([gname, "朝房细部", "午门端门广场铺地", m["x"], m["y"], m["z_ref"], m["comp_z"], m["base_z"]])
 
 for qname in ["阙左门", "阙右门"]:
     o = bpy.data.objects.get(qname)

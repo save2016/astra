@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import baohe
 import courts
 import garden
+import defenses
 import gardens
 import gates
 import halls
@@ -88,6 +89,7 @@ def palace(output):
     six_courts.apply(master, group)
     ningshou.apply(master, group)
     gardens.apply(master, group)
+    defenses.apply(master, group)
     scene.render.filepath = "//../preview/" + PALACE.stem + "/"
     split(scene, "palace", output)
 

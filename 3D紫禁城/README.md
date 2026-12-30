@@ -1,12 +1,12 @@
 # 3D紫禁城
 
-## 第 18 批 · 总装终验与全库交付校核
+## 第 19 批 · 城防与朝房木石细部深化
 
-[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 287–294 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第18批依据.md)
+[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 295–304 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第19批依据.md)
 
-完成整体模型阶段全库终验封板：核对全部 28 个宫城分区/共享库文件与 `北京城_对位.blend`（合计 119.93 MiB，单件 ≤ 40 MiB）SHA-256 一致、外部库全部为相对路径、思源宋体与 OFL 许可完整、可见网格无空材质槽、既有相机裁切面合规且目录无自动备份残留，产出终验检查图 287–294。
+完成四座角楼三层檐下逐攒斗栱木作（3,518 面/座）、四处上城马道史实门侧落位与 32 级礓蹉踏步、筒子河四处石券涵洞铁栅闸口、东西朝房逐间格扇门窗/柱础/雀替/踏跺（1,008 面/段）与阙左右门门扇门钉细部，产出检查图 295–304。
 
-宫城 26 个编辑分区、共享库与入口完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 2838 项模型复测](Qing_Imperial_Palace/progress.json)。[第 19 批提示词 · 细部深化或影像渲染前置评测](评审结果/下一步制作提示词.md)。仅模型。
+宫城 26 个编辑分区、共享库与入口完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 2882 项模型复测](Qing_Imperial_Palace/progress.json)。[第 20 批提示词 · 太和殿正吻、斗栱彩画与三台石作细部核校](评审结果/下一步制作提示词.md)。仅模型。
 
 ## 原始场景与制作资料
 

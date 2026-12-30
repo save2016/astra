@@ -1,8 +1,8 @@
 {
   "stage": "整体模型",
-  "completed_batch": 28,
-  "next_batch": 29,
-  "next_task": "城防水系与皇城中轴垛口抱厦马道涵洞复查",
+  "completed_batch": 29,
+  "next_batch": 30,
+  "next_task": "宁寿宫文华区与畅音阁阅是楼逐项复核",
   "next_prompt": "../评审结果/下一步制作提示词.md",
   "input_revision": "4b0a6beae2ecfce3f4e42dea0662a28fb7955071",
   "assets": [
@@ -10,8 +10,8 @@
     "scenes/北京城_对位.blend"
   ],
   "preview_range": [
-    385,
-    392
+    393,
+    400
   ],
   "checks": [
     [
@@ -153,9 +153,14 @@
       "scripts/check_inner_courts_28.py",
       "logs/专项28.csv",
       11
+    ],
+    [
+      "scripts/check_defenses_29.py",
+      "logs/专项29.csv",
+      26
     ]
   ],
-  "evidence": "references/第28批依据.md",
+  "evidence": "references/第29批依据.md",
   "pending": [
     "高清 1080p 检查图重出与 Cycles/EEVEE 渲染对比评测已按用户指示顺延留档（当前阶段仅做模型与静态检查）。",
     "宫城外围、城墙与护城河",
@@ -186,7 +191,7 @@
       "checks": 14,
       "mode": "按需生成，保留 v10 原件"
     },
-    "latest_report": "logs/模块28.csv"
+    "latest_report": "logs/模块29.csv"
   },
   "phase_a_fix": {
     "status": "completed",

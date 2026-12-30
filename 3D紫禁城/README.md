@@ -1,12 +1,12 @@
 # 3D紫禁城
 
-## 第 22 批 · 东西六宫、保和殿与中和殿室内外细部核校
+## 第 23 批 · 乾清宫、养心殿与御花园室内外重点细部核校
 
-[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 321–328 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第22批依据.md)
+[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 329–336 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第23批依据.md)
 
-完成东西六宫逐院井亭台明柱础/宫井石圈与太平缸、十二宫影壁须弥座与琉璃瓦顶及前殿门窗菱花纹饰（4040 面），保和殿现存十根金柱柱础斗栱、七扇座屏云龙冠饰/宝座礼器与东西暖阁毗卢帽雕饰（1082 面），以及中和殿内四柱柱础斗栱、御用肩舆与“允執厥中”匾框细部（486 面），同步修补三台第三层排水明沟在中和殿侧阶落台口的开口避让，产出检查图 321–328。
+完成乾清宫月台日晷/嘉量/铜龟铜鹤礼器（306 面）与东西暖阁仙楼栏板斗栱（420 面），养心殿“中正仁和”匾框、后槅冠饰、西暖阁花罩与抱厦垂莲柱（268 面），以及御花园天一门鎏金铜獬豸/钦安殿栏板（132 面）、堆秀山御景亭宝顶与石灯（102 面）、千秋/万春亭庭院铜鼎炉与石灯幢（276 面），产出检查图 329–336。
 
-宫城 26 个编辑分区、共享库与入口完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 2984 项模型复测](Qing_Imperial_Palace/progress.json)。[第 23 批提示词 · 乾清宫、养心殿与御花园室内外重点细部核校](评审结果/下一步制作提示词.md)。仅模型。
+宫城 26 个编辑分区、共享库与入口完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 3014 项模型复测](Qing_Imperial_Palace/progress.json)。[第 24 批提示词 · 太和殿内檐梁架、文华殿区与宁寿宫畅音阁戏台细部核校](评审结果/下一步制作提示词.md)。仅模型。
 
 ## 原始场景与制作资料
 

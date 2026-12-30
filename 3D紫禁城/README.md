@@ -1,12 +1,12 @@
 # 3D紫禁城
 
-## 第 17 批 · 皇城中轴与周边衔接深化
+## 第 18 批 · 总装终验与全库交付校核
 
-[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 277–286 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第17批依据.md)
+[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 287–294 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第18批依据.md)
 
-保持宫城 26 分区零改动，在 `北京城_对位.blend` 中深化皇城南北中轴衔接（新增 `C1_皇城中轴衔接`）：补建午门—端门广场石板铺装（Z=-0.020 m 无共面闪烁）、东西朝房南北四段庑廊（X=±96 m，中段留 16 m 过道口）与阙左门/阙右门（X=±72 m, Y=-592 m），并补建神武门北广场、东西下马碑座与 44.5 m 神武门—景山衔接御路，彻底闭合宫城南北出口与皇城中轴的断口。
+完成整体模型阶段全库终验封板：核对全部 28 个宫城分区/共享库文件与 `北京城_对位.blend`（合计 119.93 MiB，单件 ≤ 40 MiB）SHA-256 一致、外部库全部为相对路径、思源宋体与 OFL 许可完整、可见网格无空材质槽、既有相机裁切面合规且目录无自动备份残留，产出终验检查图 287–294。
 
-宫城 26 个编辑分区、共享库与入口完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 2797 项模型复测](Qing_Imperial_Palace/progress.json)。[第 18 批提示词 · 总装终验与全库交付校核](评审结果/下一步制作提示词.md)。仅模型。
+宫城 26 个编辑分区、共享库与入口完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 2838 项模型复测](Qing_Imperial_Palace/progress.json)。[第 19 批提示词 · 细部深化或影像渲染前置评测](评审结果/下一步制作提示词.md)。仅模型。
 
 ## 原始场景与制作资料
 

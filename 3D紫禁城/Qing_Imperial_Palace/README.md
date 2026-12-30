@@ -40,6 +40,18 @@
 当前含 26 个编辑分区，单独共享库和宫城入口，合计 111.82 MiB。工程按 [palace.json](layout/palace.json) 归属，园林可沿用 [yuanmingyuan.json](layout/yuanmingyuan.json)。下文保留各批出图时的记录。
 
 
+## 第 18 批 · 总装终验与全库交付校核（图 287–294）
+
+[第 18 批依据](references/第18批依据.md) · [专项复测 41 项](logs/专项18.csv) · [全库资产台账](logs/全库资产终验台账18.csv) · [模块校核 49 项](logs/模块18.csv) · [机位 18](logs/机位18.json) · [亮度 18](logs/亮度18.csv) · [累计 2838 项](progress.json)
+
+完成全部 29 个受控工程文件（合计 119.93 MiB，单件 ≤ 40 MiB）的 SHA-256、相对链接、字体许可、材质槽与相机裁切终验封板，累计 **2838 项** 模型复测全过。
+
+用 `blender -b --factory-startup --disable-autoexec blender/宫城_结构校核.blend --python-exit-code 1 -P scripts/stills_court.py -- 18` 复出图 287–294。
+
+[287 全城终验全景鸟瞰](preview/287_全城终验全景鸟瞰.png) · [288 中轴三大殿终验鸟瞰](preview/288_中轴三大殿终验鸟瞰.png) · [289 太和殿外檐与三台终验近景](preview/289_太和殿外檐与三台终验近景.png) · [290 太和殿外檐与三台终验灰模](preview/290_太和殿外檐与三台终验灰模.png)
+
+[291 内廷后三宫与东西六宫鸟瞰](preview/291_内廷后三宫与东西六宫鸟瞰.png) · [292 宁寿宫与三园终验鸟瞰](preview/292_宁寿宫与三园终验鸟瞰.png) · [293 西北角楼与筒子河终验近景](preview/293_西北角楼与筒子河终验近景.png) · [294 西北角楼与筒子河终验灰模](preview/294_西北角楼与筒子河终验灰模.png)
+
 ## 第 17 批 · 皇城中轴与周边衔接深化（图 277–286）
 
 [第 17 批依据](references/第17批依据.md) · [专项复测 37 项](logs/专项17.csv) · [模块校核 49 项](logs/模块17.csv) · [机位 17](logs/机位17.json) · [亮度 17](logs/亮度17.csv) · [累计 2797 项](progress.json)

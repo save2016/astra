@@ -1,12 +1,12 @@
 # 3D紫禁城
 
-## 第 23 批 · 乾清宫、养心殿与御花园室内外重点细部核校
+## 第 24 批 · 太和殿内檐梁架、文华殿区与宁寿宫畅音阁戏台细部核校
 
-[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 329–336 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第23批依据.md)
+[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 337–344 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第24批依据.md)
 
-完成乾清宫月台日晷/嘉量/铜龟铜鹤礼器（306 面）与东西暖阁仙楼栏板斗栱（420 面），养心殿“中正仁和”匾框、后槅冠饰、西暖阁花罩与抱厦垂莲柱（268 面），以及御花园天一门鎏金铜獬豸/钦安殿栏板（132 面）、堆秀山御景亭宝顶与石灯（102 面）、千秋/万春亭庭院铜鼎炉与石灯幢（276 面），产出检查图 329–336。
+完成太和殿两山梁架斗栱与东西礼器承座（320 面），文华殿区文渊阁黑瓦绿剪边脊饰、方池汉白玉栏板、御制碑亭石碑与文华门南影壁（662 面），以及宁寿宫畅音阁三层大戏台地井暗井盖板、福台天井升降绞盘架/雀替与阅是楼二层看戏廊栏杆/庭院铜炉（468 面），产出检查图 337–344。
 
-宫城 26 个编辑分区、共享库与入口完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 3014 项模型复测](Qing_Imperial_Palace/progress.json)。[第 24 批提示词 · 太和殿内檐梁架、文华殿区与宁寿宫畅音阁戏台细部核校](评审结果/下一步制作提示词.md)。仅模型。
+宫城 26 个编辑分区、共享库与入口完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 3036 项模型复测](Qing_Imperial_Palace/progress.json)。[第 25 批提示词 · 三台石作精修与全库细部复核](评审结果/下一步制作提示词.md)。仅模型。
 
 ## 原始场景与制作资料
 

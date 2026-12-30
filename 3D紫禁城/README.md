@@ -1,12 +1,12 @@
 # 3D紫禁城
 
-## 第 16 批 · 总图套合与跨区碰撞
+## 第 17 批 · 皇城中轴与周边衔接深化
 
-[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 266–276 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第16批依据.md)
+[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 277–286 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第17批依据.md)
 
-全量扫描宫城 26 个分区与 `北京城_对位.blend` 的三维网格交叠与高程接缝：清理御花园内与重建建筑/古柏冲突的 33 件旧版 V4/V6 花木残留（冲突归零）；将北京城外围底板微降 0.02 m 消除 5200×5200 m 共面闪烁；将端门广场御道北端由 Y=-560.0 m 延伸至 Y=-555.5 m 无缝衔接午门南护城河桥与石砌驳岸；核定东西墙中 753.0 m 与南北核心外基 961.4 m 双口径及五处周界夹道净距。
+保持宫城 26 分区零改动，在 `北京城_对位.blend` 中深化皇城南北中轴衔接（新增 `C1_皇城中轴衔接`）：补建午门—端门广场石板铺装（Z=-0.020 m 无共面闪烁）、东西朝房南北四段庑廊（X=±96 m，中段留 16 m 过道口）与阙左门/阙右门（X=±72 m, Y=-592 m），并补建神武门北广场、东西下马碑座与 44.5 m 神武门—景山衔接御路，彻底闭合宫城南北出口与皇城中轴的断口。
 
-宫城 26 个编辑分区、共享库与入口完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 2760 项模型复测](Qing_Imperial_Palace/progress.json)。[第 17 批提示词 · 皇城中轴与周边衔接深化](评审结果/下一步制作提示词.md)。仅模型。
+宫城 26 个编辑分区、共享库与入口完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 2797 项模型复测](Qing_Imperial_Palace/progress.json)。[第 18 批提示词 · 总装终验与全库交付校核](评审结果/下一步制作提示词.md)。仅模型。
 
 ## 原始场景与制作资料
 

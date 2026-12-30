@@ -1,12 +1,12 @@
 # 3D紫禁城
 
-## 第 20 批 · 太和殿正吻、斗栱彩画与三台石作细部核校
+## 第 21 批 · 后三宫与宁寿宫区/三园重点细部核校
 
-[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 305–312 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第20批依据.md)
+[宫城总装](Qing_Imperial_Palace/blender/宫城_结构校核.blend) · [北京城](Qing_Imperial_Palace/scenes/北京城_对位.blend) · [检查图 313–320 与模块表](Qing_Imperial_Palace/README.md) · [史料依据](Qing_Imperial_Palace/references/第21批依据.md)
 
-完成太和殿正吻拼缝压条/剑把/脊筒饰块（362 面）、重檐和玺箍头金带与角科宝珠（864 面）、三台三层环向排水明沟与 36 处转角收水口/台脚散水（900 面）、月台礼器承座与台脚铜缸八角炭坑石墩（148 面），产出检查图 305–312。
+完成交泰殿二十五宝盝/大自鸣钟/铜壶滴漏（432 面）、坤宁宫索伦杆石座与正脊细部（144 面）、宁寿宫九龙壁琉璃砖缝与皇极门东西八字琉璃影壁/鎏金铜狮（348 面），以及慈宁宫花园/建福宫花园/乾隆花园方亭楼阁宝顶高差（10.60 / 16.40 / 18.20 m）与石磴细部，产出检查图 313–320。
 
-宫城 26 个编辑分区、共享库与入口完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 2910 项模型复测](Qing_Imperial_Palace/progress.json)。[第 21 批提示词 · 后三宫与宁寿宫区/三园重点细部核校](评审结果/下一步制作提示词.md)。仅模型。
+宫城 26 个编辑分区、共享库与入口完整保留 modules/palace、models/v10/fonts 与相对路径。参阅[8.5 工程说明](Qing_Imperial_Palace/references/第8.5批工程说明.md)、[园林模板](Qing_Imperial_Palace/layout/yuanmingyuan.json)、[累计 2948 项模型复测](Qing_Imperial_Palace/progress.json)。[第 22 批提示词 · 东西六宫、保和殿与中和殿室内外细部核校](评审结果/下一步制作提示词.md)。仅模型。
 
 ## 原始场景与制作资料
 

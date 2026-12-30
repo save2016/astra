@@ -1,8 +1,8 @@
 {
   "stage": "整体模型",
-  "completed_batch": 20,
-  "next_batch": 21,
-  "next_task": "后三宫与宁寿宫区/三园重点细部核校",
+  "completed_batch": 21,
+  "next_batch": 22,
+  "next_task": "东西六宫、保和殿与中和殿室内外细部核校",
   "next_prompt": "../评审结果/下一步制作提示词.md",
   "input_revision": "4b0a6beae2ecfce3f4e42dea0662a28fb7955071",
   "assets": [
@@ -10,8 +10,8 @@
     "scenes/北京城_对位.blend"
   ],
   "preview_range": [
-    305,
-    312
+    313,
+    320
   ],
   "checks": [
     [
@@ -113,13 +113,17 @@
       "scripts/check_taihe_terrace_details.py",
       "logs/专项20.csv",
       28
+    ],
+    [
+      "scripts/check_inner_garden_details.py",
+      "logs/专项21.csv",
+      38
     ]
   ],
-  "evidence": "references/第20批依据.md",
+  "evidence": "references/第21批依据.md",
   "pending": [
     "高清 1080p 检查图重出与 Cycles/EEVEE 渲染对比评测已按用户指示顺延留档（当前阶段仅做模型与静态检查）。",
     "宫城外围、城墙与护城河",
-    "三处方亭楼阁同高为临时参数。园界精确定位、园石逐块形态、植物史实与密度、叠山磴道、廊路、局部剪边与窗饰，以及三园室内陈设仍待考证。桥池与流杯渠为静态几何，未模拟水力。三园工作边界须在全城套合时复核。",
     "外檐未逐件彩绘。门殿总图、八字墙、铜狮、舞台暗井与升降设施、寝宫内陈设、九龙壁逐砖釉色和龙纹仍需校图。宁寿后区中路与乾隆花园须一起校界。",
     "沿用现有不对称院址，未将乾隆京城全图按比例配准。具体面阔尺寸、部分影壁材料、井亭落位、晚清前门窗及逐院纹饰仍需细校，未做室内陈设或地下排水。",
     "交泰殿火灾前尺度、宝盝逐件次序、坤宁宫分隔及上层、炕灶和屋脊细部仍属推演。未复原烟道、全部祭器和暗梁。乾清宫与两宫之间的绝对位置仍待同基准测图。",
@@ -147,6 +151,6 @@
       "checks": 14,
       "mode": "按需生成，保留 v10 原件"
     },
-    "latest_report": "logs/模块20.csv"
+    "latest_report": "logs/模块21.csv"
   }
 }

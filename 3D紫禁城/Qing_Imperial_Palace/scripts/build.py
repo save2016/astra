@@ -21,6 +21,7 @@ import gates
 import halls
 import imperial_axis
 import imperial_hall
+import inner_garden_details
 import ningshou
 import outer_halls
 import qianqing
@@ -95,6 +96,7 @@ def palace(output):
     defenses.apply(master, group)
     alignment.apply(master, group)
     taihe_terrace_details.apply(master, group)
+    inner_garden_details.apply(master, group)
     scene.render.filepath = "//../preview/" + PALACE.stem + "/"
     split(scene, "palace", output)
 

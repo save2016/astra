@@ -28,6 +28,7 @@ import rear_halls
 import ritual
 import river
 import six_courts
+import taihe_terrace_details
 import terrace
 import yangxin
 import zhonghe
@@ -93,6 +94,7 @@ def palace(output):
     gardens.apply(master, group)
     defenses.apply(master, group)
     alignment.apply(master, group)
+    taihe_terrace_details.apply(master, group)
     scene.render.filepath = "//../preview/" + PALACE.stem + "/"
     split(scene, "palace", output)
 

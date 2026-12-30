@@ -437,7 +437,6 @@ def pavilion(g):
             and max(max(abs(m.points[q][0]), abs(m.points[q][1])) for q in face) < 3.55
         ):
             m.indices[i] = m.slots.index(JADE)
-    finial(m, 0, 0, 6.53, 0.77)
     m.finish("御景·绿瓦黄剪边", g, T)
     m = Mesh()
     for axis in (0, 1):

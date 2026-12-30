@@ -118,11 +118,11 @@ def _build_yangxin_details(col):
         m.box(GOLD, sx, 208.55, 5.54, 0.66, 0.24, 0.12)
         m.box(GOLD, sx, 208.55, 5.66, 0.44, 0.16, h)
 
-    # 2. '中正仁和' imperial plaque cloud-dragon frame (Y=205.62, Z=5.14..6.36)
+    # 2. '中正仁和' imperial plaque cloud-dragon frame (Y=205.48 south of 养心·内匾框 Y[205.566,205.781])
     for s in (-1, 1):
-        m.box(GOLD, cx + s * 1.82, 205.62, 5.14, 0.14, 0.14, 1.18)
-    m.box(GOLD, cx, 205.62, 5.08, 3.78, 0.16, 0.12)
-    m.box(GOLD, cx, 205.62, 6.26, 3.84, 0.18, 0.14)
+        m.box(GOLD, cx + s * 1.82, 205.48, 5.14, 0.14, 0.12, 1.18)
+    m.box(GOLD, cx, 205.48, 5.08, 3.78, 0.14, 0.12)
+    m.box(GOLD, cx, 205.48, 6.26, 3.84, 0.14, 0.14)
 
     # 3. West warm-chamber & Sanxitang carved floral spandrel archways (西暖阁与三希堂花罩, Z=4.42..5.05)
     for wx in (cx - 7.80, cx - 11.40):
@@ -131,10 +131,10 @@ def _build_yangxin_details(col):
         for dy in (-2.40, -1.20, 1.20, 2.40):
             m.box(GOLD, wx, 205.00 + dy, 4.38, 0.20, 0.20, 0.26)
 
-    # 4. East warm-chamber imperial curtain gilt valance (东暖阁垂帘鎏金额枋)
-    m.box(GOLD, cx + 5.73, 205.15, 5.96, 0.38, 2.68, 0.22)
+    # 4. East warm-chamber imperial curtain gilt valance (above 养心暖阁帘·1 top Z=6.142, clear of fabric)
+    m.box(GOLD, cx + 5.73, 205.15, 6.16, 0.32, 2.68, 0.20)
     for dy in (-1.10, 0.0, 1.10):
-        m.box(GOLD, cx + 5.56, 205.15 + dy, 5.74, 0.16, 0.18, 0.24)
+        m.box(GOLD, cx + 5.42, 205.15 + dy, 5.96, 0.14, 0.16, 0.20)
 
     # 5. Front porch (抱厦) flanking marble column bases & hanging lotus pendants (clear of X=-98±1.0)
     for s in (-1, 1):
@@ -165,12 +165,12 @@ def _build_imperial_garden_details(col):
             _oct(m1, MARBLE, s * ox, 385.50, z0 + 1.34, z0 + 1.62, 0.19, 0.06)
     m1.finish("御花园·天一门铜狮与钦安殿栏板细部", col)
 
-    # 2. Yujingting gilded finial (48, 438.5, Z=9.9) & Duixiushan cave stone lanterns
+    # 2. Yujingting single exposed gilded finial seated flush on 御景·绿瓦黄剪边 apex Z=16.503..17.862 & Duixiushan stone lanterns
     m2 = Mesh()
     ux, uy = 48.0, 438.50
-    _oct(m2, GOLD, ux, uy, 15.10, 15.65, 0.38, 0.46)
-    _oct(m2, GOLD, ux, uy, 15.65, 16.25, 0.46, 0.22)
-    _oct(m2, GOLD, ux, uy, 16.25, 16.75, 0.22, 0.04)
+    _oct(m2, GOLD, ux, uy, 16.503, 16.92, 0.34, 0.42)
+    _oct(m2, GOLD, ux, uy, 16.92, 17.42, 0.42, 0.20)
+    _oct(m2, GOLD, ux, uy, 17.42, 17.862, 0.20, 0.03)
     # Stone lanterns flanking Duixiushan cave entrance (clear of cave X=48±0.6 and dragon waterspouts X=48±4.06)
     for s in (-1, 1):
         gx, gy = 48.0 + s * 5.80, 427.60
@@ -202,8 +202,8 @@ def _build_imperial_garden_details(col):
 
 def apply(master, group):
     _ensure_materials()
-    col = group(master, COL_NAME)
-    _build_qianqing_terrace_ritual(col)
-    _build_qianqing_interior_details(col)
-    _build_yangxin_details(col)
-    _build_imperial_garden_details(col)
+    col_qq = group(master, COL_NAME)
+    _build_qianqing_terrace_ritual(col_qq)
+    _build_qianqing_interior_details(col_qq)
+    _build_yangxin_details(group(master, "C5b_养心殿细部"))
+    _build_imperial_garden_details(group(master, "C5c_御花园细部"))

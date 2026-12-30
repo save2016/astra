@@ -42,15 +42,15 @@ def _build_taihe_interior_brackets(col):
     """Taihedian (Y=-75, F=8.67): East & West gable tie-beam dougong brackets & flanking ceremonial lotus braziers."""
     m = Mesh()
     F = 8.67
-    # 1. East & West gable bays tie-beam gilded dougong brackets & cloud queti (X=±26.44, Y=-75±5.38, ±12.57)
+    # 1. East & West gable bays interior tie-beam gilded dougong brackets (X=±25.05, Z=17.20..18.18, clear of lower eave Z>=18.318 & gable wall/columns)
     for sx in (-1, 1):
-        gx = sx * 26.44
+        gx = sx * 25.05
         for dy in (-12.57, -5.38, 5.38, 12.57):
             gy = -75.0 + dy
-            m.box(GOLD, gx, gy, 18.85, 1.35, 1.25, 0.18)
-            m.box(GREEN, gx, gy, 19.03, 1.65, 1.48, 0.36)
-            m.box(GOLD, gx, gy, 19.39, 1.92, 1.68, 0.24)
-            m.box(GREEN, gx, gy, 19.63, 2.15, 1.80, 0.22)
+            m.box(GOLD, gx, gy, 17.20, 0.85, 1.05, 0.18)
+            m.box(GREEN, gx, gy, 17.38, 0.98, 1.22, 0.34)
+            m.box(GOLD, gx, gy, 17.72, 1.08, 1.36, 0.24)
+            m.box(GREEN, gx, gy, 17.96, 1.16, 1.46, 0.22)
 
     # 2. Flanking interior ceremonial gilt-bronze braziers & lotus tables (太和殿东西礼器承座, clear of central throne & column axes)
     for sx in (-1, 1):
@@ -69,13 +69,13 @@ def _build_wenhua_precinct_details(col):
     m = Mesh()
     cx = 255.0
 
-    # 1. Wenyuange (255, -165): black-glazed ridge with green-glazed trim & end finials (黑瓦绿剪边脊饰)
+    # 1. Wenyuange (255, -165): black-glazed ridge with green-glazed trim & end finials seated on host ridge Z=16.1369
     wy = -165.0
-    m.box(BLACK_TILE, cx, wy, 12.65, 22.8, 0.56, 0.36)
-    m.box(GREEN, cx, wy, 13.01, 23.1, 0.62, 0.18)
+    m.box(BLACK_TILE, cx, wy, 16.1369, 22.8, 0.54, 0.32)
+    m.box(GREEN, cx, wy, 16.4569, 23.1, 0.60, 0.18)
     for sx in (-1, 1):
-        m.box(GREEN, cx + sx * 11.2, wy, 13.19, 0.58, 0.58, 0.72)
-        m.box(GOLD, cx + sx * 11.2, wy, 13.91, 0.28, 0.28, 0.32)
+        m.box(GREEN, cx + sx * 11.1, wy, 16.6369, 0.54, 0.54, 0.44)
+        m.box(GOLD, cx + sx * 11.1, wy, 17.0769, 0.26, 0.26, 0.26)
 
     # 2. Square fire-prevention pool (方池 at 255, -183): perimeter white-marble balustrade lotus posts
     py = -183.0
@@ -171,7 +171,6 @@ def _build_changyinge_yueshilou_details(col):
 
 def apply(master, group):
     _ensure_materials()
-    col = group(master, COL_NAME)
-    _build_taihe_interior_brackets(col)
-    _build_wenhua_precinct_details(col)
-    _build_changyinge_yueshilou_details(col)
+    _build_taihe_interior_brackets(group(master, "C6a_太和殿内景细部"))
+    _build_wenhua_precinct_details(group(master, "C6b_文华殿区细部"))
+    _build_changyinge_yueshilou_details(group(master, COL_NAME))

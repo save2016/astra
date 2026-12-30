@@ -136,13 +136,13 @@ def stacks(g, name, T, w, d, n, levels=1, open_sides=False, green=True, hiptop=F
     ob["层数"] = levels
 
 
-def tower(g, name, x, y, a=7.25, violet=False):
+def tower(g, name, x, y, a=7.25, violet=False, top_dz=0.0, with_finial=True):
     m = Mesh()
     m.box(STONE, 0, 0, 0, a * 2 + 1.832, a * 2 + 1.832, 0.956)
     flight(m, 3.82, a + 0.916, 0.956, 5)
     width = a if violet else a * 0.735
     for j, (r, n, z, h) in enumerate(
-        [(a, 3 if violet else 5, 0.956, 7.071), (width, 3, 7.29, 11.989)]
+        [(a, 3 if violet else 5, 0.956, 7.071), (width, 3, 7.29, 11.989 + top_dz)]
     ):
         if j:
             m.box(DARK, 0, 0, z - 0.243, a * 2 + 0.14, a * 2 + 0.14, 0.243)
@@ -171,7 +171,7 @@ def tower(g, name, x, y, a=7.25, violet=False):
             open_centre=not j,
         )
         roof_colors(m, start, b, b, PURPLE if violet else TILE, CYAN if violet else "琉璃·霁蓝")
-        if j:
+        if j and with_finial:
             finial(m, 0, 0, h + 3.982, 0.726)
     if not violet:
         m.box(DARK, 0, 0, 4.204, 2 * a - 1.365, 2 * a - 1.365, 0.214)
@@ -277,7 +277,6 @@ def raised_pond(g):
     start = len(m.faces)
     skirt(m, 5.16, 5.16, 0.14, 0.14, 4.494, 2.947, 0.413)
     roof_colors(m, start, 5.16, 5.16, TILE, JADE)
-    finial(m, 0, 0, 7.424, 0.635)
     part(
         m,
         g,
@@ -356,7 +355,7 @@ def jianfu(g, kit):
     stacks(g, "慧曜楼", pose(x, 436, Z), 19, 7, 5, 2)
     sign(g, "慧曜楼", x, 431.979, 8.793)
     tower(g, "惠风亭", x, 387, 4.092, True)
-    tower(g, "延春阁", -296, 409)
+    tower(g, "延春阁", -296, 409, with_finial=False)
     stacks(g, "敬胜斋", pose(-302, 436, Z), 31.41, 6.442, 9)
     for j, label in enumerate(["凝晖堂", "妙莲华室", "碧琳馆"]):
         kit.hall(
@@ -533,7 +532,7 @@ def qianlong(g, kit):
     stacks(g, "萃赏楼", pose(Q, 392, Z), 18.142, 7.092, 5, 2, False, False)
     sign(g, "萃赏楼", Q, 388.004, 8.837)
     plum(g)
-    tower(g, "符望阁", Q, 417, 6.431)
+    tower(g, "符望阁", Q, 417, 6.431, top_dz=1.80, with_finial=False)
     sign(g, "符望阁", Q, 411.785, 11.149)
     o = kit.hall(g, "倦勤斋", pose(Q, 438, Z), 32.023, 6.172, 9, "卷棚", 0.54, 5.428)
     for j, mat in enumerate(o.data.materials):

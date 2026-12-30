@@ -158,9 +158,9 @@ def apply_city(scene):
     scene.collection.children.link(col)
     m_plaza, m_walk, m_red, m_roof, m_grey_roof, m_stone, m_wood, m_paper, m_caihua, m_bronze = _ensure_materials()
 
-    # 1. Wumen - Duanmen ceremonial forecourt plaza paving (Y[-838.0, -555.5], Z[-0.12, -0.020])
+    # 1. Wumen - Duanmen ceremonial forecourt plaza paving (Y[-838.0, -555.5], Z[-0.12, 0.000])
     mp = Mesh()
-    mp.box(m_plaza, 0.0, (-838.0 + -555.5) / 2.0, -0.120, 210.0, 838.0 - 555.5, 0.100)
+    mp.box(m_plaza, 0.0, (-838.0 + -555.5) / 2.0, -0.120, 210.0, 838.0 - 555.5, 0.120)
     mp.finish("午门端门广场铺地", col)
 
     # 2. East & West Chaofang galleries (东西朝房庑廊), split at Y[-712, -696] for Taimiao / Shejitan side gates
@@ -173,9 +173,9 @@ def apply_city(scene):
     _build_side_gate(col, "阙左门",  72.0, -592.0, m_stone, m_red, m_wood, m_roof, m_bronze)
     _build_side_gate(col, "阙右门", -72.0, -592.0, m_stone, m_red, m_wood, m_roof, m_bronze)
 
-    # 4. Shenwumen - Jingshan north plaza paving (Y[555.5, 597.3], Z[-0.12, -0.020])
+    # 4. Shenwumen - Jingshan north plaza paving (Y[555.5, 597.3], Z[-0.12, 0.000])
     np_mesh = Mesh()
-    np_mesh.box(m_plaza, 0.0, (555.5 + 597.3) / 2.0, -0.120, 190.0, 597.3 - 555.5, 0.100)
+    np_mesh.box(m_plaza, 0.0, (555.5 + 597.3) / 2.0, -0.120, 190.0, 597.3 - 555.5, 0.120)
     np_mesh.finish("神武门北广场铺地", col)
 
     # 5. Shenwumen - Jingshan royal walkway link (Y[555.5, 600.0], Z[-0.05, 0.060]) closing the 44.5m gap

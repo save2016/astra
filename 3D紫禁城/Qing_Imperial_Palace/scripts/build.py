@@ -19,6 +19,7 @@ import defenses
 import gardens
 import gates
 import halls
+import imperial_axis
 import imperial_hall
 import ningshou
 import outer_halls
@@ -148,6 +149,7 @@ def city_base(palace_file):
         dst.collections = [MASTER]
     scene.collection.children.link(dst.collections[0])
     alignment.fix_city_seams(scene)
+    imperial_axis.apply_city(scene)
     bpy.context.view_layer.update()
     scene.render.filepath = "//../preview/" + CITY.stem + "/"
     return scene

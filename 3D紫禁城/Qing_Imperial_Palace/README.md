@@ -40,6 +40,20 @@
 当前含 26 个编辑分区，单独共享库和宫城入口，合计 111.82 MiB。工程按 [palace.json](layout/palace.json) 归属，园林可沿用 [yuanmingyuan.json](layout/yuanmingyuan.json)。下文保留各批出图时的记录。
 
 
+## 第 17 批 · 皇城中轴与周边衔接深化（图 277–286）
+
+[第 17 批依据](references/第17批依据.md) · [专项复测 37 项](logs/专项17.csv) · [模块校核 49 项](logs/模块17.csv) · [机位 17](logs/机位17.json) · [亮度 17](logs/亮度17.csv) · [累计 2797 项](progress.json)
+
+保持宫城 26 分区零改动，在 `北京城_对位.blend` 中新增 `C1_皇城中轴衔接`：补建午门—端门广场铺地、东西朝房南北四段（含太庙/社稷坛过道口）、阙左门/阙右门，以及神武门—景山 44.5 m 北广场与衔接御路、东西下马碑座。
+
+用 `blender -b --factory-startup --disable-autoexec scenes/北京城_对位.blend --python-exit-code 1 -P scripts/stills_court.py -- 17` 复出图 277–286。
+
+[277 皇城中轴总平](preview/277_皇城中轴总平.png) · [278 午门至端门广场总平](preview/278_午门至端门广场总平.png) · [279 神武门至景山衔接总平](preview/279_神武门至景山衔接总平.png) · [280 午门至端门中轴纵剖](preview/280_午门至端门中轴纵剖.png)
+
+[281 午门端门广场与朝房近景](preview/281_午门端门广场与朝房近景.png) · [282 午门端门广场与朝房灰模](preview/282_午门端门广场与朝房灰模.png) · [283 阙左门与东朝房北段近景](preview/283_阙左门与东朝房北段近景.png) · [284 阙左门与东朝房北段灰模](preview/284_阙左门与东朝房北段灰模.png)
+
+[285 神武门至景山御路衔接近景](preview/285_神武门至景山御路衔接近景.png) · [286 神武门至景山御路衔接灰模](preview/286_神武门至景山御路衔接灰模.png)
+
 ## 第 16 批 · 总图套合与跨区碰撞（图 266–276）
 
 [第 16 批依据](references/第16批依据.md) · [专项复测 97 项](logs/专项16.csv) · [跨区碰撞矩阵](logs/跨区碰撞矩阵16.csv) · [高程接缝台账](logs/高程接缝台账16.csv) · [模块校核 49 项](logs/模块16.csv) · [机位 16](logs/机位16.json) · [亮度 16](logs/亮度16.csv) · [累计 2760 项](progress.json)

@@ -1,15 +1,15 @@
 {
-  "config": "87147b2f037fd03a95bef9f81947065cdd5a0d6645cffed9e095aa4fe629f9a4",
+  "config": "5176392d32c00140d1a5aba91a2dbef0c7af22dd98c13d0706db727ebfd37ce3",
   "files": {
     "blender/宫城_结构校核.blend": {
-      "bytes": 1596642,
-      "input": "4c1ed13f6033f9b160703f782e9086753a85b8b2c667278f03fda3a4fb15f195",
-      "sha256": "a394658e2b22ff8d6dc1fd2fac7cca77201dcb72e7e8325344ac300d54ab315b"
+      "bytes": 1598587,
+      "input": "202d5fe9a6631bc46e54706f3921d4994363e929379cdec6e3a631342de60258",
+      "sha256": "3247c4f5693418cd823bc2b4a3dfa506b9aa5e493ca0f154c8f37b6c5a916ddb"
     },
     "modules/palace/三台与礼器.blend": {
-      "bytes": 1382200,
-      "input": "5b473c70b52a8a287e764d550a62058f71950d9c02cd232e19dee247e5a66ffa",
-      "sha256": "f09c16dfa542dd2133cb21689dbde073ac9f51565492d3213738aafae3ac8abf"
+      "bytes": 1380212,
+      "input": "58037e053bc627509757ac6d422303bf98b3a8518837ffc5c5dc4cd95b5cacad",
+      "sha256": "68201fb6be5f3e5c2f9ff03790513a8caa20dc0594bf0636f657b4118a8cf48d"
     },
     "modules/palace/三殿御路.blend": {
       "bytes": 24154643,
@@ -22,9 +22,9 @@
       "sha256": "8120dc5318e2093914ed2333697265fb936d63dd04f175dbc4d9ac064c7dea04"
     },
     "modules/palace/中和殿.blend": {
-      "bytes": 1174380,
-      "input": "8316c0de8e72921e7dffbc97cff6a628f7dacb300454eac40233a29e6f25b421",
-      "sha256": "f2b8041a4084edaabb3d67b87be4b202ce788efee37679bb92fc2e8f5ed9dc6b"
+      "bytes": 1292739,
+      "input": "ce9c9d47572f777170d24988d2d13f3eaf77fe0e1122ecde832d0f8a53c66214",
+      "sha256": "98b496405fdd1e0ab9b3acef1d876b374088a2d2285c193153351b61e2aef3dd"
     },
     "modules/palace/九龙壁.blend": {
       "bytes": 1678338,
@@ -199,8 +199,9 @@
       "/宫城母版/B8_宁寿后寝": "5b3338201eba04ead1a5e3df1a3a909923928fa9a3ab5ee7ecf6d5113a99744c",
       "/宫城母版/B9_城墙与马道": "1bae1f3e5dc2124de1776ac86b817ce6848af9f4b3764f0170280497fd7d711e",
       "/宫城母版/C0_筒子河与桥台": "5c8def2efd95536cf3fe7e75cad6217842aed09e553e2127d3c352fb959e9df0",
-      "/宫城母版/C2_太和三台细部": "f868d13cb0d8bce08c2449e5ae8607fcc16053c1b3feab714dbf557d6ee6ac56",
+      "/宫城母版/C2_太和三台细部": "e400aaab4e0941ef0e44a0788fdd6773175b88d65538985b98043785e314d5b7",
       "/宫城母版/C3_后宫宁寿三园细部": "ed6c5ae03ee34a988e0b8fdd188d0e9d1d67bc9af313d573b5793b42268236fc",
+      "/宫城母版/C4_六宫保和中和细部": "3747fb6beca03014dc84d42fac61d2e88533f79f6a097d6335aa8ef376a1b8b2",
       "/宫城母版/V10_CornerTowers": "925df03f706c837375de413459e4b6e97d2c1329501a147b306003fa0ab77e25",
       "/宫城母版/V10_Interiors": "d237c2c27753e460c0114a50f3c824be63325fbe33923e81b442278104a76ad6",
       "/宫城母版/V10_TaihedianDetail": "36f7ac51c68cd129cf991e7e9dc00bffe68a7a261b79fa9ab8a349d3263e4b4d",
@@ -218,14 +219,14 @@
       "EMPTY": 28,
       "FONT": 36,
       "LIGHT": 17,
-      "MESH": 7585
+      "MESH": 7592
     },
-    "distinct_meshes": 611,
+    "distinct_meshes": 618,
     "instances": {
-      "edges": 26643325,
-      "loops": 53213850,
-      "polygons": 12942318,
-      "vertices": 14520619
+      "edges": 26655061,
+      "loops": 53237322,
+      "polygons": 12947950,
+      "vertices": 14528443
     },
     "material_count": 111,
     "materials": "f73c41523ca015d83f295e52b903ecd0d77248662d4a3d07adb4f20ec1b85187",
@@ -237,8 +238,8 @@
       "resolution_x": 1920,
       "resolution_y": 1080
     },
-    "unique_faces": 4510962,
-    "unique_meshes": 611,
+    "unique_faces": 4516594,
+    "unique_meshes": 618,
     "world": "a6b642a4d52a2ece4bf4810346aa64fd590088d65808a4a5f40533b1dcc3ec6c"
   }
 }

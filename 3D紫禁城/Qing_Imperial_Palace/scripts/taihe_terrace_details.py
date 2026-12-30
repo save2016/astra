@@ -105,26 +105,42 @@ def _build_terrace_drainage(col):
         z_deck = (level + 1) * RISE
         pts = profile(level, -0.72)
         for p, q in pairwise(pts + pts[:1]):
-            dx, dy = q[0] - p[0], q[1] - p[1]
-            seg_len = hypot(dx, dy)
-            if seg_len < 1.0:
-                continue
-            ang = atan2(dy, dx)
-            ca, sa = cos(ang), sin(ang)
-            nx, ny = -sa, ca
-            # Build twin low granite channel curbs (height 0.045 m above deck, channel width 0.26 m)
-            for off in (-0.16, 0.16):
-                p0 = (p[0] + nx * off, p[1] + ny * off)
-                q0 = (q[0] + nx * off, q[1] + ny * off)
-                p1 = (p[0] + nx * (off + 0.06), p[1] + ny * (off + 0.06))
-                q1 = (q[0] + nx * (off + 0.06), q[1] + ny * (off + 0.06))
-                m.loft(
-                    ASHLAR,
-                    [
-                        [(p0[0], p0[1], z_deck), (q0[0], q0[1], z_deck), (q1[0], q1[1], z_deck), (p1[0], p1[1], z_deck)],
-                        [(p0[0], p0[1], z_deck + 0.045), (q0[0], q0[1], z_deck + 0.045), (q1[0], q1[1], z_deck + 0.045), (p1[0], p1[1], z_deck + 0.045)],
-                    ],
-                )
+            # Leave opening at Zhonghedian 3rd-terrace side-stair landings (X≈±16, Y∈[-22.8, -20.2])
+            if level == 2 and abs(abs(p[0]) - 16.0) < 1.5 and abs(abs(q[0]) - 16.0) < 1.5:
+                y_lo, y_hi = min(p[1], q[1]), max(p[1], q[1])
+                if y_lo < -20.2 and y_hi > -22.8:
+                    sub_segs = []
+                    if y_lo < -22.8:
+                        sub_segs.append(((p[0], y_lo), (p[0], -22.8)))
+                    if y_hi > -20.2:
+                        sub_segs.append(((p[0], -20.2), (p[0], y_hi)))
+                    if p[1] > q[1]:
+                        sub_segs = [(b, a) for a, b in reversed(sub_segs)]
+                else:
+                    sub_segs = [(p, q)]
+            else:
+                sub_segs = [(p, q)]
+            for p, q in sub_segs:
+                dx, dy = q[0] - p[0], q[1] - p[1]
+                seg_len = hypot(dx, dy)
+                if seg_len < 1.0:
+                    continue
+                ang = atan2(dy, dx)
+                ca, sa = cos(ang), sin(ang)
+                nx, ny = -sa, ca
+                # Build twin low granite channel curbs (height 0.045 m above deck, channel width 0.26 m)
+                for off in (-0.16, 0.16):
+                    p0 = (p[0] + nx * off, p[1] + ny * off)
+                    q0 = (q[0] + nx * off, q[1] + ny * off)
+                    p1 = (p[0] + nx * (off + 0.06), p[1] + ny * (off + 0.06))
+                    q1 = (q[0] + nx * (off + 0.06), q[1] + ny * (off + 0.06))
+                    m.loft(
+                        ASHLAR,
+                        [
+                            [(p0[0], p0[1], z_deck), (q0[0], q0[1], z_deck), (q1[0], q1[1], z_deck), (p1[0], p1[1], z_deck)],
+                            [(p0[0], p0[1], z_deck + 0.045), (q0[0], q0[1], z_deck + 0.045), (q1[0], q1[1], z_deck + 0.045), (p1[0], p1[1], z_deck + 0.045)],
+                        ],
+                    )
         # 12 corner stone catch-basins (转角沉沙收水口) per tier -> 36 total
         for px, py in pts:
             m.box(ASHLAR, px, py, z_deck, 0.56, 0.56, 0.055)

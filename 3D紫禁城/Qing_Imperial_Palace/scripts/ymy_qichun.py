@@ -47,10 +47,11 @@ def build_qichun_module():
     build_chinese_hall(col_zj, "YMY_正觉寺_山门", ss_x, ss_y - 46.0, LAND_Z, 16.0, 8.5, 4.2, 2.8, 0.8, "xieshan", "YMY_GreyTile", bays=3, xumi=True, true_xieshan=True, verandah="front", front_terrace=(9.2, 2.6), stairs="front_back", col_r=0.20)
     build_pavilion_obj(col_zj, "YMY_正觉寺_钟楼", ss_x + 19.5, ss_y - 42.0, LAND_Z, radius=3.6, eave_h=4.1, roof_h=2.7, platform_h=0.85, sides=4, tile_mat="YMY_YellowTile", double_eave=True, xumi=True, railing=True)
     build_pavilion_obj(col_zj, "YMY_正觉寺_鼓楼", ss_x - 19.5, ss_y - 42.0, LAND_Z, radius=3.6, eave_h=4.1, roof_h=2.7, platform_h=0.85, sides=4, tile_mat="YMY_YellowTile", double_eave=True, xumi=True, railing=True)
-    build_chinese_hall(col_zj, "YMY_正觉寺_天王殿", ss_x, ss_y - 24.0, LAND_Z, 20.0, 10.5, 4.4, 3.0, 0.9, "xieshan", "YMY_GreyTile", bays=5, xumi=True, true_xieshan=True, verandah="front_back", front_terrace=(11.6, 2.8), stairs="front_back", col_r=0.22)
-    build_chinese_hall(col_zj, "YMY_正觉寺_三圣殿", ss_x, ss_y, LAND_Z, 26.0, 13.5, 5.0, 3.8, 1.1, "xieshan", "YMY_YellowTile", double_eave=True, bays=5, xumi=True, true_xieshan=True, verandah="all", front_terrace=(18.5, 4.4), stairs="triple", col_r=0.24)
+    # Y21 Stage A: 依2011复建工程实录（圆明园管理处公开报道：单檐歇山五间，单翘单昂五踩斗栱），补九等五踩大式出檐（原构斗口未能核实）
+    build_chinese_hall(col_zj, "YMY_正觉寺_天王殿", ss_x, ss_y - 24.0, LAND_Z, 20.0, 10.5, 4.4, 3.0, 0.9, "xieshan", "YMY_GreyTile", bays=5, xumi=True, true_xieshan=True, verandah="front_back", front_terrace=(11.6, 2.8), stairs="front_back", col_r=0.22, dashi_doukou=0.064, dashi_cai=6)
+    build_chinese_hall(col_zj, "YMY_正觉寺_三圣殿", ss_x, ss_y, LAND_Z, 26.0, 13.5, 5.0, 3.8, 1.1, "xieshan", "YMY_YellowTile", double_eave=True, bays=5, xumi=True, true_xieshan=True, verandah="all", front_terrace=(18.5, 4.4), stairs="triple", col_r=0.24, dashi_doukou=0.08, dashi_cai=6)
     build_pavilion_obj(col_zj, "YMY_正觉寺_文殊亭", 0.5 * (ss_x + zs_x), 0.5 * (ss_y + zs_y) + 1.0, LAND_Z, radius=5.6, eave_h=4.4, roof_h=3.6, platform_h=1.0, sides=8, tile_mat="YMY_YellowTile", double_eave=True, xumi=True, railing=True)
-    build_chinese_hall(col_zj, "YMY_正觉寺_最上楼", zs_x, zs_y, LAND_Z, 26.0, 12.0, 4.8, 4.0, 1.0, "xieshan", "YMY_GreyTile", two_story=True, xumi=True, true_xieshan=True, verandah="front_back", front_terrace=(16.0, 3.2), stairs="triple", bays=7, col_r=0.22)
+    build_chinese_hall(col_zj, "YMY_正觉寺_最上楼", zs_x, zs_y, LAND_Z, 26.0, 12.0, 4.8, 4.0, 1.0, "xieshan", "YMY_GreyTile", two_story=True, xumi=True, true_xieshan=True, verandah="front_back", front_terrace=(16.0, 3.2), stairs="triple", bays=7, col_r=0.22, dashi_doukou=0.08, dashi_cai=3)
     build_corridor_obj(col_zj, "YMY_正觉寺_西配廊", (ss_x - 19.5, ss_y - 20.0), (ss_x - 19.5, ss_y - 4.0), LAND_Z, 2.4, 3.0, roof_type="juanpeng", wall_back=True)
     build_corridor_obj(col_zj, "YMY_正觉寺_东配廊", (ss_x + 19.5, ss_y - 20.0), (ss_x + 19.5, ss_y - 4.0), LAND_Z, 2.4, 3.0, roof_type="juanpeng", wall_back=True)
     build_wall_obj(col_zj, "YMY_正觉寺_寺墙", [
@@ -61,7 +62,7 @@ def build_qichun_module():
     # =========================================================================
     # 2. 绮春园诸景 (全部独立对象, 落座于 OSM 干岸/干岛)
     # =========================================================================
-    build_chinese_hall(col_qc, "YMY_绮春园_新宫门", 480.0, -586.0, LAND_Z, 22.0, 10.5, 4.6, 3.4, 1.0, "xieshan", "YMY_YellowTile", bays=5, xumi=True, true_xieshan=True, verandah="front_back", front_terrace=(13.0, 3.2), stairs="triple")
+    build_chinese_hall(col_qc, "YMY_绮春园_新宫门", 480.0, -586.0, LAND_Z, 22.0, 10.5, 4.6, 3.4, 1.0, "xieshan", "YMY_YellowTile", bays=5, xumi=True, true_xieshan=True, verandah="front_back", front_terrace=(13.0, 3.2), stairs="triple", dashi_doukou=0.08, dashi_cai=3)
     build_paifang_obj(col_qc, "YMY_绮春园_宫门牌坊", 480.0, -604.0, LAND_Z, 14.0, 7.2, rot_z=0.0, tile_mat="YMY_YellowTile")
 
     build_chinese_hall(col_qc, "YMY_绮春园_迎晖殿", 470.0, -502.0, LAND_Z, 26.0, 12.5, 4.8, 3.5, 1.0, "xieshan", "YMY_GreyTile", bays=5)
@@ -96,7 +97,7 @@ def build_qichun_module():
     build_pavilion_obj(col_qc, "YMY_展诗应律_南观戏亭", 538.2, -236.5, LAND_Z, radius=3.7, eave_h=3.35, roof_h=2.45, sides=4, tile_mat="YMY_GreenTile", railing=True)
 
     # 庄严法界
-    build_chinese_hall(col_qc, "YMY_庄严法界_佛殿", 555.7, -318.7, LAND_Z, 19.0, 10.0, 4.5, 3.1, 0.85, "xieshan", "YMY_YellowTile", double_eave=True, bays=5, xumi=True, true_xieshan=True, verandah="front_back", stairs="triple")
+    build_chinese_hall(col_qc, "YMY_庄严法界_佛殿", 555.7, -318.7, LAND_Z, 19.0, 10.0, 4.5, 3.1, 0.85, "xieshan", "YMY_YellowTile", double_eave=True, bays=5, xumi=True, true_xieshan=True, verandah="front_back", stairs="triple", dashi_doukou=0.08, dashi_cai=6)
     build_pavilion_obj(col_qc, "YMY_庄严法界_钟楼", 574.0, -326.0, LAND_Z, radius=3.6, eave_h=3.4, roof_h=2.5, sides=4, tile_mat="YMY_YellowTile", double_eave=True, xumi=True, railing=True)
 
     # 生冬室 (《绮春园全图》四季景区之冬, 部分示意: 主殿/暖阁东轩/西梅亭/南曲廊, 4对象)

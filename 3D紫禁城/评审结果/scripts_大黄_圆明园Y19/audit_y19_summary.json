@@ -1,0 +1,421 @@
+{
+  "counts": {
+    "all_mesh": 313,
+    "bldg_objs": 292,
+    "loose_parts": 5639,
+    "delta_vs_y18": 87,
+    "fp_ha": 356.2867,
+    "water_ha": 92.5133,
+    "land_ha": 263.7734,
+    "inter_gt0mm": 0,
+    "internal_gt0mm": 0,
+    "max_gap_mm": 0.4005,
+    "bad_gt05mm": 0,
+    "no_support": 0,
+    "islands_4m": 3,
+    "pav_col_vf": {
+      "12v_8f": 264
+    }
+  },
+  "focus2_corridors15": [
+    {
+      "corridor": "YMY_上下天光_水榭曲廊",
+      "target": "YMY_上下天光_水榭东亭",
+      "y17_m": 0.367,
+      "y18_m": 0.497,
+      "y19_m": 0.068,
+      "nearest_y19": "YMY_上下天光_水榭东亭",
+      "nearest_y19_m": 0.068,
+      "parts_y18_to_y19": [
+        12,
+        14
+      ]
+    },
+    {
+      "corridor": "YMY_多稼如云_西观稻廊",
+      "target": "YMY_多稼如云_芰荷香殿",
+      "y17_m": 2.075,
+      "y18_m": 2.562,
+      "y19_m": 2.075,
+      "nearest_y19": "YMY_多稼如云_芰荷香殿",
+      "nearest_y19_m": 2.075,
+      "parts_y18_to_y19": [
+        12,
+        12
+      ]
+    },
+    {
+      "corridor": "YMY_如园_西院曲廊",
+      "target": "YMY_如园_如园宫门",
+      "y17_m": 0.675,
+      "y18_m": 1.116,
+      "y19_m": 1.204,
+      "nearest_y19": "YMY_如园_敦素堂",
+      "nearest_y19_m": 0.0,
+      "parts_y18_to_y19": [
+        12,
+        14
+      ]
+    },
+    {
+      "corridor": "YMY_日天琳宇_东经廊",
+      "target": "YMY_日天琳宇_东佛堂",
+      "y17_m": 2.55,
+      "y18_m": 3.02,
+      "y19_m": 0.0,
+      "nearest_y19": "YMY_日天琳宇_东佛堂",
+      "nearest_y19_m": 0.0,
+      "parts_y18_to_y19": [
+        12,
+        14
+      ]
+    },
+    {
+      "corridor": "YMY_映水兰香_西竹廊",
+      "target": "YMY_映水兰香_兰香轩",
+      "y17_m": 3.3,
+      "y18_m": 3.785,
+      "y19_m": 3.302,
+      "nearest_y19": "YMY_映水兰香_兰香轩",
+      "nearest_y19_m": 3.302,
+      "parts_y18_to_y19": [
+        12,
+        12
+      ]
+    },
+    {
+      "corridor": "YMY_春泽斋_西曲廊",
+      "target": "YMY_春泽斋_主殿",
+      "y17_m": 3.05,
+      "y18_m": 3.551,
+      "y19_m": 3.05,
+      "nearest_y19": "YMY_春泽斋_主殿",
+      "nearest_y19_m": 3.05,
+      "parts_y18_to_y19": [
+        14,
+        14
+      ]
+    },
+    {
+      "corridor": "YMY_武陵春色_桃源西廊",
+      "target": "YMY_武陵春色_西桃花轩",
+      "y17_m": 3.6,
+      "y18_m": 3.8,
+      "y19_m": 0.126,
+      "nearest_y19": "YMY_武陵春色_西桃花轩",
+      "nearest_y19_m": 0.126,
+      "parts_y18_to_y19": [
+        12,
+        14
+      ]
+    },
+    {
+      "corridor": "YMY_水木明瑟_北曲廊",
+      "target": "YMY_水木明瑟_水法亭",
+      "y17_m": 5.05,
+      "y18_m": 5.2,
+      "y19_m": 5.052,
+      "nearest_y19": "YMY_水木明瑟_水法亭",
+      "nearest_y19_m": 5.052,
+      "parts_y18_to_y19": [
+        12,
+        12
+      ]
+    },
+    {
+      "corridor": "YMY_泽兰堂_西游廊",
+      "target": "YMY_泽兰堂_西书斋",
+      "y17_m": 1.2,
+      "y18_m": 1.3,
+      "y19_m": 0.0,
+      "nearest_y19": "YMY_泽兰堂_西书斋",
+      "nearest_y19_m": 0.0,
+      "parts_y18_to_y19": [
+        10,
+        10
+      ]
+    },
+    {
+      "corridor": "YMY_玉玲珑馆_西游廊",
+      "target": "YMY_玉玲珑馆_烟霞阁西斋",
+      "y17_m": 2.2,
+      "y18_m": 2.4,
+      "y19_m": 0.0,
+      "nearest_y19": "YMY_玉玲珑馆_烟霞阁西斋",
+      "nearest_y19_m": 0.0,
+      "parts_y18_to_y19": [
+        10,
+        12
+      ]
+    },
+    {
+      "corridor": "YMY_生冬室_南曲廊",
+      "target": "YMY_生冬室_暖阁东轩",
+      "y17_m": 4.264,
+      "y18_m": 4.529,
+      "y19_m": 4.262,
+      "nearest_y19": "YMY_生冬室_暖阁东轩",
+      "nearest_y19_m": 4.262,
+      "parts_y18_to_y19": [
+        16,
+        16
+      ]
+    },
+    {
+      "corridor": "YMY_茜园_东游廊",
+      "target": "YMY_茜园_朗吟阁",
+      "y17_m": 3.3,
+      "y18_m": 3.5,
+      "y19_m": 0.0,
+      "nearest_y19": "YMY_茜园_朗吟阁",
+      "nearest_y19_m": 0.0,
+      "parts_y18_to_y19": [
+        10,
+        12
+      ]
+    },
+    {
+      "corridor": "YMY_蓬岛瑶台_中岛东廊",
+      "target": "YMY_蓬岛瑶台_中岛主殿",
+      "y17_m": 0.85,
+      "y18_m": 1.3,
+      "y19_m": 0.85,
+      "nearest_y19": "YMY_蓬岛瑶台_中岛主殿",
+      "nearest_y19_m": 0.85,
+      "parts_y18_to_y19": [
+        10,
+        10
+      ]
+    },
+    {
+      "corridor": "YMY_蓬岛瑶台_中岛西廊",
+      "target": "YMY_蓬岛瑶台_中岛主殿",
+      "y17_m": 0.85,
+      "y18_m": 1.3,
+      "y19_m": 0.85,
+      "nearest_y19": "YMY_蓬岛瑶台_中岛主殿",
+      "nearest_y19_m": 0.85,
+      "parts_y18_to_y19": [
+        10,
+        10
+      ]
+    },
+    {
+      "corridor": "YMY_鱼跃鸢飞_北游廊",
+      "target": "YMY_鱼跃鸢飞_主殿",
+      "y17_m": 3.565,
+      "y18_m": 4.297,
+      "y19_m": 3.565,
+      "nearest_y19": "YMY_鱼跃鸢飞_主殿",
+      "nearest_y19_m": 3.565,
+      "parts_y18_to_y19": [
+        16,
+        16
+      ]
+    }
+  ],
+  "focus3_eave_and_huishui": {
+    "hall_pav_measured": 212,
+    "neg_huishui_count": 0,
+    "neg_huishui_sample": [],
+    "tianzifang_huishui": [
+      {
+        "obj": "YMY_淡泊宁静_田字房",
+        "plat_sx": 36.032,
+        "plat_sy": 5.232,
+        "roof_sx": 36.44,
+        "roof_sy": 5.64,
+        "hs_x": 0.204,
+        "hs_y": 0.204
+      }
+    ],
+    "cols_outside_platform": 0,
+    "eave_overhang_checked": 244,
+    "min_eave_overhang_5": [
+      {
+        "obj": "YMY_西洋楼_湖东线法画",
+        "min_eave_overhang_m": -7.165
+      },
+      {
+        "obj": "YMY_西洋楼_大水法",
+        "min_eave_overhang_m": -0.15
+      },
+      {
+        "obj": "YMY_蓬岛瑶台_西小岛主亭",
+        "min_eave_overhang_m": 0.239
+      },
+      {
+        "obj": "YMY_镂月开云_牡丹台亭",
+        "min_eave_overhang_m": 0.241
+      },
+      {
+        "obj": "YMY_杏花春馆_杏花亭",
+        "min_eave_overhang_m": 0.243
+      }
+    ],
+    "neg_eave_overhang_count": 2
+  },
+  "repetition": {
+    "all_292": {
+      "parts": 5639,
+      "uniq": 2072,
+      "excess_pct": 63.26,
+      "non_singleton_pct": 75.62
+    },
+    "bldg_276": {
+      "parts": 5527,
+      "uniq": 2021,
+      "excess_pct": 63.43,
+      "non_singleton_pct": 75.34
+    }
+  },
+  "new_parts_audit": {
+    "changed_objs": 17,
+    "total_delta": 87,
+    "tiny_total": 0,
+    "coinc_total": 0,
+    "part_deltas": [
+      {
+        "obj": "YMY_舍卫城_三世佛殿",
+        "y18": 26,
+        "y19": 37,
+        "delta": 11,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_大宫门_正门",
+        "y18": 27,
+        "y19": 36,
+        "delta": 9,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_蓬岛瑶台_中岛主殿",
+        "y18": 35,
+        "y19": 44,
+        "delta": 9,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_勤政亲贤_正殿",
+        "y18": 31,
+        "y19": 39,
+        "delta": 8,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_正大光明殿",
+        "y18": 33,
+        "y19": 41,
+        "delta": 8,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_鸿慈永祜_安佑宫大殿",
+        "y18": 36,
+        "y19": 44,
+        "delta": 8,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_正大光明_出入贤良门",
+        "y18": 26,
+        "y19": 31,
+        "delta": 5,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_涵虚朗鉴_主殿",
+        "y18": 35,
+        "y19": 40,
+        "delta": 5,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_平湖秋月_主殿",
+        "y18": 23,
+        "y19": 27,
+        "delta": 4,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_接秀山房_主殿",
+        "y18": 23,
+        "y19": 27,
+        "delta": 4,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_澡身浴德_澄虚榭",
+        "y18": 25,
+        "y19": 29,
+        "delta": 4,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_上下天光_水榭曲廊",
+        "y18": 12,
+        "y19": 14,
+        "delta": 2,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_日天琳宇_东经廊",
+        "y18": 12,
+        "y19": 14,
+        "delta": 2,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_武陵春色_桃源西廊",
+        "y18": 12,
+        "y19": 14,
+        "delta": 2,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_如园_西院曲廊",
+        "y18": 12,
+        "y19": 14,
+        "delta": 2,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_玉玲珑馆_西游廊",
+        "y18": 10,
+        "y19": 12,
+        "delta": 2,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_茜园_东游廊",
+        "y18": 10,
+        "y19": 12,
+        "delta": 2,
+        "tiny": 0,
+        "coinc": 0
+      }
+    ]
+  },
+  "diff_audit": {
+    "union_objs": 194,
+    "registered_objs": 261,
+    "missing_union": []
+  }
+}

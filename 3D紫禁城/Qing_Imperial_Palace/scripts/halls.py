@@ -257,7 +257,7 @@ def yangxin(group):
             column(inserts, x, -6, 1.75, 7.25, 0.30, square=True)
     inserts.finish("养心殿·前檐六方柱", group, place)
     m = Mesh()
-    m.box(STONE, 0, 0, 1.2, 37.12, 13.45, 0.55)
+    m.box(STONE, 0, 0, 1.201, 37.12, 13.45, 0.549)
     m.box("JinzhuanFloor", 0, 0, 1.75, 34.9, 11.5, 0.12)
     for s in (-1, 1):
         m.box(WALL, s * 17.36, 0.2, 1.75, 0.44, 12.45, 5.55)

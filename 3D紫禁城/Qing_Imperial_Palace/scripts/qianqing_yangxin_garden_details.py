@@ -41,14 +41,14 @@ def _build_qianqing_terrace_ritual(col):
     m = Mesh()
     zt = 2.6001
     # 1. East Equatorial Sundial (日晷) at (+10.50, 186.50)
-    sx, sy = 10.50, 187.40
+    sx, sy = 10.50, 187.55
     m.box(MARBLE, sx, sy, zt, 2.20, 2.20, 0.32)
     _oct(m, MARBLE, sx, sy, zt + 0.32, zt + 1.32, 0.74, 0.58)
     m.box(MARBLE, sx, sy, zt + 1.32, 1.32, 0.24, 1.18)
     m.box(BRONZE, sx, sy - 0.14, zt + 1.88, 0.06, 0.96, 0.06)
 
     # 2. West Imperial Standard Measure Pavilion (嘉量铜亭) at (-10.50, 186.50)
-    jx, jy = -10.50, 187.40
+    jx, jy = -10.50, 187.55
     m.box(MARBLE, jx, jy, zt, 2.20, 2.20, 0.32)
     _oct(m, MARBLE, jx, jy, zt + 0.32, zt + 1.32, 0.78, 0.68)
     for dx in (-0.52, 0.52):

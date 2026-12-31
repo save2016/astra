@@ -344,7 +344,7 @@ def apply(master, group):
         legacy_obj_filter={"InnerCourt_red_wood"},
     )
     # Nudge V6 flowerbeds that overlap V4 trees or ImperialGarden_royal_walkway
-    for fl_name, dx, dy in [("V6_FL_0", 2.2, 0.0), ("V6_FL_3", 2.4, 0.0), ("V6_FL_4", -5.0, -4.0), ("V6_FL_16", 2.0, 0.0), ("V6_FL_18", 7.8, 0.0)]:
+    for fl_name, dx, dy in [("V6_FL_0", 2.2, 0.0), ("V6_FL_3", 2.4, 0.0), ("V6_FL_4", -5.0, -4.0), ("V6_FL_16", 0.0, 2.5), ("V6_FL_18", 7.8, 0.0)]:
         flo = bpy.data.objects.get(fl_name)
         if flo is not None and flo.library is None:
             flo.location.x += dx
@@ -356,7 +356,6 @@ def apply(master, group):
     # Batch 37: nudge 6 clashing local Plaque_* FONT objects cleanly onto exterior face of their host fascia/frame (zero support loss)
     for pq_name, dx, dy, dz in [
         ("Plaque_ZhongZhengRenHe", 0.0, -0.09, 0.42),
-        ("Plaque_静怡轩_-286_372", 0.0, -0.30, 0.0),
         ("Plaque_禊赏亭_236_348", 0.0, 0.0, -0.22),
         ("Plaque_坤宁宫_0_296", 0.0, -0.06, 0.0),
         ("Plaque_钦安殿_0_396", 0.0, -0.05, 0.0),

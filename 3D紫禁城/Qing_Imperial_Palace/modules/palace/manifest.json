@@ -2,9 +2,9 @@
   "config": "200a07b74c9bfd80b2bf65bb6aca76a0ec6274f86a6944ca32b82c9cbb8bf11a",
   "files": {
     "blender/宫城_结构校核.blend": {
-      "bytes": 1378998,
-      "input": "d2be3b1485643432474e6be11392c116d2eca2bc7eda43be2fec429b19831afc",
-      "sha256": "a27575c3a189a1491f763ce1bbc4ae25a263163b98af124f1ceaa27227affe46"
+      "bytes": 1379092,
+      "input": "d3a028ea1ecb217f10c8475f609b3bfea33978004c93e99d534ca7d218945a87",
+      "sha256": "c097d6de88cfc7e0efba1a6596613f3245c40188b43b6b24d52230b0cd31014b"
     },
     "modules/palace/三台与礼器.blend": {
       "bytes": 1482673,
@@ -107,9 +107,9 @@
       "sha256": "579529369ff0e0ceb553fafd38195558a298369aa288950c8f23d4b3d318bfb9"
     },
     "modules/palace/建福宫花园.blend": {
-      "bytes": 6794600,
-      "input": "29ef69f243fde6e60c9d0d38a77132220045b40f37ad196cbf269a77945aefd7",
-      "sha256": "083dd02671df5ebeea87797c2a380e537fd4a594b962b16bc599e8a16fd90539"
+      "bytes": 6795341,
+      "input": "7e02782736857ac277a5a3ddb5a1c64f86af0e6234131182a7059d3a4cdcf0bd",
+      "sha256": "d05f155bca45cbd958c9744a8da119a6b8f0c0e6ca3e77926233f04bc12bd5d1"
     },
     "modules/palace/御花园建筑.blend": {
       "bytes": 4331922,
@@ -209,7 +209,7 @@
       "/宫城母版/B3_九龙壁": "ff50c05affd32d6aa89dc2a8742729a2c20276a980e0f1ca9fcdb51fbf6d49b1",
       "/宫城母版/B4_畅音阁与阅是楼": "2db66595bdccb86646f23045d2988f77a33c948ff6f1b5684ccfd5d0f93a1f39",
       "/宫城母版/B5_慈宁宫花园": "7810260b411639b54b26c80d6cf2f4f0c768d7bf7aef3a3c92283d718b9437c3",
-      "/宫城母版/B6_建福宫花园": "ab37c70866cbd07169f878386f74f2d0716e3399fd0b396fd2546210865eef72",
+      "/宫城母版/B6_建福宫花园": "81b737204ddf1e29b3ba6e15f596ce7e66dd5b7c9228245b4f27b14270965642",
       "/宫城母版/B7_乾隆花园": "dab075d4614dd83ef4dfb52c75060fa57ab1e71bb203b8b5c52cf450ce3ec8d8",
       "/宫城母版/B8_宁寿后寝": "5b3338201eba04ead1a5e3df1a3a909923928fa9a3ab5ee7ecf6d5113a99744c",
       "/宫城母版/B9_城墙与马道": "1bae1f3e5dc2124de1776ac86b817ce6848af9f4b3764f0170280497fd7d711e",
@@ -239,7 +239,7 @@
       "/宫城母版/V10_Interiors": "d237c2c27753e460c0114a50f3c824be63325fbe33923e81b442278104a76ad6",
       "/宫城母版/V10_TaihedianDetail": "36f7ac51c68cd129cf991e7e9dc00bffe68a7a261b79fa9ab8a349d3263e4b4d",
       "/宫城母版/V4_Vegetation": "67d52f46ba0dc3c191fa379cd53cc468ae767466861a61beb84da02677934911",
-      "/宫城母版/V6_Vegetation": "67cf8072fb0db9a1fe7dc75789a1f02a3557325e6ee29d67b9f308099c952a5b"
+      "/宫城母版/V6_Vegetation": "c9de6c3c5b69d49ffa3d5598cb163afc6fd890b8e4f47e37f14d189718a9e652"
     },
     "color": {
       "exposure": -1.649999976158142,

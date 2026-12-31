@@ -12,8 +12,8 @@
     "sha256": "cc51f3d2cdda3d902f488acbe6dd6941f44cab60a4142b8a3b7de697cbe2c5f9"
   },
   "modules/palace/东六宫.blend": {
-    "bytes": 589343,
-    "sha256": "ae5c09306c09e7632a3247b689cce7cabe00370d86c3c79f97b6197ece1a27f1"
+    "bytes": 592167,
+    "sha256": "4ad90adf8bdac702366721335cb3ac8a4f65c04a4108c4ee81ba4a7a7a273b4e"
   },
   "modules/palace/中和殿.blend": {
     "bytes": 1185164,
@@ -28,16 +28,16 @@
     "sha256": "e1beed623a24f02738321c0c9f79a6250576229b982f7b24b349327405262a42"
   },
   "modules/palace/乾隆花园.blend": {
-    "bytes": 5178166,
-    "sha256": "42b95f19a9ba68b367be48bedefce255fef664d19098706a45b93b3bf1ace4f6"
+    "bytes": 5178447,
+    "sha256": "2e7e339db4ff080c293b0e1b0676b6d61e53650d709e19dd4a822e2641c3509e"
   },
   "modules/palace/交泰殿.blend": {
     "bytes": 1101060,
     "sha256": "6284aca719a46d7dcfd447407203e15165928b5e905c8facb9df4868caf69f2b"
   },
   "modules/palace/保和殿.blend": {
-    "bytes": 5359853,
-    "sha256": "6197bbd549ad667fc624f3aa4fed822ef8ba258649bcdaaaedc6c0936a8867bd"
+    "bytes": 5359644,
+    "sha256": "4f095b390f7226019b4b39f29bdf72b78274123360fd9872179ae7df355a65ff"
   },
   "modules/palace/共享材质与构件.blend": {
     "bytes": 4336578,
@@ -72,8 +72,8 @@
     "sha256": "b00ffff28a45f56b211f810656ee75e401599f1a3d8f5910e6d54ad29990be9c"
   },
   "modules/palace/宁寿前区.blend": {
-    "bytes": 5802585,
-    "sha256": "4ab3fe41250c1322f0825aeff3f96e43191267478263b6dfe07cee2550c0545c"
+    "bytes": 5804976,
+    "sha256": "46c64c31887d5e03d5937a1a66e5e316d8f91594e32733b53dd412038e73bf8b"
   },
   "modules/palace/宁寿后寝.blend": {
     "bytes": 6117461,
@@ -108,8 +108,8 @@
     "sha256": "c81ebd75e52a5f0e0fb626ce44810eab87f27bc94e8da686a50bc7841107686f"
   },
   "modules/palace/西六宫.blend": {
-    "bytes": 282899,
-    "sha256": "07cb5e0dc16fcecec76061cb6fa662bf2e2ec782c0f4141676d030328338674a"
+    "bytes": 282623,
+    "sha256": "3200385a40dc6efa9416086e9035b2db8b2750e2271da7e893930d49d025caa8"
   },
   "scenes/北京城_对位.blend": {
     "bytes": 8537592,

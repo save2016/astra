@@ -54,7 +54,7 @@ def _oct_prism(m, mat, cx, cy, z0, z1, r0, r1=None):
 def _build_six_courts_group(col, sign):
     """East (sign=+1) or West (sign=-1) Six Palaces well pavilions, wellheads, screen walls & lattice trim."""
     m = Mesh()
-    z0 = 0.12
+    z0 = 0.1201
     for short, x, y, b, bays_n, form, has_pav in COURTS:
         if x * sign < 0:
             continue
@@ -125,11 +125,13 @@ def _build_baohe_details(col):
             _oct_prism(m_col, MARBLE, x, cy, F, F + 0.18, 0.62, 0.56)
             _oct_prism(m_col, MARBLE, x, cy, F + 0.18, F + 0.42, 0.52, 0.44)
             _oct_prism(m_col, GOLD, x, cy, F + 0.42, F + 0.50, 0.43, 0.41)
-            # Capital dougong & cloud queti (Z = 14.65..15.72)
-            m_col.box(GOLD, x, cy, 14.68, 0.96, 0.96, 0.16)
-            m_col.box(GREEN, x, cy, 14.84, 1.24, 1.10, 0.34)
-            m_col.box(GOLD, x, cy, 15.18, 1.48, 1.24, 0.24)
-            m_col.box(GREEN, x, cy, 15.42, 1.66, 1.32, 0.26)
+            # Capital dougong & cloud queti (Z = 14.65..15.72); shift clear of 保和·御额 (Y<=46.982) on central north pair
+            dy_c = 0.28 if (s > 0 and i in (3, 4)) else 0.0
+            d_scale = 0.72 if (s > 0 and i in (3, 4)) else 1.0
+            m_col.box(GOLD, x, cy + dy_c, 14.68, 0.96, 0.96 * d_scale, 0.16)
+            m_col.box(GREEN, x, cy + dy_c, 14.84, 1.24, 1.10 * d_scale, 0.34)
+            m_col.box(GOLD, x, cy + dy_c, 15.18, 1.48, 1.24 * d_scale, 0.24)
+            m_col.box(GREEN, x, cy + dy_c, 15.42, 1.66, 1.32 * d_scale, 0.26)
     m_col.finish("保和殿·金柱柱础与斗栱细部", col)
 
     # 2. 7-panel screen gilded dragon cresting, dais finials & flanking bronze censers (all Y >= 42.6, clear of banquet zone Y<=40.75)

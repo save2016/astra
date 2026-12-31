@@ -15,6 +15,7 @@ from pathlib import Path
 
 import bpy
 from mathutils import Vector
+import bmesh
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -131,7 +132,14 @@ def get_bvh(name):
         if obj is None or obj.type != "MESH" or obj.hide_render:
             bvh_cache[name] = None
         else:
-            bvh_cache[name] = BVHTree.FromObject(obj, deps_p)
+            eo = obj.evaluated_get(deps_p)
+            me = eo.to_mesh()
+            bm = bmesh.new()
+            bm.from_mesh(me)
+            bm.transform(obj.matrix_world)
+            bvh_cache[name] = BVHTree.FromBMesh(bm)
+            bm.free()
+            eo.to_mesh_clear()
     return bvh_cache[name]
 
 # Map P-code / batch to reference still number

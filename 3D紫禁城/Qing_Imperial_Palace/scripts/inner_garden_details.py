@@ -102,15 +102,15 @@ def _build_ningshou_screen_and_gate_details(col):
     """Ningshougong Nine-Dragon Screen glazed tile grid joints (X=295, Y=117) + Huangjimen splay walls (八字琉璃影壁) & gilded bronze lions."""
     m = Mesh()
     nx = 295.0
-    z0 = 0.12
+    z0 = 0.1201
 
     for i in range(28):
         tx = nx - 13.8 + i * (27.6 / 27.0)
-        m.box(GOLD, tx, 117.26, z0 + 0.85, 0.035, 0.03, 1.70)
+        m.box(GOLD, tx, 117.785, z0 + 0.85, 0.035, 0.03, 1.70)
     for hz in (z0 + 0.85, z0 + 1.42, z0 + 1.98, z0 + 2.55):
-        m.box(GOLD, nx, 117.26, hz, 28.4, 0.035, 0.04)
+        m.box(GOLD, nx, 117.785, hz, 28.4, 0.035, 0.04)
     for sx in (-1, 1):
-        m.box(MARBLE, nx + sx * 14.75, 117.0, z0, 0.42, 0.88, 0.52)
+        m.box(MARBLE, nx + sx * 14.92, 117.20, z0, 0.42, 0.64, 0.52)
 
     for sx in (-1, 1):
         ang = radians(-28.0 * sx)
@@ -177,7 +177,7 @@ def _build_three_gardens_hierarchy(col_cn, col_jf, col_ql):
         ],
     )
     for s in range(5):
-        m3.box(ASHLAR, fx, fy - 8.45 - s * 0.36, 0.12, 3.80, 0.36, 0.70 - s * 0.13)
+        m3.box(ASHLAR, fx, fy + 8.35 + s * 0.36, 0.1201, 3.80, 0.36, 0.70 - s * 0.13)
     m3.finish("乾隆花园·符望阁高顶与石磴", col_ql)
 
 

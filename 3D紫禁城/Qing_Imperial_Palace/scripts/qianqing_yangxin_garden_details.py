@@ -88,7 +88,7 @@ def _build_qianqing_interior_details(col):
     # 1. Gilded dragon-scroll brackets & lotus posts along East/West Xianlou gallery cornice (Z=7.54..8.45)
     for s in (-1, 1):
         bx = s * 15.90
-        for ky in (202.40, 205.10, 207.80, 210.50, 213.20):
+        for ky in (202.40, 205.10, 207.40, 209.90, 213.20):
             m.box(GOLD, bx, ky, 7.54, 0.28, 0.28, 0.36)
             m.box(GREEN, bx, ky, 7.90, 0.36, 0.42, 0.28)
             m.box(GOLD, bx, ky, 8.18, 0.44, 0.50, 0.14)
@@ -96,10 +96,11 @@ def _build_qianqing_interior_details(col):
     # 2. East & West warm-chamber Xianlou (东西暖阁仙楼) upper-story balustrades & hanging lotus posts (Z=6.45..7.55)
     for s in (-1, 1):
         bx = s * 15.90
-        m.box(WOOD, bx, 207.80, 6.45, 0.26, 11.40, 0.22)
-        m.box(GOLD, bx, 207.80, 7.42, 0.22, 11.40, 0.12)
-        for k in range(-4, 5):
-            ky = 207.80 + k * 1.35
+        # Split around 乾清柱·4-3/4-8 (Y in [208.061, 209.099]) -> south run [202.10, 208.02], north run [209.14, 213.50]
+        for ym, ln in ((205.06, 5.92), (211.32, 4.36)):
+            m.box(WOOD, bx, ym, 6.45, 0.26, ln, 0.22)
+            m.box(GOLD, bx, ym, 7.42, 0.22, ln, 0.12)
+        for ky in (202.40, 203.75, 205.10, 206.45, 207.60, 209.50, 210.85, 212.20, 213.20):
             m.box(WOOD, bx, ky, 6.67, 0.16, 0.16, 0.75)
             m.box(GOLD, bx - s * 0.10, ky, 6.22, 0.18, 0.18, 0.28)
 
@@ -115,14 +116,14 @@ def _build_yangxin_details(col):
     for k in range(-2, 3):
         sx = cx + k * 0.72
         h = 0.26 - 0.03 * abs(k)
-        m.box(GOLD, sx, 208.55, 5.54, 0.66, 0.24, 0.12)
-        m.box(GOLD, sx, 208.55, 5.66, 0.44, 0.16, h)
+        m.box(GOLD, sx, 208.36, 5.20, 0.66, 0.20, 0.12)
+        m.box(GOLD, sx, 208.36, 5.32, 0.44, 0.14, min(h, 0.22))
 
     # 2. '中正仁和' imperial plaque cloud-dragon frame (Y=205.48 south of 养心·内匾框 Y[205.566,205.781])
     for s in (-1, 1):
-        m.box(GOLD, cx + s * 1.82, 205.48, 5.14, 0.14, 0.12, 1.18)
-    m.box(GOLD, cx, 205.48, 5.08, 3.78, 0.14, 0.12)
-    m.box(GOLD, cx, 205.48, 6.26, 3.84, 0.14, 0.14)
+        m.box(GOLD, cx + s * 1.82, 205.48, 4.78, 0.14, 0.12, 0.72)
+    m.box(GOLD, cx, 205.48, 4.72, 3.78, 0.14, 0.12)
+    m.box(GOLD, cx, 205.48, 5.46, 3.84, 0.14, 0.10)
 
     # 3. West warm-chamber & Sanxitang carved floral spandrel archways (西暖阁与三希堂花罩, Z=4.42..5.05)
     for wx in (cx - 7.80, cx - 11.40):
@@ -132,9 +133,9 @@ def _build_yangxin_details(col):
             m.box(GOLD, wx, 205.00 + dy, 4.38, 0.20, 0.20, 0.26)
 
     # 4. East warm-chamber imperial curtain gilt valance (above 养心暖阁帘·1 top Z=6.142, clear of fabric)
-    m.box(GOLD, cx + 5.73, 205.15, 6.16, 0.32, 2.68, 0.20)
+    m.box(GOLD, cx + 5.20, 205.15, 5.34, 0.24, 2.68, 0.18)
     for dy in (-1.10, 0.0, 1.10):
-        m.box(GOLD, cx + 5.42, 205.15 + dy, 5.96, 0.14, 0.16, 0.20)
+        m.box(GOLD, cx + 5.02, 205.15 + dy, 5.16, 0.14, 0.16, 0.18)
 
     # 5. Front porch (抱厦) flanking marble column bases & hanging lotus pendants (clear of X=-98±1.0)
     for s in (-1, 1):
@@ -153,7 +154,7 @@ def _build_imperial_garden_details(col):
     m1 = Mesh()
     z0 = 0.10
     for s in (-1, 1):
-        lx, ly = s * 4.40, 363.20
+        lx, ly = s * 4.40, 361.55
         m1.box(MARBLE, lx, ly, z0, 1.56, 1.88, 0.96)
         m1.box(MARBLE, lx, ly, z0 + 0.96, 1.38, 1.68, 0.18)
         m1.box(BRONZE, lx, ly, z0 + 1.14, 0.88, 1.16, 0.92)
@@ -168,9 +169,10 @@ def _build_imperial_garden_details(col):
     # 2. Yujingting single exposed gilded finial seated flush on 御景·绿瓦黄剪边 apex Z=16.503..17.862 & Duixiushan stone lanterns
     m2 = Mesh()
     ux, uy = 48.0, 438.50
-    _oct(m2, GOLD, ux, uy, 16.503, 16.92, 0.34, 0.42)
-    _oct(m2, GOLD, ux, uy, 16.92, 17.42, 0.42, 0.20)
-    _oct(m2, GOLD, ux, uy, 17.42, 17.862, 0.20, 0.03)
+    _oct(m2, GOLD, ux, uy, 16.5031, 16.742, 0.05, 0.08)
+    _oct(m2, GOLD, ux, uy, 16.742, 17.10, 0.34, 0.40)
+    _oct(m2, GOLD, ux, uy, 17.10, 17.48, 0.40, 0.20)
+    _oct(m2, GOLD, ux, uy, 17.48, 17.862, 0.20, 0.03)
     # Stone lanterns flanking Duixiushan cave entrance (clear of cave X=48±0.6 and dragon waterspouts X=48±4.06)
     for s in (-1, 1):
         gx, gy = 48.0 + s * 5.80, 427.60

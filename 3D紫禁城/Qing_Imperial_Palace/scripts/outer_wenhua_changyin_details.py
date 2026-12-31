@@ -71,11 +71,11 @@ def _build_wenhua_precinct_details(col):
 
     # 1. Wenyuange (255, -165): black-glazed ridge with green-glazed trim & end finials seated on host ridge Z=16.1369
     wy = -165.0
-    m.box(BLACK_TILE, cx, wy, 16.1369, 22.8, 0.54, 0.32)
-    m.box(GREEN, cx, wy, 16.4569, 23.1, 0.60, 0.18)
+    m.box(BLACK_TILE, cx, wy, 16.1370, 20.4, 0.54, 0.32)
+    m.box(GREEN, cx, wy, 16.4570, 20.6, 0.60, 0.18)
     for sx in (-1, 1):
-        m.box(GREEN, cx + sx * 11.1, wy, 16.6369, 0.54, 0.54, 0.44)
-        m.box(GOLD, cx + sx * 11.1, wy, 17.0769, 0.26, 0.26, 0.26)
+        m.box(GREEN, cx + sx * 9.9, wy, 16.6370, 0.54, 0.54, 0.44)
+        m.box(GOLD, cx + sx * 9.9, wy, 17.0770, 0.26, 0.26, 0.26)
 
     # 2. Square fire-prevention pool (方池 at 255, -183): perimeter white-marble balustrade lotus posts
     py = -183.0
@@ -97,11 +97,13 @@ def _build_wenhua_precinct_details(col):
             m.box(MARBLE, cx + sx * 8.2, py + sy * 8.1, 0.15, 6.2, 0.16, 0.72)
 
     # 3. Imperial Stele & Bixi tortoise pedestal inside East Stele Pavilion (文渊阁东·御制碑亭 at 281, -169)
-    bx, by = 281.0, -169.0
-    m.box(MARBLE, bx, by, 0.60, 2.20, 2.60, 0.68)
-    _oct(m, MARBLE, bx, by, 1.28, 1.85, 0.86, 0.68)
-    m.box(MARBLE, bx, by, 1.85, 1.18, 0.34, 2.45)
-    m.box(GOLD, bx, by, 4.30, 1.34, 0.42, 0.46)
+    bx, by = 281.0, -174.85
+    m.box(MARBLE, bx, by, 0.0, 2.20, 1.10, 0.68)
+    _oct(m, BRONZE, bx, by, 0.68, 1.65, 0.52, 0.46)
+    m.box(GOLD, bx, by, 1.65, 0.92, 0.46, 0.36)
+    for sx in (-1, 1):
+        m.box(MARBLE, bx + sx * 1.85, by, 0.0, 0.56, 0.56, 1.85)
+        m.box(GOLD, bx + sx * 1.85, by, 1.85, 0.68, 0.68, 0.32)
 
     # 4. Wenhuadian terrace paired bronze water vats (文华殿月台太平缸 at 255±10.5, -234.5, Z=1.98)
     for sx in (-1, 1):
@@ -152,7 +154,7 @@ def _build_changyinge_yueshilou_details(col):
 
     # 2. Yueshilou (E=344, Y=325): 2nd-story viewing balcony balustrade, gilded eaves frieze & courtyard bronze braziers
     m_yl = Mesh()
-    by = 320.15
+    by = 314.95
     m_yl.box(WOOD, E, by, 5.42, 17.6, 0.24, 0.18)
     m_yl.box(GOLD, E, by, 6.42, 17.6, 0.22, 0.14)
     for k in range(-6, 7):

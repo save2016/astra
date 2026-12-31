@@ -4,7 +4,7 @@ from mathutils.bvhtree import BVHTree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLEND = os.path.join(ROOT, "blender", "宫城_结构校核.blend")
-CSV70 = os.path.join(ROOT, "logs", "严格复审107对33.csv")
+CSV70 = os.path.join(ROOT, "logs", "基线70对33.csv")
 CSV146 = os.path.join(ROOT, "logs", "同区新增命中32.csv")
 OUT70 = os.path.join(ROOT, "logs", "第34批_70对断面与可见性取证.csv")
 OUT146 = os.path.join(ROOT, "logs", "第34批_146对断面与可见性取证.csv")

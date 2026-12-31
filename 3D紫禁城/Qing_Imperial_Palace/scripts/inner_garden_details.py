@@ -35,9 +35,9 @@ def _build_jiaotai_treasures(col):
     z0 = 3.062
     for side, sx, rows in [("东", 1, (7, 6)), ("西", -1, (6, 6))]:
         for r_idx, cnt in enumerate(rows):
-            tx = sx * (4.15 + r_idx * 0.86)
-            m.box(WOOD, tx, 249.50, z0, 0.68, 4.40, 0.88)
-            m.box(GOLD, tx, 249.50, z0 + 0.88, 0.72, 4.44, 0.06)
+            tx = sx * (3.95 + r_idx * 0.78)
+            m.box(WOOD, tx, 249.50, z0, 0.64, 4.40, 0.88)
+            m.box(GOLD, tx, 249.50, z0 + 0.88, 0.66, 4.44, 0.06)
             for k in range(cnt):
                 py = 247.70 + (3.60 * k / max(1, cnt - 1))
                 m.box(WOOD, tx, py, z0 + 0.94, 0.34, 0.34, 0.28)

@@ -203,16 +203,17 @@ def posts(group):
                     place(group, d, templates["dragon"], T)
     m = Mesh()
     for y in YS[1:-1]:
-        m.box(SEA, 0, y, 20.64, 53.2, 0.98, 0.57)
+        # Keep top at 20.98m (< 太和殿上和玺 Z_bot=20.99m) so upper beams never penetrate upper hexi panels
+        m.box(SEA, 0, y, 20.64, 53.2, 0.98, 0.34)
         m.box(SUN, 0, y, 20.654, 53.22, 1.02, 0.051)
     for x in XS[1:-1]:
         if abs(x) < 5:
             # Offset the inner trimmers around the top of the octagonal court.
             for sign in (-1, 1):
-                m.box(AZ, x, sign * 8.8, 20.64, 0.86, 8.2, 0.61)
-            m.box(AZ, x + (0.205 if x > 0 else -0.205), 0, 20.64, 0.6, 9.4, 0.61)
+                m.box(AZ, x, sign * 8.8, 20.64, 0.86, 8.2, 0.34)
+            m.box(AZ, x + (0.205 if x > 0 else -0.205), 0, 20.64, 0.6, 9.4, 0.34)
         else:
-            m.box(AZ, x, 0, 20.64, 0.86, 25.8, 0.61)
+            m.box(AZ, x, 0, 20.64, 0.86, 25.8, 0.34)
     for s in (-1, 1):
         m.box(BASE, 0, s * 16, 17.03, 60.25, 1.04, 0.12)
         m.box(BASE, s * 30, 0, 17.07, 0.97, 30.96, 0.08)

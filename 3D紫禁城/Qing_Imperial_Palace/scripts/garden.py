@@ -651,8 +651,9 @@ def ground(g):
     m = Mesh()
     # Set stone inlay into individual dark edge bands, preserving the royal walk beneath.
     for s in (-1, 1):
-        m.box(PAVERS[0], s * 2.284, 0, 0, 1.372, 24, 0.026)
-        for j in range(19):
+        # Stop cleanly south of 天一·券门影壁 (Y=362.547): local y in [-12.0, +11.0] -> world Y in [339.02, 362.02]
+        m.box(PAVERS[0], s * 2.284, -0.5, 0, 1.372, 23.0, 0.026)
+        for j in range(18):
             y = (j - 9) * 1.245
             x = s * 2.284
             for row, count in [(0, 1), (1, 9), (2, 17), (3, 24), (4, 32), (5, 37)]:

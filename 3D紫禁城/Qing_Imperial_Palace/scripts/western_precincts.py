@@ -283,3 +283,33 @@ def apply(master, group):
         ["西掖门城台与券洞", "东掖门城台与券洞", "午门接墙1", "午门接墙-1", "午门城台与券洞"],
         legacy_obj_filter={"OuterDefenses_red_wall"},
     )
+
+    # Round 1 (Batch 35): strip remaining legacy overlaps in 03_InnerCourt_Palaces (乾清宫/养心殿), 04_ImperialGarden, 01_OuterDefenses_Moat_Walls & lift dipping V4/V6 trees
+    _strip_bvh_overlaps(
+        "03_InnerCourt_Palaces",
+        [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("乾清") or o.name.startswith("养心") or o.name.startswith("养寝"))],
+    )
+    _strip_bvh_overlaps(
+        "04_ImperialGarden",
+        [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("天一·") or o.name.startswith("堆秀·") or o.name.startswith("御园·") or o.name.startswith("御花园·") or o.name.startswith("柏·"))],
+    )
+    _strip_bvh_overlaps(
+        "01_OuterDefenses_Moat_Walls",
+        [o.name for o in bpy.data.objects if o.type == "MESH" and ("城台与券洞" in o.name or "接墙" in o.name)],
+        legacy_obj_filter={"OuterDefenses_marble", "OuterDefenses_red_wall"},
+    )
+    # Lift V4/V6 vegetation trunks whose roots dip below Z=0.0 into 宫城地坪与金水河岸
+    from mathutils import Vector as _Vec
+    lifted = 0
+    for cname in ("V4_Vegetation", "V6_Vegetation"):
+        vcol = bpy.data.collections.get(cname)
+        if not vcol:
+            continue
+        for vo in vcol.all_objects:
+            if vo.type != "MESH" or vo.library is not None:
+                continue
+            mz = min((vo.matrix_world @ _Vec(c)).z for c in vo.bound_box)
+            if mz < 0.002:
+                vo.location.z += (0.002 - mz)
+                lifted += 1
+    print(f"VEG_LIFT: lifted {lifted} dipping V4/V6 vegetation objects to Z>=0.002m", flush=True)

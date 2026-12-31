@@ -1,0 +1,617 @@
+{
+  "counts": {
+    "y11_all_mesh": 313,
+    "y11_bldg_objs": 292,
+    "y11_loose_parts": 4057,
+    "new_y11_objs_count": 44,
+    "removed_y10_objs": [
+      "YMY_如园_含碧亭",
+      "YMY_如园_延清堂",
+      "YMY_如园_披青崦东配殿",
+      "YMY_如园_挹霞轩西书斋",
+      "YMY_如园_西曲廊",
+      "YMY_如园_观丰榭"
+    ],
+    "fp_ha": 356.2867,
+    "water_ha": 92.5133,
+    "land_ha": 263.7734,
+    "inter_gt0mm": 0,
+    "internal_gt0mm": 0,
+    "max_gap_mm": 0.5007,
+    "bad_gt1mm": 0,
+    "no_support": 0,
+    "islands_4m": 3,
+    "pav_col_vf_counts": {
+      "12v_8f": 264
+    }
+  },
+  "focus1_repetition": {
+    "all_292": {
+      "parts": 4057,
+      "uniq": 1202,
+      "excess_pct": 70.37,
+      "non_singleton_pct": 79.74
+    },
+    "bldg_276": {
+      "parts": 3945,
+      "uniq": 1151,
+      "excess_pct": 70.82,
+      "non_singleton_pct": 79.47
+    },
+    "new_y11_only": {
+      "objs": 44,
+      "parts": 561,
+      "uniq": 200,
+      "excess_pct": 64.35,
+      "non_singleton_pct": 72.37,
+      "hitting_y10_sigs": 346,
+      "hitting_y10_pct": 61.68
+    },
+    "by_group": {
+      "NW10": {
+        "parts": 761,
+        "uniq": 261,
+        "excess_pct": 65.7,
+        "non_singleton_pct": 75.03
+      },
+      "绮春4景": {
+        "parts": 250,
+        "uniq": 88,
+        "excess_pct": 64.8,
+        "non_singleton_pct": 75.6
+      },
+      "正觉寺": {
+        "parts": 144,
+        "uniq": 52,
+        "excess_pct": 63.89,
+        "non_singleton_pct": 78.47
+      },
+      "长春7景": {
+        "parts": 576,
+        "uniq": 233,
+        "excess_pct": 59.55,
+        "non_singleton_pct": 65.62
+      }
+    },
+    "by_scene": {
+      "北远山村": {
+        "parts": 66,
+        "uniq": 31,
+        "excess_pct": 53.03,
+        "non_singleton_pct": 60.61
+      },
+      "多稼如云": {
+        "parts": 70,
+        "uniq": 29,
+        "excess_pct": 58.57,
+        "non_singleton_pct": 65.71
+      },
+      "如园": {
+        "parts": 111,
+        "uniq": 50,
+        "excess_pct": 54.95,
+        "non_singleton_pct": 61.26
+      },
+      "展诗应律": {
+        "parts": 52,
+        "uniq": 18,
+        "excess_pct": 65.38,
+        "non_singleton_pct": 80.77
+      },
+      "思永斋": {
+        "parts": 99,
+        "uniq": 40,
+        "excess_pct": 59.6,
+        "non_singleton_pct": 70.71
+      },
+      "敷春堂": {
+        "parts": 88,
+        "uniq": 30,
+        "excess_pct": 65.91,
+        "non_singleton_pct": 79.55
+      },
+      "日天琳宇": {
+        "parts": 95,
+        "uniq": 35,
+        "excess_pct": 63.16,
+        "non_singleton_pct": 73.68
+      },
+      "映水兰香": {
+        "parts": 66,
+        "uniq": 29,
+        "excess_pct": 56.06,
+        "non_singleton_pct": 63.64
+      },
+      "映清斋": {
+        "parts": 63,
+        "uniq": 27,
+        "excess_pct": 57.14,
+        "non_singleton_pct": 63.49
+      },
+      "春泽斋": {
+        "parts": 58,
+        "uniq": 24,
+        "excess_pct": 58.62,
+        "non_singleton_pct": 65.52
+      },
+      "月地云居": {
+        "parts": 86,
+        "uniq": 34,
+        "excess_pct": 60.47,
+        "non_singleton_pct": 72.09
+      },
+      "正觉寺": {
+        "parts": 144,
+        "uniq": 52,
+        "excess_pct": 63.89,
+        "non_singleton_pct": 78.47
+      },
+      "武陵春色": {
+        "parts": 83,
+        "uniq": 31,
+        "excess_pct": 62.65,
+        "non_singleton_pct": 74.7
+      },
+      "水木明瑟": {
+        "parts": 66,
+        "uniq": 29,
+        "excess_pct": 56.06,
+        "non_singleton_pct": 63.64
+      },
+      "汇芳书院": {
+        "parts": 95,
+        "uniq": 32,
+        "excess_pct": 66.32,
+        "non_singleton_pct": 86.32
+      },
+      "泽兰堂": {
+        "parts": 74,
+        "uniq": 33,
+        "excess_pct": 55.41,
+        "non_singleton_pct": 62.16
+      },
+      "洞天深处": {
+        "parts": 71,
+        "uniq": 25,
+        "excess_pct": 64.79,
+        "non_singleton_pct": 81.69
+      },
+      "玉玲珑馆": {
+        "parts": 89,
+        "uniq": 41,
+        "excess_pct": 53.93,
+        "non_singleton_pct": 60.67
+      },
+      "生冬室": {
+        "parts": 52,
+        "uniq": 22,
+        "excess_pct": 57.69,
+        "non_singleton_pct": 65.38
+      },
+      "茜园": {
+        "parts": 80,
+        "uniq": 35,
+        "excess_pct": 56.25,
+        "non_singleton_pct": 62.5
+      },
+      "鉴园": {
+        "parts": 60,
+        "uniq": 30,
+        "excess_pct": 50.0,
+        "non_singleton_pct": 63.33
+      },
+      "鱼跃鸢飞": {
+        "parts": 63,
+        "uniq": 22,
+        "excess_pct": 65.08,
+        "non_singleton_pct": 79.37
+      }
+    }
+  },
+  "focus2_shrunk_and_reasons": {
+    "y10_shrunk": 490,
+    "y11_shrunk": 539,
+    "delta_shrunk": 49,
+    "y10_grown": 503,
+    "y11_grown": 499,
+    "y11_changed_objs": 183,
+    "registered_objs": 247,
+    "missing_in_reasons": [
+      "YMY_廓然大公_双鹤斋",
+      "YMY_澹怀堂_正殿"
+    ],
+    "extra_in_reasons_count": 66,
+    "shrunk_delta_objs": [
+      {
+        "obj": "YMY_日天琳宇_南山门",
+        "y10_shrunk": 0,
+        "y11_shrunk": 9,
+        "delta": 9,
+        "cause_id": "C09_NW_10SCENES_REFINEMENT"
+      },
+      {
+        "obj": "YMY_日天琳宇_东佛堂",
+        "y10_shrunk": 5,
+        "y11_shrunk": 12,
+        "delta": 7,
+        "cause_id": "C09_NW_10SCENES_REFINEMENT"
+      },
+      {
+        "obj": "YMY_日天琳宇_西佛堂",
+        "y10_shrunk": 5,
+        "y11_shrunk": 12,
+        "delta": 7,
+        "cause_id": "C09_NW_10SCENES_REFINEMENT"
+      },
+      {
+        "obj": "YMY_绮春园_敷春堂前殿",
+        "y10_shrunk": 0,
+        "y11_shrunk": 5,
+        "delta": 5,
+        "cause_id": "C10_QICHUN_ZHENGJUESI_REFINEMENT"
+      },
+      {
+        "obj": "YMY_如园_深宁堂",
+        "y10_shrunk": 0,
+        "y11_shrunk": 4,
+        "delta": 4,
+        "cause_id": "C08_CHANGCHUN_7SCENES_REBUILD"
+      },
+      {
+        "obj": "YMY_春泽斋_西曲廊",
+        "y10_shrunk": 0,
+        "y11_shrunk": 4,
+        "delta": 4,
+        "cause_id": "C10_QICHUN_ZHENGJUESI_REFINEMENT"
+      },
+      {
+        "obj": "YMY_月地云居_东僧房",
+        "y10_shrunk": 0,
+        "y11_shrunk": 4,
+        "delta": 4,
+        "cause_id": "C09_NW_10SCENES_REFINEMENT"
+      },
+      {
+        "obj": "YMY_月地云居_西僧房",
+        "y10_shrunk": 0,
+        "y11_shrunk": 4,
+        "delta": 4,
+        "cause_id": "C09_NW_10SCENES_REFINEMENT"
+      },
+      {
+        "obj": "YMY_洞天深处_如意馆西画院",
+        "y10_shrunk": 0,
+        "y11_shrunk": 4,
+        "delta": 4,
+        "cause_id": "C09_NW_10SCENES_REFINEMENT"
+      },
+      {
+        "obj": "YMY_绮春园_敷春堂正殿",
+        "y10_shrunk": 0,
+        "y11_shrunk": 4,
+        "delta": 4,
+        "cause_id": "C10_QICHUN_ZHENGJUESI_REFINEMENT"
+      },
+      {
+        "obj": "YMY_洞天深处_东书斋",
+        "y10_shrunk": 0,
+        "y11_shrunk": 3,
+        "delta": 3,
+        "cause_id": "C09_NW_10SCENES_REFINEMENT"
+      },
+      {
+        "obj": "YMY_绮春园_敷春堂东配殿",
+        "y10_shrunk": 0,
+        "y11_shrunk": 3,
+        "delta": 3,
+        "cause_id": "C10_QICHUN_ZHENGJUESI_REFINEMENT"
+      },
+      {
+        "obj": "YMY_绮春园_敷春堂西配殿",
+        "y10_shrunk": 0,
+        "y11_shrunk": 3,
+        "delta": 3,
+        "cause_id": "C10_QICHUN_ZHENGJUESI_REFINEMENT"
+      },
+      {
+        "obj": "YMY_如园_东院书轩",
+        "y10_shrunk": 0,
+        "y11_shrunk": 2,
+        "delta": 2,
+        "cause_id": "C08_CHANGCHUN_7SCENES_REBUILD"
+      },
+      {
+        "obj": "YMY_如园_敦素堂",
+        "y10_shrunk": 0,
+        "y11_shrunk": 2,
+        "delta": 2,
+        "cause_id": "C08_CHANGCHUN_7SCENES_REBUILD"
+      },
+      {
+        "obj": "YMY_生冬室_西梅亭",
+        "y10_shrunk": 0,
+        "y11_shrunk": 2,
+        "delta": 2,
+        "cause_id": "C10_QICHUN_ZHENGJUESI_REFINEMENT"
+      },
+      {
+        "obj": "YMY_北远山村_田家凉亭",
+        "y10_shrunk": 0,
+        "y11_shrunk": 1,
+        "delta": 1,
+        "cause_id": "C09_NW_10SCENES_REFINEMENT"
+      },
+      {
+        "obj": "YMY_多稼如云_观稼轩",
+        "y10_shrunk": 0,
+        "y11_shrunk": 1,
+        "delta": 1,
+        "cause_id": "C09_NW_10SCENES_REFINEMENT"
+      },
+      {
+        "obj": "YMY_如园_叠山石景",
+        "y10_shrunk": 0,
+        "y11_shrunk": 1,
+        "delta": 1,
+        "cause_id": "C08_CHANGCHUN_7SCENES_REBUILD"
+      },
+      {
+        "obj": "YMY_日天琳宇_主佛楼",
+        "y10_shrunk": 1,
+        "y11_shrunk": 2,
+        "delta": 1,
+        "cause_id": "C09_NW_10SCENES_REFINEMENT"
+      },
+      {
+        "obj": "YMY_月地云居_山门殿",
+        "y10_shrunk": 0,
+        "y11_shrunk": 1,
+        "delta": 1,
+        "cause_id": "C09_NW_10SCENES_REFINEMENT"
+      },
+      {
+        "obj": "YMY_武陵春色_西桃花轩",
+        "y10_shrunk": 4,
+        "y11_shrunk": 5,
+        "delta": 1,
+        "cause_id": "C09_NW_10SCENES_REFINEMENT"
+      },
+      {
+        "obj": "YMY_生冬室_南曲廊",
+        "y10_shrunk": 0,
+        "y11_shrunk": 1,
+        "delta": 1,
+        "cause_id": "C10_QICHUN_ZHENGJUESI_REFINEMENT"
+      },
+      {
+        "obj": "YMY_多稼如云_稻香亭",
+        "y10_shrunk": 1,
+        "y11_shrunk": 0,
+        "delta": -1,
+        "cause_id": "C09_NW_10SCENES_REFINEMENT"
+      },
+      {
+        "obj": "YMY_正觉寺_东配廊",
+        "y10_shrunk": 3,
+        "y11_shrunk": 1,
+        "delta": -2,
+        "cause_id": "C10_QICHUN_ZHENGJUESI_REFINEMENT"
+      },
+      {
+        "obj": "YMY_正觉寺_西配廊",
+        "y10_shrunk": 3,
+        "y11_shrunk": 1,
+        "delta": -2,
+        "cause_id": "C10_QICHUN_ZHENGJUESI_REFINEMENT"
+      },
+      {
+        "obj": "YMY_洞天深处_后书房",
+        "y10_shrunk": 13,
+        "y11_shrunk": 11,
+        "delta": -2,
+        "cause_id": "C09_NW_10SCENES_REFINEMENT"
+      },
+      {
+        "obj": "YMY_月地云居_后藏经楼",
+        "y10_shrunk": 3,
+        "y11_shrunk": 0,
+        "delta": -3,
+        "cause_id": "C09_NW_10SCENES_REFINEMENT"
+      },
+      {
+        "obj": "YMY_汇芳书院_眉月北墙",
+        "y10_shrunk": 3,
+        "y11_shrunk": 0,
+        "delta": -3,
+        "cause_id": "C09_NW_10SCENES_REFINEMENT"
+      },
+      {
+        "obj": "YMY_洞天深处_院墙",
+        "y10_shrunk": 6,
+        "y11_shrunk": 3,
+        "delta": -3,
+        "cause_id": "C09_NW_10SCENES_REFINEMENT"
+      },
+      {
+        "obj": "YMY_如园_延清堂",
+        "y10_shrunk": 4,
+        "y11_shrunk": 0,
+        "delta": -4,
+        "cause_id": "MISSING"
+      },
+      {
+        "obj": "YMY_绮春园_敷春堂院墙",
+        "y10_shrunk": 6,
+        "y11_shrunk": 1,
+        "delta": -5,
+        "cause_id": "C10_QICHUN_ZHENGJUESI_REFINEMENT"
+      }
+    ]
+  },
+  "focus4_ruyuan_layout": [
+    {
+      "name": "YMY_如园_东院书轩",
+      "cx": 1219.5,
+      "cy": 64.8,
+      "sx": 13.0,
+      "sy": 9.0,
+      "sz": 7.16,
+      "parts": 13
+    },
+    {
+      "name": "YMY_如园_叠山石景",
+      "cx": 1219.2,
+      "cy": 84.3,
+      "sx": 3.4,
+      "sy": 8.4,
+      "sz": 4.25,
+      "parts": 3
+    },
+    {
+      "name": "YMY_如园_如园宫门",
+      "cx": 1205.0,
+      "cy": 50.9,
+      "sx": 16.0,
+      "sy": 11.6,
+      "sz": 7.98,
+      "parts": 14
+    },
+    {
+      "name": "YMY_如园_敦素堂",
+      "cx": 1205.0,
+      "cy": 80.9,
+      "sx": 22.2,
+      "sy": 18.2,
+      "sz": 9.28,
+      "parts": 19
+    },
+    {
+      "name": "YMY_如园_新赏室",
+      "cx": 1246.5,
+      "cy": 63.8,
+      "sx": 9.8,
+      "sy": 16.2,
+      "sz": 7.7,
+      "parts": 13
+    },
+    {
+      "name": "YMY_如园_明漪楼",
+      "cx": 1231.0,
+      "cy": 51.3,
+      "sx": 18.8,
+      "sy": 11.2,
+      "sz": 11.37,
+      "parts": 19
+    },
+    {
+      "name": "YMY_如园_深宁堂",
+      "cx": 1235.0,
+      "cy": 82.95,
+      "sx": 26.2,
+      "sy": 20.7,
+      "sz": 9.73,
+      "parts": 19
+    },
+    {
+      "name": "YMY_如园_西院曲廊",
+      "cx": 1196.5,
+      "cy": 65.8,
+      "sx": 3.2,
+      "sy": 12.4,
+      "sz": 4.55,
+      "parts": 11
+    }
+  ],
+  "focus3_zjs_layout": [
+    {
+      "name": "YMY_正觉寺_三圣殿",
+      "cx": 527.68,
+      "cy": -643.08,
+      "sx": 28.6,
+      "sy": 17.9,
+      "sz": 10.68,
+      "parts": 18
+    },
+    {
+      "name": "YMY_正觉寺_东配廊",
+      "cx": 547.18,
+      "cy": -654.18,
+      "sx": 3.4,
+      "sy": 16.4,
+      "sz": 4.7,
+      "parts": 13
+    },
+    {
+      "name": "YMY_正觉寺_天王殿",
+      "cx": 527.68,
+      "cy": -667.08,
+      "sx": 22.6,
+      "sy": 14.9,
+      "sz": 9.08,
+      "parts": 18
+    },
+    {
+      "name": "YMY_正觉寺_寺墙",
+      "cx": 525.68,
+      "cy": -634.38,
+      "sx": 60.89,
+      "sy": 124.49,
+      "sz": 3.52,
+      "parts": 10
+    },
+    {
+      "name": "YMY_正觉寺_山门",
+      "cx": 527.68,
+      "cy": -689.08,
+      "sx": 18.6,
+      "sy": 12.9,
+      "sz": 8.58,
+      "parts": 14
+    },
+    {
+      "name": "YMY_正觉寺_文殊亭",
+      "cx": 522.91,
+      "cy": -614.38,
+      "sx": 13.6,
+      "sy": 13.6,
+      "sz": 12.06,
+      "parts": 14
+    },
+    {
+      "name": "YMY_正觉寺_最上楼",
+      "cx": 518.14,
+      "cy": -589.48,
+      "sx": 28.6,
+      "sy": 16.4,
+      "sz": 12.78,
+      "parts": 24
+    },
+    {
+      "name": "YMY_正觉寺_西配廊",
+      "cx": 508.18,
+      "cy": -654.18,
+      "sx": 3.4,
+      "sy": 16.4,
+      "sz": 4.7,
+      "parts": 13
+    },
+    {
+      "name": "YMY_正觉寺_钟楼",
+      "cx": 547.18,
+      "cy": -684.18,
+      "sx": 9.6,
+      "sy": 9.6,
+      "sz": 10.52,
+      "parts": 10
+    },
+    {
+      "name": "YMY_正觉寺_鼓楼",
+      "cx": 508.18,
+      "cy": -684.18,
+      "sx": 9.6,
+      "sy": 9.6,
+      "sz": 10.52,
+      "parts": 10
+    }
+  ]
+}

@@ -1,0 +1,2535 @@
+{
+  "yyg_module": {
+    "label": "长春园与西洋楼.blend",
+    "exists": true,
+    "obj_hide_viewport": false,
+    "obj_hide_render": false,
+    "obj_visible_get": true,
+    "n_verts": 146,
+    "n_faces": 95,
+    "bbox": [
+      785.88,
+      823.88,
+      801.81,
+      821.81,
+      0.4,
+      16.2
+    ],
+    "collections": [
+      "1780后添建"
+    ],
+    "col_hide_viewport": false,
+    "col_hide_render": false,
+    "lc_exclude": false,
+    "lc_hide_viewport": false
+  },
+  "yyg_entry": {
+    "label": "圆明三园_结构校核.blend",
+    "exists": true,
+    "obj_hide_viewport": false,
+    "obj_hide_render": false,
+    "obj_visible_get": true,
+    "n_verts": 146,
+    "n_faces": 95,
+    "bbox": [
+      785.88,
+      823.88,
+      801.81,
+      821.81,
+      0.4,
+      16.2
+    ],
+    "collections": [
+      "1780后添建"
+    ],
+    "col_hide_viewport": false,
+    "col_hide_render": false,
+    "lc_exclude": false,
+    "lc_hide_viewport": false
+  },
+  "inventory": {
+    "total_mesh": 113,
+    "visible_get_mesh": 112,
+    "hidden_mesh": [
+      "YMY_Park_Footprint_Base"
+    ],
+    "clash_checked_count": 108,
+    "clash_skipped": [
+      "YMY_Outer_Ground",
+      "YMY_Park_Footprint_Base",
+      "YMY_Park_Land",
+      "YMY_Stone_Embankment",
+      "YMY_Water_1780_Network"
+    ],
+    "bld_count": 80,
+    "bridge_count": 16,
+    "hill_count": 11
+  },
+  "terrain": {
+    "YMY_Outer_Ground": {
+      "n_verts": 8,
+      "n_faces": 6,
+      "zmin": -2.5,
+      "zmax": -0.5,
+      "top_area_ha": 1656.0,
+      "bbox_xy": [
+        -2300.0,
+        2300.0,
+        -1800.0,
+        1800.0
+      ]
+    },
+    "YMY_Park_Footprint_Base": {
+      "n_verts": 212,
+      "n_faces": 314,
+      "zmin": -1.2,
+      "zmax": -1.0,
+      "top_area_ha": 356.2867,
+      "bbox_xy": [
+        -1404.9,
+        1369.5,
+        -950.9,
+        998.5
+      ]
+    },
+    "YMY_Park_Land": {
+      "n_verts": 4782,
+      "n_faces": 2657,
+      "zmin": -0.5,
+      "zmax": 0.4,
+      "top_area_ha": 251.2581,
+      "bbox_xy": [
+        -1404.9,
+        1369.5,
+        -950.9,
+        998.5
+      ]
+    },
+    "YMY_Outer_Wall": {
+      "n_verts": 848,
+      "n_faces": 636,
+      "zmin": 0.4,
+      "zmax": 4.0,
+      "top_area_ha": 1.2299,
+      "bbox_xy": [
+        -1405.5,
+        1370.1,
+        -951.5,
+        999.1
+      ]
+    },
+    "YMY_Stone_Embankment": {
+      "n_verts": 4304,
+      "n_faces": 3228,
+      "zmin": -0.1,
+      "zmax": 0.44,
+      "top_area_ha": 1.1373,
+      "bbox_xy": [
+        -714.6,
+        1284.3,
+        -869.6,
+        761.1
+      ]
+    },
+    "YMY_Water_1780_Network": {
+      "n_verts": 5766,
+      "n_faces": 6489,
+      "zmin": -0.5,
+      "zmax": 0.0,
+      "top_area_ha": 105.0286,
+      "bbox_xy": [
+        -1172.8,
+        1283.8,
+        -875.7,
+        843.3
+      ]
+    }
+  },
+  "check1_merged_and_templates": {
+    "bld_obj_count": 80,
+    "obj_level_unique_vf": 69,
+    "obj_level_repeated": 18,
+    "obj_level_repeat_pct": 22.5,
+    "multi_part_objs": 80,
+    "total_loose_parts": 3720,
+    "part_level_unique_vf": 10,
+    "part_level_vf_repeated": 3720,
+    "part_level_vf_repeat_pct": 100.0,
+    "part_level_unique_vfd": 840,
+    "part_level_vfd_repeated": 3249,
+    "part_level_vfd_repeat_pct": 87.34,
+    "top_part_vf": [
+      {
+        "vf": [
+          16,
+          10
+        ],
+        "count": 1907
+      },
+      {
+        "vf": [
+          8,
+          6
+        ],
+        "count": 1124
+      },
+      {
+        "vf": [
+          12,
+          8
+        ],
+        "count": 344
+      },
+      {
+        "vf": [
+          6,
+          5
+        ],
+        "count": 278
+      },
+      {
+        "vf": [
+          9,
+          9
+        ],
+        "count": 23
+      },
+      {
+        "vf": [
+          7,
+          7
+        ],
+        "count": 22
+      },
+      {
+        "vf": [
+          5,
+          5
+        ],
+        "count": 9
+      },
+      {
+        "vf": [
+          24,
+          14
+        ],
+        "count": 8
+      },
+      {
+        "vf": [
+          20,
+          12
+        ],
+        "count": 3
+      },
+      {
+        "vf": [
+          48,
+          26
+        ],
+        "count": 2
+      }
+    ],
+    "top_part_vfd": [
+      {
+        "vfd": [
+          16,
+          10,
+          0.4,
+          0.4,
+          4.4
+        ],
+        "count": 244
+      },
+      {
+        "vfd": [
+          16,
+          10,
+          0.4,
+          0.4,
+          3.6
+        ],
+        "count": 184
+      },
+      {
+        "vfd": [
+          16,
+          10,
+          0.4,
+          0.4,
+          4.3
+        ],
+        "count": 164
+      },
+      {
+        "vfd": [
+          16,
+          10,
+          0.4,
+          0.4,
+          3.8
+        ],
+        "count": 136
+      },
+      {
+        "vfd": [
+          16,
+          10,
+          0.4,
+          0.4,
+          4.2
+        ],
+        "count": 116
+      },
+      {
+        "vfd": [
+          16,
+          10,
+          0.4,
+          0.4,
+          4.6
+        ],
+        "count": 116
+      },
+      {
+        "vfd": [
+          16,
+          10,
+          0.4,
+          0.4,
+          3.7
+        ],
+        "count": 112
+      },
+      {
+        "vfd": [
+          16,
+          10,
+          0.4,
+          0.4,
+          5.0
+        ],
+        "count": 100
+      },
+      {
+        "vfd": [
+          12,
+          8,
+          0.3,
+          0.4,
+          3.4
+        ],
+        "count": 84
+      },
+      {
+        "vfd": [
+          16,
+          10,
+          0.4,
+          0.4,
+          4.5
+        ],
+        "count": 84
+      },
+      {
+        "vfd": [
+          12,
+          8,
+          0.3,
+          0.4,
+          3.3
+        ],
+        "count": 84
+      },
+      {
+        "vfd": [
+          16,
+          10,
+          0.4,
+          0.4,
+          4.0
+        ],
+        "count": 80
+      }
+    ],
+    "internal_clash_total_pairs": 3248,
+    "internal_clash_deep_gt8cm": 3177,
+    "internal_clash_shallow_le8cm": 71,
+    "internal_clash_objs_deep": [
+      "YMY_1783_西洋楼_远瀛观",
+      "YMY_万方安和_卍字殿",
+      "YMY_上下天光_主楼",
+      "YMY_上下天光_水榭曲廊",
+      "YMY_九洲清晏_东路寝宫及岛墙",
+      "YMY_九洲清晏_中路三进殿群",
+      "YMY_九洲清晏_西路乐安和清晖阁",
+      "YMY_别有洞天_面湖院落",
+      "YMY_勤政亲贤院落",
+      "YMY_北远山村_课农轩村舍群",
+      "YMY_含经堂_三进大院落",
+      "YMY_四宜书屋_安澜园院落",
+      "YMY_坐石临流_同乐园戏台兰亭群",
+      "YMY_坦坦荡荡_素心堂观鱼轩",
+      "YMY_多稼如云_观稼轩群",
+      "YMY_大宫门及东西朝房",
+      "YMY_天心水面_水榭院落",
+      "YMY_天然图画_五福堂竹薖群",
+      "YMY_夹镜鸣琴_面湖楼亭群",
+      "YMY_如园_仿瞻园群",
+      "YMY_展诗应律_院落",
+      "YMY_山高水长_阅武楼群",
+      "YMY_平湖秋月_面湖殿亭群",
+      "YMY_庄严法界_佛院",
+      "YMY_廓然大公_双鹤斋院落",
+      "YMY_思永斋_院落",
+      "YMY_慈云普护_佛楼群",
+      "YMY_接秀山房_面湖书房群",
+      "YMY_方壶胜境_临水月台",
+      "YMY_方壶胜境_山字三殿群",
+      "YMY_日天琳宇_佛楼群",
+      "YMY_映水兰香_兰香轩群",
+      "YMY_映清斋_院落",
+      "YMY_春泽斋_院落",
+      "YMY_曲院风荷_临水风荷亭",
+      "YMY_曲院风荷_干岸主院落",
+      "YMY_月地云居_佛寺群",
+      "YMY_杏花春馆_村舍群",
+      "YMY_正大光明殿院落",
+      "YMY_正觉寺_四进佛寺群",
+      "YMY_武陵春色_壶中天院落",
+      "YMY_水木明瑟_西洋水法风扇殿群",
+      "YMY_汇芳书院_眉月书院群",
+      "YMY_泽兰堂_院落",
+      "YMY_洞天深处_皇子院落群",
+      "YMY_海岳开襟_圆形石岛台",
+      "YMY_涵虚朗鉴_面湖殿亭群",
+      "YMY_澡身浴德_澄虚榭面湖群",
+      "YMY_澹怀堂_长春园宫门院落",
+      "YMY_澹泊宁静_田字殿群",
+      "YMY_濂溪乐处_临水荷风亭",
+      "YMY_濂溪乐处_慎修思永主殿群",
+      "YMY_玉玲珑馆_院落",
+      "YMY_生冬室_院落",
+      "YMY_碧桐书院_书院群",
+      "YMY_绮春园_敷春堂主院落",
+      "YMY_绮春园_新宫门群",
+      "YMY_绮春园_迎晖殿院落",
+      "YMY_绮春园_鉴碧亭",
+      "YMY_舍卫城_佛城及三世佛殿",
+      "YMY_茜园_院落",
+      "YMY_茹古涵今_富春楼群",
+      "YMY_蓬岛瑶台_东小岛亭",
+      "YMY_蓬岛瑶台_中岛主殿群",
+      "YMY_蓬岛瑶台_西小岛亭群",
+      "YMY_西峰秀色_含韵斋院落",
+      "YMY_西洋楼_养雀笼",
+      "YMY_西洋楼_大水法与观水法",
+      "YMY_西洋楼_方外观",
+      "YMY_西洋楼_海晏堂与蓄水楼",
+      "YMY_西洋楼_谐奇趣",
+      "YMY_西洋楼_黄花阵",
+      "YMY_鉴园_院落",
+      "YMY_镂月开云_纪恩堂牡丹台群",
+      "YMY_长春仙馆_二进院落",
+      "YMY_鱼跃鸢飞_四方攒尖殿群",
+      "YMY_鸿慈永祜_安佑宫群"
+    ],
+    "internal_clash_objs_all": [
+      "YMY_1783_西洋楼_远瀛观",
+      "YMY_万方安和_卍字殿",
+      "YMY_上下天光_主楼",
+      "YMY_上下天光_水榭曲廊",
+      "YMY_九洲清晏_东路寝宫及岛墙",
+      "YMY_九洲清晏_中路三进殿群",
+      "YMY_九洲清晏_西路乐安和清晖阁",
+      "YMY_别有洞天_面湖院落",
+      "YMY_勤政亲贤院落",
+      "YMY_北远山村_课农轩村舍群",
+      "YMY_含经堂_三进大院落",
+      "YMY_四宜书屋_安澜园院落",
+      "YMY_坐石临流_同乐园戏台兰亭群",
+      "YMY_坦坦荡荡_素心堂观鱼轩",
+      "YMY_多稼如云_观稼轩群",
+      "YMY_大宫门及东西朝房",
+      "YMY_天心水面_水榭院落",
+      "YMY_天然图画_五福堂竹薖群",
+      "YMY_夹镜鸣琴_面湖楼亭群",
+      "YMY_如园_仿瞻园群",
+      "YMY_展诗应律_院落",
+      "YMY_山高水长_阅武楼群",
+      "YMY_平湖秋月_面湖殿亭群",
+      "YMY_庄严法界_佛院",
+      "YMY_廓然大公_双鹤斋院落",
+      "YMY_思永斋_院落",
+      "YMY_慈云普护_佛楼群",
+      "YMY_接秀山房_面湖书房群",
+      "YMY_方壶胜境_临水月台",
+      "YMY_方壶胜境_山字三殿群",
+      "YMY_日天琳宇_佛楼群",
+      "YMY_映水兰香_兰香轩群",
+      "YMY_映清斋_院落",
+      "YMY_春泽斋_院落",
+      "YMY_曲院风荷_临水风荷亭",
+      "YMY_曲院风荷_干岸主院落",
+      "YMY_月地云居_佛寺群",
+      "YMY_杏花春馆_村舍群",
+      "YMY_正大光明殿院落",
+      "YMY_正觉寺_四进佛寺群",
+      "YMY_武陵春色_壶中天院落",
+      "YMY_水木明瑟_西洋水法风扇殿群",
+      "YMY_汇芳书院_眉月书院群",
+      "YMY_泽兰堂_院落",
+      "YMY_洞天深处_皇子院落群",
+      "YMY_海岳开襟_圆形石岛台",
+      "YMY_涵虚朗鉴_面湖殿亭群",
+      "YMY_澡身浴德_澄虚榭面湖群",
+      "YMY_澹怀堂_长春园宫门院落",
+      "YMY_澹泊宁静_田字殿群",
+      "YMY_濂溪乐处_临水荷风亭",
+      "YMY_濂溪乐处_慎修思永主殿群",
+      "YMY_玉玲珑馆_院落",
+      "YMY_生冬室_院落",
+      "YMY_碧桐书院_书院群",
+      "YMY_绮春园_敷春堂主院落",
+      "YMY_绮春园_新宫门群",
+      "YMY_绮春园_迎晖殿院落",
+      "YMY_绮春园_鉴碧亭",
+      "YMY_舍卫城_佛城及三世佛殿",
+      "YMY_茜园_院落",
+      "YMY_茹古涵今_富春楼群",
+      "YMY_蓬岛瑶台_东小岛亭",
+      "YMY_蓬岛瑶台_中岛主殿群",
+      "YMY_蓬岛瑶台_西小岛亭群",
+      "YMY_西峰秀色_含韵斋院落",
+      "YMY_西洋楼_养雀笼",
+      "YMY_西洋楼_大水法与观水法",
+      "YMY_西洋楼_方外观",
+      "YMY_西洋楼_海晏堂与蓄水楼",
+      "YMY_西洋楼_谐奇趣",
+      "YMY_西洋楼_黄花阵",
+      "YMY_鉴园_院落",
+      "YMY_镂月开云_纪恩堂牡丹台群",
+      "YMY_长春仙馆_二进院落",
+      "YMY_鱼跃鸢飞_四方攒尖殿群",
+      "YMY_鸿慈永祜_安佑宫群"
+    ]
+  },
+  "houhu_islands": {
+    "step_4m": {
+      "distinct_count": 9,
+      "groups": {
+        "14": [
+          "九洲清晏"
+        ],
+        "18": [
+          "镂月开云"
+        ],
+        "22": [
+          "天然图画"
+        ],
+        "16": [
+          "碧桐书院"
+        ],
+        "15": [
+          "慈云普护"
+        ],
+        "7": [
+          "上下天光"
+        ],
+        "4": [
+          "杏花春馆"
+        ],
+        "0": [
+          "坦坦荡荡"
+        ],
+        "8": [
+          "茹古涵今"
+        ]
+      },
+      "islands": [
+        {
+          "name": "九洲清晏",
+          "cid": 14,
+          "area_ha": 1.667
+        },
+        {
+          "name": "镂月开云",
+          "cid": 18,
+          "area_ha": 1.198
+        },
+        {
+          "name": "天然图画",
+          "cid": 22,
+          "area_ha": 1.469
+        },
+        {
+          "name": "碧桐书院",
+          "cid": 16,
+          "area_ha": 5.099
+        },
+        {
+          "name": "慈云普护",
+          "cid": 15,
+          "area_ha": 1.184
+        },
+        {
+          "name": "上下天光",
+          "cid": 7,
+          "area_ha": 2.387
+        },
+        {
+          "name": "杏花春馆",
+          "cid": 4,
+          "area_ha": 1.229
+        },
+        {
+          "name": "坦坦荡荡",
+          "cid": 0,
+          "area_ha": 1.944
+        },
+        {
+          "name": "茹古涵今",
+          "cid": 8,
+          "area_ha": 0.861
+        }
+      ]
+    },
+    "step_2m": {
+      "distinct_count": 9,
+      "groups": {
+        "14": [
+          "九洲清晏"
+        ],
+        "17": [
+          "镂月开云"
+        ],
+        "21": [
+          "天然图画"
+        ],
+        "16": [
+          "碧桐书院"
+        ],
+        "15": [
+          "慈云普护"
+        ],
+        "8": [
+          "上下天光"
+        ],
+        "4": [
+          "杏花春馆"
+        ],
+        "0": [
+          "坦坦荡荡"
+        ],
+        "9": [
+          "茹古涵今"
+        ]
+      },
+      "islands": [
+        {
+          "name": "九洲清晏",
+          "cid": 14,
+          "area_ha": 1.671
+        },
+        {
+          "name": "镂月开云",
+          "cid": 17,
+          "area_ha": 1.196
+        },
+        {
+          "name": "天然图画",
+          "cid": 21,
+          "area_ha": 1.476
+        },
+        {
+          "name": "碧桐书院",
+          "cid": 16,
+          "area_ha": 1.453
+        },
+        {
+          "name": "慈云普护",
+          "cid": 15,
+          "area_ha": 1.178
+        },
+        {
+          "name": "上下天光",
+          "cid": 8,
+          "area_ha": 2.386
+        },
+        {
+          "name": "杏花春馆",
+          "cid": 4,
+          "area_ha": 1.23
+        },
+        {
+          "name": "坦坦荡荡",
+          "cid": 0,
+          "area_ha": 1.916
+        },
+        {
+          "name": "茹古涵今",
+          "cid": 9,
+          "area_ha": 0.858
+        }
+      ]
+    }
+  },
+  "bridges": [
+    {
+      "name": "YMY_桥_上下天光桥",
+      "n_verts": 224,
+      "v_over_water": 86,
+      "v_over_water_pct": 38.4,
+      "center_over_water": true,
+      "axis_11pt_over_water": 5,
+      "span_m": 32.0,
+      "width_m": 5.1,
+      "zmin": -0.5,
+      "zmax": 2.925
+    },
+    {
+      "name": "YMY_桥_九洲南主桥",
+      "n_verts": 224,
+      "v_over_water": 184,
+      "v_over_water_pct": 82.1,
+      "center_over_water": true,
+      "axis_11pt_over_water": 8,
+      "span_m": 76.0,
+      "width_m": 5.1,
+      "zmin": -0.5,
+      "zmax": 2.925
+    },
+    {
+      "name": "YMY_桥_坦坦荡荡桥",
+      "n_verts": 224,
+      "v_over_water": 224,
+      "v_over_water_pct": 100.0,
+      "center_over_water": true,
+      "axis_11pt_over_water": 11,
+      "span_m": 30.0,
+      "width_m": 5.1,
+      "zmin": -0.5,
+      "zmax": 2.925
+    },
+    {
+      "name": "YMY_桥_天然图画桥",
+      "n_verts": 224,
+      "v_over_water": 122,
+      "v_over_water_pct": 54.5,
+      "center_over_water": true,
+      "axis_11pt_over_water": 6,
+      "span_m": 30.0,
+      "width_m": 5.1,
+      "zmin": -0.5,
+      "zmax": 2.925
+    },
+    {
+      "name": "YMY_桥_慈云普护桥",
+      "n_verts": 224,
+      "v_over_water": 108,
+      "v_over_water_pct": 48.2,
+      "center_over_water": true,
+      "axis_11pt_over_water": 5,
+      "span_m": 30.0,
+      "width_m": 5.1,
+      "zmin": -0.5,
+      "zmax": 2.925
+    },
+    {
+      "name": "YMY_桥_扇面御河东桥",
+      "n_verts": 224,
+      "v_over_water": 172,
+      "v_over_water_pct": 76.8,
+      "center_over_water": true,
+      "axis_11pt_over_water": 8,
+      "span_m": 80.0,
+      "width_m": 5.4,
+      "zmin": -0.5,
+      "zmax": 3.319
+    },
+    {
+      "name": "YMY_桥_扇面御河中桥",
+      "n_verts": 224,
+      "v_over_water": 184,
+      "v_over_water_pct": 82.1,
+      "center_over_water": true,
+      "axis_11pt_over_water": 8,
+      "span_m": 80.0,
+      "width_m": 6.8,
+      "zmin": -0.5,
+      "zmax": 3.319
+    },
+    {
+      "name": "YMY_桥_扇面御河西桥",
+      "n_verts": 224,
+      "v_over_water": 172,
+      "v_over_water_pct": 76.8,
+      "center_over_water": true,
+      "axis_11pt_over_water": 8,
+      "span_m": 80.0,
+      "width_m": 5.4,
+      "zmin": -0.5,
+      "zmax": 3.319
+    },
+    {
+      "name": "YMY_桥_杏花春馆桥",
+      "n_verts": 224,
+      "v_over_water": 106,
+      "v_over_water_pct": 47.3,
+      "center_over_water": true,
+      "axis_11pt_over_water": 6,
+      "span_m": 30.38,
+      "width_m": 21.39,
+      "zmin": -0.5,
+      "zmax": 2.925
+    },
+    {
+      "name": "YMY_桥_清晏西桥",
+      "n_verts": 224,
+      "v_over_water": 104,
+      "v_over_water_pct": 46.4,
+      "center_over_water": true,
+      "axis_11pt_over_water": 4,
+      "span_m": 34.0,
+      "width_m": 5.1,
+      "zmin": -0.5,
+      "zmax": 2.925
+    },
+    {
+      "name": "YMY_桥_碧桐书院桥",
+      "n_verts": 224,
+      "v_over_water": 104,
+      "v_over_water_pct": 46.4,
+      "center_over_water": true,
+      "axis_11pt_over_water": 5,
+      "span_m": 32.59,
+      "width_m": 25.31,
+      "zmin": -0.5,
+      "zmax": 2.925
+    },
+    {
+      "name": "YMY_桥_茹古涵今桥",
+      "n_verts": 224,
+      "v_over_water": 104,
+      "v_over_water_pct": 46.4,
+      "center_over_water": true,
+      "axis_11pt_over_water": 5,
+      "span_m": 28.8,
+      "width_m": 25.2,
+      "zmin": -0.5,
+      "zmax": 2.925
+    },
+    {
+      "name": "YMY_桥_镂月开云桥",
+      "n_verts": 224,
+      "v_over_water": 92,
+      "v_over_water_pct": 41.1,
+      "center_over_water": true,
+      "axis_11pt_over_water": 4,
+      "span_m": 32.55,
+      "width_m": 15.47,
+      "zmin": -0.5,
+      "zmax": 2.925
+    },
+    {
+      "name": "YMY_蓬岛瑶台_东岛桥",
+      "n_verts": 224,
+      "v_over_water": 92,
+      "v_over_water_pct": 41.1,
+      "center_over_water": true,
+      "axis_11pt_over_water": 4,
+      "span_m": 16.0,
+      "width_m": 4.4,
+      "zmin": -0.5,
+      "zmax": 2.728
+    },
+    {
+      "name": "YMY_蓬岛瑶台_西岛桥",
+      "n_verts": 224,
+      "v_over_water": 136,
+      "v_over_water_pct": 60.7,
+      "center_over_water": true,
+      "axis_11pt_over_water": 6,
+      "span_m": 22.69,
+      "width_m": 13.83,
+      "zmin": -0.5,
+      "zmax": 2.728
+    },
+    {
+      "name": "YMY_桥_绮春园残桥",
+      "n_verts": 224,
+      "v_over_water": 104,
+      "v_over_water_pct": 46.4,
+      "center_over_water": false,
+      "axis_11pt_over_water": 4,
+      "span_m": 32.65,
+      "width_m": 25.39,
+      "zmin": -0.5,
+      "zmax": 2.925
+    }
+  ],
+  "check4_geometry_audit": {
+    "inter_clashes_gt8cm": [
+      {
+        "a": "YMY_Stone_Embankment",
+        "b": "YMY_桥_绮春园残桥",
+        "hits": 23,
+        "ox": 32.65,
+        "oy": 25.394,
+        "oz": 0.54
+      }
+    ],
+    "inter_clashes_le8cm_count": 0,
+    "inter_clashes_le8cm_sample": [],
+    "on_water_non_whitelisted": [],
+    "on_water_whitelisted": [
+      {
+        "name": "YMY_上下天光_水榭曲廊",
+        "v_hits": 5,
+        "total_v": 149,
+        "pct": 3.4
+      },
+      {
+        "name": "YMY_桥_上下天光桥",
+        "v_hits": 86,
+        "total_v": 224,
+        "pct": 38.4
+      },
+      {
+        "name": "YMY_桥_九洲南主桥",
+        "v_hits": 184,
+        "total_v": 224,
+        "pct": 82.1
+      },
+      {
+        "name": "YMY_桥_坦坦荡荡桥",
+        "v_hits": 224,
+        "total_v": 224,
+        "pct": 100.0
+      },
+      {
+        "name": "YMY_桥_天然图画桥",
+        "v_hits": 122,
+        "total_v": 224,
+        "pct": 54.5
+      },
+      {
+        "name": "YMY_桥_慈云普护桥",
+        "v_hits": 108,
+        "total_v": 224,
+        "pct": 48.2
+      },
+      {
+        "name": "YMY_桥_扇面御河东桥",
+        "v_hits": 172,
+        "total_v": 224,
+        "pct": 76.8
+      },
+      {
+        "name": "YMY_桥_扇面御河中桥",
+        "v_hits": 184,
+        "total_v": 224,
+        "pct": 82.1
+      },
+      {
+        "name": "YMY_桥_扇面御河西桥",
+        "v_hits": 172,
+        "total_v": 224,
+        "pct": 76.8
+      },
+      {
+        "name": "YMY_桥_杏花春馆桥",
+        "v_hits": 106,
+        "total_v": 224,
+        "pct": 47.3
+      },
+      {
+        "name": "YMY_桥_清晏西桥",
+        "v_hits": 104,
+        "total_v": 224,
+        "pct": 46.4
+      },
+      {
+        "name": "YMY_桥_碧桐书院桥",
+        "v_hits": 104,
+        "total_v": 224,
+        "pct": 46.4
+      },
+      {
+        "name": "YMY_桥_茹古涵今桥",
+        "v_hits": 104,
+        "total_v": 224,
+        "pct": 46.4
+      },
+      {
+        "name": "YMY_桥_镂月开云桥",
+        "v_hits": 92,
+        "total_v": 224,
+        "pct": 41.1
+      },
+      {
+        "name": "YMY_Stone_Embankment",
+        "v_hits": 2172,
+        "total_v": 4304,
+        "pct": 50.5
+      },
+      {
+        "name": "YMY_万方安和_卍字殿",
+        "v_hits": 12,
+        "total_v": 92,
+        "pct": 13.0
+      },
+      {
+        "name": "YMY_方壶胜境_临水月台",
+        "v_hits": 155,
+        "total_v": 246,
+        "pct": 63.0
+      },
+      {
+        "name": "YMY_曲院风荷_临水风荷亭",
+        "v_hits": 161,
+        "total_v": 161,
+        "pct": 100.0
+      },
+      {
+        "name": "YMY_濂溪乐处_临水荷风亭",
+        "v_hits": 170,
+        "total_v": 170,
+        "pct": 100.0
+      },
+      {
+        "name": "YMY_蓬岛瑶台_东岛桥",
+        "v_hits": 92,
+        "total_v": 224,
+        "pct": 41.1
+      },
+      {
+        "name": "YMY_蓬岛瑶台_西岛桥",
+        "v_hits": 136,
+        "total_v": 224,
+        "pct": 60.7
+      },
+      {
+        "name": "YMY_桥_绮春园残桥",
+        "v_hits": 104,
+        "total_v": 224,
+        "pct": 46.4
+      }
+    ],
+    "edge_crossing_water_zero_vert_hits": [
+      {
+        "name": "YMY_正大光明殿院落",
+        "edges_crossing_water": 8
+      }
+    ],
+    "out_of_park_all_incl_outer_wall": [
+      {
+        "name": "YMY_Outer_Wall",
+        "v_outs": 418,
+        "total_v": 848,
+        "pct": 49.3
+      }
+    ],
+    "z_anomalies_nonwl": [
+      {
+        "name": "YMY_上下天光_主楼",
+        "zmin": 0.4,
+        "zmax": 11.1
+      },
+      {
+        "name": "YMY_九洲清晏_东路寝宫及岛墙",
+        "zmin": 0.4,
+        "zmax": 10.944
+      },
+      {
+        "name": "YMY_九洲清晏_中路三进殿群",
+        "zmin": 0.4,
+        "zmax": 10.55
+      },
+      {
+        "name": "YMY_九洲清晏_西路乐安和清晖阁",
+        "zmin": 0.4,
+        "zmax": 11.05
+      },
+      {
+        "name": "YMY_勤政亲贤院落",
+        "zmin": 0.4,
+        "zmax": 9.15
+      },
+      {
+        "name": "YMY_坦坦荡荡_素心堂观鱼轩",
+        "zmin": 0.4,
+        "zmax": 8.1
+      },
+      {
+        "name": "YMY_大宫门_大影壁",
+        "zmin": 0.4,
+        "zmax": 7.5
+      },
+      {
+        "name": "YMY_大宫门及东西朝房",
+        "zmin": 0.4,
+        "zmax": 10.5
+      },
+      {
+        "name": "YMY_天然图画_五福堂竹薖群",
+        "zmin": 0.4,
+        "zmax": 10.672
+      },
+      {
+        "name": "YMY_慈云普护_佛楼群",
+        "zmin": 0.4,
+        "zmax": 12.062
+      },
+      {
+        "name": "YMY_杏花春馆_村舍群",
+        "zmin": 0.4,
+        "zmax": 7.75
+      },
+      {
+        "name": "YMY_正大光明殿院落",
+        "zmin": 0.4,
+        "zmax": 11.88
+      },
+      {
+        "name": "YMY_碧桐书院_书院群",
+        "zmin": 0.4,
+        "zmax": 8.8
+      },
+      {
+        "name": "YMY_茹古涵今_富春楼群",
+        "zmin": 0.4,
+        "zmax": 11.05
+      },
+      {
+        "name": "YMY_镂月开云_纪恩堂牡丹台群",
+        "zmin": 0.4,
+        "zmax": 11.2
+      },
+      {
+        "name": "YMY_长春仙馆_二进院落",
+        "zmin": 0.4,
+        "zmax": 9.0
+      },
+      {
+        "name": "YMY_Hill_Beiyuan_North",
+        "zmin": 0.4,
+        "zmax": 6.8
+      },
+      {
+        "name": "YMY_Hill_Changchun_East",
+        "zmin": 0.4,
+        "zmax": 7.0
+      },
+      {
+        "name": "YMY_Hill_Changchun_South",
+        "zmin": 0.4,
+        "zmax": 6.0
+      },
+      {
+        "name": "YMY_Hill_Fuhai_NE",
+        "zmin": 0.4,
+        "zmax": 6.4
+      },
+      {
+        "name": "YMY_Hill_Fuhai_NW",
+        "zmin": 0.4,
+        "zmax": 6.6
+      },
+      {
+        "name": "YMY_Hill_Fuhai_South",
+        "zmin": 0.4,
+        "zmax": 5.9
+      },
+      {
+        "name": "YMY_Hill_Fuhai_West",
+        "zmin": 0.4,
+        "zmax": 6.9
+      },
+      {
+        "name": "YMY_Hill_Qichun_South",
+        "zmin": 0.4,
+        "zmax": 5.4
+      },
+      {
+        "name": "YMY_Hill_Qichun_West",
+        "zmin": 0.4,
+        "zmax": 5.6
+      },
+      {
+        "name": "YMY_Hill_Wuling_West",
+        "zmin": 0.4,
+        "zmax": 7.6
+      },
+      {
+        "name": "YMY_Hill_Xianfashan",
+        "zmin": 0.4,
+        "zmax": 7.58
+      },
+      {
+        "name": "YMY_Outer_Wall",
+        "zmin": 0.4,
+        "zmax": 4.0
+      },
+      {
+        "name": "YMY_别有洞天_面湖院落",
+        "zmin": 0.4,
+        "zmax": 8.55
+      },
+      {
+        "name": "YMY_北远山村_课农轩村舍群",
+        "zmin": 0.4,
+        "zmax": 10.944
+      },
+      {
+        "name": "YMY_四宜书屋_安澜园院落",
+        "zmin": 0.4,
+        "zmax": 9.0
+      },
+      {
+        "name": "YMY_坐石临流_同乐园戏台兰亭群",
+        "zmin": 0.4,
+        "zmax": 14.702
+      },
+      {
+        "name": "YMY_多稼如云_观稼轩群",
+        "zmin": 0.4,
+        "zmax": 11.372
+      },
+      {
+        "name": "YMY_夹镜鸣琴_面湖楼亭群",
+        "zmin": 0.4,
+        "zmax": 11.528
+      },
+      {
+        "name": "YMY_山高水长_阅武楼群",
+        "zmin": 0.4,
+        "zmax": 13.346
+      },
+      {
+        "name": "YMY_平湖秋月_面湖殿亭群",
+        "zmin": 0.4,
+        "zmax": 9.0
+      },
+      {
+        "name": "YMY_廓然大公_双鹤斋院落",
+        "zmin": 0.4,
+        "zmax": 10.808
+      },
+      {
+        "name": "YMY_接秀山房_面湖书房群",
+        "zmin": 0.4,
+        "zmax": 9.0
+      },
+      {
+        "name": "YMY_方壶胜境_山字三殿群",
+        "zmin": 0.4,
+        "zmax": 13.346
+      },
+      {
+        "name": "YMY_日天琳宇_佛楼群",
+        "zmin": 0.4,
+        "zmax": 12.762
+      },
+      {
+        "name": "YMY_映水兰香_兰香轩群",
+        "zmin": 0.4,
+        "zmax": 8.35
+      },
+      {
+        "name": "YMY_曲院风荷_干岸主院落",
+        "zmin": 0.4,
+        "zmax": 8.55
+      },
+      {
+        "name": "YMY_月地云居_佛寺群",
+        "zmin": 0.4,
+        "zmax": 11.956
+      },
+      {
+        "name": "YMY_武陵春色_壶中天院落",
+        "zmin": 0.4,
+        "zmax": 8.35
+      },
+      {
+        "name": "YMY_水木明瑟_西洋水法风扇殿群",
+        "zmin": 0.4,
+        "zmax": 9.15
+      },
+      {
+        "name": "YMY_汇芳书院_眉月书院群",
+        "zmin": 0.4,
+        "zmax": 8.8
+      },
+      {
+        "name": "YMY_洞天深处_皇子院落群",
+        "zmin": 0.4,
+        "zmax": 8.8
+      },
+      {
+        "name": "YMY_涵虚朗鉴_面湖殿亭群",
+        "zmin": 0.4,
+        "zmax": 11.744
+      },
+      {
+        "name": "YMY_澡身浴德_澄虚榭面湖群",
+        "zmin": 0.4,
+        "zmax": 8.8
+      },
+      {
+        "name": "YMY_澹泊宁静_田字殿群",
+        "zmin": 0.4,
+        "zmax": 9.15
+      },
+      {
+        "name": "YMY_濂溪乐处_慎修思永主殿群",
+        "zmin": 0.4,
+        "zmax": 9.45
+      },
+      {
+        "name": "YMY_舍卫城_佛城及三世佛殿",
+        "zmin": 0.4,
+        "zmax": 12.278
+      },
+      {
+        "name": "YMY_蓬岛瑶台_东小岛亭",
+        "zmin": 0.4,
+        "zmax": 10.05
+      },
+      {
+        "name": "YMY_蓬岛瑶台_中岛主殿群",
+        "zmin": 0.4,
+        "zmax": 12.762
+      },
+      {
+        "name": "YMY_蓬岛瑶台_西小岛亭群",
+        "zmin": 0.4,
+        "zmax": 7.9
+      },
+      {
+        "name": "YMY_西峰秀色_含韵斋院落",
+        "zmin": 0.4,
+        "zmax": 9.0
+      },
+      {
+        "name": "YMY_鱼跃鸢飞_四方攒尖殿群",
+        "zmin": 0.4,
+        "zmax": 12.652
+      },
+      {
+        "name": "YMY_鸿慈永祜_安佑宫群",
+        "zmin": 0.4,
+        "zmax": 15.27
+      },
+      {
+        "name": "YMY_天心水面_水榭院落",
+        "zmin": 0.4,
+        "zmax": 8.55
+      },
+      {
+        "name": "YMY_展诗应律_院落",
+        "zmin": 0.4,
+        "zmax": 8.55
+      },
+      {
+        "name": "YMY_庄严法界_佛院",
+        "zmin": 0.4,
+        "zmax": 10.278
+      },
+      {
+        "name": "YMY_春泽斋_院落",
+        "zmin": 0.4,
+        "zmax": 10.278
+      },
+      {
+        "name": "YMY_正觉寺_四进佛寺群",
+        "zmin": 0.4,
+        "zmax": 12.38
+      },
+      {
+        "name": "YMY_生冬室_院落",
+        "zmin": 0.4,
+        "zmax": 8.55
+      },
+      {
+        "name": "YMY_绮春园_敷春堂主院落",
+        "zmin": 0.4,
+        "zmax": 10.05
+      },
+      {
+        "name": "YMY_绮春园_新宫门群",
+        "zmin": 0.4,
+        "zmax": 9.4
+      },
+      {
+        "name": "YMY_绮春园_迎晖殿院落",
+        "zmin": 0.4,
+        "zmax": 9.7
+      },
+      {
+        "name": "YMY_绮春园_鉴碧亭",
+        "zmin": 0.4,
+        "zmax": 9.4
+      },
+      {
+        "name": "YMY_含经堂_三进大院落",
+        "zmin": 0.4,
+        "zmax": 11.7
+      },
+      {
+        "name": "YMY_如园_仿瞻园群",
+        "zmin": 0.4,
+        "zmax": 10.57
+      },
+      {
+        "name": "YMY_思永斋_院落",
+        "zmin": 0.4,
+        "zmax": 10.57
+      },
+      {
+        "name": "YMY_映清斋_院落",
+        "zmin": 0.4,
+        "zmax": 8.8
+      },
+      {
+        "name": "YMY_泽兰堂_院落",
+        "zmin": 0.4,
+        "zmax": 8.8
+      },
+      {
+        "name": "YMY_澹怀堂_长春园宫门院落",
+        "zmin": 0.4,
+        "zmax": 10.05
+      },
+      {
+        "name": "YMY_玉玲珑馆_院落",
+        "zmin": 0.4,
+        "zmax": 10.57
+      },
+      {
+        "name": "YMY_茜园_院落",
+        "zmin": 0.4,
+        "zmax": 8.8
+      },
+      {
+        "name": "YMY_西洋楼_养雀笼",
+        "zmin": 0.4,
+        "zmax": 9.08
+      },
+      {
+        "name": "YMY_西洋楼_大水法与观水法",
+        "zmin": 0.4,
+        "zmax": 14.1
+      },
+      {
+        "name": "YMY_西洋楼_方外观",
+        "zmin": 0.4,
+        "zmax": 11.58
+      },
+      {
+        "name": "YMY_西洋楼_海晏堂与蓄水楼",
+        "zmin": 0.4,
+        "zmax": 15.4
+      },
+      {
+        "name": "YMY_西洋楼_湖东线法画",
+        "zmin": 0.4,
+        "zmax": 6.95
+      },
+      {
+        "name": "YMY_西洋楼_线法山顶西洋八角亭",
+        "zmin": 7.58,
+        "zmax": 15.43
+      },
+      {
+        "name": "YMY_西洋楼_谐奇趣",
+        "zmin": 0.4,
+        "zmax": 16.2
+      },
+      {
+        "name": "YMY_西洋楼_黄花阵",
+        "zmin": 0.4,
+        "zmax": 11.4
+      },
+      {
+        "name": "YMY_鉴园_院落",
+        "zmin": 0.4,
+        "zmax": 8.8
+      },
+      {
+        "name": "YMY_1783_西洋楼_远瀛观",
+        "zmin": 0.4,
+        "zmax": 16.2
+      }
+    ]
+  },
+  "scenes_40": [
+    {
+      "scene": "正大光明",
+      "objects": [
+        {
+          "obj": "YMY_正大光明殿院落",
+          "n_verts": 1140,
+          "n_faces": 754,
+          "n_parts": 92,
+          "cx": -566.7,
+          "cy": -429.3,
+          "dx": 148.9,
+          "dy": 194.5,
+          "dz": 11.5,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 34,
+            "16v/10f": 52,
+            "6v/5f": 6
+          }
+        }
+      ]
+    },
+    {
+      "scene": "勤政亲贤",
+      "objects": [
+        {
+          "obj": "YMY_勤政亲贤院落",
+          "n_verts": 712,
+          "n_faces": 472,
+          "n_parts": 58,
+          "cx": -404.0,
+          "cy": -283.7,
+          "dx": 64.8,
+          "dy": 58.8,
+          "dz": 8.7,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 22,
+            "16v/10f": 32,
+            "6v/5f": 4
+          }
+        }
+      ]
+    },
+    {
+      "scene": "九洲清晏",
+      "objects": [
+        {
+          "obj": "YMY_九洲清晏_东路寝宫及岛墙",
+          "n_verts": 780,
+          "n_faces": 524,
+          "n_parts": 67,
+          "cx": -568.0,
+          "cy": -194.2,
+          "dx": 108.8,
+          "dy": 73.4,
+          "dz": 10.5,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 29,
+            "16v/10f": 32,
+            "6v/5f": 6
+          }
+        },
+        {
+          "obj": "YMY_九洲清晏_中路三进殿群",
+          "n_verts": 1194,
+          "n_faces": 779,
+          "n_parts": 91,
+          "cx": -567.1,
+          "cy": -194.0,
+          "dx": 53.8,
+          "dy": 69.6,
+          "dz": 10.2,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 24,
+            "16v/10f": 60,
+            "6v/5f": 7
+          }
+        },
+        {
+          "obj": "YMY_九洲清晏_西路乐安和清晖阁",
+          "n_verts": 803,
+          "n_faces": 533,
+          "n_parts": 65,
+          "cx": -603.5,
+          "cy": -190.9,
+          "dx": 35.5,
+          "dy": 64.2,
+          "dz": 10.7,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 17,
+            "12v/8f": 8,
+            "16v/10f": 33,
+            "6v/5f": 6,
+            "7v/7f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "镂月开云",
+      "objects": [
+        {
+          "obj": "YMY_镂月开云_纪恩堂牡丹台群",
+          "n_verts": 717,
+          "n_faces": 476,
+          "n_parts": 58,
+          "cx": -444.9,
+          "cy": -149.8,
+          "dx": 43.3,
+          "dy": 31.6,
+          "dz": 10.8,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 15,
+            "12v/8f": 8,
+            "16v/10f": 29,
+            "6v/5f": 5,
+            "7v/7f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "天然图画",
+      "objects": [
+        {
+          "obj": "YMY_天然图画_五福堂竹薖群",
+          "n_verts": 671,
+          "n_faces": 446,
+          "n_parts": 54,
+          "cx": -433.2,
+          "cy": -2.0,
+          "dx": 40.9,
+          "dy": 41.0,
+          "dz": 10.3,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 13,
+            "16v/10f": 27,
+            "12v/8f": 8,
+            "6v/5f": 5,
+            "9v/9f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "碧桐书院",
+      "objects": [
+        {
+          "obj": "YMY_碧桐书院_书院群",
+          "n_verts": 737,
+          "n_faces": 487,
+          "n_parts": 58,
+          "cx": -488.4,
+          "cy": 122.9,
+          "dx": 51.2,
+          "dy": 31.6,
+          "dz": 8.4,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 14,
+            "16v/10f": 31,
+            "12v/8f": 8,
+            "6v/5f": 4,
+            "9v/9f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "慈云普护",
+      "objects": [
+        {
+          "obj": "YMY_慈云普护_佛楼群",
+          "n_verts": 580,
+          "n_faces": 387,
+          "n_parts": 48,
+          "cx": -573.8,
+          "cy": 73.1,
+          "dx": 38.8,
+          "dy": 33.8,
+          "dz": 11.7,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 13,
+            "16v/10f": 22,
+            "12v/8f": 8,
+            "6v/5f": 3,
+            "5v/5f": 2
+          }
+        }
+      ]
+    },
+    {
+      "scene": "上下天光",
+      "objects": [
+        {
+          "obj": "YMY_上下天光_主楼",
+          "n_verts": 410,
+          "n_faces": 269,
+          "n_parts": 32,
+          "cx": -655.6,
+          "cy": 56.9,
+          "dx": 27.8,
+          "dy": 14.4,
+          "dz": 10.7,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 9,
+            "16v/10f": 20,
+            "6v/5f": 3
+          }
+        },
+        {
+          "obj": "YMY_上下天光_水榭曲廊",
+          "n_verts": 149,
+          "n_faces": 104,
+          "n_parts": 14,
+          "cx": -652.0,
+          "cy": 37.0,
+          "dx": 14.4,
+          "dy": 19.0,
+          "dz": 8.4,
+          "zmin": -0.5,
+          "part_vf_summary": {
+            "8v/6f": 3,
+            "12v/8f": 8,
+            "6v/5f": 1,
+            "7v/7f": 1,
+            "16v/10f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "杏花春馆",
+      "objects": [
+        {
+          "obj": "YMY_杏花春馆_村舍群",
+          "n_verts": 584,
+          "n_faces": 384,
+          "n_parts": 46,
+          "cx": -760.7,
+          "cy": -43.6,
+          "dx": 39.0,
+          "dy": 23.3,
+          "dz": 7.4,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 14,
+            "16v/10f": 28,
+            "6v/5f": 4
+          }
+        }
+      ]
+    },
+    {
+      "scene": "坦坦荡荡",
+      "objects": [
+        {
+          "obj": "YMY_坦坦荡荡_素心堂观鱼轩",
+          "n_verts": 440,
+          "n_faces": 292,
+          "n_parts": 36,
+          "cx": -768.0,
+          "cy": -135.5,
+          "dx": 19.9,
+          "dy": 21.1,
+          "dz": 7.7,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 12,
+            "16v/10f": 20,
+            "6v/5f": 4
+          }
+        }
+      ]
+    },
+    {
+      "scene": "茹古涵今",
+      "objects": [
+        {
+          "obj": "YMY_茹古涵今_富春楼群",
+          "n_verts": 518,
+          "n_faces": 343,
+          "n_parts": 42,
+          "cx": -739.5,
+          "cy": -201.8,
+          "dx": 29.3,
+          "dy": 32.3,
+          "dz": 10.7,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 13,
+            "16v/10f": 24,
+            "6v/5f": 5
+          }
+        }
+      ]
+    },
+    {
+      "scene": "长春仙馆",
+      "objects": [
+        {
+          "obj": "YMY_长春仙馆_二进院落",
+          "n_verts": 856,
+          "n_faces": 564,
+          "n_parts": 68,
+          "cx": -725.0,
+          "cy": -349.4,
+          "dx": 56.8,
+          "dy": 52.8,
+          "dz": 8.6,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 24,
+            "16v/10f": 40,
+            "6v/5f": 4
+          }
+        }
+      ]
+    },
+    {
+      "scene": "万方安和",
+      "objects": [
+        {
+          "obj": "YMY_万方安和_卍字殿",
+          "n_verts": 92,
+          "n_faces": 72,
+          "n_parts": 13,
+          "cx": -893.4,
+          "cy": 54.2,
+          "dx": 31.2,
+          "dy": 31.2,
+          "dz": 8.2,
+          "zmin": -0.5,
+          "part_vf_summary": {
+            "8v/6f": 7,
+            "6v/5f": 6
+          }
+        }
+      ]
+    },
+    {
+      "scene": "武陵春色",
+      "objects": [
+        {
+          "obj": "YMY_武陵春色_壶中天院落",
+          "n_verts": 537,
+          "n_faces": 356,
+          "n_parts": 43,
+          "cx": -836.7,
+          "cy": 135.0,
+          "dx": 45.7,
+          "dy": 29.4,
+          "dz": 8.0,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 10,
+            "12v/8f": 8,
+            "16v/10f": 21,
+            "6v/5f": 3,
+            "7v/7f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "山高水长",
+      "objects": [
+        {
+          "obj": "YMY_山高水长_阅武楼群",
+          "n_verts": 686,
+          "n_faces": 452,
+          "n_parts": 52,
+          "cx": -918.4,
+          "cy": -201.4,
+          "dx": 57.6,
+          "dy": 26.2,
+          "dz": 12.9,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 6,
+            "16v/10f": 26,
+            "12v/8f": 16,
+            "6v/5f": 2,
+            "9v/9f": 2
+          }
+        }
+      ]
+    },
+    {
+      "scene": "月地云居",
+      "objects": [
+        {
+          "obj": "YMY_月地云居_佛寺群",
+          "n_verts": 742,
+          "n_faces": 487,
+          "n_parts": 58,
+          "cx": -1117.2,
+          "cy": 108.7,
+          "dx": 47.3,
+          "dy": 36.1,
+          "dz": 11.6,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 17,
+            "16v/10f": 36,
+            "6v/5f": 5
+          }
+        }
+      ]
+    },
+    {
+      "scene": "鸿慈永祜",
+      "objects": [
+        {
+          "obj": "YMY_鸿慈永祜_安佑宫群",
+          "n_verts": 1038,
+          "n_faces": 687,
+          "n_parts": 84,
+          "cx": -1135.0,
+          "cy": 584.9,
+          "dx": 79.1,
+          "dy": 85.2,
+          "dz": 14.9,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 33,
+            "20v/12f": 2,
+            "16v/10f": 44,
+            "6v/5f": 5
+          }
+        }
+      ]
+    },
+    {
+      "scene": "汇芳书院",
+      "objects": [
+        {
+          "obj": "YMY_汇芳书院_眉月书院群",
+          "n_verts": 779,
+          "n_faces": 510,
+          "n_parts": 59,
+          "cx": -985.4,
+          "cy": 575.9,
+          "dx": 55.3,
+          "dy": 35.8,
+          "dz": 8.4,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 12,
+            "16v/10f": 35,
+            "12v/8f": 8,
+            "6v/5f": 3,
+            "9v/9f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "日天琳宇",
+      "objects": [
+        {
+          "obj": "YMY_日天琳宇_佛楼群",
+          "n_verts": 948,
+          "n_faces": 626,
+          "n_parts": 76,
+          "cx": -988.6,
+          "cy": 376.1,
+          "dx": 56.3,
+          "dy": 44.9,
+          "dz": 12.4,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 26,
+            "16v/10f": 44,
+            "6v/5f": 6
+          }
+        }
+      ]
+    },
+    {
+      "scene": "澹泊宁静",
+      "objects": [
+        {
+          "obj": "YMY_澹泊宁静_田字殿群",
+          "n_verts": 690,
+          "n_faces": 454,
+          "n_parts": 53,
+          "cx": -583.2,
+          "cy": 296.3,
+          "dx": 45.4,
+          "dy": 36.8,
+          "dz": 8.7,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 7,
+            "12v/8f": 16,
+            "16v/10f": 26,
+            "6v/5f": 2,
+            "7v/7f": 2
+          }
+        }
+      ]
+    },
+    {
+      "scene": "映水兰香",
+      "objects": [
+        {
+          "obj": "YMY_映水兰香_兰香轩群",
+          "n_verts": 537,
+          "n_faces": 356,
+          "n_parts": 43,
+          "cx": -718.8,
+          "cy": 214.7,
+          "dx": 41.0,
+          "dy": 26.8,
+          "dz": 8.0,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 10,
+            "12v/8f": 8,
+            "16v/10f": 21,
+            "6v/5f": 3,
+            "7v/7f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "水木明瑟",
+      "objects": [
+        {
+          "obj": "YMY_水木明瑟_西洋水法风扇殿群",
+          "n_verts": 403,
+          "n_faces": 267,
+          "n_parts": 32,
+          "cx": -598.7,
+          "cy": 342.0,
+          "dx": 43.4,
+          "dy": 27.6,
+          "dz": 8.7,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 7,
+            "12v/8f": 8,
+            "16v/10f": 13,
+            "24v/14f": 1,
+            "6v/5f": 2,
+            "7v/7f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "濂溪乐处",
+      "objects": [
+        {
+          "obj": "YMY_濂溪乐处_临水荷风亭",
+          "n_verts": 170,
+          "n_faces": 118,
+          "n_parts": 14,
+          "cx": -811.8,
+          "cy": 484.3,
+          "dx": 12.0,
+          "dy": 12.0,
+          "dz": 9.2,
+          "zmin": -0.5,
+          "part_vf_summary": {
+            "8v/6f": 1,
+            "16v/10f": 3,
+            "12v/8f": 8,
+            "9v/9f": 2
+          }
+        },
+        {
+          "obj": "YMY_濂溪乐处_慎修思永主殿群",
+          "n_verts": 568,
+          "n_faces": 372,
+          "n_parts": 44,
+          "cx": -882.4,
+          "cy": 395.9,
+          "dx": 33.4,
+          "dy": 35.0,
+          "dz": 9.0,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 12,
+            "16v/10f": 28,
+            "6v/5f": 4
+          }
+        }
+      ]
+    },
+    {
+      "scene": "多稼如云",
+      "objects": [
+        {
+          "obj": "YMY_多稼如云_观稼轩群",
+          "n_verts": 729,
+          "n_faces": 481,
+          "n_parts": 57,
+          "cx": -656.4,
+          "cy": 631.2,
+          "dx": 47.8,
+          "dy": 33.8,
+          "dz": 11.0,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 13,
+            "16v/10f": 31,
+            "12v/8f": 8,
+            "6v/5f": 4,
+            "9v/9f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "鱼跃鸢飞",
+      "objects": [
+        {
+          "obj": "YMY_鱼跃鸢飞_四方攒尖殿群",
+          "n_verts": 945,
+          "n_faces": 625,
+          "n_parts": 76,
+          "cx": -555.0,
+          "cy": 701.7,
+          "dx": 31.1,
+          "dy": 37.6,
+          "dz": 12.3,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 25,
+            "16v/10f": 44,
+            "6v/5f": 6,
+            "5v/5f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "北远山村",
+      "objects": [
+        {
+          "obj": "YMY_北远山村_课农轩村舍群",
+          "n_verts": 598,
+          "n_faces": 395,
+          "n_parts": 48,
+          "cx": -751.1,
+          "cy": 716.6,
+          "dx": 53.1,
+          "dy": 29.3,
+          "dz": 10.5,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 15,
+            "16v/10f": 28,
+            "6v/5f": 5
+          }
+        }
+      ]
+    },
+    {
+      "scene": "西峰秀色",
+      "objects": [
+        {
+          "obj": "YMY_西峰秀色_含韵斋院落",
+          "n_verts": 681,
+          "n_faces": 448,
+          "n_parts": 53,
+          "cx": -379.1,
+          "cy": 560.1,
+          "dx": 48.3,
+          "dy": 35.8,
+          "dz": 8.6,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 12,
+            "12v/8f": 8,
+            "16v/10f": 29,
+            "6v/5f": 3,
+            "7v/7f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "四宜书屋",
+      "objects": [
+        {
+          "obj": "YMY_四宜书屋_安澜园院落",
+          "n_verts": 648,
+          "n_faces": 424,
+          "n_parts": 50,
+          "cx": -45.1,
+          "cy": 780.8,
+          "dx": 40.4,
+          "dy": 36.5,
+          "dz": 8.6,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 14,
+            "16v/10f": 32,
+            "6v/5f": 4
+          }
+        }
+      ]
+    },
+    {
+      "scene": "方壶胜境",
+      "objects": [
+        {
+          "obj": "YMY_方壶胜境_临水月台",
+          "n_verts": 246,
+          "n_faces": 168,
+          "n_parts": 21,
+          "cx": 279.6,
+          "cy": 720.0,
+          "dx": 38.0,
+          "dy": 18.0,
+          "dz": 8.7,
+          "zmin": -0.5,
+          "part_vf_summary": {
+            "8v/6f": 1,
+            "12v/8f": 16,
+            "7v/7f": 2,
+            "16v/10f": 2
+          }
+        },
+        {
+          "obj": "YMY_方壶胜境_山字三殿群",
+          "n_verts": 890,
+          "n_faces": 591,
+          "n_parts": 73,
+          "cx": 279.6,
+          "cy": 762.4,
+          "dx": 65.6,
+          "dy": 32.9,
+          "dz": 12.9,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 26,
+            "16v/10f": 40,
+            "6v/5f": 7
+          }
+        }
+      ]
+    },
+    {
+      "scene": "澡身浴德",
+      "objects": [
+        {
+          "obj": "YMY_澡身浴德_澄虚榭面湖群",
+          "n_verts": 371,
+          "n_faces": 247,
+          "n_parts": 30,
+          "cx": -198.6,
+          "cy": 439.7,
+          "dx": 17.1,
+          "dy": 29.9,
+          "dz": 8.4,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 6,
+            "12v/8f": 8,
+            "16v/10f": 13,
+            "6v/5f": 2,
+            "7v/7f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "平湖秋月",
+      "objects": [
+        {
+          "obj": "YMY_平湖秋月_面湖殿亭群",
+          "n_verts": 571,
+          "n_faces": 378,
+          "n_parts": 45,
+          "cx": -117.7,
+          "cy": 607.6,
+          "dx": 35.0,
+          "dy": 24.6,
+          "dz": 8.6,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 10,
+            "16v/10f": 23,
+            "12v/8f": 8,
+            "6v/5f": 3,
+            "9v/9f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "蓬岛瑶台",
+      "objects": [
+        {
+          "obj": "YMY_蓬岛瑶台_东小岛亭",
+          "n_verts": 162,
+          "n_faces": 112,
+          "n_parts": 13,
+          "cx": 143.0,
+          "cy": 338.0,
+          "dx": 15.4,
+          "dy": 15.4,
+          "dz": 9.7,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "16v/10f": 3,
+            "12v/8f": 8,
+            "9v/9f": 2
+          }
+        },
+        {
+          "obj": "YMY_蓬岛瑶台_中岛主殿群",
+          "n_verts": 582,
+          "n_faces": 383,
+          "n_parts": 46,
+          "cx": 91.0,
+          "cy": 334.5,
+          "dx": 31.3,
+          "dy": 31.0,
+          "dz": 12.4,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 13,
+            "16v/10f": 28,
+            "6v/5f": 5
+          }
+        },
+        {
+          "obj": "YMY_蓬岛瑶台_西小岛亭群",
+          "n_verts": 285,
+          "n_faces": 190,
+          "n_parts": 23,
+          "cx": 35.0,
+          "cy": 366.9,
+          "dx": 16.6,
+          "dy": 22.8,
+          "dz": 7.5,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 4,
+            "12v/8f": 8,
+            "16v/10f": 9,
+            "6v/5f": 1,
+            "7v/7f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "接秀山房",
+      "objects": [
+        {
+          "obj": "YMY_接秀山房_面湖书房群",
+          "n_verts": 537,
+          "n_faces": 356,
+          "n_parts": 43,
+          "cx": 396.2,
+          "cy": 222.9,
+          "dx": 32.5,
+          "dy": 33.1,
+          "dz": 8.6,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 10,
+            "12v/8f": 8,
+            "16v/10f": 21,
+            "6v/5f": 3,
+            "7v/7f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "别有洞天",
+      "objects": [
+        {
+          "obj": "YMY_别有洞天_面湖院落",
+          "n_verts": 571,
+          "n_faces": 378,
+          "n_parts": 45,
+          "cx": 355.4,
+          "cy": 82.4,
+          "dx": 38.1,
+          "dy": 36.3,
+          "dz": 8.2,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 10,
+            "16v/10f": 23,
+            "12v/8f": 8,
+            "6v/5f": 3,
+            "9v/9f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "夹镜鸣琴",
+      "objects": [
+        {
+          "obj": "YMY_夹镜鸣琴_面湖楼亭群",
+          "n_verts": 551,
+          "n_faces": 367,
+          "n_parts": 45,
+          "cx": 177.9,
+          "cy": 36.7,
+          "dx": 44.8,
+          "dy": 19.3,
+          "dz": 11.1,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 11,
+            "12v/8f": 8,
+            "16v/10f": 21,
+            "6v/5f": 4,
+            "7v/7f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "涵虚朗鉴",
+      "objects": [
+        {
+          "obj": "YMY_涵虚朗鉴_面湖殿亭群",
+          "n_verts": 594,
+          "n_faces": 400,
+          "n_parts": 49,
+          "cx": 348.9,
+          "cy": 539.2,
+          "dx": 20.4,
+          "dy": 46.8,
+          "dz": 11.3,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 9,
+            "16v/10f": 18,
+            "12v/8f": 16,
+            "6v/5f": 4,
+            "9v/9f": 2
+          }
+        }
+      ]
+    },
+    {
+      "scene": "廓然大公",
+      "objects": [
+        {
+          "obj": "YMY_廓然大公_双鹤斋院落",
+          "n_verts": 914,
+          "n_faces": 601,
+          "n_parts": 72,
+          "cx": -230.0,
+          "cy": 540.7,
+          "dx": 55.8,
+          "dy": 41.3,
+          "dz": 10.4,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 21,
+            "16v/10f": 44,
+            "6v/5f": 7
+          }
+        }
+      ]
+    },
+    {
+      "scene": "坐石临流",
+      "objects": [
+        {
+          "obj": "YMY_坐石临流_同乐园戏台兰亭群",
+          "n_verts": 680,
+          "n_faces": 455,
+          "n_parts": 55,
+          "cx": -423.8,
+          "cy": 343.6,
+          "dx": 45.4,
+          "dy": 41.7,
+          "dz": 14.3,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 13,
+            "16v/10f": 27,
+            "12v/8f": 8,
+            "6v/5f": 5,
+            "9v/9f": 2
+          }
+        }
+      ]
+    },
+    {
+      "scene": "曲院风荷",
+      "objects": [
+        {
+          "obj": "YMY_曲院风荷_临水风荷亭",
+          "n_verts": 161,
+          "n_faces": 109,
+          "n_parts": 13,
+          "cx": -280.8,
+          "cy": -31.2,
+          "dx": 11.4,
+          "dy": 11.4,
+          "dz": 9.1,
+          "zmin": -0.5,
+          "part_vf_summary": {
+            "8v/6f": 1,
+            "16v/10f": 3,
+            "12v/8f": 8,
+            "9v/9f": 1
+          }
+        },
+        {
+          "obj": "YMY_曲院风荷_干岸主院落",
+          "n_verts": 515,
+          "n_faces": 339,
+          "n_parts": 40,
+          "cx": -353.6,
+          "cy": 26.4,
+          "dx": 37.5,
+          "dy": 27.6,
+          "dz": 8.2,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 8,
+            "12v/8f": 8,
+            "16v/10f": 21,
+            "6v/5f": 2,
+            "7v/7f": 1
+          }
+        }
+      ]
+    },
+    {
+      "scene": "洞天深处",
+      "objects": [
+        {
+          "obj": "YMY_洞天深处_皇子院落群",
+          "n_verts": 856,
+          "n_faces": 564,
+          "n_parts": 68,
+          "cx": -190.5,
+          "cy": -256.1,
+          "dx": 57.2,
+          "dy": 48.8,
+          "dz": 8.4,
+          "zmin": 0.4,
+          "part_vf_summary": {
+            "8v/6f": 24,
+            "16v/10f": 40,
+            "6v/5f": 4
+          }
+        }
+      ]
+    }
+  ]
+}

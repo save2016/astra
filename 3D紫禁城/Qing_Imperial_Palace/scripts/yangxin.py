@@ -147,9 +147,9 @@ def chambers(g):
 
 def sleep(g):
     m = Mesh()
-    m.box(AZ, 0, 0, 4.696, 27.5, 8.88, 0.095)
+    m.box(AZ, 0, 0, 4.696, 27.5, 8.516, 0.095)
     for i in range(-6, 7):
-        m.box(SEA, i * 2.065, 0, 4.605, 0.128, 8.76, 0.091)
+        m.box(SEA, i * 2.065, 0, 4.605, 0.128, 8.50, 0.091)
     for s in (-1, 1):
         for j, x in enumerate([3.347, 8.664]):
             m.box(WOOD, s * x, 0, 3.728, 0.257, 8.48, 0.97)

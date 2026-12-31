@@ -684,9 +684,9 @@ def build_changchun_module():
         (hj_x - 54.0, hj_y - 138.0), (hj_x - 75.0, hj_y - 138.0),
     ], LAND_Z, wall_h=3.6, thick=0.75, closed=True, gaps={0: 12.0})
     build_chinese_hall(col_cc, "YMY_含经堂_南门殿", hj_x, hj_y - 96.0, LAND_Z, 24.0, 11.0, 4.6, 3.2, 1.0, "xieshan", "YMY_GreyTile", bays=5)
-    build_chinese_hall(col_cc, "YMY_含经堂_正殿", hj_x, hj_y - 22.0, LAND_Z, 38.0, 17.0, 5.6, 4.2, 1.3, "xieshan", "YMY_YellowTile", double_eave=True, bays=7, front_terrace=(32.0, 9.0), xumi=True, true_xieshan=True, verandah="front_back", stairs="triple")
+    build_chinese_hall(col_cc, "YMY_含经堂_正殿", hj_x, hj_y - 22.0, LAND_Z, 38.0, 17.0, 5.6, 4.2, 1.3, "xieshan", "YMY_YellowTile", double_eave=True, bays=7, front_terrace=(32.0, 9.0), xumi=True, true_xieshan=True, verandah="front_back", stairs="triple", dashi_doukou=0.08, dashi_cai=6)
     build_chinese_hall(col_cc, "YMY_含经堂_淳化轩", hj_x, hj_y + 48.0, LAND_Z, 32.0, 14.0, 5.0, 3.6, 1.1, "xieshan", "YMY_GreyTile", bays=7, true_xieshan=True, verandah="front_back", stairs="front_back")
-    build_chinese_hall(col_cc, "YMY_含经堂_蕴真斋", hj_x, hj_y + 94.0, LAND_Z, 26.0, 12.0, 4.6, 3.4, 0.95, "xieshan", "YMY_GreyTile", double_eave=True, bays=5, stairs=False)
+    build_chinese_hall(col_cc, "YMY_含经堂_蕴真斋", hj_x, hj_y + 94.0, LAND_Z, 26.0, 12.0, 4.6, 3.4, 0.95, "xieshan", "YMY_GreyTile", double_eave=True, bays=5, stairs=False, dashi_doukou=0.08, dashi_cai=3)
     build_chinese_hall(col_cc, "YMY_含经堂_西配殿", hj_x - 38.0, hj_y - 22.0, LAND_Z, 26.0, 9.5, 4.2, 2.8, 0.8, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=5, stairs=False)
     build_chinese_hall(col_cc, "YMY_含经堂_东配殿", hj_x + 38.0, hj_y - 22.0, LAND_Z, 26.0, 9.5, 4.2, 2.8, 0.8, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=5, stairs=False)
 
@@ -697,7 +697,7 @@ def build_changchun_module():
     p = new_parts()
     add_cylinder(p["YMY_Marble"], hyk_x, hyk_y, LAKEBED_Z, 26.0, 1.85, segs=32)
     merge_part_bmeshes("YMY_海岳开襟_圆形石岛台", p, col_cc)
-    build_chinese_hall(col_cc, "YMY_海岳开襟_主阁", hyk_x, hyk_y, LAKEBED_Z + 1.8504, 18.0, 18.0, 5.2, 4.2, 0.6, "cuanjian", "YMY_YellowTile", double_eave=True, bays=5, stairs=False)
+    build_chinese_hall(col_cc, "YMY_海岳开襟_主阁", hyk_x, hyk_y, LAKEBED_Z + 1.8504, 18.0, 18.0, 5.2, 4.2, 0.6, "cuanjian", "YMY_YellowTile", double_eave=True, bays=5, stairs=False, dashi_doukou=0.08, dashi_cai=6)
 
     # =========================================================================
     # 4. 澹怀堂 (长春园正门宫区)
@@ -735,7 +735,7 @@ def build_changchun_module():
 
     # 5.2 玉玲珑馆 (1754, 仿江南名石园 + 遗址考古: 正殿/映翠楼南厅/凝辉堂东殿/烟霞阁西斋/翠微亭/赏石台/西游廊, 7对象)
     yx, yy = 1069.5, 309.2
-    build_chinese_hall(col_cc, "YMY_玉玲珑馆_正殿", yx, yy + 14.5, LAND_Z, 24.8, 11.8, 4.8, 3.5, 0.98, "xieshan", "YMY_GreyTile", double_eave=True, bays=5, front_terrace=(15.0, 5.0), xumi=True, true_xieshan=True, verandah="front_back", stairs="triple")
+    build_chinese_hall(col_cc, "YMY_玉玲珑馆_正殿", yx, yy + 14.5, LAND_Z, 24.8, 11.8, 4.8, 3.5, 0.98, "xieshan", "YMY_GreyTile", double_eave=True, bays=5, front_terrace=(15.0, 5.0), xumi=True, true_xieshan=True, verandah="front_back", stairs="triple", dashi_doukou=0.08, dashi_cai=3)
     build_chinese_hall(col_cc, "YMY_玉玲珑馆_映翠楼南厅", yx, yy - 21.0, LAND_Z, 15.2, 7.8, 4.0, 2.6, 0.78, "xieshan", "YMY_GreyTile", two_story=True, true_xieshan=True, bays=3)
     build_chinese_hall(col_cc, "YMY_玉玲珑馆_凝辉堂东殿", yx + 21.5, yy - 3.5, LAND_Z, 18.4, 7.8, 3.9, 2.5, 0.75, "juanpeng", "YMY_GreyTile", rot_z=math.pi / 2, bays=5, stairs=False, verandah="front")
     build_chinese_hall(col_cc, "YMY_玉玲珑馆_烟霞阁西斋", yx - 21.5, yy - 3.5, LAND_Z, 14.6, 7.4, 3.7, 2.4, 0.72, "juanpeng", "YMY_GreyTile", rot_z=math.pi / 2, bays=3, stairs=False)
@@ -750,7 +750,7 @@ def build_changchun_module():
     # 5.3 思永斋 (1747, 样式雷《思永斋地盘图》二进寝宫书斋: 宫门/正殿/后照楼/东西配殿/镜水亭/东游廊, 7对象)
     sx, sy = 630.5, 222.9
     build_chinese_hall(col_cc, "YMY_思永斋_宫门", sx, sy - 27.0, LAND_Z, 14.4, 7.4, 4.0, 2.6, 0.85, "xieshan", "YMY_GreyTile", bays=3, true_xieshan=True, stairs="front_back")
-    build_chinese_hall(col_cc, "YMY_思永斋_正殿", sx, sy - 2.0, LAND_Z, 25.4, 12.2, 4.9, 3.6, 1.02, "xieshan", "YMY_GreyTile", double_eave=True, bays=5, front_terrace=(16.0, 4.8), xumi=True, true_xieshan=True, verandah="front_back", stairs="triple")
+    build_chinese_hall(col_cc, "YMY_思永斋_正殿", sx, sy - 2.0, LAND_Z, 25.4, 12.2, 4.9, 3.6, 1.02, "xieshan", "YMY_GreyTile", double_eave=True, bays=5, front_terrace=(16.0, 4.8), xumi=True, true_xieshan=True, verandah="front_back", stairs="triple", dashi_doukou=0.08, dashi_cai=3)
     build_chinese_hall(col_cc, "YMY_思永斋_后照楼", sx, sy + 19.0, LAND_Z, 22.6, 10.4, 4.5, 3.2, 0.90, "xieshan", "YMY_GreyTile", two_story=True, true_xieshan=True, bays=5, stairs=False)
     build_chinese_hall(col_cc, "YMY_思永斋_东配殿", sx + 21.0, sy - 14.0, LAND_Z, 14.2, 7.2, 3.7, 2.3, 0.72, "yingshan", "YMY_GreyTile", rot_z=math.pi / 2, bays=3, stairs=False, verandah="front")
     build_chinese_hall(col_cc, "YMY_思永斋_西配殿", sx - 21.0, sy - 14.0, LAND_Z, 14.2, 7.2, 3.7, 2.3, 0.72, "yingshan", "YMY_GreyTile", rot_z=math.pi / 2, bays=3, stairs=False)

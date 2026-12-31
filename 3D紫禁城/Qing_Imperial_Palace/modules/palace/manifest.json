@@ -7,9 +7,9 @@
       "sha256": "d47dbe3ae5d18c74585afd73b9f4981fcef018f4aeda5f7ee89e5745e32b3ce1"
     },
     "modules/palace/三台与礼器.blend": {
-      "bytes": 1377914,
-      "input": "6db98563a4f8717737274f67b87ae865fb576c5d99699ca0aea4457df32572ce",
-      "sha256": "5151af213508c4cb5f8bde18c51d9bcf7a9834780aad2a753e39da642fe7c42f"
+      "bytes": 1484274,
+      "input": "c05b03610706a07c71cef25730ced48467b2bfbcf0ee7a606d169b29c541004b",
+      "sha256": "49a146a5650d13a0d1f0669d82ca8d8ab38a2d169694f8f4f32dfdbcb48a34eb"
     },
     "modules/palace/三殿御路.blend": {
       "bytes": 24155310,
@@ -181,7 +181,7 @@
       "/宫城母版/30_太和殿檐脊": "ad81b5b85d6eefb3fd5ec5bca027beb14da6504547bbfc7e1d4a095848986022",
       "/宫城母版/31_中和殿四面": "e9332f92d546aba6e732552f27803cf69427fd0c6b440b2302cdcdf68673c752",
       "/宫城母版/40_三殿御路": "70723483745d26b98ddc8552b97f6b4704adc8a7dfb2457c992af14cde33d658",
-      "/宫城母版/41_三台石作": "bfe198c96febfd8ce00fb87803264c552723baa156f1cafccfed1171fc3fc10a",
+      "/宫城母版/41_三台石作": "e6fd6490b2a3607d1917d704954206f98e308b3708bef274c0c809ab10068b4c",
       "/宫城母版/42_月台礼器": "8d67d4c7faf971bb4eb3a4d8ed8cae6d162e274308947869ede42ebecb8beee9",
       "/宫城母版/50_太和殿柱网与门窗": "5f604ae1d4481374405a75380076db55e45116daf2dd7a271842220bc5a85438",
       "/宫城母版/51_御座与地平": "3a6dd28cf08f93efccc245926df685f116a8ca9800685985bdb6c65453b6d64d",
@@ -256,10 +256,10 @@
     },
     "distinct_meshes": 633,
     "instances": {
-      "edges": 26648623,
-      "loops": 53224982,
-      "polygons": 12945333,
-      "vertices": 14525068
+      "edges": 26651320,
+      "loops": 53230376,
+      "polygons": 12946503,
+      "vertices": 14526451
     },
     "material_count": 113,
     "materials": "326db21ec3e542d5dee912bfdedb7c0d3a9a4e8b6927fb825b721a10c5e964f5",
@@ -271,7 +271,7 @@
       "resolution_x": 1920,
       "resolution_y": 1080
     },
-    "unique_faces": 4513977,
+    "unique_faces": 4515147,
     "unique_meshes": 633,
     "world": "a6b642a4d52a2ece4bf4810346aa64fd590088d65808a4a5f40533b1dcc3ec6c"
   }

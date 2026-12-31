@@ -230,18 +230,24 @@ def build_fuhai_module():
     # 5. 西北其余诸景 (Y11 Part 2 精修: 日天琳宇/水木明瑟/鱼跃鸢飞/月地云居/北远山村/多稼如云/洞天深处)
     # =========================================================================
     sgx, sgy = lm_xy(osm, "山高水长", (-918.4, -196.4))
-    build_chinese_hall(col_nw, "YMY_山高水长_主楼", sgx, sgy, LAND_Z, 30.0, 12.5, 5.6, 3.6, 1.0, "xieshan", "YMY_YellowTile", two_story=True, true_xieshan=True, xumi=True, verandah="front_back", front_terrace=(18.0, 5.5), stairs="triple", bays=9, dashi_doukou=0.08, dashi_cai=3)
+    # Y21 Stage B: 山高水长二层九间主楼既有阅武月台补三面汉白玉栏板、东西灯座与中央阅武御座石台（四十景图咏第13景《山高水长》）
+    p = new_parts()
+    add_hall_parts(p, sgx, sgy, LAND_Z, 30.0, 12.5, 5.6, 3.6, 1.0, "xieshan", "YMY_YellowTile", two_story=True, true_xieshan=True, xumi=True, verandah="front_back", front_terrace=(18.0, 5.5), stairs="triple", bays=9, dashi_doukou=0.08, dashi_cai=3)
+    add_terrace_balustrade_parts(p, sgx, sgy, LAND_Z, 30.0, 12.5, 5.6, 1.0, 18.0, 5.5, rail_h=0.90, rail_t=0.32, south_segments=True, side_pedestals=(1.60, 1.60, 1.38, 6.6), dashi_doukou=0.08, dashi_cai=3)
+    _sg_ft_cy = sgy - (0.48 * 12.5 + 0.80 * 24.0 * 0.08 + 2.75 + 0.0004)
+    add_box(p["YMY_Marble"], sgx, _sg_ft_cy, LAND_Z + 1.0004, 3.65, 2.45, 0.42)
+    merge_part_bmeshes("YMY_山高水长_主楼", p, col_nw)
     build_chinese_hall(col_nw, "YMY_山高水长_东配房", sgx + 25.0, sgy - 8.0, LAND_Z, 14.0, 6.5, 3.5, 2.2, 0.65, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=5, stairs=False)
     build_chinese_hall(col_nw, "YMY_山高水长_西配房", sgx - 25.0, sgy - 8.0, LAND_Z, 14.0, 6.5, 3.5, 2.2, 0.65, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=5, stairs=False)
 
+    # 舍卫城（Y21 Stage A 依清《日下旧闻考》与北京市文物局《圆明园舍卫城初探》更名并撤回Y19无依据月台）：
+    # 史料载城内中轴由南至北为：南城门 → 寿国寿民殿 → 仁慈殿 → 普福宫 → 最胜阁；无样式雷内部细图，考古仅揭露南城门。
+    # 冻结292对象清单下保留城墙及中轴前/主两殿，布局与20m间距标为【示意（无锚点）】，0挪楼、0缩斗口。
     swx, swy = lm_xy(osm, "舍卫城", (-412.8, 520.0))
     build_courtyard_enclosure(col_nw, "YMY_舍卫城_城墙", swx, swy, LAND_Z, 52.0, 56.0, wall_h=4.2, thick=0.9, wall_mat="YMY_GreyWall", gate_south=8.0)
-    # Y19 Stage B: 舍卫城三世佛殿增设前出月台、汉白玉栏板与东西铜香炉座（乾隆敕建佛城正殿形制）
-    p = new_parts()
-    add_hall_parts(p, swx, swy + 4.0, LAND_Z, 22.0, 11.5, 5.0, 3.4, 1.0, "xieshan", "YMY_YellowTile", double_eave=True, bays=5, front_terrace=(14.5, 3.8), xumi=True, true_xieshan=True, verandah="front_back", stairs="triple", dashi_doukou=0.08, dashi_cai=6)
-    add_terrace_balustrade_parts(p, swx, swy + 4.0, LAND_Z, 22.0, 11.5, 5.0, 1.0, 14.5, 3.8, rail_h=0.88, rail_t=0.30, south_segments=True, side_pedestals=(1.35, 1.35, 1.18, 5.1), dashi_doukou=0.08, dashi_cai=6)
-    merge_part_bmeshes("YMY_舍卫城_三世佛殿", p, col_nw)
-    build_chinese_hall(col_nw, "YMY_舍卫城_天王殿", swx, swy - 16.0, LAND_Z, 16.0, 8.0, 4.0, 2.6, 0.8, "xieshan", "YMY_YellowTile", bays=5, xumi=True, true_xieshan=True, verandah="front_back", stairs="front_back", dashi_doukou=0.064, dashi_cai=3)
+    # 撤回Y19无依据增设的前出月台front_terrace=(14.5, 3.8)及月台栏板，三出陛直接落于须弥座
+    build_chinese_hall(col_nw, "YMY_舍卫城_仁慈殿", swx, swy + 4.0, LAND_Z, 22.0, 11.5, 5.0, 3.4, 1.0, "xieshan", "YMY_YellowTile", double_eave=True, bays=5, xumi=True, true_xieshan=True, verandah="front_back", stairs="triple", dashi_doukou=0.08, dashi_cai=6)
+    build_chinese_hall(col_nw, "YMY_舍卫城_寿国寿民殿", swx, swy - 16.0, LAND_Z, 16.0, 8.0, 4.0, 2.6, 0.8, "xieshan", "YMY_YellowTile", bays=5, xumi=True, true_xieshan=True, verandah="front_back", stairs="front_back", dashi_doukou=0.064, dashi_cai=3)
 
     xfx, xfy = lm_xy(osm, "含韵斋", (-412.8, 636.8))
     build_chinese_hall(col_nw, "YMY_西峰秀色_含韵斋", xfx, xfy, LAND_Z, 19.0, 9.5, 4.2, 2.8, 0.8, "xieshan", "YMY_GreyTile", bays=5, xumi=True, true_xieshan=True, baosha="front", verandah="front", stairs="front_back")
@@ -304,7 +310,14 @@ def build_fuhai_module():
 
     # 月地云居 (OSM: -1114.5, 108.1; 四十景图第25景 + 待核初编档号) — 山门/主佛殿/后藏经楼/东西僧房/东钟亭 (6对象)
     ydx, ydy = lm_xy(osm, "月地云居", (-1114.5, 108.1))
-    build_chinese_hall(col_nw, "YMY_月地云居_主佛殿", ydx, ydy, LAND_Z, 19.6, 10.2, 4.7, 3.15, 0.88, "xieshan", "YMY_YellowTile", bays=5, front_terrace=(12.2, 3.8), xumi=True, true_xieshan=True, verandah="front_back", stairs="triple", col_r=0.22, dashi_doukou=0.08, dashi_cai=3)
+    # Y21 Stage B: 月地云居主佛殿既有月台补三面汉白玉栏板、东西香炉座与中央石须弥炉台（四十景图咏第16景《月地云居》）
+    p = new_parts()
+    add_hall_parts(p, ydx, ydy, LAND_Z, 19.6, 10.2, 4.7, 3.15, 0.88, "xieshan", "YMY_YellowTile", bays=5, front_terrace=(12.2, 3.8), xumi=True, true_xieshan=True, verandah="front_back", stairs="triple", col_r=0.22, dashi_doukou=0.08, dashi_cai=3)
+    add_terrace_balustrade_parts(p, ydx, ydy, LAND_Z, 19.6, 10.2, 4.7, 0.88, 12.2, 3.8, rail_h=0.84, rail_t=0.27, south_segments=True, side_pedestals=(1.28, 1.28, 1.12, 4.3), dashi_doukou=0.08, dashi_cai=3)
+    _yd_ft_cy = ydy - (0.48 * 10.2 + 0.80 * 24.0 * 0.08 + 1.9 + 0.0004)
+    add_box(p["YMY_Marble"], ydx, _yd_ft_cy, LAND_Z + 0.8804, 1.75, 1.35, 0.56)
+    add_box(p["YMY_Bronze"], ydx, _yd_ft_cy, LAND_Z + 1.4408, 1.18, 0.92, 0.68)
+    merge_part_bmeshes("YMY_月地云居_主佛殿", p, col_nw)
     build_chinese_hall(col_nw, "YMY_月地云居_后藏经楼", ydx, ydy + 20.5, LAND_Z, 17.6, 8.6, 4.9, 3.1, 0.84, "xieshan", "YMY_YellowTile", two_story=True, true_xieshan=True, bays=5, stairs=False, col_r=0.20)
     build_chinese_hall(col_nw, "YMY_月地云居_山门殿", ydx, ydy - 21.0, LAND_Z, 13.2, 6.8, 3.9, 2.5, 0.76, "xieshan", "YMY_YellowTile", bays=3, true_xieshan=True, stairs="front_back", col_r=0.20)
     build_chinese_hall(col_nw, "YMY_月地云居_东僧房", ydx + 18.5, ydy - 2.0, LAND_Z, 13.0, 6.2, 3.5, 2.2, 0.66, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, stairs=False, verandah="front", col_r=0.16)
@@ -334,7 +347,11 @@ def build_fuhai_module():
 
     # 坐石临流 (OSM: -428.4, 346.1) — 同乐园戏台 + 兰亭
     zlx, zly = lm_xy(osm, "坐石临流", (-428.4, 346.1))
-    build_chinese_hall(col_nw, "YMY_坐石临流_同乐园大戏台", zlx, zly, LAND_Z, 20.0, 12.0, 5.4, 3.6, 1.0, "xieshan", "YMY_YellowTile", two_story=True, true_xieshan=True, xumi=True, bays=5, dashi_doukou=0.08, dashi_cai=3)
+    # Y21 Stage B: 同乐园清音阁大戏台补前出观戏平台与汉白玉石栏板（四十景图咏第33景《坐石临流》）
+    p = new_parts()
+    add_hall_parts(p, zlx, zly, LAND_Z, 20.0, 12.0, 5.4, 3.6, 1.0, "xieshan", "YMY_YellowTile", two_story=True, true_xieshan=True, xumi=True, front_terrace=(13.6, 3.4), stairs="front", bays=5, dashi_doukou=0.08, dashi_cai=3)
+    add_terrace_balustrade_parts(p, zlx, zly, LAND_Z, 20.0, 12.0, 5.4, 1.0, 13.6, 3.4, rail_h=0.82, rail_t=0.26, south_segments=True, dashi_doukou=0.08, dashi_cai=3)
+    merge_part_bmeshes("YMY_坐石临流_同乐园大戏台", p, col_nw)
     build_pavilion_obj(col_nw, "YMY_坐石临流_兰亭", zlx - 18.0, zly + 6.0, LAND_Z, radius=4.4, eave_h=3.5, roof_h=2.6, sides=8, tile_mat="YMY_YellowTile", double_eave=True, xumi=True, railing=True)
 
     # 洞天深处 (OSM: -190.6, -256.1; 四十景图第40景 + 待核初编档号) — 院墙/主殿/后书房 + 如意馆西画院/东书斋 (5对象)

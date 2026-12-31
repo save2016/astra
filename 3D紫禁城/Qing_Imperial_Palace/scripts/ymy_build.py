@@ -63,16 +63,7 @@ def assemble():
             if col is not None:
                 scene.collection.children.link(col)
 
-    # Ensure post-1780 additions (e.g. 远瀛观 1783) are hidden in the 1780 baseline view
-    def hide_post1780(layer_col):
-        if layer_col.collection.name == "1780后添建":
-            layer_col.exclude = True
-            layer_col.hide_viewport = True
-            layer_col.collection.hide_viewport = True
-            layer_col.collection.hide_render = True
-        for ch in layer_col.children:
-            hide_post1780(ch)
-    hide_post1780(bpy.context.view_layer.layer_collection)
+    # User decision (Y7): 远瀛观 (1783) remains visible by default in main view and stills
 
     bpy.ops.wm.save_as_mainfile(filepath=str(entry_path), compress=True)
 

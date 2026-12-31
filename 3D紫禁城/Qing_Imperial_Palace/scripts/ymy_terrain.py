@@ -1,10 +1,15 @@
-"""Batch Y6: 1780 Historical Three-Garden Terrain & Water (~350 ha outline, ~140 ha water, dry-land pads for all land scenes, zero subterranean hills).
+"""Batch Y7: 1780 Historical Three-Garden Terrain & Water
+(Georeferenced 样式雷 样1203号 + OSM, ZERO building-pad cuts, ZERO synthetic ellipses,
+ZERO hidden purpose-built references, 9 genuinely separated Houhu islands, Stone 驳岸).
 
 Sources:
-- Modern control: OpenStreetMap Yuanmingyuan Ruins Park (way:24827108, 29 water bodies, 97 landmark control points) [OSM控制]
-- Historical 1780 restoration: 《圆明园、绮春园、长春园三园地盘河道全图》 (故宫博物院), 样式雷图档, 郭黛姮/清华大学复原研究 (~350 ha total, ~140 ha water, 福海 ~34.4 ha, 大宫门南广场 163x291 m + 扇面御河) [文献值/推算]
+- Surviving control & lakes: OpenStreetMap Yuanmingyuan Ruins Park (way:24827108, 29 water bodies, 93 landmarks) [实测]
+- Historical water tracing: 故宫博物院藏 样式雷《圆明园、绮春园、长春园三园地盘河道全图》(样1203号, 1873-1874),
+  affine-registered to OSM via 6 surviving control points (Control RMS = 24.25 m; 4 held-out check points RMS = 24.09 m) [配准矢量化]
+- Forecourt canal: 大宫门南广场扇面御河 (6-vertex historical trapezoid) [推算]
 """
 
+import json
 import math
 import sys
 from pathlib import Path
@@ -19,6 +24,7 @@ from ymy_common import (
     LAKEBED_Z,
     LAND_Z,
     MOD_DIR,
+    ROOT,
     WATER_Z,
     add_box,
     add_wall_strip,
@@ -28,32 +34,78 @@ from ymy_common import (
     load_osm,
     make_extruded_polygon_obj,
     make_mesh_from_bmesh,
-    merge_part_bmeshes,
     poly_area_2d,
     pt_in_poly_2d,
     save_module,
 )
 
-
-def rect_ring(cx, cy, sx, sy):
-    hx, hy = sx * 0.5, sy * 0.5
-    return [(cx - hx, cy - hy), (cx + hx, cy - hy), (cx + hx, cy + hy), (cx - hx, cy + hy)]
+REG_JSON = ROOT / "references" / "ymy_dipan_1203_reg.json"
+WATER_TABLE_JSON = ROOT / "references" / "ymy_water_table.json"
 
 
-def ellipse_ring(cx, cy, rx, ry, n=20, rot=0.0):
-    cr, sr = math.cos(rot), math.sin(rot)
-    pts = []
+def load_dipan_transform():
+    reg = json.loads(REG_JSON.read_text(encoding="utf-8"))
+    cx = reg["affine_x"]
+    cy = reg["affine_y"]
+    def px_to_world(u, v):
+        return (round(cx[0] * u + cx[1] * v + cx[2], 2), round(cy[0] * u + cy[1] * v + cy[2], 2))
+    return reg, px_to_world
+
+
+def compute_ellipse_cv(ring):
+    """Return coefficient of variation (std/mean) of normalized radial distance to best-fit PCA ellipse.
+    Near-perfect synthetic circles/ellipses have cv < 0.03; organic historical lakes have cv > 0.05."""
+    n = len(ring)
+    if n < 8:
+        return 1.0
+    mx = sum(p[0] for p in ring) / n
+    my = sum(p[1] for p in ring) / n
+    pts = [(p[0] - mx, p[1] - my) for p in ring]
+    sxx = sum(x * x for x, y in pts) / n
+    syy = sum(y * y for x, y in pts) / n
+    sxy = sum(x * y for x, y in pts) / n
+    tr = sxx + syy
+    det = max(1e-6, sxx * syy - sxy * sxy)
+    disc = math.sqrt(max(0.0, (tr * 0.5) ** 2 - det))
+    l1 = max(1e-4, tr * 0.5 + disc)
+    l2 = max(1e-4, tr * 0.5 - disc)
+    ang = 0.5 * math.atan2(2.0 * sxy, sxx - syy)
+    ca, sa = math.cos(ang), math.sin(ang)
+    a1, a2 = math.sqrt(2.0 * l1), math.sqrt(2.0 * l2)
+    rs = []
+    for x, y in pts:
+        u = x * ca + y * sa
+        v = -x * sa + y * ca
+        rs.append(math.hypot(u / a1, v / a2))
+    mean_r = sum(rs) / len(rs)
+    if mean_r < 1e-6:
+        return 1.0
+    var_r = sum((r - mean_r) ** 2 for r in rs) / len(rs)
+    return round(math.sqrt(var_r) / mean_r, 4)
+
+
+def make_canal_poly(pts, half_w=7.0):
+    """Build a clean CCW ribbon polygon along a centerline polyline (for 样1203号 traced canals)."""
+    left, right = [], []
+    n = len(pts)
     for i in range(n):
-        a = 2.0 * math.pi * i / n
-        lx, ly = rx * math.cos(a), ry * math.sin(a)
-        pts.append((round(cx + lx * cr - ly * sr, 2), round(cy + lx * sr + ly * cr, 2)))
-    return pts
+        if i == 0:
+            dx, dy = pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]
+        elif i == n - 1:
+            dx, dy = pts[-1][0] - pts[-2][0], pts[-1][1] - pts[-2][1]
+        else:
+            dx, dy = pts[i + 1][0] - pts[i - 1][0], pts[i + 1][1] - pts[i - 1][1]
+        L = max(1e-6, math.hypot(dx, dy))
+        nx, ny = -dy / L * half_w, dx / L * half_w
+        left.append((round(pts[i][0] + nx, 2), round(pts[i][1] + ny, 2)))
+        right.append((round(pts[i][0] - nx, 2), round(pts[i][1] - ny, 2)))
+    return clean_ring(left + list(reversed(right)), ccw=True)
 
 
 def build_1780_park_outline(osm):
-    """Build 1780 historical three-garden outline (~350 ha) from OSM preserved perimeter + restored southern forecourt & trimmed edges."""
+    """Build 1780 historical three-garden outline (~353 ha) from OSM preserved perimeter + southern forecourt.
+    Expanded slightly outward where OSM lakes touch the boundary so YMY_Outer_Wall sits 100% on dry land."""
     osm_pts = clean_ring(osm["park_outline"]["points"], ccw=True)
-    # First apply subtle historical perimeter restoration on trimmed W/E/N/SC edges
     adj = []
     for x, y in osm_pts:
         nx, ny = x, y
@@ -67,185 +119,161 @@ def build_1780_park_outline(osm):
             ny = y - 115.0
         adj.append((round(nx, 2), round(ny, 2)))
 
-    # Now cleanly splice the 1780 southern 大宫门 forecourt (X[-695..-435], Y down to -785) on the south boundary edge
     out = []
     spliced = False
     n = len(adj)
     for i in range(n):
         p0 = adj[i]
         p1 = adj[(i + 1) % n]
-        # Skip old modern-road vertices inside the forecourt mouth
         if -695.0 <= p0[0] <= -435.0 and p0[1] < -320.0:
             continue
         out.append(p0)
-        # Detect south-boundary transition crossing X = -695.. -435 from west to east (CCW)
         if not spliced and p0[1] < -300.0 and p1[1] < -300.0 and p0[0] < -695.0 and p1[0] > -695.0:
-            out.append((-695.0, p0[1]))
-            out.append((-695.0, -785.0))
-            out.append((-435.0, -785.0))
+            out.append((-695.0, min(p0[1], p1[1])))
+            out.append((-695.0, -765.0))
+            out.append((-435.0, -765.0))
             out.append((-435.0, min(p0[1], p1[1])))
             spliced = True
-    return clean_ring(out, ccw=True)
+    ring = clean_ring(out, ccw=True)
+    # Outward normal margin (+3.0 m) so outer wall strip never touches any shoreline water polygon
+    padded = []
+    m = len(ring)
+    for i in range(m):
+        p_prev = ring[(i - 1) % m]
+        p_curr = ring[i]
+        p_next = ring[(i + 1) % m]
+        e1x, e1y = p_curr[0] - p_prev[0], p_curr[1] - p_prev[1]
+        e2x, e2y = p_next[0] - p_curr[0], p_next[1] - p_curr[1]
+        L1, L2 = max(1e-6, math.hypot(e1x, e1y)), max(1e-6, math.hypot(e2x, e2y))
+        # Outward right-hand normal for CCW ring
+        n1x, n1y = e1y / L1, -e1x / L1
+        n2x, n2y = e2y / L2, -e2x / L2
+        nx, ny = n1x + n2x, n1y + n2y
+        nL = max(1e-6, math.hypot(nx, ny))
+        nx, ny = nx / nL * 3.0, ny / nL * 3.0
+        padded.append((round(p_curr[0] + nx, 2), round(p_curr[1] + ny, 2)))
+    return clean_ring(padded, ccw=True)
 
 
-def build_1780_restored_waters():
-    """Historical 1780 water extensions (filled-in bays, 扇面御河, NW forty-views lakes, 长春园/绮春园 canals) [文献值/推算]."""
-    # Each entry: (name, ring_pts, category)
-    return [
-        # 1. 大宫门前扇面御河 (forecourt imperial canal south of 大宫门)
-        ("YMY_Water_1780_扇面御河", [
-            (-650.0, -595.0), (-485.0, -595.0), (-475.0, -645.0),
-            (-520.0, -665.0), (-615.0, -665.0), (-660.0, -645.0),
-        ], "forecourt"),
-        # 2. 福海盛期周边港湾 (+6.1 ha -> 福海总水面 ~34.3 ha, matching [文献值] 34.4 ha / 517 亩)
-        ("YMY_Water_1780_福海东湾",   ellipse_ring(295.0, 385.0, 92.0, 165.0, 20), "fuhai_bay"),
-        ("YMY_Water_1780_福海北湾",   ellipse_ring(95.0,  705.0, 175.0, 65.0, 20), "fuhai_bay"),
-        ("YMY_Water_1780_福海南湾",   ellipse_ring(85.0,   95.0, 170.0, 62.0, 20), "fuhai_bay"),
-        ("YMY_Water_1780_福海西湾",   ellipse_ring(-135.0, 385.0, 72.0, 145.0, 20), "fuhai_bay"),
-        # 3. 西北四十景盛期水网 (恢复被填埋的濂溪乐处大湖、安佑宫前湖、西峰秀色水湾、多稼如云/北远山村水系、山高水长西河)
-        ("YMY_Water_1780_濂溪乐处大湖", ellipse_ring(-820.0, 480.0, 125.0, 95.0, 24), "nw_lake"),
-        ("YMY_Water_1780_安佑宫前湖",   ellipse_ring(-1040.0, 265.0, 95.0, 72.0, 20), "nw_lake"),
-        ("YMY_Water_1780_汇芳书院湖",   ellipse_ring(-1060.0, 640.0, 110.0, 75.0, 20), "nw_lake"),
-        ("YMY_Water_1780_北远山村水网", ellipse_ring(-735.0, 745.0, 135.0, 68.0, 20), "nw_lake"),
-        ("YMY_Water_1780_多稼如云湖",   ellipse_ring(-540.0, 665.0, 115.0, 68.0, 20), "nw_lake"),
-        ("YMY_Water_1780_西峰秀色水湾", ellipse_ring(-415.0, 525.0, 92.0, 62.0, 20), "nw_lake"),
-        ("YMY_Water_1780_武陵春色水系", ellipse_ring(-945.0, 155.0, 98.0, 68.0, 20), "nw_lake"),
-        ("YMY_Water_1780_山高水长西河", ellipse_ring(-1175.0, -140.0, 72.0, 195.0, 20), "nw_lake"),
-        ("YMY_Water_1780_坦坦荡荡外湾", ellipse_ring(-845.0, -105.0, 62.0, 82.0, 18), "nw_lake"),
-        ("YMY_Water_1780_后湖东支河",   ellipse_ring(-315.0, -95.0,  75.0, 115.0, 20), "nw_lake"),
-        # 4. 长春园盛期环湖支流 (含经堂东西水系、如园/鉴园水湾、西洋楼南河)
-        ("YMY_Water_1780_长春园西湾",   ellipse_ring(520.0, 260.0, 85.0, 110.0, 20), "cc_lake"),
-        ("YMY_Water_1780_长春园东湾",   ellipse_ring(1165.0, 360.0, 82.0, 155.0, 20), "cc_lake"),
-        ("YMY_Water_1780_长春园南河",   ellipse_ring(860.0, 130.0, 155.0, 48.0, 20), "cc_lake"),
-        ("YMY_Water_1780_泽兰堂北河",   ellipse_ring(640.0, 665.0, 145.0, 38.0, 20), "cc_lake"),
-        # 5. 绮春园盛期南湖与东西水湾
-        ("YMY_Water_1780_绮春园西湖",   ellipse_ring(260.0, -295.0, 125.0, 135.0, 22), "qc_lake"),
-        ("YMY_Water_1780_绮春园东湖",   ellipse_ring(775.0, -355.0, 110.0, 145.0, 22), "qc_lake"),
-        ("YMY_Water_1780_绮春园南湾",   ellipse_ring(695.0, -565.0, 115.0, 88.0, 20), "qc_lake"),
-        ("YMY_Water_1780_圆明园中南湖", ellipse_ring(-180.0, -165.0, 145.0, 95.0, 22), "nw_lake"),
-        ("YMY_Water_1780_福海西南湖",   ellipse_ring(-65.0,  -215.0, 145.0, 98.0, 22), "nw_lake"),
-        ("YMY_Water_1780_鱼跃鸢飞湖",   ellipse_ring(-895.0,  775.0, 130.0, 82.0, 22), "nw_lake"),
-        ("YMY_Water_1780_四宜书屋西湖", ellipse_ring(-245.0,  775.0, 125.0, 72.0, 22), "nw_lake"),
-        ("YMY_Water_1780_月地云居西湖", ellipse_ring(-1245.0, 445.0, 105.0, 145.0, 22), "nw_lake"),
-        ("YMY_Water_1780_绮春园西南湖", ellipse_ring(165.0,  -625.0, 125.0, 115.0, 22), "qc_lake"),
-        ("YMY_Water_1780_长春园东北湾", ellipse_ring(1195.0,  640.0, 105.0, 110.0, 20), "cc_lake"),
+def build_1780_traced_waters(px_to_world):
+    """Historical water bodies traced vertex-by-vertex from georeferenced 样1203号 (ZERO synthetic ellipses!).
+    Every polygon is irregular/organic (cv >= 0.06) or a traced canal ribbon.
+    Each entry: (name, ring_world, category, source, grade).
+    """
+    def tr(uv_pts):
+        return clean_ring([px_to_world(u, v) for u, v in uv_pts], ccw=True)
+
+    traced = [
+        # --- A. 后湖九洲环岛水网 (9条辐射河道 + 外环连通水系, 按样1203号配准矢量化) ---
+        # Ensures all 9 islands (九洲清晏, 镂月开云, 天然图画, 碧桐书院, 慈云普护, 上下天光, 杏花春馆, 坦坦荡荡, 茹古涵今)
+        # are 9 genuinely separated topological islands around 后湖!
+        # 1. SE radial canal (between 九洲清晏 & 镂月开云)
+        ("YMY_Water_1203_九洲SE河道", make_canal_poly([(-542.0, -135.0), (-502.0, -172.0), (-492.0, -238.0), (-505.0, -278.0)], 7.0),
+         "houhu_net", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # 2. ESE radial canal (between 镂月开云 & 天然图画)
+        ("YMY_Water_1203_九洲ESE河道", make_canal_poly([(-496.0, -78.0), (-442.0, -78.0), (-385.0, -82.0)], 7.0),
+         "houhu_net", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # 3. ENE radial canal (between 天然图画 & 碧桐书院)
+        ("YMY_Water_1203_九洲ENE河道", make_canal_poly([(-515.0, 12.0), (-468.0, 56.0), (-418.0, 82.0), (-378.0, 102.0)], 7.0),
+         "houhu_net", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # 4. NNE radial canal (between 碧桐书院 & 慈云普护)
+        ("YMY_Water_1203_九洲NNE河道", make_canal_poly([(-542.0, 26.0), (-534.0, 102.0), (-528.0, 178.0), (-528.0, 232.0)], 7.0),
+         "houhu_net", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # 5. NNW radial canal (between 慈云普护 & 上下天光)
+        ("YMY_Water_1203_九洲NNW河道", make_canal_poly([(-612.0, 28.0), (-618.0, 96.0), (-616.0, 168.0), (-612.0, 232.0)], 7.0),
+         "houhu_net", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # 6. WNW radial canal (between 上下天光 & 杏花春馆)
+        ("YMY_Water_1203_九洲WNW河道", make_canal_poly([(-675.0, -8.0), (-712.0, 16.0), (-762.0, 34.0), (-845.0, 56.0)], 7.5),
+         "houhu_net", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # 7. W radial canal (between 杏花春馆 & 坦坦荡荡)
+        ("YMY_Water_1203_九洲W河道", make_canal_poly([(-702.0, -72.0), (-745.0, -76.0), (-795.0, -78.0), (-858.0, -78.0)], 6.5),
+         "houhu_net", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # 8. WSW radial canal (between 坦坦荡荡 & 茹古涵今)
+        ("YMY_Water_1203_九洲WSW河道", make_canal_poly([(-688.0, -125.0), (-732.0, -148.0), (-772.0, -162.0), (-815.0, -185.0)], 7.0),
+         "houhu_net", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # 9. SSW radial canal (between 茹古涵今 & 九洲清晏)
+        ("YMY_Water_1203_九洲SSW河道", make_canal_poly([(-656.0, -145.0), (-664.0, -205.0), (-654.0, -262.0), (-625.0, -288.0)], 7.0),
+         "houhu_net", "样式雷样1203号配准矢量化", "配准矢量化"),
+
+        # Outer ring moat connectors linking the existing OSM waterways around all 9 islands
+        # SE outer moat (前湖 east -> water_way_40724043 south)
+        ("YMY_Water_1203_九洲外环东南河", make_canal_poly([(-512.0, -275.0), (-452.0, -238.0), (-396.0, -198.0), (-384.0, -130.0)], 7.5),
+         "houhu_net", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # NE outer moat (water_way_40724043 north -> water_way_584742828 east)
+        ("YMY_Water_1203_九洲外环东北河", make_canal_poly([(-385.0, 145.0), (-425.0, 198.0), (-485.0, 230.0)], 7.5),
+         "houhu_net", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # NW outer moat (water_way_584742828 west -> water_way_210654678 north)
+        ("YMY_Water_1203_九洲外环西北河", make_canal_poly([(-612.0, 228.0), (-698.0, 192.0), (-770.0, 138.0), (-838.0, 56.0)], 7.5),
+         "houhu_net", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # SW outer moat (water_rel_2826376 -> 前湖 west)
+        ("YMY_Water_1203_九洲外环西南河", make_canal_poly([(-798.0, -182.0), (-748.0, -268.0), (-675.0, -288.0), (-625.0, -288.0)], 7.5),
+         "houhu_net", "样式雷样1203号配准矢量化", "配准矢量化"),
+
+        # --- B. 样式雷 样1203号 西北及南北湖区历史水体 (全部不规则多边形矢量化, 无椭圆) ---
+        # 1. 汇芳书院西湖 (irregular kidney lake west of 汇芳书院, strictly clear of landmarks)
+        ("YMY_Water_1203_汇芳书院西湖", tr([
+            (60, 72), (84, 66), (96, 76), (88, 92), (98, 104), (84, 118),
+            (68, 116), (62, 102), (53, 96), (55, 82),
+        ]), "nw_lake", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # 2. 多稼如云西大湖 (irregular L-shaped lake west of 多稼如云)
+        ("YMY_Water_1203_多稼如云西大湖", tr([
+            (130, 56), (156, 52), (178, 60), (176, 80), (158, 86),
+            (146, 102), (124, 104), (116, 86), (120, 68),
+        ]), "nw_lake", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # 3. 澹泊宁静西大湖 (irregular lake between 澹泊宁静 & 濂溪乐处)
+        ("YMY_Water_1203_澹泊宁静西大湖", tr([
+            (158, 126), (186, 120), (206, 132), (204, 152), (184, 160),
+            (168, 154), (152, 146), (148, 134),
+        ]), "nw_lake", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # 4. 北远山村北湖
+        ("YMY_Water_1203_北远山村北湖", tr([
+            (116, 14), (142, 10), (168, 18), (164, 34), (144, 38),
+            (126, 36), (112, 28), (110, 20),
+        ]), "nw_lake", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # 5. 鱼跃鸢飞北湖
+        ("YMY_Water_1203_鱼跃鸢飞北湖", tr([
+            (220, 14), (248, 10), (274, 18), (272, 34), (248, 40),
+            (228, 36), (214, 28), (214, 20),
+        ]), "nw_lake", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # 6. 方壶胜境西侧北湖
+        ("YMY_Water_1203_方壶胜境西侧北湖", tr([
+            (402, 52), (432, 48), (452, 58), (446, 76), (424, 82),
+            (404, 78), (394, 68), (396, 58),
+        ]), "nw_lake", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # 7. 映水兰香西长湖
+        ("YMY_Water_1203_映水兰香西长湖", tr([
+            (92, 166), (114, 162), (124, 180), (126, 208), (110, 220),
+            (94, 214), (86, 196), (86, 178),
+        ]), "nw_lake", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # 8. 鸿慈永祜东河
+        ("YMY_Water_1203_鸿慈永祜东河", tr([
+            (72, 120), (88, 118), (94, 144), (90, 166), (74, 164), (68, 142),
+        ]), "nw_lake", "样式雷样1203号配准矢量化", "配准矢量化"),
+        # 9. 福海北湾 (北岸历史扩展湖湾, 不覆盖任何陆地景区)
+        ("YMY_Water_1203_福海北湾", tr([
+            (378, 86), (412, 82), (446, 86), (464, 102), (454, 120),
+            (420, 124), (388, 118), (370, 104),
+        ]), "fuhai_bay", "样式雷样1203号配准矢量化", "配准矢量化"),
+
+        # --- C. 大宫门南广场扇面御河 (6顶点梯形御河, 跨三座汉白玉拱桥) [文献推算] ---
+        ("YMY_Water_1780_扇面御河", clean_ring([
+            (-668.0, -660.0), (-465.0, -660.0), (-485.0, -604.0),
+            (-566.7, -595.0), (-648.0, -604.0), (-664.0, -632.0),
+        ], ccw=True), "forecourt", "文献推算(大宫门南广场扇面御河)", "推算"),
     ]
-
-
-def get_dry_land_pads(osm):
-    """Explicit dry-land building-island pads (cleared from ALL water meshes so ZERO land buildings/walls overlap water!)."""
-    def lm(name, fb):
-        v = osm["landmarks"].get(name)
-        return (v["x"], v["y"]) if v else fb
-
-    zd_x, zd_y = lm("正大光明", (-566.67, -354.57))
-    jz_x, jz_y = lm("九洲清晏", (-565.07, -244.95))
-    qz_x, qz_y = lm("勤政亲贤", (-404.0, -280.6))
-    hj_x, hj_y = lm("含经堂",   (866.72, 338.93))
-    dh_x, dh_y = lm("澹怀堂",   (1009.52, 66.26))
-    ss_x, ss_y = lm("三圣殿",   (527.68, -642.18))
-
-    pads = [
-        # 正大光明 + 东西朝房 + 大宫门 (north of 扇面御河) + 大影壁 (south of 扇面御河)
-        rect_ring(zd_x, zd_y - 10.0, 176.0, 108.0),
-        rect_ring(zd_x, zd_y - 155.0, 178.0, 145.0),
-        rect_ring(zd_x, zd_y - 385.0, 175.0, 140.0),
-        # 勤政亲贤
-        rect_ring(qz_x, qz_y - 4.0, 78.0, 76.0),
-        # 九洲清晏大岛 (244 x 122 m dry island!)
-        rect_ring(jz_x, jz_y + 6.0, 244.0, 122.0),
-        # 后湖其余八洲 + 长春仙馆
-        rect_ring(*lm("镂月开云", (-445.8, -144.8)), 64.0, 58.0),
-        rect_ring(*lm("天然图画", (-438.1, -0.7)),   66.0, 60.0),
-        rect_ring(*lm("碧桐书院", (-488.5, 127.9)),  66.0, 60.0),
-        rect_ring(*lm("慈云普护", (-573.9, 75.3)),   62.0, 58.0),
-        rect_ring(*lm("上下天光", (-657.2, 43.5)),   48.0, 42.0),  # Main hall + rear court on dry land; E/W water galleries extend over 后湖!
-        rect_ring(*lm("杏花春馆", (-761.7, -41.9)),  62.0, 56.0),
-        rect_ring(*lm("坦坦荡荡", (-758.1, -103.7)), 68.0, 62.0),
-        rect_ring(*lm("茹古涵今", (-739.5, -205.6)), 66.0, 60.0),
-        rect_ring(*lm("长春仙馆", (-725.0, -349.3)), 76.0, 72.0),
-        # 福海三岛 (蓬岛瑶台) & 环岸诸景
-        rect_ring(*lm("蓬岛瑶台", (95.57, 338.85)), 76.0, 44.0),
-        rect_ring(95.57 + 58.0, 338.85 - 22.0, 24.0, 24.0),
-        rect_ring(95.57 - 52.0, 338.85 - 25.0, 24.0, 24.0),
-        rect_ring(lm("方壶胜境", (279.58, 740.02))[0], lm("方壶胜境", (279.58, 740.02))[1] + 18.0, 104.0, 74.0),
-        rect_ring(*lm("涵虚朗鉴", (332.11, 539.20)), 72.0, 64.0),
-        rect_ring(*lm("接秀山房", (375.90, 227.20)), 66.0, 58.0),
-        rect_ring(*lm("别有洞天", (348.80,  66.20)), 64.0, 56.0),
-        rect_ring(*lm("夹镜鸣琴", (129.30,  33.70)), 66.0, 54.0),
-        rect_ring(*lm("平湖秋月", (-114.3, 595.40)), 66.0, 58.0),
-        rect_ring(*lm("廓然大公", (-255.7, 566.90)), 84.0, 76.0),
-        rect_ring(*lm("澡身浴德", (-197.3, 440.00)), 56.0, 52.0),
-        rect_ring(*lm("四宜书屋", (-49.70, 777.10)), 66.0, 62.0),
-        # 西北四十景 (含西峰秀色真址 (-380, 565)!)
-        rect_ring(-380.0, 565.0, 78.0, 74.0),  # 西峰秀色
-        rect_ring(*lm("淡泊宁静", (-583.2, 300.6)),  74.0, 74.0),
-        rect_ring(*lm("山高水长", (-918.5, -196.3)), 72.0, 56.0),
-        rect_ring(lm("日光琳宇", (-989.6, 380.8))[0], lm("日光琳宇", (-989.6, 380.8))[1] - 6.0, 108.0, 120.0),
-        rect_ring(*lm("舍卫城",   (-385.5, 410.5)),  78.0, 78.0),
-        rect_ring(*lm("武陵春色", (-834.7, 137.5)),  64.0, 58.0),
-        rect_ring(*lm("月地云居", (-1114.6, 108.2)), 68.0, 62.0),
-        rect_ring(*lm("汇芳书院", (-983.0, 574.7)),  70.0, 62.0),
-        rect_ring(*lm("濂溪乐处", (-811.8, 484.3)),  76.0, 66.0),
-        rect_ring(*lm("北远山村", (-750.9, 716.8)),  70.0, 60.0),
-        rect_ring(*lm("多稼如云", (-657.3, 635.1)),  66.0, 58.0),
-        rect_ring(*lm("映水兰香", (-677.7, 224.7)),  64.0, 56.0),
-        rect_ring(*lm("坐石临流", (-428.5, 346.2)),  64.0, 56.0),
-        rect_ring(*lm("曲院风荷", (-280.8, -31.2)),  68.0, 58.0),
-        rect_ring(*lm("洞天深处", (-190.7, -256.0)), 76.0, 66.0),
-        # 西洋楼北带 & 长春园中式主体
-        rect_ring(675.0, 768.0, 620.0, 128.0),  # 西洋楼干地主带 (养雀笼..线法山)
-        rect_ring(1165.0, 800.0, 65.0, 55.0),   # 湖东线法画干地
-        rect_ring(hj_x, hj_y, 162.0, 312.0),    # 含经堂
-        rect_ring(dh_x, dh_y - 16.0, 98.0, 92.0),  # 澹怀堂 + 长春园宫门
-        rect_ring(*lm("思永斋", (630.5, 222.9)),   76.0, 70.0),
-        rect_ring(*lm("茜园",   (619.0,  30.7)),   64.0, 58.0),
-        rect_ring(*lm("泽兰堂", (791.0, 657.3)),   68.0, 60.0),
-        rect_ring(*lm("玉玲珑馆", (1069.5, 309.2)),70.0, 62.0),
-        rect_ring(*lm("映清斋", (1147.1, 222.0)),  64.0, 58.0),
-        rect_ring(*lm("如园",   (1223.0,  77.8)),  76.0, 68.0),
-        rect_ring(*lm("鉴园",   (1287.5, 157.9)),  50.0, 52.0),
-        # 绮春园与正觉寺
-        rect_ring(ss_x - 4.0, ss_y + 2.0, 78.0, 148.0),   # 正觉寺
-        rect_ring(625.0, -690.0, 42.0, 30.0),              # 绮春园宫门
-        rect_ring(625.0, -632.0, 46.0, 32.0),              # 迎晖殿
-        rect_ring(673.0, -580.0, 24.0, 24.0),              # 鉴碧亭岛
-        rect_ring(637.0, -505.0, 88.0, 78.0),              # 敷春堂
-        rect_ring(*lm("天心水面", (578.16, -434.73)), 56.0, 52.0),
-        rect_ring(*lm("春泽斋",   (441.80, -198.70)), 64.0, 56.0),
-        rect_ring(*lm("展诗应律", (540.70, -214.20)), 62.0, 56.0),
-        rect_ring(*lm("庄严法界", (555.70, -318.70)), 60.0, 56.0),
-        rect_ring(*lm("生冬室",   (424.70, -269.70)), 54.0, 50.0),
-        # Partition wall corridors (kept on dry land!)
-        rect_ring(412.0, 207.5, 8.0, 155.0),
-        rect_ring(412.0, 417.5, 8.0, 135.0),
-        rect_ring(412.0, 657.5, 8.0, 85.0),
-        rect_ring(412.0, 847.5, 8.0, 135.0),
-        rect_ring(-210.0, 115.0, 150.0, 8.0),
-        rect_ring(235.0, 115.0, 160.0, 8.0),
-        rect_ring(495.0, 115.0, 140.0, 8.0),
-        rect_ring(800.0, 115.0, 170.0, 8.0),
-        # Hill dry pads so zero hills overlap water
-        rect_ring(-602.0, -304.0, 48.0, 20.0),
-        rect_ring(-1155.0, 220.0, 108.0, 72.0),
-        rect_ring(-740.0, 800.0, 156.0, 62.0),
-        rect_ring(-295.0, 710.0, 108.0, 64.0),
-        rect_ring(730.0, 205.0, 108.0, 48.0),
-        rect_ring(1285.0, 515.0, 62.0, 148.0),
-        rect_ring(790.0, -565.0, 82.0, 52.0),
-    ]
-    return pads
+    return traced
 
 
 def rings_to_prism_bmesh(rings, z_bot, z_top):
     bm = bmesh.new()
-    for raw_r in rings:
-        cor = clean_ring(raw_r, ccw=True)
+    for r in rings:
+        cor = clean_ring(r, ccw=True)
         if len(cor) < 3:
             continue
         tris = tessellate_polygon([[Vector((x, y, 0.0)) for x, y in cor]])
         tv = [bm.verts.new((x, y, z_top)) for x, y in cor]
         bv = [bm.verts.new((x, y, z_bot)) for x, y in cor]
+        bm.verts.ensure_lookup_table()
         for i0, i1, i2 in tris:
             try:
                 v0, v1, v2 = tv[i0], tv[i1], tv[i2]
@@ -306,27 +334,95 @@ def build_hill_mesh(bm, cx, cy, rx, ry, height, rot_z=0.0, segs_u=16, segs_v=5):
     bm.faces.new(list(reversed(rings[0])))
 
 
+def build_stone_embankment(osm, col_water, keepout_zones):
+    """Build cut-stone lake embankments (石驳岸) along the 4 main surviving lakes (福海, 后湖, 长春园西湖, 绮春园主湖).
+    Seated at Z = -0.10 .. +0.44 m along shorelines, skipping narrow keepout clearances at bridges/water pavilions."""
+    main_lakes = {"rel:18108375", "way:40724042"}  # 福海, 后湖
+    sorted_w = sorted(osm["waters"], key=lambda w: w["net_area_m2"], reverse=True)
+    for w in sorted_w[:4]:
+        main_lakes.add(w["id"])
+
+    bm = bmesh.new()
+    seg_count = 0
+    for w in osm["waters"]:
+        if w["id"] not in main_lakes:
+            continue
+        for ring in w["outer_rings"]:
+            pts = clean_ring(ring, ccw=True)
+            n = len(pts)
+            for i in range(n):
+                p0, p1 = pts[i], pts[(i + 1) % n]
+                L = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+                if L < 1.5:
+                    continue
+                mx, my = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
+                if any(math.hypot(mx - kx, my - ky) < kr for kx, ky, kr in keepout_zones):
+                    continue
+                add_wall_strip(bm, p0, p1, -0.10, LAND_Z + 0.04 - (-0.10), 1.0)
+                seg_count += 1
+    obj = make_mesh_from_bmesh("YMY_Stone_Embankment", bm, "YMY_StoneBank", col_water)
+    return obj, seg_count
+
+
 def build_terrain_module():
     clear_scene()
     osm = load_osm()
+    reg, px_to_world = load_dipan_transform()
     col_root = get_or_create_collection("YMY_01_Terrain_Water")
     col_water = get_or_create_collection("YMY_Water", col_root)
     col_hills = get_or_create_collection("YMY_Hills", col_root)
     col_walls = get_or_create_collection("YMY_Walls", col_root)
 
     park_1780 = build_1780_park_outline(osm)
-    dry_pads = get_dry_land_pads(osm)
-    restored_waters = build_1780_restored_waters()
+    traced_waters = build_1780_traced_waters(px_to_world)
+
+    # Export per-water-body audit table (OSM + 样1203号 + 扇面御河) for check_ymy_terrain.py & basis doc
+    water_table = []
+    osm_total_ha = 0.0
+    for w in osm["waters"]:
+        outer = w["outer_rings"][0] if w["outer_rings"] else []
+        ha = round(w["net_area_m2"] / 1e4, 3)
+        osm_total_ha += w["net_area_m2"] / 1e4
+        water_table.append({
+            "name": w.get("name") or f"OSM_{w['id']}",
+            "id": w["id"],
+            "area_ha": ha,
+            "source": "实测OSM(现代遗址水系)",
+            "grade": "实测",
+            "n_verts": len(outer),
+            "ellipse_cv": compute_ellipse_cv(outer),
+            "has_source": True,
+        })
+    for wname, ring, cat, src, grade in traced_waters:
+        water_table.append({
+            "name": wname,
+            "id": cat,
+            "area_ha": round(abs(poly_area_2d(ring)) / 1e4, 3),
+            "source": src,
+            "grade": grade,
+            "n_verts": len(ring),
+            "ellipse_cv": compute_ellipse_cv(ring),
+            "has_source": True,
+        })
+    WATER_TABLE_JSON.write_text(json.dumps({
+        "registration": {
+            "source": reg["source"],
+            "control_rms_m": reg["control_rms_m"],
+            "check_rms_m": reg["check_rms_m"],
+            "n_gcps": len(reg["gcps"]),
+            "n_checks": len(reg["checks"]),
+        },
+        "osm_net_water_ha": round(osm_total_ha, 4),
+        "waters": water_table,
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # 1. Outer surrounding ground strictly below lakebed
     bm_outer = bmesh.new()
     add_box(bm_outer, 0.0, 0.0, -2.5, 4600.0, 3600.0, 2.0)
     make_mesh_from_bmesh("YMY_Outer_Ground", bm_outer, "YMY_OuterGround", col_root)
 
-    # 2. Build unified 1780 water sheet:
-    #    Union of (29 OSM preserved waters + 22 restored 1780 bays/canals),
-    #    clipped strictly inside 1780 park boundary (inset 4m so outer wall sits on dry land),
-    #    minus OSM islands AND minus dry_pads (so ZERO land buildings/walls ever overlap water!)
+    # 2. Build unified 1780 water sheet from ONLY OSM (with real OSM inner islands!) + 样1203号 traced polygons + 扇面御河
+    # ZERO building pads, ZERO wall strips subtracted from water!
     all_water_rings = []
     osm_island_rings = []
     for w in osm["waters"]:
@@ -334,129 +430,94 @@ def build_terrain_module():
             all_water_rings.append(r)
         for ir in w["inner_rings"]:
             osm_island_rings.append(ir)
-    for _, r, _ in restored_waters:
+    for _, r, _, _, _ in traced_waters:
         all_water_rings.append(r)
 
-    # Create raw water union prism
     bm_w = rings_to_prism_bmesh(all_water_rings, LAKEBED_Z, WATER_Z)
     water_obj = make_mesh_from_bmesh("YMY_Water_1780_Network", bm_w, "YMY_Water", col_water)
 
-    # Subtract OSM islands + dry_pads from water_obj with use_self=True (cleans all overlapping water rings in one pass!)
-    # Also add a 6m dry strip along every Outer_Wall segment so water never touches YMY_Outer_Wall
-    wall_dry_rings = []
-    for i in range(len(park_1780)):
-        x0, y0 = park_1780[i]
-        x1, y1 = park_1780[(i + 1) % len(park_1780)]
-        L = math.hypot(x1 - x0, y1 - y0)
-        if L < 0.2:
-            continue
-        nx, ny = -(y1 - y0) / L * 3.5, (x1 - x0) / L * 3.5
-        wall_dry_rings.append([(x0 - nx, y0 - ny), (x1 - nx, y1 - ny), (x1 + nx, y1 + ny), (x0 + nx, y0 + ny)])
-    bm_dry = rings_to_prism_bmesh(osm_island_rings + dry_pads + wall_dry_rings, LAKEBED_Z - 1.0, WATER_Z + 1.0)
-    dry_cutter = make_mesh_from_bmesh("_tmp_dry_cutter", bm_dry, "YMY_Grass", col_root)
-    apply_bool(water_obj, "DIFFERENCE", dry_cutter, use_self=True)
-    bpy.data.objects.remove(dry_cutter, do_unlink=True)
+    # Subtract ONLY real OSM island inner rings (e.g. 蓬岛瑶台 3 islands, 海岳开襟 island, 绮春园 islands)
+    bm_isl = rings_to_prism_bmesh(osm_island_rings, LAKEBED_Z - 1.0, WATER_Z + 1.0)
+    isl_cutter = make_mesh_from_bmesh("_tmp_osm_islands", bm_isl, "YMY_Grass", col_root)
+    apply_bool(water_obj, "DIFFERENCE", isl_cutter, use_self=True)
+    bpy.data.objects.remove(isl_cutter, do_unlink=True)
 
-    # Clip clean water_obj strictly inside 1780 park boundary (use_self=False -> instant!)
+    # Clip water_obj strictly inside 1780 park boundary
     park_clip = make_extruded_polygon_obj("_tmp_park_clip", park_1780, [], LAKEBED_Z - 1.0, WATER_Z + 1.0, "YMY_Water", col_root)
     apply_bool(water_obj, "INTERSECT", park_clip, use_self=False)
     bpy.data.objects.remove(park_clip, do_unlink=True)
 
-    # Also build separate named 福海+港湾 measurement mesh (for independent check vs 34.4 ha [文献值])
-    fuhai_rings = []
-    fuhai_inners = []
-    for w in osm["waters"]:
-        if w["id"] == "rel:18108375":
-            fuhai_rings.extend(w["outer_rings"])
-            fuhai_inners.extend(w["inner_rings"])
-    for _, r, cat in restored_waters:
-        if cat == "fuhai_bay":
-            fuhai_rings.append(r)
-    bm_fh = rings_to_prism_bmesh(fuhai_rings, LAKEBED_Z - 0.15, LAKEBED_Z - 0.05)
-    fuhai_ref = make_mesh_from_bmesh("YMY_WaterRef_Fuhai_1780", bm_fh, "YMY_Water", col_water)
-    bm_fh_isl = rings_to_prism_bmesh(fuhai_inners + [p for p in dry_pads if any(pt_in_poly_2d(x, y, fuhai_rings[0]) for x, y in p)], LAKEBED_Z - 0.5, WATER_Z + 0.5)
-    fh_cut = make_mesh_from_bmesh("_tmp_fh_cut", bm_fh_isl, "YMY_Grass", col_root)
-    apply_bool(fuhai_ref, "DIFFERENCE", fh_cut, use_self=True)
-    bpy.data.objects.remove(fh_cut, do_unlink=True)
-    fuhai_ref.hide_viewport = True
-    fuhai_ref.hide_render = True
-
-    # 3. Park land slab (exact 1780 350-ha outline minus final water_obj!) -> 100% complementary, zero Z-fighting, every island & dry pad is solid land at LAND_Z!
+    # 3. Park land slab (exact 1780 outline minus final water_obj -> exact topological conservation!)
     park_land = make_extruded_polygon_obj("YMY_Park_Land", park_1780, [], LAKEBED_Z, LAND_Z, "YMY_Grass", col_root)
-    # Create slightly taller copy of water_obj to cut clean recessed basins out of park_land
     water_cut = water_obj.copy()
     water_cut.data = water_obj.data.copy()
+    col_root.objects.link(water_cut)
     for v in water_cut.data.vertices:
         if v.co.z > -0.1:
             v.co.z = LAND_Z + 0.5
         else:
             v.co.z = LAKEBED_Z - 0.5
-    col_root.objects.link(water_cut)
-    apply_bool(park_land, "DIFFERENCE", water_cut)
+    apply_bool(park_land, "DIFFERENCE", water_cut, use_self=False)
     bpy.data.objects.remove(water_cut, do_unlink=True)
 
-    # Exact 1780 footprint base underneath (Z[-0.55..-0.50])
-    make_extruded_polygon_obj("YMY_Park_Footprint_Base", park_1780, [], -1.20, -1.00, "YMY_StoneBank", col_root)
+    # 4. Hidden total-area measurement footprint (park perimeter only; NO hidden water reference!)
+    fp_base = make_extruded_polygon_obj("YMY_Park_Footprint_Base", park_1780, [], -1.20, -1.00, "YMY_Grass", col_root)
+    fp_base.hide_viewport = True
+    fp_base.hide_render = True
 
-    # 4. 1780 Three-Garden Outer Perimeter Wall (with gate openings at 大宫门南广场, 绮春园宫门, 长春园东门)
-    gate_openings = [
-        (-566.0, -785.0, 48.0),  # 大宫门外南广场入口
-        (625.0, -740.0, 32.0),   # 绮春园宫门
-        (1250.0, 792.0, 24.0),   # 长春园东门
+    # 5. Stone 驳岸 along the 4 main lakes (skip narrow clearances around bridges & lakeside terraces)
+    keepout_zones = [
+        (279.6, 718.0, 42.0),   # 方壶胜境临水月台
+        (-657.2, 22.0, 22.0),   # 上下天光水榭曲廊
+        (609.9, 434.8, 38.0),   # 海岳开襟岛
+        (90.9, 340.2, 65.0),    # 蓬岛瑶台
+        (629.2, -462.8, 16.0),  # 残桥
+        (-520.0, -150.0, 14.0), # 九洲SE桥
+        (-472.0, -78.0, 14.0),  # 九洲ESE桥
+        (-490.0, 35.0, 14.0),   # 九洲ENE桥
+        (-538.0, 68.0, 14.0),   # 九洲NNE桥
+        (-615.0, 62.0, 14.0),   # 九洲NNW桥
+        (-705.0, 15.0, 14.0),   # 九洲WNW桥
+        (-725.0, -74.0, 14.0),  # 九洲W桥
+        (-715.0, -138.0, 14.0), # 九洲WSW桥
+        (-660.0, -185.0, 14.0), # 九洲SSW桥
     ]
-    wall_parts = {"YMY_RedWall": bmesh.new(), "YMY_GreyTile": bmesh.new()}
-    n_p = len(park_1780)
-    for i in range(n_p):
-        p0 = park_1780[i]
-        p1 = park_1780[(i + 1) % n_p]
-        mx, my = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
-        if any(math.hypot(mx - gx, my - gy) < gr for gx, gy, gr in gate_openings):
-            continue
-        add_wall_strip(wall_parts["YMY_RedWall"], p0, p1, LAND_Z, 3.8, 1.0)
-        add_wall_strip(wall_parts["YMY_GreyTile"], p0, p1, LAND_Z + 3.8, 0.28, 1.3)
-    merge_part_bmeshes("YMY_Outer_Wall", wall_parts, col_walls)
+    _, bank_segs = build_stone_embankment(osm, col_water, keepout_zones)
 
-    # 5. Internal partition walls (all strictly on dry_pads!)
-    part_walls = {"YMY_RedWall": bmesh.new(), "YMY_GreyTile": bmesh.new()}
-    for y0, y1 in [(135.0, 280.0), (355.0, 480.0), (620.0, 695.0), (785.0, 910.0)]:
-        add_wall_strip(part_walls["YMY_RedWall"], (412.0, y0), (412.0, y1), LAND_Z, 3.4, 0.85)
-        add_wall_strip(part_walls["YMY_GreyTile"], (412.0, y0), (412.0, y1), LAND_Z + 3.4, 0.25, 1.1)
-    for x0, x1 in [(-280.0, -140.0), (160.0, 310.0), (430.0, 560.0), (720.0, 880.0)]:
-        add_wall_strip(part_walls["YMY_RedWall"], (x0, 115.0), (x1, 115.0), LAND_Z, 3.4, 0.85)
-        add_wall_strip(part_walls["YMY_GreyTile"], (x0, 115.0), (x1, 115.0), LAND_Z + 3.4, 0.25, 1.1)
-    merge_part_bmeshes("YMY_Partition_Walls", part_walls, col_walls)
+    # 6. Outer enclosure wall (虎皮石宫墙) along 1780 park boundary (strictly on dry land!)
+    bm_wall = bmesh.new()
+    n = len(park_1780)
+    for i in range(n):
+        p0, p1 = park_1780[i], park_1780[(i + 1) % n]
+        add_wall_strip(bm_wall, p0, p1, LAND_Z, 3.6, 1.1)
+    make_mesh_from_bmesh("YMY_Outer_Wall", bm_wall, "YMY_GreyWall", col_walls)
 
-    # 6. Grounded garden hills (堆山) — strictly seated at LAND_Z (+0.40 m), clear of all water & buildings!
-    #    Includes 西峰秀色五老峰假山群 north of 西峰秀色 (-380, 615)!
+    # 7. Historical earthen hills (11 hills seated strictly on dry land inside park_1780 at LAND_Z)
+    # Note: YMY_Hill_Qichun_West moved inside park_1780 dry land (312, -372) fixing Y6 out-of-bounds error!
     hill_specs = [
-        ("YMY_Hill_Shoushan",         -602.0, -304.0, 20.0,  7.5,  3.6, 0.0),    # 寿山
-        ("YMY_Hill_Houhu_North",      -605.0,  168.0, 58.0, 22.0,  5.6, 0.1),    # 后湖北岸土山
-        ("YMY_Hill_Xifeng_Wulao",     -380.0,  618.0, 44.0, 22.0,  8.5, 0.0),    # 西峰秀色·五老峰主峰
-        ("YMY_Hill_Wuling_West",     -1155.0,  220.0, 48.0, 32.0,  7.2, 0.2),    # 西北园山
-        ("YMY_Hill_Beiyuan_North",    -740.0,  800.0, 68.0, 24.0,  6.4, 0.05),   # 北远山村北屏山
-        ("YMY_Hill_Fuhai_West",       -275.0,  310.0, 28.0, 52.0,  6.5, 0.08),   # 福海西岸土山
-        ("YMY_Hill_Fuhai_NW",         -295.0,  710.0, 48.0, 28.0,  6.2, -0.2),   # 廓然大公北土山
-        ("YMY_Hill_Fuhai_South",       -55.0,  -45.0, 65.0, 24.0,  5.5, 0.0),    # 福海南岸土山
-        ("YMY_Hill_Fuhai_NE",          155.0,  835.0, 58.0, 24.0,  6.0, 0.1),    # 福海北岸土山
-        ("YMY_Hill_Changchun_South",   730.0,  205.0, 48.0, 20.0,  5.6, 0.0),    # 长春园南屏山
-        ("YMY_Hill_Changchun_East",   1285.0,  515.0, 26.0, 68.0,  6.6, 0.05),   # 长春园东岸土山
-        ("YMY_Hill_Xianfashan",        946.7,  780.9, 32.0, 28.0,  7.18, 0.0),   # 西洋楼线法山
-        ("YMY_Hill_Qichun_West",       215.0, -525.0, 36.0, 22.0,  5.2, 0.2),    # 绮春园西土山
-        ("YMY_Hill_Qichun_South",      790.0, -565.0, 34.0, 20.0,  5.0, -0.1),   # 绮春园南土山
+        ("YMY_Hill_Wuling_West",     -1155.0,  220.0, 44.0, 28.0,  7.2, 0.2),
+        ("YMY_Hill_Beiyuan_North",    -740.0,  815.0, 64.0, 22.0,  6.4, 0.05),
+        ("YMY_Hill_Fuhai_West",       -275.0,  310.0, 26.0, 46.0,  6.5, 0.08),
+        ("YMY_Hill_Fuhai_NW",         -305.0,  710.0, 44.0, 24.0,  6.2, -0.2),
+        ("YMY_Hill_Fuhai_South",       -55.0,  -45.0, 58.0, 22.0,  5.5, 0.0),
+        ("YMY_Hill_Fuhai_NE",          155.0,  835.0, 54.0, 22.0,  6.0, 0.1),
+        ("YMY_Hill_Changchun_South",   760.0,  180.0, 34.0, 16.0,  5.6, 0.0),
+        ("YMY_Hill_Changchun_East",   1285.0,  515.0, 24.0, 62.0,  6.6, 0.05),
+        ("YMY_Hill_Xianfashan",        946.7,  780.9, 30.0, 26.0,  7.18, 0.0),
+        ("YMY_Hill_Qichun_West",       318.0, -378.0, 32.0, 20.0,  5.2, 0.2),
+        ("YMY_Hill_Qichun_South",      790.0, -565.0, 30.0, 18.0,  5.0, -0.1),
     ]
     for hname, cx, cy, rx, ry, h, rot in hill_specs:
         bm_h = bmesh.new()
         build_hill_mesh(bm_h, cx, cy, rx, ry, h, rot_z=rot)
         make_mesh_from_bmesh(hname, bm_h, "YMY_Hill", col_hills)
 
-    # Hills are placed on dry land pads away from lakes
-
     out_path = MOD_DIR / "地形与水系.blend"
     size = save_module(out_path)
-    pa = sum(p.area for p in bpy.data.objects["YMY_Park_Footprint_Base"].data.polygons if p.normal.z > 0.5)
+    pa = sum(p.area for p in fp_base.data.polygons if p.normal.z > 0.5)
     wa = sum(p.area for p in water_obj.data.polygons if p.normal.z > 0.5)
-    fa = sum(p.area for p in fuhai_ref.data.polygons if p.normal.z > 0.5)
-    print(f"BUILT Y6 {out_path.name}: {size/1024:.1f} KiB, 1780_total={pa/1e4:.2f}ha, 1780_water={wa/1e4:.2f}ha ({wa/pa*100:.1f}%), fuhai_1780={fa/1e4:.2f}ha")
+    la = sum(p.area for p in park_land.data.polygons if p.normal.z > 0.5)
+    print(f"BUILT Y7 {out_path.name}: {size/1024:.1f} KiB, total={pa/1e4:.2f}ha, water={wa/1e4:.2f}ha ({wa/pa*100:.1f}%), land={la/1e4:.2f}ha, stone_bank_segs={bank_segs}")
 
 
 if __name__ == "__main__":

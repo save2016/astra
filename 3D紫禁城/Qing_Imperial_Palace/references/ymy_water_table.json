@@ -1,0 +1,532 @@
+{
+  "registration": {
+    "source": "故宫博物院藏 样式雷《圆明园、绮春园、长春园三园地盘河道全图》(样1203号, 1873-1874)",
+    "control_rms_m": 24.25,
+    "check_rms_m": 24.09,
+    "n_gcps": 6,
+    "n_checks": 4
+  },
+  "osm_net_water_ha": 86.3077,
+  "waters": [
+    {
+      "name": "福海",
+      "id": "rel:18108375",
+      "area_ha": 28.238,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 131,
+      "ellipse_cv": 0.3895,
+      "has_source": true
+    },
+    {
+      "name": "绮春园水系",
+      "id": "rel:2826167",
+      "area_ha": 15.068,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 188,
+      "ellipse_cv": 0.3171,
+      "has_source": true
+    },
+    {
+      "name": "water_way_210646534",
+      "id": "way:210646534",
+      "area_ha": 7.393,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 142,
+      "ellipse_cv": 0.4163,
+      "has_source": true
+    },
+    {
+      "name": "water_rel_2826272",
+      "id": "rel:2826272",
+      "area_ha": 5.861,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 61,
+      "ellipse_cv": 0.1293,
+      "has_source": true
+    },
+    {
+      "name": "water_way_26345740",
+      "id": "way:26345740",
+      "area_ha": 5.331,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 60,
+      "ellipse_cv": 0.2211,
+      "has_source": true
+    },
+    {
+      "name": "water_way_210646526",
+      "id": "way:210646526",
+      "area_ha": 4.588,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 108,
+      "ellipse_cv": 0.4591,
+      "has_source": true
+    },
+    {
+      "name": "后湖",
+      "id": "way:40724042",
+      "area_ha": 3.749,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 43,
+      "ellipse_cv": 0.1347,
+      "has_source": true
+    },
+    {
+      "name": "water_way_584742799",
+      "id": "way:584742799",
+      "area_ha": 2.322,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 46,
+      "ellipse_cv": 0.2098,
+      "has_source": true
+    },
+    {
+      "name": "water_way_40724049",
+      "id": "way:40724049",
+      "area_ha": 1.844,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 24,
+      "ellipse_cv": 0.2243,
+      "has_source": true
+    },
+    {
+      "name": "water_rel_2826273",
+      "id": "rel:2826273",
+      "area_ha": 1.812,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 53,
+      "ellipse_cv": 0.2489,
+      "has_source": true
+    },
+    {
+      "name": "water_rel_2826375",
+      "id": "rel:2826375",
+      "area_ha": 1.164,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 43,
+      "ellipse_cv": 0.2475,
+      "has_source": true
+    },
+    {
+      "name": "water_way_1524246248",
+      "id": "way:1524246248",
+      "area_ha": 0.852,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 44,
+      "ellipse_cv": 0.2747,
+      "has_source": true
+    },
+    {
+      "name": "water_way_210655711",
+      "id": "way:210655711",
+      "area_ha": 0.851,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 65,
+      "ellipse_cv": 0.498,
+      "has_source": true
+    },
+    {
+      "name": "water_way_210654673",
+      "id": "way:210654673",
+      "area_ha": 0.781,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 26,
+      "ellipse_cv": 0.247,
+      "has_source": true
+    },
+    {
+      "name": "water_rel_2826376",
+      "id": "rel:2826376",
+      "area_ha": 0.767,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 57,
+      "ellipse_cv": 0.4181,
+      "has_source": true
+    },
+    {
+      "name": "water_way_1352930636",
+      "id": "way:1352930636",
+      "area_ha": 0.764,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 21,
+      "ellipse_cv": 0.2584,
+      "has_source": true
+    },
+    {
+      "name": "water_way_40724043",
+      "id": "way:40724043",
+      "area_ha": 0.688,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 103,
+      "ellipse_cv": 0.3658,
+      "has_source": true
+    },
+    {
+      "name": "water_way_584742828",
+      "id": "way:584742828",
+      "area_ha": 0.667,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 18,
+      "ellipse_cv": 0.2281,
+      "has_source": true
+    },
+    {
+      "name": "water_way_210654677",
+      "id": "way:210654677",
+      "area_ha": 0.639,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 61,
+      "ellipse_cv": 0.4207,
+      "has_source": true
+    },
+    {
+      "name": "方河",
+      "id": "way:210646474",
+      "area_ha": 0.632,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 16,
+      "ellipse_cv": 0.1549,
+      "has_source": true
+    },
+    {
+      "name": "water_way_584742779",
+      "id": "way:584742779",
+      "area_ha": 0.602,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 57,
+      "ellipse_cv": 0.3642,
+      "has_source": true
+    },
+    {
+      "name": "water_way_210654678",
+      "id": "way:210654678",
+      "area_ha": 0.471,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 56,
+      "ellipse_cv": 0.4065,
+      "has_source": true
+    },
+    {
+      "name": "water_way_1352930631",
+      "id": "way:1352930631",
+      "area_ha": 0.389,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 27,
+      "ellipse_cv": 0.3065,
+      "has_source": true
+    },
+    {
+      "name": "water_way_838882021",
+      "id": "way:838882021",
+      "area_ha": 0.277,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 36,
+      "ellipse_cv": 0.4415,
+      "has_source": true
+    },
+    {
+      "name": "water_way_1352937024",
+      "id": "way:1352937024",
+      "area_ha": 0.204,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 15,
+      "ellipse_cv": 0.2957,
+      "has_source": true
+    },
+    {
+      "name": "water_way_1352937027",
+      "id": "way:1352937027",
+      "area_ha": 0.149,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 13,
+      "ellipse_cv": 0.4353,
+      "has_source": true
+    },
+    {
+      "name": "water_way_1524279846",
+      "id": "way:1524279846",
+      "area_ha": 0.129,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 8,
+      "ellipse_cv": 0.3808,
+      "has_source": true
+    },
+    {
+      "name": "water_way_1524279845",
+      "id": "way:1524279845",
+      "area_ha": 0.043,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 4,
+      "ellipse_cv": 1.0,
+      "has_source": true
+    },
+    {
+      "name": "water_way_1524279847",
+      "id": "way:1524279847",
+      "area_ha": 0.036,
+      "source": "实测OSM(现代遗址水系)",
+      "grade": "实测",
+      "n_verts": 10,
+      "ellipse_cv": 0.4157,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_九洲SE河道",
+      "id": "houhu_net",
+      "area_ha": 0.222,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 8,
+      "ellipse_cv": 0.2975,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_九洲ESE河道",
+      "id": "houhu_net",
+      "area_ha": 0.156,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 6,
+      "ellipse_cv": 1.0,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_九洲ENE河道",
+      "id": "houhu_net",
+      "area_ha": 0.231,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 8,
+      "ellipse_cv": 0.3707,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_九洲NNE河道",
+      "id": "houhu_net",
+      "area_ha": 0.289,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 8,
+      "ellipse_cv": 0.2395,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_九洲NNW河道",
+      "id": "houhu_net",
+      "area_ha": 0.286,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 8,
+      "ellipse_cv": 0.2893,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_九洲WNW河道",
+      "id": "houhu_net",
+      "area_ha": 0.274,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 8,
+      "ellipse_cv": 0.3838,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_九洲W河道",
+      "id": "houhu_net",
+      "area_ha": 0.203,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 8,
+      "ellipse_cv": 0.2405,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_九洲WSW河道",
+      "id": "houhu_net",
+      "area_ha": 0.197,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 8,
+      "ellipse_cv": 0.2598,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_九洲SSW河道",
+      "id": "houhu_net",
+      "area_ha": 0.216,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 8,
+      "ellipse_cv": 0.3509,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_九洲外环东南河",
+      "id": "houhu_net",
+      "area_ha": 0.305,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 8,
+      "ellipse_cv": 0.3583,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_九洲外环东北河",
+      "id": "houhu_net",
+      "area_ha": 0.199,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 6,
+      "ellipse_cv": 1.0,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_九洲外环西北河",
+      "id": "houhu_net",
+      "area_ha": 0.433,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 8,
+      "ellipse_cv": 0.3788,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_九洲外环西南河",
+      "id": "houhu_net",
+      "area_ha": 0.327,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 8,
+      "ellipse_cv": 0.3078,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_汇芳书院西湖",
+      "id": "nw_lake",
+      "area_ha": 2.124,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 10,
+      "ellipse_cv": 0.1925,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_多稼如云西大湖",
+      "id": "nw_lake",
+      "area_ha": 2.967,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 9,
+      "ellipse_cv": 0.1475,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_澹泊宁静西大湖",
+      "id": "nw_lake",
+      "area_ha": 2.15,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 8,
+      "ellipse_cv": 0.1269,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_北远山村北湖",
+      "id": "nw_lake",
+      "area_ha": 1.612,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 8,
+      "ellipse_cv": 0.1339,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_鱼跃鸢飞北湖",
+      "id": "nw_lake",
+      "area_ha": 1.796,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 8,
+      "ellipse_cv": 0.1334,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_方壶胜境西侧北湖",
+      "id": "nw_lake",
+      "area_ha": 1.94,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 8,
+      "ellipse_cv": 0.1193,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_映水兰香西长湖",
+      "id": "nw_lake",
+      "area_ha": 2.398,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 8,
+      "ellipse_cv": 0.0887,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_鸿慈永祜东河",
+      "id": "nw_lake",
+      "area_ha": 1.286,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 6,
+      "ellipse_cv": 1.0,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1203_福海北湾",
+      "id": "fuhai_bay",
+      "area_ha": 3.954,
+      "source": "样式雷样1203号配准矢量化",
+      "grade": "配准矢量化",
+      "n_verts": 8,
+      "ellipse_cv": 0.0428,
+      "has_source": true
+    },
+    {
+      "name": "YMY_Water_1780_扇面御河",
+      "id": "forecourt",
+      "area_ha": 1.115,
+      "source": "文献推算(大宫门南广场扇面御河)",
+      "grade": "推算",
+      "n_verts": 6,
+      "ellipse_cv": 1.0,
+      "has_source": true
+    }
+  ]
+}

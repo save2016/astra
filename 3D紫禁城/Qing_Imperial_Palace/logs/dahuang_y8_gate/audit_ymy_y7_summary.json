@@ -147,31 +147,31 @@
   },
   "check1_merged_and_templates": {
     "bld_obj_count": 276,
-    "obj_level_unique_vf": 62,
-    "obj_level_repeated": 258,
-    "obj_level_repeat_pct": 93.48,
+    "obj_level_unique_vf": 69,
+    "obj_level_repeated": 249,
+    "obj_level_repeat_pct": 90.22,
     "multi_part_objs": 274,
-    "total_loose_parts": 4340,
+    "total_loose_parts": 4614,
     "part_level_unique_vf": 6,
-    "part_level_vf_repeated": 4339,
+    "part_level_vf_repeated": 4613,
     "part_level_vf_repeat_pct": 99.98,
-    "part_level_unique_vfd": 1419,
-    "part_level_vfd_repeated": 3316,
-    "part_level_vfd_repeat_pct": 76.41,
+    "part_level_unique_vfd": 1581,
+    "part_level_vfd_repeated": 3473,
+    "part_level_vfd_repeat_pct": 75.27,
     "top_part_vf": [
       {
         "vf": [
           16,
           10
         ],
-        "count": 2014
+        "count": 2015
       },
       {
         "vf": [
           8,
           6
         ],
-        "count": 1665
+        "count": 1954
       },
       {
         "vf": [
@@ -185,7 +185,7 @@
           6,
           5
         ],
-        "count": 162
+        "count": 146
       },
       {
         "vf": [
@@ -661,7 +661,16 @@
     }
   ],
   "check4_geometry_audit": {
-    "inter_clashes_gt8cm": [],
+    "inter_clashes_gt8cm": [
+      {
+        "a": "YMY_勤政亲贤_后殿",
+        "b": "YMY_勤政亲贤_正殿",
+        "hits": 6,
+        "ox": 18.6,
+        "oy": 0.65,
+        "oz": 7.682
+      }
+    ],
     "inter_clashes_le8cm_count": 0,
     "inter_clashes_le8cm_sample": [],
     "on_water_non_whitelisted": [
@@ -797,17 +806,17 @@
       {
         "name": "YMY_九洲清晏_东路前殿",
         "zmin": 0.4,
-        "zmax": 8.982
+        "zmax": 8.601
       },
       {
         "name": "YMY_九洲清晏_东路后殿",
         "zmin": 0.4,
-        "zmax": 8.532
+        "zmax": 8.151
       },
       {
         "name": "YMY_九洲清晏_东路正殿",
         "zmin": 0.4,
-        "zmax": 9.782
+        "zmax": 9.802
       },
       {
         "name": "YMY_九洲清晏_中路东配殿",
@@ -822,7 +831,7 @@
       {
         "name": "YMY_九洲清晏_乐安和",
         "zmin": 0.4,
-        "zmax": 8.532
+        "zmax": 8.151
       },
       {
         "name": "YMY_九洲清晏_外院墙",
@@ -832,12 +841,12 @@
       {
         "name": "YMY_九洲清晏_清晖阁",
         "zmin": 0.4,
-        "zmax": 12.081
+        "zmax": 13.606
       },
       {
         "name": "YMY_九洲清晏殿",
         "zmin": 0.4,
-        "zmax": 14.299
+        "zmax": 14.319
       },
       {
         "name": "YMY_勤政亲贤_东配殿",
@@ -852,7 +861,7 @@
       {
         "name": "YMY_勤政亲贤_正殿",
         "zmin": 0.4,
-        "zmax": 9.782
+        "zmax": 9.802
       },
       {
         "name": "YMY_勤政亲贤_西配殿",
@@ -867,7 +876,7 @@
       {
         "name": "YMY_圆明园殿",
         "zmin": 0.4,
-        "zmax": 13.215
+        "zmax": 13.235
       },
       {
         "name": "YMY_坦坦荡荡_素心堂",
@@ -907,7 +916,7 @@
       {
         "name": "YMY_大宫门_正门",
         "zmin": 0.4,
-        "zmax": 13.587
+        "zmax": 13.607
       },
       {
         "name": "YMY_大宫门_西奏事门房",
@@ -937,12 +946,12 @@
       {
         "name": "YMY_天然图画_竹薖楼",
         "zmin": 0.4,
-        "zmax": 8.682
+        "zmax": 11.884
       },
       {
         "name": "YMY_奉三无私殿",
         "zmin": 0.4,
-        "zmax": 13.757
+        "zmax": 13.777
       },
       {
         "name": "YMY_慈云普护_东佛堂",
@@ -952,7 +961,7 @@
       {
         "name": "YMY_慈云普护_主殿",
         "zmin": 0.4,
-        "zmax": 12.351
+        "zmax": 12.371
       },
       {
         "name": "YMY_慈云普护_钟亭",
@@ -987,7 +996,7 @@
       {
         "name": "YMY_正大光明_出入贤良门",
         "zmin": 0.4,
-        "zmax": 10.132
+        "zmax": 10.152
       },
       {
         "name": "YMY_正大光明_西茶膳房",
@@ -1007,7 +1016,7 @@
       {
         "name": "YMY_正大光明殿",
         "zmin": 0.4,
-        "zmax": 15.585
+        "zmax": 15.605
       },
       {
         "name": "YMY_碧桐书院_东书斋",
@@ -1192,7 +1201,7 @@
       {
         "name": "YMY_北远山村_课农轩",
         "zmin": 0.4,
-        "zmax": 8.402
+        "zmax": 8.021
       },
       {
         "name": "YMY_四宜书屋_主殿",
@@ -1212,7 +1221,7 @@
       {
         "name": "YMY_坐石临流_同乐园大戏台",
         "zmin": 0.4,
-        "zmax": 13.487
+        "zmax": 15.12
       },
       {
         "name": "YMY_多稼如云_水磨农舍",
@@ -1257,7 +1266,7 @@
       {
         "name": "YMY_山高水长_主楼",
         "zmin": 0.4,
-        "zmax": 13.759
+        "zmax": 15.436
       },
       {
         "name": "YMY_山高水长_西配房",
@@ -1567,7 +1576,7 @@
       {
         "name": "YMY_濂溪乐处_慎修思永殿",
         "zmin": 0.4,
-        "zmax": 9.782
+        "zmax": 9.802
       },
       {
         "name": "YMY_濂溪乐处_荷风亭",
@@ -1577,7 +1586,7 @@
       {
         "name": "YMY_舍卫城_三世佛殿",
         "zmin": 0.4,
-        "zmax": 12.723
+        "zmax": 12.743
       },
       {
         "name": "YMY_舍卫城_城墙",
@@ -1627,7 +1636,7 @@
       {
         "name": "YMY_西峰秀色_含韵斋",
         "zmin": 0.4,
-        "zmax": 8.982
+        "zmax": 9.002
       },
       {
         "name": "YMY_西峰秀色_花港亭",
@@ -1892,12 +1901,12 @@
       {
         "name": "YMY_含经堂_正殿",
         "zmin": 0.4,
-        "zmax": 14.719
+        "zmax": 14.739
       },
       {
         "name": "YMY_含经堂_淳化轩",
         "zmin": 0.4,
-        "zmax": 10.882
+        "zmax": 10.902
       },
       {
         "name": "YMY_含经堂_蕴真斋",
@@ -1962,17 +1971,17 @@
       {
         "name": "YMY_思永斋_后照楼",
         "zmin": 0.4,
-        "zmax": 11.723
+        "zmax": 13.182
       },
       {
         "name": "YMY_思永斋_宫门",
         "zmin": 0.4,
-        "zmax": 8.632
+        "zmax": 8.652
       },
       {
         "name": "YMY_思永斋_正殿",
         "zmin": 0.4,
-        "zmax": 12.827
+        "zmax": 12.847
       },
       {
         "name": "YMY_思永斋_西配殿",
@@ -1992,12 +2001,12 @@
       {
         "name": "YMY_映清斋_南敞轩",
         "zmin": 0.4,
-        "zmax": 7.562
+        "zmax": 7.181
       },
       {
         "name": "YMY_映清斋_正斋",
         "zmin": 0.4,
-        "zmax": 9.332
+        "zmax": 9.352
       },
       {
         "name": "YMY_映清斋_清漪方亭",
@@ -2012,7 +2021,7 @@
       {
         "name": "YMY_泽兰堂_东水轩",
         "zmin": 0.4,
-        "zmax": 7.782
+        "zmax": 7.402
       },
       {
         "name": "YMY_泽兰堂_兰香亭",
@@ -2022,12 +2031,12 @@
       {
         "name": "YMY_泽兰堂_南敞厅",
         "zmin": 0.4,
-        "zmax": 7.562
+        "zmax": 7.181
       },
       {
         "name": "YMY_泽兰堂_正殿",
         "zmin": 0.4,
-        "zmax": 9.562
+        "zmax": 9.582
       },
       {
         "name": "YMY_泽兰堂_西书斋",
@@ -2052,7 +2061,7 @@
       {
         "name": "YMY_澹怀堂_正殿",
         "zmin": 0.4,
-        "zmax": 10.732
+        "zmax": 10.752
       },
       {
         "name": "YMY_澹怀堂_院墙",
@@ -2062,22 +2071,22 @@
       {
         "name": "YMY_玉玲珑馆_凝辉堂东殿",
         "zmin": 0.4,
-        "zmax": 8.332
+        "zmax": 7.951
       },
       {
         "name": "YMY_玉玲珑馆_映翠楼南厅",
         "zmin": 0.4,
-        "zmax": 8.562
+        "zmax": 11.648
       },
       {
         "name": "YMY_玉玲珑馆_正殿",
         "zmin": 0.4,
-        "zmax": 12.541
+        "zmax": 12.561
       },
       {
         "name": "YMY_玉玲珑馆_烟霞阁西斋",
         "zmin": 0.4,
-        "zmax": 8.002
+        "zmax": 7.622
       },
       {
         "name": "YMY_玉玲珑馆_翠微亭",
@@ -2102,17 +2111,17 @@
       {
         "name": "YMY_茜园_朗吟阁",
         "zmin": 0.4,
-        "zmax": 10.619
+        "zmax": 12.014
       },
       {
         "name": "YMY_茜园_朗润堂正殿",
         "zmin": 0.4,
-        "zmax": 9.442
+        "zmax": 9.462
       },
       {
         "name": "YMY_茜园_清音榭",
         "zmin": 0.4,
-        "zmax": 7.562
+        "zmax": 7.181
       },
       {
         "name": "YMY_茜园_茜园八角亭",
@@ -2207,12 +2216,12 @@
       {
         "name": "YMY_鉴园_正殿",
         "zmin": 0.4,
-        "zmax": 8.662
+        "zmax": 8.682
       },
       {
         "name": "YMY_鉴园_西书房",
         "zmin": 0.4,
-        "zmax": 7.332
+        "zmax": 6.951
       }
     ]
   },
@@ -2256,17 +2265,17 @@
         },
         {
           "obj": "YMY_正大光明_出入贤良门",
-          "n_verts": 238,
-          "n_faces": 155,
-          "n_parts": 18,
+          "n_verts": 254,
+          "n_faces": 167,
+          "n_parts": 20,
           "cx": -566.7,
-          "cy": -411.9,
+          "cy": -411.0,
           "dx": 24.6,
-          "dy": 14.9,
-          "dz": 9.7,
+          "dy": 16.7,
+          "dz": 9.8,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 5,
+            "8v/6f": 7,
             "16v/10f": 12,
             "6v/5f": 1
           }
@@ -2322,17 +2331,17 @@
         },
         {
           "obj": "YMY_正大光明殿",
-          "n_verts": 326,
-          "n_faces": 213,
-          "n_parts": 25,
+          "n_verts": 390,
+          "n_faces": 261,
+          "n_parts": 33,
           "cx": -566.7,
           "cy": -363.7,
-          "dx": 36.6,
-          "dy": 29.3,
+          "dx": 38.4,
+          "dy": 29.8,
           "dz": 15.2,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 8,
+            "8v/6f": 16,
             "16v/10f": 16,
             "6v/5f": 1
           }
@@ -2378,17 +2387,17 @@
         },
         {
           "obj": "YMY_勤政亲贤_正殿",
-          "n_verts": 238,
-          "n_faces": 155,
-          "n_parts": 18,
+          "n_verts": 278,
+          "n_faces": 185,
+          "n_parts": 23,
           "cx": -404.0,
-          "cy": -279.6,
-          "dx": 24.6,
-          "dy": 15.4,
+          "cy": -278.7,
+          "dx": 25.9,
+          "dy": 17.2,
           "dz": 9.4,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 5,
+            "8v/6f": 10,
             "16v/10f": 12,
             "6v/5f": 1
           }
@@ -2448,104 +2457,101 @@
         },
         {
           "obj": "YMY_九洲清晏_东路前殿",
-          "n_verts": 238,
-          "n_faces": 155,
-          "n_parts": 18,
+          "n_verts": 256,
+          "n_faces": 168,
+          "n_parts": 20,
           "cx": -442.0,
           "cy": -228.9,
-          "dx": 22.6,
+          "dx": 23.9,
           "dy": 13.9,
-          "dz": 8.6,
+          "dz": 8.2,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 5,
-            "16v/10f": 12,
-            "6v/5f": 1
+            "8v/6f": 8,
+            "16v/10f": 12
           }
         },
         {
           "obj": "YMY_九洲清晏_东路后殿",
-          "n_verts": 238,
-          "n_faces": 155,
-          "n_parts": 18,
+          "n_verts": 248,
+          "n_faces": 162,
+          "n_parts": 19,
           "cx": -442.0,
-          "cy": -186.9,
-          "dx": 22.6,
-          "dy": 13.4,
-          "dz": 8.1,
+          "cy": -186.0,
+          "dx": 23.9,
+          "dy": 11.6,
+          "dz": 7.8,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 5,
-            "16v/10f": 12,
-            "6v/5f": 1
+            "8v/6f": 7,
+            "16v/10f": 12
           }
         },
         {
           "obj": "YMY_九洲清晏_东路正殿",
-          "n_verts": 238,
-          "n_faces": 155,
-          "n_parts": 18,
+          "n_verts": 294,
+          "n_faces": 197,
+          "n_parts": 25,
           "cx": -442.0,
-          "cy": -206.9,
-          "dx": 26.6,
-          "dy": 15.4,
+          "cy": -206.0,
+          "dx": 28.4,
+          "dy": 17.7,
           "dz": 9.4,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 5,
+            "8v/6f": 12,
             "16v/10f": 12,
             "6v/5f": 1
           }
         },
         {
           "obj": "YMY_九洲清晏_中路东配殿",
-          "n_verts": 230,
-          "n_faces": 149,
-          "n_parts": 17,
+          "n_verts": 254,
+          "n_faces": 167,
+          "n_parts": 20,
           "cx": -534.0,
           "cy": -206.0,
           "dx": 10.1,
-          "dy": 20.6,
+          "dy": 21.9,
           "dz": 7.7,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 4,
+            "8v/6f": 7,
             "16v/10f": 12,
             "6v/5f": 1
           }
         },
         {
           "obj": "YMY_九洲清晏_中路西配殿",
-          "n_verts": 230,
-          "n_faces": 149,
-          "n_parts": 17,
+          "n_verts": 254,
+          "n_faces": 167,
+          "n_parts": 20,
           "cx": -598.0,
           "cy": -206.0,
           "dx": 10.1,
-          "dy": 20.6,
+          "dy": 21.9,
           "dz": 7.7,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 4,
+            "8v/6f": 7,
             "16v/10f": 12,
             "6v/5f": 1
           }
         },
         {
           "obj": "YMY_九洲清晏_乐安和",
-          "n_verts": 238,
-          "n_faces": 155,
-          "n_parts": 18,
+          "n_verts": 264,
+          "n_faces": 174,
+          "n_parts": 21,
           "cx": -618.0,
-          "cy": -230.9,
-          "dx": 18.6,
-          "dy": 12.9,
-          "dz": 8.1,
+          "cy": -230.0,
+          "dx": 19.9,
+          "dy": 14.7,
+          "dz": 7.8,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 5,
-            "16v/10f": 12,
-            "6v/5f": 1
+            "8v/6f": 9,
+            "16v/10f": 12
           }
         },
         {
@@ -2565,34 +2571,34 @@
         },
         {
           "obj": "YMY_九洲清晏_清晖阁",
-          "n_verts": 190,
-          "n_faces": 127,
-          "n_parts": 16,
+          "n_verts": 270,
+          "n_faces": 187,
+          "n_parts": 26,
           "cx": -618.0,
           "cy": -184.9,
-          "dx": 16.6,
+          "dx": 17.9,
           "dy": 13.4,
-          "dz": 11.7,
+          "dz": 13.2,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 7,
+            "8v/6f": 17,
             "16v/10f": 8,
             "6v/5f": 1
           }
         },
         {
           "obj": "YMY_九洲清晏殿",
-          "n_verts": 318,
-          "n_faces": 207,
-          "n_parts": 24,
+          "n_verts": 446,
+          "n_faces": 303,
+          "n_parts": 40,
           "cx": -565.1,
           "cy": -180.9,
-          "dx": 32.6,
-          "dy": 18.4,
+          "dx": 34.4,
+          "dy": 25.8,
           "dz": 13.9,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 7,
+            "8v/6f": 23,
             "16v/10f": 16,
             "6v/5f": 1
           }
@@ -2692,17 +2698,17 @@
         },
         {
           "obj": "YMY_天然图画_竹薖楼",
-          "n_verts": 174,
-          "n_faces": 115,
-          "n_parts": 14,
+          "n_verts": 246,
+          "n_faces": 169,
+          "n_parts": 23,
           "cx": -452.0,
           "cy": 12.3,
           "dx": 15.6,
           "dy": 11.4,
-          "dz": 8.3,
+          "dz": 11.5,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 5,
+            "8v/6f": 14,
             "16v/10f": 8,
             "6v/5f": 1
           }
@@ -2803,17 +2809,17 @@
         },
         {
           "obj": "YMY_慈云普护_主殿",
-          "n_verts": 254,
-          "n_faces": 167,
-          "n_parts": 20,
+          "n_verts": 310,
+          "n_faces": 209,
+          "n_parts": 27,
           "cx": -573.8,
-          "cy": 74.3,
-          "dx": 19.6,
-          "dy": 14.4,
+          "cy": 75.2,
+          "dx": 21.4,
+          "dy": 16.7,
           "dz": 12.0,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 7,
+            "8v/6f": 14,
             "16v/10f": 12,
             "6v/5f": 1
           }
@@ -3288,17 +3294,17 @@
         },
         {
           "obj": "YMY_山高水长_主楼",
-          "n_verts": 382,
-          "n_faces": 247,
-          "n_parts": 28,
+          "n_verts": 478,
+          "n_faces": 319,
+          "n_parts": 40,
           "cx": -918.4,
           "cy": -197.3,
-          "dx": 32.6,
-          "dy": 16.9,
-          "dz": 13.4,
+          "dx": 34.4,
+          "dy": 17.4,
+          "dz": 15.0,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 7,
+            "8v/6f": 19,
             "16v/10f": 20,
             "6v/5f": 1
           }
@@ -3451,17 +3457,17 @@
         },
         {
           "obj": "YMY_鸿慈永祜_安佑宫大殿",
-          "n_verts": 390,
-          "n_faces": 253,
-          "n_parts": 29,
+          "n_verts": 446,
+          "n_faces": 295,
+          "n_parts": 36,
           "cx": -1135.0,
           "cy": 590.3,
-          "dx": 32.6,
-          "dy": 26.8,
+          "dx": 34.4,
+          "dy": 27.3,
           "dz": 14.8,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 8,
+            "8v/6f": 15,
             "16v/10f": 20,
             "6v/5f": 1
           }
@@ -3926,17 +3932,17 @@
       "objects": [
         {
           "obj": "YMY_濂溪乐处_慎修思永殿",
-          "n_verts": 238,
-          "n_faces": 155,
-          "n_parts": 18,
+          "n_verts": 302,
+          "n_faces": 203,
+          "n_parts": 26,
           "cx": -811.7,
-          "cy": 615.1,
-          "dx": 24.6,
-          "dy": 14.9,
+          "cy": 613.5,
+          "dx": 25.9,
+          "dy": 18.1,
           "dz": 9.4,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 5,
+            "8v/6f": 13,
             "16v/10f": 12,
             "6v/5f": 1
           }
@@ -4205,19 +4211,18 @@
         },
         {
           "obj": "YMY_北远山村_课农轩",
-          "n_verts": 238,
-          "n_faces": 155,
-          "n_parts": 18,
+          "n_verts": 256,
+          "n_faces": 168,
+          "n_parts": 20,
           "cx": -750.8,
           "cy": 685.1,
-          "dx": 20.2,
+          "dx": 21.5,
           "dy": 13.0,
-          "dz": 8.0,
+          "dz": 7.6,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 5,
-            "16v/10f": 12,
-            "6v/5f": 1
+            "8v/6f": 8,
+            "16v/10f": 12
           }
         }
       ]
@@ -4227,17 +4232,17 @@
       "objects": [
         {
           "obj": "YMY_西峰秀色_含韵斋",
-          "n_verts": 238,
-          "n_faces": 155,
-          "n_parts": 18,
+          "n_verts": 270,
+          "n_faces": 179,
+          "n_parts": 22,
           "cx": -412.8,
           "cy": 635.9,
-          "dx": 21.6,
+          "dx": 22.9,
           "dy": 13.9,
           "dz": 8.6,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 5,
+            "8v/6f": 9,
             "16v/10f": 12,
             "6v/5f": 1
           }
@@ -4825,17 +4830,17 @@
         },
         {
           "obj": "YMY_坐石临流_同乐园大戏台",
-          "n_verts": 254,
-          "n_faces": 167,
-          "n_parts": 20,
+          "n_verts": 326,
+          "n_faces": 221,
+          "n_parts": 29,
           "cx": -428.4,
           "cy": 345.2,
-          "dx": 22.6,
-          "dy": 16.4,
-          "dz": 13.1,
+          "dx": 23.1,
+          "dy": 16.9,
+          "dz": 14.7,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 7,
+            "8v/6f": 16,
             "16v/10f": 12,
             "6v/5f": 1
           }

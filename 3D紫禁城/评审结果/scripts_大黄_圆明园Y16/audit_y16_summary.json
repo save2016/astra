@@ -1,0 +1,392 @@
+{
+  "counts": {
+    "all_mesh": 313,
+    "bldg_objs": 292,
+    "loose_parts": 5507,
+    "delta_vs_y15": 146,
+    "fp_ha": 356.2867,
+    "water_ha": 92.5133,
+    "land_ha": 263.7734,
+    "inter_gt0mm": 0,
+    "internal_gt0mm": 0,
+    "max_gap_mm": 0.4005,
+    "bad_gt05mm": 0,
+    "no_support": 0,
+    "islands_4m": 3,
+    "pav_col_vf": {
+      "12v_8f": 264
+    }
+  },
+  "three_moves_analysis": {
+    "y15_bitong_east_overlaps": [
+      {
+        "a_part": 4,
+        "a_dims": [
+          0.65,
+          11.7,
+          0.22
+        ],
+        "a_z": [
+          0.4,
+          0.62
+        ],
+        "b_part": 0,
+        "b_dims": [
+          8.6,
+          13.6,
+          0.6
+        ],
+        "b_z": [
+          0.4,
+          1.0
+        ],
+        "ov_mm": [
+          0.397,
+          8649.994,
+          220.0
+        ]
+      }
+    ],
+    "y15_bitong_west_overlaps": [
+      {
+        "a_part": 3,
+        "a_dims": [
+          0.65,
+          11.7,
+          0.22
+        ],
+        "a_z": [
+          0.4,
+          0.62
+        ],
+        "b_part": 0,
+        "b_dims": [
+          8.6,
+          13.6,
+          0.6
+        ],
+        "b_z": [
+          0.4,
+          1.0
+        ],
+        "ov_mm": [
+          0.397,
+          8649.994,
+          220.0
+        ]
+      }
+    ],
+    "counterfactual_overlaps_if_unmoved": {
+      "YMY_天心水面_临水亭": {
+        "revert_shift": [
+          -1.8,
+          0.0
+        ],
+        "overlaps_if_unmoved": [
+          {
+            "a_part": 4,
+            "a_dims": [
+              0.65,
+              11.2,
+              0.22
+            ],
+            "a_z": [
+              0.4,
+              0.62
+            ],
+            "b_part": 1,
+            "b_dims": [
+              8.4,
+              9.7,
+              0.315
+            ],
+            "b_z": [
+              0.4,
+              0.715
+            ],
+            "ov_mm": [
+              400.574,
+              4450.012,
+              220.0
+            ]
+          }
+        ]
+      }
+    },
+    "moved_water_bvh_hits": {
+      "YMY_碧桐书院_东书斋": 0,
+      "YMY_碧桐书院_西书斋": 0,
+      "YMY_西峰秀色_花港亭": 0,
+      "YMY_天心水面_临水亭": 0
+    }
+  },
+  "repetition": {
+    "all_292": {
+      "parts": 5507,
+      "uniq": 1971,
+      "excess_pct": 64.21,
+      "non_singleton_pct": 76.1
+    },
+    "bldg_276": {
+      "parts": 5395,
+      "uniq": 1920,
+      "excess_pct": 64.41,
+      "non_singleton_pct": 75.83
+    },
+    "by_scene": {
+      "天心水面": {
+        "parts": 44,
+        "uniq": 24,
+        "excess_pct": 45.45,
+        "non_singleton_pct": 56.82
+      },
+      "如园": {
+        "parts": 137,
+        "uniq": 66,
+        "excess_pct": 51.82,
+        "non_singleton_pct": 59.85
+      },
+      "山高水长": {
+        "parts": 77,
+        "uniq": 26,
+        "excess_pct": 66.23,
+        "non_singleton_pct": 80.52
+      },
+      "庄严法界": {
+        "parts": 42,
+        "uniq": 24,
+        "excess_pct": 42.86,
+        "non_singleton_pct": 54.76
+      },
+      "正觉寺": {
+        "parts": 200,
+        "uniq": 89,
+        "excess_pct": 55.5,
+        "non_singleton_pct": 71.0
+      },
+      "碧桐书院": {
+        "parts": 77,
+        "uniq": 31,
+        "excess_pct": 59.74,
+        "non_singleton_pct": 79.22
+      },
+      "西峰秀色": {
+        "parts": 47,
+        "uniq": 27,
+        "excess_pct": 42.55,
+        "non_singleton_pct": 53.19
+      },
+      "鸿慈永祜": {
+        "parts": 88,
+        "uniq": 44,
+        "excess_pct": 50.0,
+        "non_singleton_pct": 65.91
+      }
+    }
+  },
+  "new_parts_audit": {
+    "changed_objs": 24,
+    "total_delta": 146,
+    "tiny_total": 0,
+    "coinc_total": 0,
+    "part_deltas": [
+      {
+        "obj": "YMY_西洋楼_线法山顶西洋八角亭",
+        "y15": 12,
+        "y16": 22,
+        "delta": 10,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_水木明瑟_水法亭",
+        "y15": 10,
+        "y16": 18,
+        "delta": 8,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_濂溪乐处_荷风亭",
+        "y15": 10,
+        "y16": 18,
+        "delta": 8,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_西峰秀色_花港亭",
+        "y15": 10,
+        "y16": 18,
+        "delta": 8,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_鸿慈永祜_大宫门",
+        "y15": 18,
+        "y16": 26,
+        "delta": 8,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_天心水面_临水亭",
+        "y15": 10,
+        "y16": 18,
+        "delta": 8,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_天心水面_主殿",
+        "y15": 18,
+        "y16": 26,
+        "delta": 8,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_庄严法界_佛殿",
+        "y15": 20,
+        "y16": 28,
+        "delta": 8,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_别有洞天_主殿",
+        "y15": 20,
+        "y16": 27,
+        "delta": 7,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_舍卫城_天王殿",
+        "y15": 18,
+        "y16": 25,
+        "delta": 7,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_西峰秀色_含韵斋",
+        "y15": 22,
+        "y16": 29,
+        "delta": 7,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_多稼如云_稻香亭",
+        "y15": 10,
+        "y16": 16,
+        "delta": 6,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_映水兰香_水月亭",
+        "y15": 10,
+        "y16": 16,
+        "delta": 6,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_武陵春色_石洞门",
+        "y15": 14,
+        "y16": 20,
+        "delta": 6,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_庄严法界_钟楼",
+        "y15": 8,
+        "y16": 14,
+        "delta": 6,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_水木明瑟_水车闸房",
+        "y15": 13,
+        "y16": 18,
+        "delta": 5,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_蓬岛瑶台_西小岛轩",
+        "y15": 12,
+        "y16": 17,
+        "delta": 5,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_北远山村_课农轩",
+        "y15": 20,
+        "y16": 24,
+        "delta": 4,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_映水兰香_北画舫斋",
+        "y15": 12,
+        "y16": 16,
+        "delta": 4,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_澡身浴德_澄虚榭",
+        "y15": 21,
+        "y16": 25,
+        "delta": 4,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_鸿慈永祜_琉璃牌坊",
+        "y15": 12,
+        "y16": 16,
+        "delta": 4,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_北远山村_田家凉亭",
+        "y15": 8,
+        "y16": 11,
+        "delta": 3,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_多稼如云_水磨农舍",
+        "y15": 13,
+        "y16": 16,
+        "delta": 3,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_山高水长_主楼",
+        "y15": 40,
+        "y16": 43,
+        "delta": 3,
+        "tiny": 0,
+        "coinc": 0
+      }
+    ]
+  },
+  "diff_audit": {
+    "union_objs": 192,
+    "registered_objs": 261,
+    "missing_union": []
+  }
+}

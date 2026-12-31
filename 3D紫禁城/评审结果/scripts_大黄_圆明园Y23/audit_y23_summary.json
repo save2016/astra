@@ -1,0 +1,274 @@
+{
+  "counts": {
+    "all_mesh": 313,
+    "bldg_objs": 292,
+    "loose_parts": 5783,
+    "delta_vs_y22": -8,
+    "fp_ha": 356.2867,
+    "y22_water_ha": 92.5133,
+    "y23_water_ha": 92.4568,
+    "land_ha": 263.8298,
+    "inter_gt0mm": 0,
+    "internal_gt0mm": 0,
+    "water_bldg_center_hits": 1,
+    "max_gap_mm": 0.4005,
+    "bad_gt05mm": 0,
+    "no_support": 0,
+    "islands_4m": 3,
+    "pav_col_vf": {
+      "12v_8f": 264
+    }
+  },
+  "focus2_outer_wall": {
+    "total_verts": 848,
+    "outside_verts": 418,
+    "overshoot_min_m": 0.0,
+    "overshoot_median_m": 0.5,
+    "overshoot_max_m": 0.5001
+  },
+  "focus3_bridges": [
+    {
+      "bridge": "YMY_桥_上下天光桥",
+      "cx": -707.4,
+      "cy": 83.2,
+      "water_samples_of_11": 0,
+      "center_dist_to_water_m": 51.41
+    },
+    {
+      "bridge": "YMY_桥_九洲南主桥",
+      "cx": -566.0,
+      "cy": -298.5,
+      "water_samples_of_11": 9,
+      "center_dist_to_water_m": 0.0
+    },
+    {
+      "bridge": "YMY_桥_坦坦荡荡桥",
+      "cx": -732.0,
+      "cy": -160.0,
+      "water_samples_of_11": 0,
+      "center_dist_to_water_m": 34.69
+    },
+    {
+      "bridge": "YMY_桥_天然图画桥",
+      "cx": -437.8,
+      "cy": -86.5,
+      "water_samples_of_11": 1,
+      "center_dist_to_water_m": 3.6
+    },
+    {
+      "bridge": "YMY_桥_慈云普护桥",
+      "cx": -533.5,
+      "cy": 154.0,
+      "water_samples_of_11": 0,
+      "center_dist_to_water_m": 33.95
+    },
+    {
+      "bridge": "YMY_桥_扇面御河东桥",
+      "cx": -512.0,
+      "cy": -605.0,
+      "water_samples_of_11": 7,
+      "center_dist_to_water_m": 0.0
+    },
+    {
+      "bridge": "YMY_桥_扇面御河中桥",
+      "cx": -567.0,
+      "cy": -604.0,
+      "water_samples_of_11": 7,
+      "center_dist_to_water_m": 0.0
+    },
+    {
+      "bridge": "YMY_桥_扇面御河西桥",
+      "cx": -622.0,
+      "cy": -605.0,
+      "water_samples_of_11": 7,
+      "center_dist_to_water_m": 0.0
+    },
+    {
+      "bridge": "YMY_桥_杏花春馆桥",
+      "cx": -714.0,
+      "cy": -45.0,
+      "water_samples_of_11": 3,
+      "center_dist_to_water_m": 9.89
+    },
+    {
+      "bridge": "YMY_桥_清晏西桥",
+      "cx": -682.0,
+      "cy": -205.0,
+      "water_samples_of_11": 2,
+      "center_dist_to_water_m": 7.5
+    },
+    {
+      "bridge": "YMY_桥_碧桐书院桥",
+      "cx": -461.7,
+      "cy": 70.5,
+      "water_samples_of_11": 1,
+      "center_dist_to_water_m": 12.03
+    },
+    {
+      "bridge": "YMY_桥_绮春园残桥",
+      "cx": 629.2,
+      "cy": -462.9,
+      "water_samples_of_11": 4,
+      "center_dist_to_water_m": 0.5
+    },
+    {
+      "bridge": "YMY_桥_茹古涵今桥",
+      "cx": -683.0,
+      "cy": -260.0,
+      "water_samples_of_11": 2,
+      "center_dist_to_water_m": 7.51
+    },
+    {
+      "bridge": "YMY_桥_镂月开云桥",
+      "cx": -490.0,
+      "cy": -159.0,
+      "water_samples_of_11": 0,
+      "center_dist_to_water_m": 22.04
+    },
+    {
+      "bridge": "YMY_蓬岛瑶台_东岛桥",
+      "cx": 123.0,
+      "cy": 338.8,
+      "water_samples_of_11": 3,
+      "center_dist_to_water_m": 0.0
+    },
+    {
+      "bridge": "YMY_蓬岛瑶台_西岛桥",
+      "cx": 58.5,
+      "cy": 359.5,
+      "water_samples_of_11": 6,
+      "center_dist_to_water_m": 0.0
+    }
+  ],
+  "repetition": {
+    "all_292": {
+      "parts": 5783,
+      "uniq": 2118,
+      "excess_pct": 63.38,
+      "non_singleton_pct": 76.1
+    },
+    "bldg_276": {
+      "parts": 5671,
+      "uniq": 2067,
+      "excess_pct": 63.55,
+      "non_singleton_pct": 75.84
+    },
+    "by_10_collections": {
+      "1780后添建": {
+        "parts": 42,
+        "uniq": 18,
+        "excess_pct": 57.14,
+        "non_singleton_pct": 76.19
+      },
+      "YMY_九洲石桥": {
+        "parts": 91,
+        "uniq": 39,
+        "excess_pct": 57.14,
+        "non_singleton_pct": 90.11
+      },
+      "YMY_前朝宫廷区": {
+        "parts": 460,
+        "uniq": 171,
+        "excess_pct": 62.83,
+        "non_singleton_pct": 83.04
+      },
+      "YMY_后湖九洲诸景": {
+        "parts": 893,
+        "uniq": 383,
+        "excess_pct": 57.11,
+        "non_singleton_pct": 69.88
+      },
+      "YMY_正觉寺": {
+        "parts": 204,
+        "uniq": 91,
+        "excess_pct": 55.39,
+        "non_singleton_pct": 71.57
+      },
+      "YMY_福海诸景": {
+        "parts": 740,
+        "uniq": 311,
+        "excess_pct": 57.97,
+        "non_singleton_pct": 73.78
+      },
+      "YMY_绮春园": {
+        "parts": 496,
+        "uniq": 216,
+        "excess_pct": 56.45,
+        "non_singleton_pct": 68.15
+      },
+      "YMY_西北诸景": {
+        "parts": 1454,
+        "uniq": 604,
+        "excess_pct": 58.46,
+        "non_singleton_pct": 70.36
+      },
+      "YMY_西洋楼": {
+        "parts": 406,
+        "uniq": 216,
+        "excess_pct": 46.8,
+        "non_singleton_pct": 76.35
+      },
+      "YMY_长春园中式诸景": {
+        "parts": 997,
+        "uniq": 424,
+        "excess_pct": 57.47,
+        "non_singleton_pct": 68.3
+      }
+    }
+  },
+  "part_deltas": [
+    {
+      "obj": "YMY_平湖秋月_主殿",
+      "y22": 30,
+      "y23": 29,
+      "delta": -1
+    },
+    {
+      "obj": "YMY_接秀山房_主殿",
+      "y22": 30,
+      "y23": 29,
+      "delta": -1
+    },
+    {
+      "obj": "YMY_曲院风荷_主殿",
+      "y22": 26,
+      "y23": 25,
+      "delta": -1
+    },
+    {
+      "obj": "YMY_涵虚朗鉴_主殿",
+      "y22": 43,
+      "y23": 42,
+      "delta": -1
+    },
+    {
+      "obj": "YMY_如园_敦素堂",
+      "y22": 30,
+      "y23": 29,
+      "delta": -1
+    },
+    {
+      "obj": "YMY_如园_深宁堂",
+      "y22": 26,
+      "y23": 25,
+      "delta": -1
+    },
+    {
+      "obj": "YMY_思永斋_正殿",
+      "y22": 34,
+      "y23": 33,
+      "delta": -1
+    },
+    {
+      "obj": "YMY_玉玲珑馆_正殿",
+      "y22": 32,
+      "y23": 31,
+      "delta": -1
+    }
+  ],
+  "diff_audit": {
+    "union_objs": 195,
+    "registered_objs": 262,
+    "missing_union": []
+  }
+}

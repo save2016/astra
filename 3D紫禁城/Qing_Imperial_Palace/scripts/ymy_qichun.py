@@ -87,7 +87,7 @@ def build_qichun_module():
     build_chinese_hall(col_qc, "YMY_春泽斋_主殿", 441.8, -198.7, LAND_Z, 20.4, 10.2, 4.35, 3.05, 0.86, "xieshan", "YMY_GreyTile", two_story=True, true_xieshan=True, verandah="front", bays=5, col_r=0.20)
     build_pavilion_obj(col_qc, "YMY_春泽斋_荷亭", 461.0, -208.5, LAND_Z, radius=3.85, eave_h=3.3, roof_h=2.4, sides=8, tile_mat="YMY_GreenTile", railing=True)
     build_chinese_hall(col_qc, "YMY_春泽斋_南迎春轩", 441.8, -217.5, LAND_Z, 13.4, 6.6, 3.6, 2.25, 0.68, "juanpeng", "YMY_GreyTile", bays=3, stairs=False, verandah="front", col_r=0.16)
-    build_corridor_obj(col_qc, "YMY_春泽斋_西曲廊", (425.0, -216.0), (425.0, -202.0), LAND_Z, width=2.2, h=2.85, tile_mat="YMY_GreyTile", roof_type="juanpeng", bench=True)
+    build_corridor_obj(col_qc, "YMY_春泽斋_西曲廊", (425.664, -216.0), (425.664, -202.0), LAND_Z, width=2.2, h=2.85, tile_mat="YMY_GreyTile", roof_type="juanpeng", bench=True)
 
     # 展诗应律 (《绮春园全图》戏台书斋, 部分示意: 主殿/西配房/东书房/南观戏亭, 4对象)
     build_chinese_hall(col_qc, "YMY_展诗应律_主殿", 538.2, -218.6, LAND_Z, 20.2, 10.0, 4.35, 3.0, 0.85, "xieshan", "YMY_GreyTile", bays=5, true_xieshan=True, baosha="front", verandah="front", col_r=0.20)
@@ -103,7 +103,7 @@ def build_qichun_module():
     build_chinese_hall(col_qc, "YMY_生冬室_主殿", 424.7, -269.7, LAND_Z, 17.4, 9.2, 4.25, 2.85, 0.82, "xieshan", "YMY_GreyTile", bays=3, true_xieshan=True, verandah="front", col_r=0.20)
     build_chinese_hall(col_qc, "YMY_生冬室_暖阁东轩", 442.5, -274.0, LAND_Z, 11.8, 6.2, 3.5, 2.2, 0.66, "juanpeng", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, stairs=False, col_r=0.16)
     build_pavilion_obj(col_qc, "YMY_生冬室_西梅亭", 407.5, -273.0, LAND_Z, radius=3.65, eave_h=3.25, roof_h=2.3, sides=6, tile_mat="YMY_GreenTile", railing=True)
-    build_corridor_obj(col_qc, "YMY_生冬室_南曲廊", (416.0, -284.5), (434.0, -284.5), LAND_Z, width=2.15, h=2.8, tile_mat="YMY_GreyTile", roof_type="juanpeng", wall_back=True)
+    build_corridor_obj(col_qc, "YMY_生冬室_南曲廊", (416.0, -284.5), (434.63, -284.5), LAND_Z, width=2.15, h=2.8, tile_mat="YMY_GreyTile", roof_type="juanpeng", wall_back=True)
 
     # 残桥 (绮春园湖心石桥, OSM实测点位, 跨水且与驳岸0穿插!)
     cq_x, cq_y = lm_xy(osm, "残桥", (629.2, -462.8))

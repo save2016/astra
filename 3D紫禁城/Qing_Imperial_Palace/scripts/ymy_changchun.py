@@ -726,7 +726,7 @@ def build_changchun_module():
     build_chinese_hall(col_cc, "YMY_如园_明漪楼", rx + 11.5, ry - 26.5, LAND_Z, 18.2, 8.6, 4.35, 3.05, 0.86, "xieshan", "YMY_GreyTile", two_story=True, true_xieshan=True, bays=7, stairs=False, col_r=0.20)
     build_chinese_hall(col_cc, "YMY_如园_新赏室", rx - 15.0, ry - 16.0, LAND_Z, 10.7, 6.55, 3.55, 2.25, 0.68, "juanpeng", "YMY_GreyTile", bays=3, stairs=False, col_r=0.16)
     build_chinese_hall(col_cc, "YMY_如园_东院书轩", rx + 26.0, ry - 13.0, LAND_Z, 10.4, 6.2, 3.45, 2.15, 0.66, "juanpeng", "YMY_GreenTile", rot_z=math.pi * 0.5, bays=3, stairs=False, verandah="front", col_r=0.16)
-    build_corridor_obj(col_cc, "YMY_如园_西院曲廊", (rx - 25.5, ry - 22.0), (rx - 25.5, ry - 9.0), LAND_Z, width=2.2, h=2.85, tile_mat="YMY_GreyTile", roof_type="juanpeng", bench=True)
+    build_corridor_obj(col_cc, "YMY_如园_西院曲廊", (rx - 25.5, ry - 22.0), (rx - 25.5, ry - 7.10), LAND_Z, width=2.2, h=2.85, tile_mat="YMY_GreyTile", roof_type="juanpeng", bench=True)
     p_ru = new_parts()
     add_box(p_ru["YMY_Marble"], rx - 2.2, ry + 6.5, LAND_Z, 3.4, 8.4, 0.65)
     add_box(p_ru["YMY_BaroqueStone"], rx - 2.2, ry + 4.8, LAND_Z + 0.6504, 2.4, 3.4, 2.8)
@@ -745,7 +745,7 @@ def build_changchun_module():
     add_box(p["YMY_Marble"], yx, yy - 6.0, LAND_Z + 0.6504, 4.2, 3.0, 0.55)
     add_box(p["YMY_BaroqueStone"], yx, yy - 6.0, LAND_Z + 1.2008, 2.2, 1.5, 3.4)
     merge_part_bmeshes("YMY_玉玲珑馆_赏石台", p, col_cc)
-    build_corridor_obj(col_cc, "YMY_玉玲珑馆_西游廊", (yx - 21.5, yy + 7.5), (yx - 21.5, yy + 16.0), LAND_Z, width=2.4, h=2.95, tile_mat="YMY_GreyTile", roof_type="juanpeng", bench=True)
+    build_corridor_obj(col_cc, "YMY_玉玲珑馆_西游廊", (yx - 21.5, yy + 4.46), (yx - 21.5, yy + 16.0), LAND_Z, width=2.4, h=2.95, tile_mat="YMY_GreyTile", roof_type="juanpeng", bench=True)
 
     # 5.3 思永斋 (1747, 样式雷《思永斋地盘图》二进寝宫书斋: 宫门/正殿/后照楼/东西配殿/镜水亭/东游廊, 7对象)
     sx, sy = 630.5, 222.9
@@ -764,7 +764,7 @@ def build_changchun_module():
     build_chinese_hall(col_cc, "YMY_泽兰堂_西书斋", zx - 19.0, zy - 3.0, LAND_Z, 13.6, 6.8, 3.6, 2.2, 0.68, "yingshan", "YMY_GreyTile", rot_z=math.pi / 2, bays=3, stairs=False)
     build_chinese_hall(col_cc, "YMY_泽兰堂_南敞厅", zx, zy - 17.0, LAND_Z, 12.8, 6.6, 3.5, 2.2, 0.68, "juanpeng", "YMY_GreyTile", bays=3, stairs=False, verandah="front")
     build_pavilion_obj(col_cc, "YMY_泽兰堂_兰香亭", zx + 18.5, zy - 18.5, LAND_Z, radius=3.1, eave_h=3.2, roof_h=2.4, sides=4, tile_mat="YMY_GreenTile", railing=True)
-    build_corridor_obj(col_cc, "YMY_泽兰堂_西游廊", (zx - 19.0, zy + 6.5), (zx - 19.0, zy + 14.5), LAND_Z, width=2.1, h=2.8, tile_mat="YMY_GreyTile", roof_type="juanpeng", bench=True)
+    build_corridor_obj(col_cc, "YMY_泽兰堂_西游廊", (zx - 19.0, zy + 4.46), (zx - 19.0, zy + 14.5), LAND_Z, width=2.1, h=2.8, tile_mat="YMY_GreyTile", roof_type="juanpeng", bench=True)
 
     # 5.5 茜园 (乾隆御题《茜园八景》奇石池馆: 朗润堂正殿/清音榭/朗吟阁/西配轩/八角亭/东游廊, 6对象)
     qx, qy = 619.0, 30.7
@@ -773,7 +773,7 @@ def build_changchun_module():
     build_chinese_hall(col_cc, "YMY_茜园_朗吟阁", qx + 17.5, qy - 10.5, LAND_Z, 13.4, 8.4, 4.1, 2.8, 0.78, "xieshan", "YMY_GreyTile", two_story=True, true_xieshan=True, bays=3, stairs=False)
     build_chinese_hall(col_cc, "YMY_茜园_西配轩", qx - 19.5, qy - 3.5, LAND_Z, 11.8, 6.6, 3.5, 2.2, 0.66, "yingshan", "YMY_GreyTile", rot_z=math.pi / 2, bays=3, stairs=False)
     build_pavilion_obj(col_cc, "YMY_茜园_茜园八角亭", qx + 12.5, qy - 24.5, LAND_Z, radius=3.6, eave_h=3.5, roof_h=2.6, sides=8, tile_mat="YMY_GreenTile", railing=True)
-    build_corridor_obj(col_cc, "YMY_茜园_东游廊", (qx + 17.5, qy - 1.5), (qx + 17.5, qy + 6.5), LAND_Z, width=2.2, h=2.85, tile_mat="YMY_GreyTile", roof_type="juanpeng", bench=True)
+    build_corridor_obj(col_cc, "YMY_茜园_东游廊", (qx + 17.5, qy - 5.42), (qx + 17.5, qy + 6.5), LAND_Z, width=2.2, h=2.85, tile_mat="YMY_GreyTile", roof_type="juanpeng", bench=True)
 
     # 5.6 映清斋 (长春园东部临池读书处: 正斋/南敞轩/西配轩/清漪方亭/东游廊, 5对象)
     ex, ey = 1147.1, 222.0

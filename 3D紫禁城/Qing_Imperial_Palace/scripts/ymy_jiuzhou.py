@@ -14,6 +14,8 @@ from ymy_common import (
     MOD_DIR,
     WATER_Z,
     add_box,
+    add_hall_parts,
+    add_terrace_balustrade_parts,
     build_arch_bridge,
     build_chinese_hall,
     build_corridor_obj,
@@ -61,7 +63,11 @@ def build_jiuzhou_module():
     add_box(p["YMY_YellowTile"], -566.7, -666.0, z_r + 0.9408, 39.8, 0.55, 0.36)
     merge_part_bmeshes("YMY_大宫门_大影壁", p, col_court)
 
-    build_chinese_hall(col_court, "YMY_大宫门_正门", -566.7, -532.0, LAND_Z, 26.0, 12.0, 5.4, 3.6, 1.1, "xieshan", "YMY_YellowTile", double_eave=True, bays=5, xumi=True, true_xieshan=True, verandah="front_back", stairs="front_back")
+    # Y19 Stage B: 大宫门正门增设前月台、东西汉白玉栏板与门前左右石狮须弥座基（四十景图咏第1景+清代宫门通制）
+    p = new_parts()
+    add_hall_parts(p, -566.7, -532.0, LAND_Z, 26.0, 12.0, 5.4, 3.6, 1.1, "xieshan", "YMY_YellowTile", double_eave=True, bays=5, front_terrace=(16.0, 4.2), xumi=True, true_xieshan=True, verandah="front_back", stairs="front_back")
+    add_terrace_balustrade_parts(p, -566.7, -532.0, LAND_Z, 26.0, 12.0, 5.4, 1.1, 16.0, 4.2, rail_h=0.90, rail_t=0.32, south_segments=True, side_pedestals=(1.65, 1.65, 1.35, 5.6))
+    merge_part_bmeshes("YMY_大宫门_正门", p, col_court)
     build_chinese_hall(col_court, "YMY_大宫门_东朝房", -526.0, -520.0, LAND_Z, 28.0, 8.0, 4.0, 2.5, 0.7, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=7, xumi=True, verandah="front", stairs=False)
     build_chinese_hall(col_court, "YMY_大宫门_西朝房", -607.4, -520.0, LAND_Z, 28.0, 8.0, 4.0, 2.5, 0.7, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=7, xumi=True, verandah="front", stairs=False)
     build_chinese_hall(col_court, "YMY_大宫门_东奏事门房", -526.0, -482.0, LAND_Z, 18.0, 7.5, 3.8, 2.4, 0.65, "juanpeng", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=5, verandah="front", stairs=False)
@@ -74,8 +80,16 @@ def build_jiuzhou_module():
     # =========================================================================
     zd_x, zd_y = lm_xy(osm, "正大光明", (-566.7, -354.6))
     build_courtyard_enclosure(col_court, "YMY_正大光明_院墙", zd_x, -374.0, LAND_Z, 165.0, 74.0, wall_h=3.6, thick=0.75, gate_south=28.0, gate_north=10.0)
-    build_chinese_hall(col_court, "YMY_正大光明殿", zd_x, zd_y - 4.0, LAND_Z, 34.0, 16.5, 6.2, 4.2, 1.35, "xieshan", "YMY_YellowTile", double_eave=True, bays=7, front_terrace=(24.0, 8.0), xumi=True, true_xieshan=True, verandah="front_back", stairs="triple")
-    build_chinese_hall(col_court, "YMY_正大光明_出入贤良门", zd_x, -411.0, LAND_Z, 22.0, 10.5, 4.8, 3.2, 0.95, "xieshan", "YMY_YellowTile", bays=5, xumi=True, true_xieshan=True, verandah="front_back", stairs="triple")
+    # Y19 Stage B: 正大光明殿前丹陛大月台增设三面汉白玉栏板与东西铜鹤/铜炉须弥座（四十景图咏第1景《正大光明》）
+    p = new_parts()
+    add_hall_parts(p, zd_x, zd_y - 4.0, LAND_Z, 34.0, 16.5, 6.2, 4.2, 1.35, "xieshan", "YMY_YellowTile", double_eave=True, bays=7, front_terrace=(24.0, 8.0), xumi=True, true_xieshan=True, verandah="front_back", stairs="triple")
+    add_terrace_balustrade_parts(p, zd_x, zd_y - 4.0, LAND_Z, 34.0, 16.5, 6.2, 1.35, 24.0, 8.0, rail_h=0.96, rail_t=0.34, south_segments=True, side_pedestals=(1.80, 1.80, 1.48, 8.8))
+    merge_part_bmeshes("YMY_正大光明殿", p, col_court)
+    # Y19 Stage B: 出入贤良门增设前出月台与东西汉白玉石栏板（四十景图咏第1景二宫门形制）
+    p = new_parts()
+    add_hall_parts(p, zd_x, -411.0, LAND_Z, 22.0, 10.5, 4.8, 3.2, 0.95, "xieshan", "YMY_YellowTile", bays=5, front_terrace=(14.0, 3.6), xumi=True, true_xieshan=True, verandah="front_back", stairs="triple")
+    add_terrace_balustrade_parts(p, zd_x, -411.0, LAND_Z, 22.0, 10.5, 4.8, 0.95, 14.0, 3.6, rail_h=0.86, rail_t=0.28, south_segments=True)
+    merge_part_bmeshes("YMY_正大光明_出入贤良门", p, col_court)
     build_chinese_hall(col_court, "YMY_正大光明_东配殿", zd_x + 48.0, -374.0, LAND_Z, 24.0, 9.0, 4.2, 2.6, 0.75, "xieshan", "YMY_YellowTile", rot_z=math.pi * 0.5, bays=5, xumi=True, true_xieshan=True, verandah="front", stairs="front")
     build_chinese_hall(col_court, "YMY_正大光明_西配殿", zd_x - 48.0, -374.0, LAND_Z, 24.0, 9.0, 4.2, 2.6, 0.75, "xieshan", "YMY_YellowTile", rot_z=math.pi * 0.5, bays=5, xumi=True, true_xieshan=True, verandah="front", stairs="front")
     build_chinese_hall(col_court, "YMY_正大光明_东茶膳房", zd_x + 68.0, -390.0, LAND_Z, 16.0, 7.2, 3.6, 2.2, 0.6, "juanpeng", "YMY_GreyTile", bays=5, verandah="front", stairs=False)
@@ -86,7 +100,11 @@ def build_jiuzhou_module():
     # =========================================================================
     qz_x, qz_y = lm_xy(osm, "勤政亲贤", (-404.0, -280.7))
     build_courtyard_enclosure(col_court, "YMY_勤政亲贤_院墙", qz_x, qz_y - 2.0, LAND_Z, 48.0, 46.0, wall_h=3.2, thick=0.6, gate_south=7.0)
-    build_chinese_hall(col_court, "YMY_勤政亲贤_正殿", qz_x, qz_y + 2.0, LAND_Z, 22.0, 11.0, 4.6, 3.1, 0.9, "xieshan", "YMY_YellowTile", bays=5, xumi=True, true_xieshan=True, baosha="front", front_terrace=(14.0, 3.6), verandah="front_back", stairs="triple")
+    # Y19 Stage B: 勤政亲贤正殿前月台增设东西汉白玉栏板与铜炉座基（四十景图咏第2景《勤政亲贤》）
+    p = new_parts()
+    add_hall_parts(p, qz_x, qz_y + 2.0, LAND_Z, 22.0, 11.0, 4.6, 3.1, 0.9, "xieshan", "YMY_YellowTile", bays=5, xumi=True, true_xieshan=True, baosha="front", front_terrace=(14.0, 3.6), verandah="front_back", stairs="triple")
+    add_terrace_balustrade_parts(p, qz_x, qz_y + 2.0, LAND_Z, 22.0, 11.0, 4.6, 0.9, 14.0, 3.6, baosha="front", rail_h=0.84, rail_t=0.28, south_segments=True, side_pedestals=(1.25, 1.25, 1.10, 4.8))
+    merge_part_bmeshes("YMY_勤政亲贤_正殿", p, col_court)
     build_chinese_hall(col_court, "YMY_勤政亲贤_东配殿", qz_x + 18.0, qz_y - 10.0, LAND_Z, 12.0, 6.0, 3.5, 2.2, 0.6, "juanpeng", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, verandah="front", stairs=False)
     build_chinese_hall(col_court, "YMY_勤政亲贤_西配殿", qz_x - 18.0, qz_y - 10.0, LAND_Z, 12.0, 6.0, 3.5, 2.2, 0.6, "juanpeng", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, verandah="front", stairs=False)
     build_chinese_hall(col_court, "YMY_勤政亲贤_后殿", qz_x, qz_y + 15.0, LAND_Z, 16.0, 7.5, 3.8, 2.4, 0.7, "xieshan", "YMY_GreyTile", bays=5, true_xieshan=True, verandah="front", stairs=False)
@@ -162,7 +180,7 @@ def build_jiuzhou_module():
     build_chinese_hall(col_jz, "YMY_上下天光_主殿", sx, sy + 6.0, LAND_Z, 22.0, 10.0, 5.0, 3.4, 0.9, "xieshan", "YMY_GreenTile", two_story=True, true_xieshan=True, xumi=True, verandah="front_back", stairs="triple", bays=5)
     build_pavilion_obj(col_jz, "YMY_上下天光_水榭东亭", sx + 12.0, sy - 10.0, LAKEBED_Z, radius=4.0, eave_h=3.8, roof_h=2.5, platform_h=1.1, sides=6, tile_mat="YMY_GreenTile", xumi=True, railing=True)
     build_pavilion_obj(col_jz, "YMY_上下天光_水榭西亭", sx - 12.0, sy - 10.0, LAKEBED_Z, radius=4.0, eave_h=3.8, roof_h=2.5, platform_h=1.1, sides=6, tile_mat="YMY_GreenTile", xumi=True, railing=True)
-    build_corridor_obj(col_jz, "YMY_上下天光_水榭曲廊", (sx - 6.8, sy - 10.0), (sx + 6.8, sy - 10.0), LAKEBED_Z, width=2.4, h=3.2, tile_mat="YMY_GreenTile", platform_h=1.05, roof_type="juanpeng", bench=True)
+    build_corridor_obj(col_jz, "YMY_上下天光_水榭曲廊", (sx - 7.80, sy - 10.0), (sx + 7.80, sy - 10.0), LAKEBED_Z, width=2.4, h=3.2, tile_mat="YMY_GreenTile", platform_h=1.05, roof_type="juanpeng", bench=True)
 
     # 5.6 杏花春馆 (OSM: -761.7, -42.0)
     ax, ay = lm_xy(osm, "杏花春馆", (-761.7, -42.0))

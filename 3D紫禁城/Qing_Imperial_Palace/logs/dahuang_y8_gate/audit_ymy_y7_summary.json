@@ -93,11 +93,11 @@
       ]
     },
     "YMY_Park_Land": {
-      "n_verts": 4723,
-      "n_faces": 2606,
+      "n_verts": 4821,
+      "n_faces": 2655,
       "zmin": -0.5,
       "zmax": 0.4,
-      "top_area_ha": 263.7735,
+      "top_area_ha": 263.8299,
       "bbox_xy": [
         -1404.9,
         1369.5,
@@ -132,11 +132,11 @@
       ]
     },
     "YMY_Water_1780_Network": {
-      "n_verts": 5430,
-      "n_faces": 6243,
+      "n_verts": 5654,
+      "n_faces": 6518,
       "zmin": -0.5,
       "zmax": 0.0,
-      "top_area_ha": 92.5133,
+      "top_area_ha": 92.4568,
       "bbox_xy": [
         -1125.5,
         1283.8,
@@ -151,20 +151,20 @@
     "obj_level_repeated": 225,
     "obj_level_repeat_pct": 81.52,
     "multi_part_objs": 275,
-    "total_loose_parts": 5679,
+    "total_loose_parts": 5671,
     "part_level_unique_vf": 7,
-    "part_level_vf_repeated": 5678,
+    "part_level_vf_repeated": 5670,
     "part_level_vf_repeat_pct": 99.98,
-    "part_level_unique_vfd": 2076,
+    "part_level_unique_vfd": 2068,
     "part_level_vfd_repeated": 4301,
-    "part_level_vfd_repeat_pct": 75.74,
+    "part_level_vfd_repeat_pct": 75.84,
     "top_part_vf": [
       {
         "vf": [
           8,
           6
         ],
-        "count": 2968
+        "count": 2960
       },
       {
         "vf": [
@@ -4431,9 +4431,9 @@
       "objects": [
         {
           "obj": "YMY_平湖秋月_主殿",
-          "n_verts": 334,
-          "n_faces": 227,
-          "n_parts": 30,
+          "n_verts": 326,
+          "n_faces": 221,
+          "n_parts": 29,
           "cx": -114.3,
           "cy": 592.9,
           "dx": 21.7,
@@ -4441,7 +4441,7 @@
           "dz": 10.0,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 17,
+            "8v/6f": 16,
             "16v/10f": 12,
             "6v/5f": 1
           }
@@ -4591,9 +4591,9 @@
       "objects": [
         {
           "obj": "YMY_接秀山房_主殿",
-          "n_verts": 334,
-          "n_faces": 227,
-          "n_parts": 30,
+          "n_verts": 326,
+          "n_faces": 221,
+          "n_parts": 29,
           "cx": 375.9,
           "cy": 224.5,
           "dx": 20.6,
@@ -4601,7 +4601,7 @@
           "dz": 9.4,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 17,
+            "8v/6f": 16,
             "16v/10f": 12,
             "6v/5f": 1
           }
@@ -4706,9 +4706,9 @@
       "objects": [
         {
           "obj": "YMY_涵虚朗鉴_主殿",
-          "n_verts": 438,
-          "n_faces": 305,
-          "n_parts": 43,
+          "n_verts": 430,
+          "n_faces": 299,
+          "n_parts": 42,
           "cx": 336.2,
           "cy": 539.2,
           "dx": 21.7,
@@ -4716,7 +4716,7 @@
           "dz": 14.1,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 30,
+            "8v/6f": 29,
             "16v/10f": 12,
             "6v/5f": 1
           }
@@ -4854,9 +4854,9 @@
       "objects": [
         {
           "obj": "YMY_曲院风荷_主殿",
-          "n_verts": 302,
-          "n_faces": 203,
-          "n_parts": 26,
+          "n_verts": 294,
+          "n_faces": 197,
+          "n_parts": 25,
           "cx": -340.0,
           "cy": -32.6,
           "dx": 20.6,
@@ -4864,7 +4864,7 @@
           "dz": 9.5,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 13,
+            "8v/6f": 12,
             "16v/10f": 12,
             "6v/5f": 1
           }

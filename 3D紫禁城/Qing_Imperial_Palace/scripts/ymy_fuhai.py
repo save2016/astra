@@ -146,14 +146,14 @@ def build_fuhai_module():
     merge_part_bmeshes("YMY_夹镜鸣琴_面湖楼亭群", p, col_fh)
 
     # 2.6 平湖秋月 (西北岸面东南朝福海 rot_z=0.78: 主殿 + 两峰插云亭 + 观月廊)
-    cx, cy, rz = -103.9, 634.0, 0.78
+    cx, cy, rz = -116.0, 608.0, 0.78
     p = new_parts()
-    add_hall_parts(p, cx, cy, LAND_Z, 22.0, 11.0, 4.5, 3.2, 0.9, "xieshan", "YMY_GreyTile", rot_z=rz, bays=5)
-    q1 = tf_pt(cx, cy, rz, 16.0, -8.0)
-    add_pavilion_parts(p, q1[0], q1[1], LAND_Z, radius=4.0, eave_h=3.5, roof_h=2.7, sides=8, tile_mat="YMY_GreenTile")
-    q2 = tf_pt(cx, cy, rz, -15.0, 8.0)
-    add_hall_parts(p, q2[0], q2[1], LAND_Z, 14.0, 7.5, 3.7, 2.4, 0.7, "yingshan", "YMY_GreyTile", rot_z=rz + math.pi / 2, bays=3)
-    add_corridor_parts(p, tf_pt(cx, cy, rz, 10.0, -2.0), q1, LAND_Z, 2.4, 3.0)
+    add_hall_parts(p, cx, cy, LAND_Z, 19.0, 9.5, 4.5, 3.2, 0.9, "xieshan", "YMY_GreyTile", rot_z=rz, bays=5)
+    q1 = tf_pt(cx, cy, rz, 11.5, -4.5)
+    add_pavilion_parts(p, q1[0], q1[1], LAND_Z, radius=3.3, eave_h=3.5, roof_h=2.7, sides=8, tile_mat="YMY_GreenTile")
+    q2 = tf_pt(cx, cy, rz, -11.5, 4.5)
+    add_hall_parts(p, q2[0], q2[1], LAND_Z, 11.0, 6.0, 3.7, 2.4, 0.7, "yingshan", "YMY_GreyTile", rot_z=rz + math.pi / 2, bays=3)
+    add_corridor_parts(p, tf_pt(cx, cy, rz, 8.0, -1.5), q1, LAND_Z, 2.3, 3.0)
     merge_part_bmeshes("YMY_平湖秋月_面湖殿亭群", p, col_fh)
 
     # 2.7 廓然大公 (双鹤斋二进院落 + 披云楼 + 东西配殿 + 廊庑)

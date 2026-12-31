@@ -431,11 +431,11 @@
     {
       "name": "YMY_Water_1203_汇芳书院西湖",
       "id": "nw_lake",
-      "area_ha": 2.024,
+      "area_ha": 2.124,
       "source": "样式雷样1203号配准矢量化",
       "grade": "配准矢量化",
-      "n_verts": 8,
-      "ellipse_cv": 0.0237,
+      "n_verts": 10,
+      "ellipse_cv": 0.1925,
       "has_source": true
     },
     {

@@ -80,14 +80,14 @@ def build_qichun_module():
     add_pavilion_parts(p, 650.0, -445.0, LAND_Z, radius=5.2, eave_h=4.0, roof_h=3.4, platform_h=0.85, sides=8, tile_mat="YMY_GreenTile", double_eave=True)
     merge_part_bmeshes("YMY_绮春园_鉴碧亭", p, col_qc)
 
-    # 2.4 敷春堂 (绮春园主殿院落, verified dry: 470, -382)
+    # 2.4 敷春堂 (绮春园主殿院落, strictly inside dry OSM island 468, -425)
     p = new_parts()
-    add_hall_parts(p, 470.0, -374.0, LAND_Z, 28.0, 13.0, 5.0, 3.6, 1.05, "xieshan", "YMY_GreyTile", bays=7)
-    add_hall_parts(p, 470.0, -396.0, LAND_Z, 20.0, 9.5, 4.1, 2.8, 0.85, "yingshan", "YMY_GreyTile", bays=5)
-    add_corridor_parts(p, (452.0, -396.0), (452.0, -374.0), LAND_Z, 2.5, 3.0)
-    add_corridor_parts(p, (488.0, -396.0), (488.0, -374.0), LAND_Z, 2.5, 3.0)
+    add_hall_parts(p, 468.0, -418.0, LAND_Z, 26.0, 12.0, 5.0, 3.6, 1.05, "xieshan", "YMY_GreyTile", bays=7)
+    add_hall_parts(p, 468.0, -440.0, LAND_Z, 19.0, 9.0, 4.1, 2.8, 0.85, "yingshan", "YMY_GreyTile", bays=5)
+    add_corridor_parts(p, (451.0, -440.0), (451.0, -418.0), LAND_Z, 2.5, 3.0)
+    add_corridor_parts(p, (485.0, -440.0), (485.0, -418.0), LAND_Z, 2.5, 3.0)
     add_wall_loop_parts(p, [
-        (444.0, -406.0), (496.0, -406.0), (496.0, -358.0), (444.0, -358.0)
+        (444.0, -448.0), (492.0, -448.0), (492.0, -404.0), (444.0, -404.0)
     ], LAND_Z, 2.8, 0.6, "YMY_RedWall", closed=True)
     merge_part_bmeshes("YMY_绮春园_敷春堂主院落", p, col_qc)
 

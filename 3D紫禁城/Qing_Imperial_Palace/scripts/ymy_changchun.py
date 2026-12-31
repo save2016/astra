@@ -308,7 +308,7 @@ def build_changchun_module():
     xfh_x, xfh_y = lm_xy(osm, "线法画", (1020.7, 788.5))
     parts_xfh = {"YMY_WesternPlaster": bmesh.new(), "YMY_BlueTile": bmesh.new()}
     for i in range(5):
-        px = xfh_x + 125.0 + i * 7.5
+        px = xfh_x + 165.0 + i * 7.5
         h = 6.2 - i * 0.4
         add_box(parts_xfh["YMY_WesternPlaster"], px, xfh_y + 12.0, LAND_Z, 1.0, 26.0 - i * 2.4, h)
         add_box(parts_xfh["YMY_BlueTile"], px, xfh_y + 12.0, LAND_Z + h, 1.4, 26.4 - i * 2.4, 0.35)

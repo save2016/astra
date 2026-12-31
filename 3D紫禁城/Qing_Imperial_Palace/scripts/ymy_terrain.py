@@ -1,5 +1,5 @@
 """Batch Y7: 1780 Historical Three-Garden Terrain & Water
-(Georeferenced 样式雷 样1203号 + OSM, ZERO dry_pads, ZERO synthetic ellipses,
+(Georeferenced 样式雷 样1203号 + OSM, ZERO building-pad cuts, ZERO synthetic ellipses,
 ZERO hidden purpose-built references, 9 genuinely separated Houhu islands, Stone 驳岸).
 
 Sources:
@@ -212,8 +212,8 @@ def build_1780_traced_waters(px_to_world):
         # --- B. 样式雷 样1203号 西北及南北湖区历史水体 (全部不规则多边形矢量化, 无椭圆) ---
         # 1. 汇芳书院西湖 (irregular kidney lake west of 汇芳书院, strictly clear of landmarks)
         ("YMY_Water_1203_汇芳书院西湖", tr([
-            (62, 74), (82, 68), (94, 78), (96, 98), (85, 114),
-            (70, 118), (58, 108), (55, 88),
+            (60, 72), (84, 66), (96, 76), (88, 92), (98, 104), (84, 118),
+            (68, 116), (62, 102), (53, 96), (55, 82),
         ]), "nw_lake", "样式雷样1203号配准矢量化", "配准矢量化"),
         # 2. 多稼如云西大湖 (irregular L-shaped lake west of 多稼如云)
         ("YMY_Water_1203_多稼如云西大湖", tr([

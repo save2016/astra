@@ -94,7 +94,7 @@ def build_jiuzhou_module():
         (zd_x - 12.0, zd_y + 22.0), (zd_x - 74.0, zd_y + 22.0), (zd_x - 74.0, zd_y - 78.0)
     ], LAND_Z, 3.3, 0.7, "YMY_RedWall", closed=False)
     # 御道 (from 大宫门 to 出入贤良门)
-    add_box(zd["YMY_Marble"], zd_x, zd_y - 130.0, LAND_Z, 11.0, 96.0, 0.14)
+    add_box(zd["YMY_Marble"], zd_x, zd_y - 131.0, LAND_Z, 11.0, 82.0, 0.14)
     merge_part_bmeshes("YMY_正大光明殿院落", zd, col_zd)
 
     # 勤政亲贤 (理政东院: 勤政殿 + 亲贤殿 + 东西庑廊 + 院墙)
@@ -112,10 +112,10 @@ def build_jiuzhou_module():
     # 2. 九洲清晏 (样式雷三路密集寝宫群, 100% 落座于前湖与后湖之间的实测九洲清晏干岛!)
     # Dry island span: x = -630..-505, y = -246..-152 (center -566, -196)
     # =========================================================================
-    jcx, jcy = -566.0, -196.0
+    jcx, jcy = -568.0, -193.0
     # 2.1 中路三进主殿群 (圆明园殿 -> 奉三无私殿 -> 九洲清晏殿 + 穿堂游廊 + 东西配殿)
     jz_mid = new_parts()
-    add_hall_parts(jz_mid, jcx, jcy - 30.0, LAND_Z, 24.0, 11.5, 4.8, 3.4, 1.0, "xieshan", "YMY_YellowTile", bays=5)  # 圆明园殿
+    add_hall_parts(jz_mid, jcx, jcy - 27.0, LAND_Z, 24.0, 11.5, 4.8, 3.4, 1.0, "xieshan", "YMY_YellowTile", bays=5)  # 圆明园殿
     add_hall_parts(jz_mid, jcx, jcy - 2.0, LAND_Z, 30.0, 13.5, 5.2, 3.8, 1.15, "xieshan", "YMY_YellowTile", bays=7)  # 奉三无私殿
     add_hall_parts(jz_mid, jcx, jcy + 26.0, LAND_Z, 28.0, 13.0, 5.0, 3.6, 1.1, "xieshan", "YMY_YellowTile", bays=7)  # 九洲清晏殿
     # 穿堂游廊 connecting the 3 central halls
@@ -131,25 +131,25 @@ def build_jiuzhou_module():
     add_hall_parts(jz_w, jcx - 42.0, jcy - 22.0, LAND_Z, 20.0, 10.0, 4.2, 2.9, 0.85, "xieshan", "YMY_GreyTile", bays=5)  # 乐安和
     add_hall_parts(jz_w, jcx - 42.0, jcy + 4.0, LAND_Z, 18.0, 10.0, 4.4, 3.6, 0.85, "xieshan", "YMY_GreyTile", double_eave=True, bays=5)  # 清晖阁
     add_hall_parts(jz_w, jcx - 42.0, jcy + 26.0, LAND_Z, 16.0, 8.5, 3.8, 2.5, 0.75, "yingshan", "YMY_GreyTile", bays=3)  # 露香斋
-    add_corridor_parts(jz_w, (jcx - 52.0, jcy - 22.0), (jcx - 52.0, jcy + 26.0), LAND_Z, 2.6, 3.1)
+    add_corridor_parts(jz_w, (jcx - 50.0, jcy - 20.0), (jcx - 50.0, jcy + 24.0), LAND_Z, 2.4, 3.1)
     add_corridor_parts(jz_w, (jcx - 30.0, jcy + 4.0), (jcx - 18.0, jcy + 4.0), LAND_Z, 2.6, 3.1)
-    add_pavilion_parts(jz_w, jcx - 55.0, jcy + 28.0, LAND_Z, radius=3.5, eave_h=3.4, roof_h=2.6, sides=6, tile_mat="YMY_GreenTile")
+    add_pavilion_parts(jz_w, jcx - 46.0, jcy + 30.0, LAND_Z, radius=3.2, eave_h=3.4, roof_h=2.6, sides=6, tile_mat="YMY_GreenTile")
     merge_part_bmeshes("YMY_九洲清晏_西路乐安和清晖阁", jz_w, col_jz)
 
     # 2.3 东路密集寝宫 (天地一家春 + 东佛堂 + 重檐北阁 + 游廊)
     jz_e = new_parts()
     add_hall_parts(jz_e, jcx + 42.0, jcy - 22.0, LAND_Z, 20.0, 10.0, 4.2, 2.9, 0.85, "xieshan", "YMY_GreyTile", bays=5)  # 天地一家春
     add_hall_parts(jz_e, jcx + 42.0, jcy + 4.0, LAND_Z, 18.0, 9.5, 4.4, 3.5, 0.85, "xieshan", "YMY_YellowTile", double_eave=True, bays=5)  # 东佛堂
-    add_hall_parts(jz_e, jcx + 42.0, jcy + 26.0, LAND_Z, 16.0, 8.5, 3.9, 2.6, 0.75, "xieshan", "YMY_GreyTile", bays=3)  # 东路北阁
-    add_corridor_parts(jz_e, (jcx + 52.0, jcy - 22.0), (jcx + 52.0, jcy + 26.0), LAND_Z, 2.6, 3.1)
+    add_hall_parts(jz_e, jcx + 34.0, jcy + 24.0, LAND_Z, 15.0, 8.0, 3.9, 2.6, 0.75, "xieshan", "YMY_GreyTile", bays=3)  # 东路北阁
+    add_corridor_parts(jz_e, (jcx + 50.0, jcy - 20.0), (jcx + 50.0, jcy + 12.0), LAND_Z, 2.4, 3.1)
     add_corridor_parts(jz_e, (jcx + 30.0, jcy + 4.0), (jcx + 18.0, jcy + 4.0), LAND_Z, 2.6, 3.1)
     # Compact perimeter palace wall hugging the dry island (NO giant bare 235x109m rectangle!)
     add_wall_loop_parts(jz_e, [
-        (jcx - 58.0, jcy - 38.0), (jcx - 10.0, jcy - 38.0)
+        (jcx - 54.0, jcy - 37.5), (jcx - 10.0, jcy - 37.5)
     ], LAND_Z, 3.0, 0.6, "YMY_RedWall", closed=False)
     add_wall_loop_parts(jz_e, [
-        (jcx + 10.0, jcy - 38.0), (jcx + 58.0, jcy - 38.0), (jcx + 58.0, jcy + 36.0),
-        (jcx - 58.0, jcy + 36.0), (jcx - 58.0, jcy - 38.0)
+        (jcx + 10.0, jcy - 37.5), (jcx + 54.0, jcy - 37.5), (jcx + 54.0, jcy + 16.0),
+        (jcx + 38.0, jcy + 35.0), (jcx - 54.0, jcy + 35.0), (jcx - 54.0, jcy - 37.5)
     ], LAND_Z, 3.0, 0.6, "YMY_RedWall", closed=False)
     merge_part_bmeshes("YMY_九洲清晏_东路寝宫及岛墙", jz_e, col_jz)
 
@@ -203,9 +203,9 @@ def build_jiuzhou_module():
     merge_part_bmeshes("YMY_上下天光_主楼", p, col_8)
     # 临水曲廊与方亭 (documented water pavilion over 后湖, piers seated at LAKEBED_Z!)
     wl = new_parts()
-    add_box(wl["YMY_Marble"], sx, sy - 10.0, LAKEBED_Z, 3.2, 18.0, LAND_Z - LAKEBED_Z + 0.35)
-    add_box(wl["YMY_RedWood"], sx, sy - 10.0, LAND_Z + 0.35, 2.4, 17.6, 3.0)
-    add_pitched_roof(wl["YMY_GreyTile"], sx, sy - 10.0, LAND_Z + 3.35, 3.6, 18.4, 1.1, "yingshan", rot_z=math.pi / 2)
+    add_box(wl["YMY_Marble"], sx, sy - 12.5, LAKEBED_Z, 3.2, 14.0, LAND_Z - LAKEBED_Z + 0.35)
+    add_box(wl["YMY_RedWood"], sx, sy - 12.5, LAND_Z + 0.35, 2.4, 13.6, 3.0)
+    add_pitched_roof(wl["YMY_GreyTile"], sx, sy - 12.5, LAND_Z + 3.35, 3.6, 14.4, 1.1, "yingshan", rot_z=math.pi / 2)
     add_box(wl["YMY_Marble"], sx, sy - 20.0, LAKEBED_Z, 7.6, 7.6, LAND_Z - LAKEBED_Z + 0.45)
     add_pavilion_parts(wl, sx, sy - 20.0, LAND_Z + 0.45, radius=3.5, eave_h=3.4, roof_h=2.7, platform_h=0.2, sides=6, tile_mat="YMY_GreenTile")
     merge_part_bmeshes("YMY_上下天光_水榭曲廊", wl, col_8)
@@ -220,12 +220,12 @@ def build_jiuzhou_module():
     merge_part_bmeshes("YMY_杏花春馆_村舍群", p, col_8)
 
     # 3.7 坦坦荡荡 (compact on its real dry island -758,-134: 素心堂 + 观鱼轩 + 玉泉金鱼池石栏)
-    ttx, tty = -758.0, -133.5
+    ttx, tty = -768.0, -133.5
     p = new_parts()
-    add_hall_parts(p, ttx, tty + 5.0, LAND_Z, 18.0, 9.0, 4.1, 2.8, 0.8, "xieshan", "YMY_GreyTile", bays=5)
-    add_hall_parts(p, ttx, tty - 8.5, LAND_Z, 14.0, 7.0, 3.6, 2.3, 0.7, "yingshan", "YMY_GreyTile", bays=3)
-    add_corridor_parts(p, (ttx - 10.5, tty - 8.5), (ttx - 10.5, tty + 5.0), LAND_Z, 2.2, 2.9)
-    add_corridor_parts(p, (ttx + 10.5, tty - 8.5), (ttx + 10.5, tty + 5.0), LAND_Z, 2.2, 2.9)
+    add_hall_parts(p, ttx, tty + 3.5, LAND_Z, 15.0, 7.5, 4.1, 2.8, 0.8, "xieshan", "YMY_GreyTile", bays=5)
+    add_hall_parts(p, ttx, tty - 6.5, LAND_Z, 12.0, 6.0, 3.6, 2.3, 0.7, "yingshan", "YMY_GreyTile", bays=3)
+    add_corridor_parts(p, (ttx - 8.5, tty - 6.5), (ttx - 8.5, tty + 3.5), LAND_Z, 2.0, 2.9)
+    add_corridor_parts(p, (ttx + 8.5, tty - 6.5), (ttx + 8.5, tty + 3.5), LAND_Z, 2.0, 2.9)
     merge_part_bmeshes("YMY_坦坦荡荡_素心堂观鱼轩", p, col_8)
 
     # 3.8 茹古涵今 (主殿 + 富春楼重檐阁 + 东西配轩 + 游廊)
@@ -254,7 +254,7 @@ def build_jiuzhou_module():
     # =========================================================================
     bridges = [
         ("YMY_桥_九洲南主桥",   (-566.0, -328.0), (-566.0, -254.0)),  # 跨前湖 (正大光明 -> 九洲清晏)
-        ("YMY_桥_镂月开云桥",   (-514.0, -196.0), (-480.0, -186.0)),  # 跨SE河道 (九洲清晏 -> 镂月开云)
+        ("YMY_桥_镂月开云桥",   (-509.0, -196.0), (-480.0, -186.0)),  # 跨SE河道 (九洲清晏 -> 镂月开云)
         ("YMY_桥_天然图画桥",   (-442.0,  -92.0), (-442.0,  -64.0)),  # 跨ESE河道 (镂月开云 -> 天然图画)
         ("YMY_桥_碧桐书院桥",   (-458.0,   44.0), (-478.0,   72.0)),  # 跨ENE河道 (天然图画 -> 碧桐书院)
         ("YMY_桥_慈云普护桥",   (-520.0,  102.0), (-548.0,  102.0)),  # 跨NNE河道 (碧桐书院 -> 慈云普护)

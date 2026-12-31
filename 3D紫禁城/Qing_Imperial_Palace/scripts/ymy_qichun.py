@@ -80,8 +80,8 @@ def build_qichun_module():
 
     # 天心水面
     tx_x, tx_y = lm_xy(osm, "天心水面", (578.2, -434.7))
-    build_chinese_hall(col_qc, "YMY_天心水面_主殿", tx_x, tx_y, LAND_Z, 18.0, 9.0, 4.3, 3.0, 0.85, "xieshan", "YMY_GreyTile", bays=5)
-    build_pavilion_obj(col_qc, "YMY_天心水面_临水亭", tx_x + 15.0, tx_y - 6.0, LAND_Z, radius=3.5, eave_h=3.2, roof_h=2.3, sides=6, tile_mat="YMY_GreenTile")
+    build_chinese_hall(col_qc, "YMY_天心水面_主殿", tx_x, tx_y, LAND_Z, 18.0, 9.0, 4.3, 3.0, 0.85, "xieshan", "YMY_GreyTile", bays=5, xumi=True, true_xieshan=True, verandah="front_back", front_terrace=(11.0, 3.2), stairs="front_back")
+    build_pavilion_obj(col_qc, "YMY_天心水面_临水亭", tx_x + 16.8, tx_y - 6.0, LAND_Z, radius=3.5, eave_h=3.2, roof_h=2.3, sides=6, tile_mat="YMY_GreenTile", double_eave=True, xumi=True, railing=True)
 
     # 春泽斋 (《绮春园全图》四季景区之春, 部分示意: 主殿/荷亭/南迎春轩/西曲廊, 4对象)
     build_chinese_hall(col_qc, "YMY_春泽斋_主殿", 441.8, -198.7, LAND_Z, 20.4, 10.2, 4.35, 3.05, 0.86, "xieshan", "YMY_GreyTile", two_story=True, true_xieshan=True, verandah="front", bays=5, col_r=0.20)
@@ -96,8 +96,8 @@ def build_qichun_module():
     build_pavilion_obj(col_qc, "YMY_展诗应律_南观戏亭", 538.2, -236.5, LAND_Z, radius=3.7, eave_h=3.35, roof_h=2.45, sides=4, tile_mat="YMY_GreenTile", railing=True)
 
     # 庄严法界
-    build_chinese_hall(col_qc, "YMY_庄严法界_佛殿", 555.7, -318.7, LAND_Z, 19.0, 10.0, 4.5, 3.1, 0.85, "xieshan", "YMY_YellowTile", double_eave=True, bays=5)
-    build_pavilion_obj(col_qc, "YMY_庄严法界_钟楼", 574.0, -326.0, LAND_Z, radius=3.6, eave_h=3.4, roof_h=2.5, sides=4, tile_mat="YMY_YellowTile")
+    build_chinese_hall(col_qc, "YMY_庄严法界_佛殿", 555.7, -318.7, LAND_Z, 19.0, 10.0, 4.5, 3.1, 0.85, "xieshan", "YMY_YellowTile", double_eave=True, bays=5, xumi=True, true_xieshan=True, verandah="front_back", stairs="triple")
+    build_pavilion_obj(col_qc, "YMY_庄严法界_钟楼", 574.0, -326.0, LAND_Z, radius=3.6, eave_h=3.4, roof_h=2.5, sides=4, tile_mat="YMY_YellowTile", double_eave=True, xumi=True, railing=True)
 
     # 生冬室 (《绮春园全图》四季景区之冬, 部分示意: 主殿/暖阁东轩/西梅亭/南曲廊, 4对象)
     build_chinese_hall(col_qc, "YMY_生冬室_主殿", 424.7, -269.7, LAND_Z, 17.4, 9.2, 4.25, 2.85, 0.82, "xieshan", "YMY_GreyTile", bays=3, true_xieshan=True, verandah="front", col_r=0.20)

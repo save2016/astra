@@ -436,9 +436,15 @@ def build_arch_bridge(col, name, p0, p1, width=4.5, arch_h=1.8, z0=LAND_Z):
         ny = math.cos(ang) * (width * 0.45)
         add_box(parts["YMY_Marble"], cx + nx, cy + ny, z_arch + 0.10, seg_len, 0.30, 0.85, rot_z=ang)
         add_box(parts["YMY_Marble"], cx - nx, cy - ny, z_arch + 0.10, seg_len, 0.30, 0.85, rot_z=ang)
-    # Bridge abutments extending cleanly down to LAKEBED_Z so piers never float
+    # Land-side abutment ends sit flat at LAND_Z (+0.40 m) — zero underground burial into YMY_Park_Land!
     for pt in (p0, p1):
-        add_box(parts["YMY_Marble"], pt[0], pt[1], LAKEBED_Z, 2.2, width + 0.6, z0 - LAKEBED_Z + 0.1, rot_z=ang)
+        add_box(parts["YMY_Marble"], pt[0], pt[1], z0, 2.0, width + 0.6, 0.55, rot_z=ang)
+    # Water-span piers sit on LAKEBED_Z (-0.50 m) strictly under the water span (t=0.28, 0.72)
+    for t_pier in (0.28, 0.72):
+        px = p0[0] + dx * t_pier
+        py = p0[1] + dy * t_pier
+        z_arch = z0 + arch_h * (1.0 - (2.0 * t_pier - 1.0) ** 2)
+        add_box(parts["YMY_Marble"], px, py, LAKEBED_Z, 1.4, width + 0.2, (z_arch - 0.35) - LAKEBED_Z + 0.05, rot_z=ang)
     return merge_part_bmeshes(name, parts, col)
 
 
@@ -447,3 +453,122 @@ def save_module(filepath):
     filepath.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(filepath), compress=True)
     return filepath.stat().st_size
+
+
+# =========================================================================
+# Y7 Composable Architectural Part Builders (for individualized 40-views plans)
+# =========================================================================
+def new_parts():
+    return {
+        "YMY_Marble": bmesh.new(),
+        "YMY_RedWall": bmesh.new(),
+        "YMY_GreyWall": bmesh.new(),
+        "YMY_RedWood": bmesh.new(),
+        "YMY_YellowTile": bmesh.new(),
+        "YMY_GreyTile": bmesh.new(),
+        "YMY_GreenTile": bmesh.new(),
+        "YMY_Gold": bmesh.new(),
+        "YMY_BaroqueStone": bmesh.new(),
+    }
+
+
+def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
+                   platform_h=0.9, roof_type="xieshan", tile_mat="YMY_GreyTile",
+                   wall_mat="YMY_RedWall", rot_z=0.0, double_eave=False, bays=5,
+                   front_terrace=None, stairs=True):
+    """Append a multi-material Chinese hall directly into an existing parts dict."""
+    plat_sx = length + 2.6
+    plat_sy = depth + 2.6
+    add_box(parts["YMY_Marble"], cx, cy, z0, plat_sx, plat_sy, platform_h, rot_z=rot_z)
+    tf = Matrix.Translation((cx, cy, 0.0)) @ Matrix.Rotation(rot_z, 4, "Z")
+    if front_terrace:
+        ft_w, ft_d = front_terrace
+        fc = tf @ Vector((0.0, -(plat_sy * 0.5 + ft_d * 0.5 - 0.1), 0.0))
+        add_box(parts["YMY_Marble"], fc.x, fc.y, z0, ft_w, ft_d, platform_h, rot_z=rot_z)
+        if stairs:
+            sc = tf @ Vector((0.0, -(plat_sy * 0.5 + ft_d + 1.0), 0.0))
+            add_box(parts["YMY_Marble"], sc.x, sc.y, z0, min(ft_w * 0.35, 5.5), 2.2, platform_h * 0.55, rot_z=rot_z)
+    elif stairs:
+        sc = tf @ Vector((0.0, -(plat_sy * 0.5 + 0.8), 0.0))
+        add_box(parts["YMY_Marble"], sc.x, sc.y, z0, min(length * 0.28, 4.0), 1.8, platform_h * 0.5, rot_z=rot_z)
+
+    z_floor = z0 + platform_h
+    add_box(parts[wall_mat], cx, cy, z_floor, max(1.0, length - 1.2), max(1.0, depth - 1.2), eave_h, rot_z=rot_z)
+    n_x = max(3, bays + 1)
+    for ix in range(n_x):
+        lx = -length * 0.48 + (length * 0.96) * ix / (n_x - 1)
+        for ly in (-depth * 0.48, depth * 0.48):
+            p = tf @ Vector((lx, ly, 0.0))
+            add_cylinder(parts["YMY_RedWood"], p.x, p.y, z_floor, 0.20, eave_h, segs=8)
+    add_box(parts["YMY_RedWood"], cx, cy, z_floor + eave_h - 0.4, length + 0.4, depth + 0.4, 0.4, rot_z=rot_z)
+
+    z_roof = z_floor + eave_h
+    if double_eave:
+        add_pitched_roof(parts[tile_mat], cx, cy, z_roof, length + 2.4, depth + 2.4, roof_h * 0.42, roof_type="wudian", rot_z=rot_z)
+        z_up = z_roof + roof_h * 0.38
+        add_box(parts["YMY_RedWood"], cx, cy, z_up, length * 0.78, depth * 0.72, eave_h * 0.36, rot_z=rot_z)
+        z_top_eave = z_up + eave_h * 0.36
+        add_pitched_roof(parts[tile_mat], cx, cy, z_top_eave, length * 0.92 + 1.6, depth * 0.86 + 1.6, roof_h * 0.68, roof_type=roof_type, rot_z=rot_z)
+    else:
+        add_pitched_roof(parts[tile_mat], cx, cy, z_roof, length + 2.2, depth + 2.2, roof_h, roof_type=roof_type, rot_z=rot_z)
+
+
+def add_pavilion_parts(parts, cx, cy, z0, radius=4.5, eave_h=3.6, roof_h=2.8,
+                       platform_h=0.7, sides=8, tile_mat="YMY_GreenTile", double_eave=False):
+    """Append an octagonal/hexagonal/square Chinese pavilion (亭) into parts."""
+    add_cylinder(parts["YMY_Marble"], cx, cy, z0, radius + 1.0, platform_h, segs=sides)
+    z_fl = z0 + platform_h
+    for i in range(sides):
+        ang = 2.0 * math.pi * i / sides
+        add_cylinder(parts["YMY_RedWood"], cx + math.cos(ang) * radius * 0.85, cy + math.sin(ang) * radius * 0.85, z_fl, 0.18, eave_h, segs=6)
+    add_cylinder(parts["YMY_RedWood"], cx, cy, z_fl + eave_h - 0.35, radius * 0.95, 0.35, segs=sides)
+    # Conical/pyramidal roof
+    bm_r = parts[tile_mat]
+    z_r = z_fl + eave_h
+    r_eave = radius + 1.2
+    ring = [bm_r.verts.new((cx + math.cos(2 * math.pi * i / sides) * r_eave, cy + math.sin(2 * math.pi * i / sides) * r_eave, z_r)) for i in range(sides)]
+    apex = bm_r.verts.new((cx, cy, z_r + roof_h))
+    for i in range(sides):
+        bm_r.faces.new((ring[i], ring[(i + 1) % sides], apex))
+    bm_r.faces.new(list(reversed(ring)))
+    add_cylinder(parts["YMY_Gold"], cx, cy, z_r + roof_h - 0.1, 0.35, 0.85, segs=8)
+    if double_eave:
+        z_r2 = z_r + roof_h * 0.45
+        ring2 = [bm_r.verts.new((cx + math.cos(2 * math.pi * i / sides) * r_eave * 0.72, cy + math.sin(2 * math.pi * i / sides) * r_eave * 0.72, z_r2)) for i in range(sides)]
+        apex2 = bm_r.verts.new((cx, cy, z_r2 + roof_h * 0.75))
+        for i in range(sides):
+            bm_r.faces.new((ring2[i], ring2[(i + 1) % sides], apex2))
+        bm_r.faces.new(list(reversed(ring2)))
+
+
+def add_corridor_parts(parts, p0, p1, z0=LAND_Z, width=2.8, h=3.2, tile_mat="YMY_GreyTile"):
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    L = math.hypot(dx, dy)
+    if L < 0.8:
+        return
+    ang = math.atan2(dy, dx)
+    cx, cy = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
+    add_box(parts["YMY_Marble"], cx, cy, z0, L, width, 0.45, rot_z=ang)
+    add_box(parts["YMY_RedWood"], cx, cy, z0 + 0.45, L - 0.3, width - 0.7, h - 0.45, rot_z=ang)
+    add_pitched_roof(parts[tile_mat], cx, cy, z0 + h, L + 0.5, width + 0.9, 1.15, "yingshan", rot_z=ang)
+
+
+def add_paifang_parts(parts, cx, cy, z0=LAND_Z, width=14.0, h=7.5, rot_z=0.0, tile_mat="YMY_YellowTile"):
+    tf = Matrix.Translation((cx, cy, 0.0)) @ Matrix.Rotation(rot_z, 4, "Z")
+    for lx in (-width * 0.45, -width * 0.16, width * 0.16, width * 0.45):
+        p = tf @ Vector((lx, 0.0, 0.0))
+        add_box(parts["YMY_Marble"], p.x, p.y, z0, 0.9, 0.9, 1.2, rot_z=rot_z)
+        add_box(parts["YMY_RedWood"], p.x, p.y, z0 + 1.2, 0.55, 0.55, h - 1.2, rot_z=rot_z)
+    add_box(parts["YMY_RedWood"], cx, cy, z0 + h - 1.4, width, 0.75, 1.1, rot_z=rot_z)
+    add_pitched_roof(parts[tile_mat], cx, cy, z0 + h, width + 1.6, 2.2, 1.4, "wudian", rot_z=rot_z)
+
+
+def add_wall_loop_parts(parts, pts, z0=LAND_Z, wall_h=2.8, thick=0.6, wall_mat="YMY_GreyWall", cap_mat="YMY_GreyTile", closed=True):
+    n = len(pts)
+    limit = n if closed else n - 1
+    for i in range(limit):
+        p0, p1 = pts[i], pts[(i + 1) % n]
+        if math.hypot(p1[0] - p0[0], p1[1] - p0[1]) < 0.5:
+            continue
+        add_wall_strip(parts[wall_mat], p0, p1, z0, wall_h, thick)
+        add_wall_strip(parts[cap_mat], p0, p1, z0 + wall_h, 0.22, thick + 0.25)

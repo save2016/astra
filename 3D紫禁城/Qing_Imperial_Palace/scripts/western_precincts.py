@@ -413,13 +413,7 @@ def apply(master, group):
             if v.co.z < 0.161 and abs(v.co.x) <= 2.0 and -350.0 < v.co.y < -344.0:
                 v.co.z = 0.161
         oc_cm.data.update()
-    # Batch 46: seat underground bottom vertices of ImperialGarden_marble (Z=-0.10) onto Z=0.001 courtyard ground
-    ig_mb = bpy.data.objects.get("ImperialGarden_marble")
-    if ig_mb is not None and ig_mb.type == "MESH" and ig_mb.library is None:
-        for v in ig_mb.data.vertices:
-            if v.co.z < 0.001:
-                v.co.z = 0.001
-        ig_mb.data.update()
+    # Batch 47: reverted Batch 46 ImperialGarden_marble Z=-0.10 foundation clamp (below-grade terrace foundation; deferred in 紫禁城暂缓放弃项.md)
     # Strip legacy InnerCourt_yellow_ridge (overlaps 养心殿 roof/facade) & InnerCourt_gold (overlaps 乾清宫月台礼器)
     _strip_bvh_overlaps(
         "03_InnerCourt_Palaces",

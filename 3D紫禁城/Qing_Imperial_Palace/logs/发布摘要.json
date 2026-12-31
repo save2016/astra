@@ -1,7 +1,7 @@
 {
   "blender/宫城_结构校核.blend": {
-    "bytes": 1381575,
-    "sha256": "f92a295ecacce1568fb24b3293107f5333cd6422c9fe70561c085500c0c1eaaf"
+    "bytes": 1381363,
+    "sha256": "2ff32cb7b7f3252f8966aa43ce4f23ba572f79dbd806b8c57ff9b10beda22ed2"
   },
   "modules/palace/三台与礼器.blend": {
     "bytes": 1501620,
@@ -44,8 +44,8 @@
     "sha256": "380a2121703655805dd7b5d7b106c09ff79df2d4e6d72832ff09c9c90b1fb7a0"
   },
   "modules/palace/养心殿.blend": {
-    "bytes": 2458669,
-    "sha256": "66dc031149aeee8f17580da6aa6a345342f325ca3d3005f15a559d000873f26f"
+    "bytes": 2458548,
+    "sha256": "03779960058c13bb8cea67adfa202ac2b79a4c3c4aa86326ec333367aa161f7e"
   },
   "modules/palace/后三宫连台.blend": {
     "bytes": 91707,

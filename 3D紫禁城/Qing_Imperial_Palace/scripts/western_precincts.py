@@ -353,7 +353,21 @@ def apply(master, group):
     v4_14 = bpy.data.objects.get("V4_T_14")
     if v4_14 is not None and v4_14.library is None:
         v4_14.location.z += 0.18
-    for ch_name, dz in [("乾清门通道", 0.285), ("穿堂通道", 0.025)]:
+    # Batch 37: nudge 6 clashing local Plaque_* FONT objects cleanly onto exterior face of their host fascia/frame (zero support loss)
+    for pq_name, dx, dy, dz in [
+        ("Plaque_ZhongZhengRenHe", 0.0, -0.15, 0.0),
+        ("Plaque_静怡轩_-286_372", 0.0, -0.30, 0.0),
+        ("Plaque_禊赏亭_236_348", 0.10, 0.0, 0.0),
+        ("Plaque_坤宁宫_0_296", 0.0, -0.06, 0.0),
+        ("Plaque_钦安殿_0_396", 0.0, -0.05, 0.0),
+        ("Plaque_养心殿_-98_205", 0.0, -0.05, 0.0),
+    ]:
+        pq = bpy.data.objects.get(pq_name)
+        if pq is not None and pq.library is None:
+            pq.location.x += dx
+            pq.location.y += dy
+            pq.location.z += dz
+    for ch_name, dz in [("穿堂通道", 0.025)]:
         cho = bpy.data.objects.get(ch_name)
         if cho is not None and cho.library is None:
             cho.location.z += dz

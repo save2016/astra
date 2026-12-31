@@ -151,7 +151,7 @@ def _build_three_gardens_hierarchy(col_cn, col_jf, col_ql):
     )
     for sy in (-1, 1):
         for sx in (-1, 1):
-            m1.box(MARBLE, cx + sx * 5.60, cy + sy * 5.60, 1.366, 0.48, 0.48, 1.15)
+            m1.box(MARBLE, cx + sx * 5.60, cy + sy * 5.60, 0.12, 0.48, 0.48, 2.396)
     m1.finish("慈宁宫花园·临溪亭宝顶与桥墩", col_cn)
 
     m2 = Mesh()

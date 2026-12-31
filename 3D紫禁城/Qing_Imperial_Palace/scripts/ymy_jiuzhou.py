@@ -162,7 +162,7 @@ def build_jiuzhou_module():
     build_chinese_hall(col_jz, "YMY_上下天光_主殿", sx, sy + 6.0, LAND_Z, 22.0, 10.0, 5.0, 3.4, 0.9, "xieshan", "YMY_GreenTile", two_story=True, true_xieshan=True, xumi=True, verandah="front_back", stairs="triple", bays=5)
     build_pavilion_obj(col_jz, "YMY_上下天光_水榭东亭", sx + 12.0, sy - 10.0, LAKEBED_Z, radius=4.0, eave_h=3.8, roof_h=2.5, platform_h=1.1, sides=6, tile_mat="YMY_GreenTile", xumi=True, railing=True)
     build_pavilion_obj(col_jz, "YMY_上下天光_水榭西亭", sx - 12.0, sy - 10.0, LAKEBED_Z, radius=4.0, eave_h=3.8, roof_h=2.5, platform_h=1.1, sides=6, tile_mat="YMY_GreenTile", xumi=True, railing=True)
-    build_corridor_obj(col_jz, "YMY_上下天光_水榭曲廊", (sx - 6.8, sy - 10.0), (sx + 6.8, sy - 10.0), LAKEBED_Z, width=2.4, h=3.2, tile_mat="YMY_GreenTile", platform_h=1.05, roof_type="juanpeng", bench=True)
+    build_corridor_obj(col_jz, "YMY_上下天光_水榭曲廊", (sx - 7.80, sy - 10.0), (sx + 7.80, sy - 10.0), LAKEBED_Z, width=2.4, h=3.2, tile_mat="YMY_GreenTile", platform_h=1.05, roof_type="juanpeng", bench=True)
 
     # 5.6 杏花春馆 (OSM: -761.7, -42.0)
     ax, ay = lm_xy(osm, "杏花春馆", (-761.7, -42.0))

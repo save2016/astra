@@ -373,15 +373,16 @@ def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
         col_r = col_r_from_zeli(eave_h)
     GAP = 0.0004
     BEAM_H = 0.40
-    # Y18 Stage A: 清式台明"下出 = 上出 × 4/5"法则（留正向回水 = 上出 × 1/5）
-    # 依据：清工部《工部工程做法则例》（雍正十二年）、梁思成《清式营造则例》（1934）、马炳坚《中国古建筑木作营造技术》
-    eave_ext = 1.20 if (double_eave and not two_story) else 1.10
-    shangchu_x = 0.02 * length + eave_ext
-    shangchu_y = 0.02 * depth + eave_ext
-    xiachu_x = 0.80 * shangchu_x
-    xiachu_y = 0.80 * shangchu_y
-    outer_sx = 2.0 * (0.48 * length + xiachu_x)
-    outer_sy = 2.0 * (0.48 * depth + xiachu_y)
+    # Y19 Stage A: 清式无斗栱大式/小式上出与台明下出统一法则
+    # 依据：清工部《工部工程做法则例》（雍正十二年），转引自梁思成《清式营造则例》（1934）、
+    # 马炳坚《中国古建筑木作营造技术》、刘大可《中国古建筑瓦石营法》（原书页码未核）：
+    #   上出（檐柱中线至挑檐口）= 檐柱高 × 3/10；下出（檐柱中线至台明外缘）= 上出 × 4/5；回水 = 上出 × 1/5
+    shangchu = 0.30 * eave_h
+    xiachu = 0.80 * shangchu
+    roof_sx = 2.0 * (0.48 * length + shangchu)
+    roof_sy = 2.0 * (0.48 * depth + shangchu)
+    outer_sx = 2.0 * (0.48 * length + xiachu)
+    outer_sy = 2.0 * (0.48 * depth + xiachu)
     plat_sx = outer_sx - 0.50 if xumi else outer_sx
     plat_sy = outer_sy - 0.50 if xumi else outer_sy
     tf = Matrix.Translation((cx, cy, 0.0)) @ Matrix.Rotation(rot_z, 4, "Z")
@@ -498,7 +499,7 @@ def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
         # Authentic two-story pavilion/tower (二层楼阁: 下层腰檐 + 平坐枋 + 四面平坐栏杆 + 二层殿身 + 顶檐)
         skirt_h = roof_h * 0.36
         up_sx, up_sy = length * 0.82, depth * 0.76
-        add_truncated_hip_skirt(parts[tile_mat], cx, cy, z_roof, length + 2.2, depth + 2.2, up_sx + 0.7, up_sy + 0.7, skirt_h, rot_z=rot_z)
+        add_truncated_hip_skirt(parts[tile_mat], cx, cy, z_roof, roof_sx, roof_sy, up_sx + 0.7, up_sy + 0.7, skirt_h, rot_z=rot_z)
         z_ping = z_roof + skirt_h + GAP
         ping_h = 0.30
         add_box(parts["YMY_RedWood"], cx, cy, z_ping, up_sx + 0.55, up_sy + 0.55, ping_h, rot_z=rot_z)
@@ -524,14 +525,14 @@ def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
     elif double_eave:
         skirt_h = roof_h * 0.42
         up_sx, up_sy = length * 0.78, depth * 0.72
-        add_truncated_hip_skirt(parts[tile_mat], cx, cy, z_roof, length + 2.4, depth + 2.4, up_sx + 0.2, up_sy + 0.2, skirt_h, rot_z=rot_z)
+        add_truncated_hip_skirt(parts[tile_mat], cx, cy, z_roof, roof_sx, roof_sy, up_sx + 0.2, up_sy + 0.2, skirt_h, rot_z=rot_z)
         z_up = z_roof + skirt_h + GAP
         up_h = eave_h * 0.36
         add_box(parts["YMY_RedWood"], cx, cy, z_up, up_sx, up_sy, up_h, rot_z=rot_z)
         z_top_eave = z_up + up_h + GAP
         _add_single_roof(parts, cx, cy, z_top_eave, length * 0.92 + 1.6, depth * 0.86 + 1.6, roof_h * 0.68, roof_type, tile_mat, rot_z, true_xieshan=true_xieshan)
     else:
-        _add_single_roof(parts, cx, cy, z_roof, length + 2.2, depth + 2.2, roof_h, roof_type, tile_mat, rot_z, true_xieshan=true_xieshan)
+        _add_single_roof(parts, cx, cy, z_roof, roof_sx, roof_sy, roof_h, roof_type, tile_mat, rot_z, true_xieshan=true_xieshan)
 
 
 def build_chinese_hall(col, name, cx, cy, z0, length, depth, eave_h=4.6, roof_h=3.2,
@@ -558,10 +559,10 @@ def add_pavilion_parts(parts, cx, cy, z0, radius=4.5, eave_h=3.6, roof_h=2.8,
     Pavilion columns strictly keep segs=6 (Y11 gate)."""
     GAP = 0.0004
     BEAM_H = 0.35
-    # Y18 Stage A: 亭阁台明同步执行清式"下出 = 上出 × 4/5"法则（消除原xumi=True时radius+1.35>radius+1.2的负回水）
+    # Y19 Stage A: 亭阁同步执行清式无斗栱法则：上出 = 檐柱高 × 3/10，下出 = 上出 × 4/5，回水 = 上出 × 1/5
     col_ring_r = radius * 0.85
-    eave_r = radius + 1.2
-    shangchu_r = eave_r - col_ring_r
+    shangchu_r = 0.30 * eave_h
+    eave_r = col_ring_r + shangchu_r
     xiachu_r = 0.80 * shangchu_r
     plat_outer_r = col_ring_r + xiachu_r
     if xumi:
@@ -603,7 +604,7 @@ def add_pavilion_parts(parts, cx, cy, z0, radius=4.5, eave_h=3.6, roof_h=2.8,
 
     if double_eave:
         skirt_h = roof_h * 0.42
-        add_cone_roof(parts[tile_mat], radius + 1.2, radius * 0.72, z_roof, skirt_h)
+        add_cone_roof(parts[tile_mat], eave_r, radius * 0.72, z_roof, skirt_h)
         z_up = z_roof + skirt_h + GAP
         up_h = eave_h * 0.34
         add_cylinder(parts["YMY_RedWood"], cx, cy, z_up, radius * 0.68, up_h, segs=sides)
@@ -611,7 +612,7 @@ def add_pavilion_parts(parts, cx, cy, z0, radius=4.5, eave_h=3.6, roof_h=2.8,
         add_cone_roof(parts[tile_mat], radius * 0.92 + 0.8, 0.05, z_top, roof_h * 0.68)
         add_cylinder(parts["YMY_Gold"], cx, cy, z_top + roof_h * 0.68 + GAP, 0.35, 0.85, segs=8)
     else:
-        add_cone_roof(parts[tile_mat], radius + 1.2, 0.05, z_roof, roof_h)
+        add_cone_roof(parts[tile_mat], eave_r, 0.05, z_roof, roof_h)
         add_cylinder(parts["YMY_Gold"], cx, cy, z_roof + roof_h + GAP, 0.35, 0.85, segs=8)
 
 

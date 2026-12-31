@@ -147,11 +147,22 @@ def gates():
                 blocked=True,
             )
             test_passage(
-                "神武门接墙", (sign * 23.28, 445, z), (sign * 23.28, 495, z), blocked=True
+                "神武门接墙",
+                (sign * 23.0, 445, z),
+                (sign * 23.0, 495, z),
+                offsets=[round(i * 0.05, 4) for i in range(-20, 21)]
+                + [round(i * 0.05 + 0.017, 4) for i in range(-20, 20)],
+                blocked=True,
             )
-            for y in (-241.55, -198.75):
+            for y in (-241.5, -198.5):
                 test_passage(
-                    "东西接墙", (sign * 350, y, z), (sign * 405, y, z), axis=1, blocked=True
+                    "东西接墙",
+                    (sign * 350, y, z),
+                    (sign * 405, y, z),
+                    axis=1,
+                    offsets=[round(i * 0.05, 4) for i in range(-20, 21)]
+                    + [round(i * 0.05 + 0.017, 4) for i in range(-20, 20)],
+                    blocked=True,
                 )
     for label, x, y1, y2, z in [
         ("太和门", 0, -363, -303, 4),

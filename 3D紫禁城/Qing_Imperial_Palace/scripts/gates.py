@@ -199,41 +199,34 @@ def outer(group):
                 origin = Matrix.Translation((0, 476.5, 0))
                 start, end = 21.5, 23.5
             else:
-                origin = Matrix.Translation(
-                    (376.5 if x > 0 else -376.5, -220, 0)
-                ) @ Matrix.Rotation(pi / 2, 4, "Z")
+                origin = Matrix.Translation((376.5 if x > 0 else -376.5, -220, 0))
                 start, end = 19.5, 22 if side < 0 else 21.5
             m = Mesh()
-            if name == "午门":
-                # Match 南墙东段/南墙西段 (defenses.py) exact battered wall + sloped brick top + 堞墙/宇墙 at X=±61.50
-                u0, u1 = (start, end) if side > 0 else (-end, -start)
-                ring_s = [(u0, 4.2, 0.0), (u0, -4.2, 0.0), (u0, -3.2, 10.12), (u0, 3.2, 10.0)]
-                ring_e = [(u1, 4.2, 0.0), (u1, -4.2, 0.0), (u1, -3.2, 10.12), (u1, 3.2, 10.0)]
+            # Match defenses.py exact battered wall + sloped brick top + 堞墙/宇墙 across all 8 gate-wall butt joints
+            is_ew = name not in ("午门", "神武门")
+            out_sign = (1 if x > 0 else -1) if is_ew else (1 if name == "神武门" else -1)
+            def _pt(u, v, z):
+                return (v, u, z) if is_ew else (u, v, z)
+            u0, u1 = (start, end) if side > 0 else (-end, -start)
+            v_in_b, v_out_b = -out_sign * 4.2, out_sign * 4.2
+            v_in_t, v_out_t = -out_sign * 3.2, out_sign * 3.2
+            ring_s = [_pt(u0, v_in_b, 0.0), _pt(u0, v_out_b, 0.0), _pt(u0, v_out_t, 10.12), _pt(u0, v_in_t, 10.0)]
+            ring_e = [_pt(u1, v_in_b, 0.0), _pt(u1, v_out_b, 0.0), _pt(u1, v_out_t, 10.12), _pt(u1, v_in_t, 10.0)]
+            pave_s = [_pt(u0, v_in_t, 10.0), _pt(u0, v_out_t, 10.12), _pt(u0, v_out_t, 10.20), _pt(u0, v_in_t, 10.08)]
+            pave_e = [_pt(u1, v_in_t, 10.0), _pt(u1, v_out_t, 10.12), _pt(u1, v_out_t, 10.20), _pt(u1, v_in_t, 10.08)]
+            if (out_sign < 0) != is_ew:
                 ring_s.reverse(); ring_e.reverse()
-                m.loft(RED, [ring_s, ring_e])
-                pave_s = [(u0, 3.2, 10.0), (u0, -3.2, 10.12), (u0, -3.2, 10.20), (u0, 3.2, 10.08)]
-                pave_e = [(u1, 3.2, 10.0), (u1, -3.2, 10.12), (u1, -3.2, 10.20), (u1, 3.2, 10.08)]
                 pave_s.reverse(); pave_e.reverse()
-                m.loft(STONE, [pave_s, pave_e])
-                # Outer parapet (堞墙, Y_local=[-3.20,-2.83], Z=10.20..11.45) & inner parapet (宇墙, Y_local=[2.75,3.20], Z=10.08..10.98)
-                for va, vb, z0, z1 in [(-3.20, -2.83, 10.20, 11.45), (2.75, 3.20, 10.08, 10.98)]:
-                    m.loft(
-                        RED,
-                        [
-                            [(u, v, z) for u, v in [(u0, va), (u1, va), (u1, vb), (u0, vb)]]
-                            for z in (z0, z1)
-                        ],
-                    )
-            else:
+            m.loft(RED, [ring_s, ring_e])
+            m.loft(STONE, [pave_s, pave_e])
+            ova, ovb = sorted((out_sign * 2.83, out_sign * 3.20))
+            iva, ivb = sorted((-out_sign * 2.75, -out_sign * 3.20))
+            for va, vb, z0, z1 in [(ova, ovb, 10.20, 11.45), (iva, ivb, 10.08, 10.98)]:
                 m.loft(
                     RED,
                     [
-                        [(side * u, v, z) for u, v in [(start, -r), (end, -r), (end, r), (start, r)]]
-                        for z, r in [(0, 4.2), (10, 3.2)]
+                        [_pt(u, v, z) for u, v in [(u0, va), (u1, va), (u1, vb), (u0, vb)]]
+                        for z in (z0, z1)
                     ],
                 )
-                mid = side * (start + end) / 2
-                m.box("YellowGlazedTile", mid, 0, 10, end - start, 7, 0.7)
-                for v in (-2.9, 2.9):
-                    m.box(RED, mid, v, 10.35, end - start, 0.7, 1.1)
             m.finish(name + "接墙" + str(side), group, origin)

@@ -175,7 +175,7 @@ def _build_imperial_garden_details(col):
     _oct(m2, GOLD, ux, uy, 17.48, 17.862, 0.20, 0.03)
     # Stone lanterns flanking Duixiushan cave entrance (clear of cave X=48±0.6 and dragon waterspouts X=48±4.06)
     for s in (-1, 1):
-        gx, gy = 48.0 + s * 5.80, 428.60
+        gx, gy = 48.0 + s * 5.80, 429.00
         m2.box(ASHLAR, gx, gy, 0.0, 0.92, 0.92, z0 + 0.36)
         _oct(m2, ASHLAR, gx, gy, z0 + 0.36, z0 + 1.56, 0.24, 0.20)
         _oct(m2, MARBLE, gx, gy, z0 + 1.56, z0 + 2.08, 0.38, 0.38)

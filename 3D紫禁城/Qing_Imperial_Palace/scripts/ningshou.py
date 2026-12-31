@@ -408,7 +408,7 @@ def apply(master, group):
     m = Mesh()
     m.box(BRICK, X, 194.5, 0, 142, 163, Z)
     _slab_with_3_wells(m, BRICK, E, 308.0, 34.0, 64.0, 0.0, Z, (E - 2.4, E, E + 2.4), 290.2, 0.62)
-    m.box(WALL, X, 116.25, 0, 43, 0.68, 2.76)
+    m.box(WALL, X, 115.88, 0, 43, 0.68, 2.76)
     m.finish("宁寿·院地", g)
     dragons(group(master, "B3_九龙壁"))
     arch(g)

@@ -346,3 +346,64 @@ def apply(master, group):
         [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("中和") or o.name.startswith("保和"))],
         legacy_obj_filter={"OuterCourt_red_wood", "OuterCourt_yellow_tile", "OuterCourt_caihua"},
     )
+
+    # Round 2 (Batch 36): Carve clean underground recesses in 宫城地坪与金水河岸 (Z in [-1.5, 0.0])
+    # using clean 8-vertex underground AABB boxes (fast, watertight, zero bloat, keeps walkable Z=0.0 intact!)
+    g_obj = bpy.data.objects.get("宫城地坪与金水河岸")
+    if g_obj is not None and g_obj.type == "MESH" and g_obj.library is None:
+        from mathutils import Vector as _GV
+        _bg = bmesh.new()
+        _bg.from_mesh(g_obj.data)
+        bmesh.ops.remove_doubles(_bg, verts=_bg.verts[:], dist=1e-4)
+        bmesh.ops.triangulate(_bg, faces=_bg.faces[:])
+        bmesh.ops.recalc_face_normals(_bg, faces=_bg.faces[:])
+        _bg.to_mesh(g_obj.data)
+        _bg.free()
+        g_obj.data.update()
+
+        deps_g = bpy.context.evaluated_depsgraph_get()
+        cut_specs = [
+            # Moat culverts & bridges (only outer perimeter DarkStone bands |X|>=376.5 or |Y|>=480.5)
+            ("护城河桥涵", [o for o in bpy.data.objects if o.type == "MESH" and (o.name in ("西北进水涵洞闸口", "午门西涵洞闸口", "午门东涵洞闸口") or o.name.endswith("护城河桥"))], 0.005),
+            # Lower royal ramp toes (buried Z < -0.002)
+            ("御路埋趾", [o for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("保和殿北·下层") or o.name.startswith("太和殿南·下层"))], -0.05),
+        ]
+        cm_g = Mesh()
+        box_cnt = 0
+        for tag, objs, z_cap in cut_specs:
+            for co in objs:
+                eo = co.evaluated_get(deps_g)
+                mw = co.matrix_world
+                pts = [mw @ v.co for v in eo.data.vertices if (mw @ v.co).z < -0.002]
+                if not pts:
+                    continue
+                x0 = min(p.x for p in pts) - 0.02
+                x1 = max(p.x for p in pts) + 0.02
+                y0 = min(p.y for p in pts) - 0.02
+                y1 = max(p.y for p in pts) + 0.02
+                z0 = max(-1.55, min(p.z for p in pts) - 0.02)
+                z1 = z_cap
+                if z1 > z0 + 0.01:
+                    cm_g.box("WhiteMarble", (x0 + x1) * 0.5, (y0 + y1) * 0.5, z0, x1 - x0, y1 - y0, z1 - z0)
+                    box_cnt += 1
+        # Also carve the 2 longitudinal underground drain mains (X = +/-28.0, Y in [-379.5, 86.0], Z in [-1.55, -0.005])
+        for sx in (-1, 1):
+            cm_g.box("WhiteMarble", sx * 28.0, (-379.5 + 86.0) * 0.5, -1.55, 1.05, 86.0 - (-379.5), 1.545)
+            box_cnt += 1
+        # Trim outer perimeter moat overlap (|X| > 395.5 or |Y| > 499.5) where 筒子河石砌驳岸 sits at Z in [-1.5, 0]
+        if box_cnt > 0:
+            gcut = cm_g.finish("_tmp_gcut_boxes", bpy.context.scene.collection)
+            mod = g_obj.modifiers.new(name="GroundBoxesCut", type="BOOLEAN")
+            mod.operation = "DIFFERENCE"
+            mod.solver = "EXACT"
+            mod.object = gcut
+            bpy.context.view_layer.update()
+            d2 = bpy.context.evaluated_depsgraph_get()
+            nm = bpy.data.meshes.new_from_object(g_obj.evaluated_get(d2))
+            g_obj.modifiers.remove(mod)
+            om = g_obj.data
+            g_obj.data = nm
+            if om.users == 0:
+                bpy.data.meshes.remove(om)
+            bpy.data.objects.remove(gcut, do_unlink=True)
+        print(f"GROUND_VOIDS: carved {box_cnt} fast AABB underground recesses in 宫城地坪与金水河岸 (verts={len(g_obj.data.vertices)})", flush=True)

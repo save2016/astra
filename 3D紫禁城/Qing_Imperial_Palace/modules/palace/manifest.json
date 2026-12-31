@@ -7,9 +7,9 @@
       "sha256": "d47dbe3ae5d18c74585afd73b9f4981fcef018f4aeda5f7ee89e5745e32b3ce1"
     },
     "modules/palace/三台与礼器.blend": {
-      "bytes": 1484274,
-      "input": "c05b03610706a07c71cef25730ced48467b2bfbcf0ee7a606d169b29c541004b",
-      "sha256": "49a146a5650d13a0d1f0669d82ca8d8ab38a2d169694f8f4f32dfdbcb48a34eb"
+      "bytes": 1482511,
+      "input": "f95605161c9c6fcbb0dc9a44ef4836efa29244d98e499350e5c7e65801b9b47e",
+      "sha256": "df509149785bf3b9679ea7b00d6befc45339d8e7b6f7d15978dd58309f797ec0"
     },
     "modules/palace/三殿御路.blend": {
       "bytes": 24155310,
@@ -77,9 +77,9 @@
       "sha256": "c2fbebdd349c3c50d08b30db3d4a5523bf5c54c63564f6cc3dd3e52a12a3252a"
     },
     "modules/palace/城门角楼与金水河.blend": {
-      "bytes": 968395,
-      "input": "97d36a2e7abb1e07be650fe02e2373f356e2d51c3ab5f905a2ee3f231e71306d",
-      "sha256": "eaec044bff48253bfec89933a0a917077e4533c6e47128a3452b5f1438c9c857"
+      "bytes": 1052848,
+      "input": "5413a1f994cf18981e9899e206951dfa13da1b7fb2d887fb446467dfe8bf2cdc",
+      "sha256": "4c2d4cbd89d9bed526ba959fce92cd9ee6f3517b577006cc3d231d97935dd76c"
     },
     "modules/palace/太和殿内景.blend": {
       "bytes": 3331883,
@@ -171,7 +171,7 @@
       "/宫城母版/05_Interiors": "fcd4746d35ff49230d9f33595053bc8b8078a396134f9a5c23f15283df167fbd",
       "/宫城母版/09_InnerGardens": "3aba967322c5070394ddaee64419e1f654fe7109246eb641a6c181c6715381c6",
       "/宫城母版/10_城门与接墙": "4d8274986f136b20071acb7b18a34c69f7f228b4ca7ad88e345193623987d5a0",
-      "/宫城母版/11_金水河与石桥": "8414441cd347d6c800e7b257503f5be4cef2233a45626fcce66a06270a795eb9",
+      "/宫城母版/11_金水河与石桥": "f6be94d15a771d0be0b310cde6a3e75cd0c5095ebde286c1aeacea425e473db5",
       "/宫城母版/12_三台": "36f7ac51c68cd129cf991e7e9dc00bffe68a7a261b79fa9ab8a349d3263e4b4d",
       "/宫城母版/13_内廷与门厅": "2f091ea5fed2c4ea44d6e84c68ec16d5bd8dca62f9d8818112da217ac96f46b3",
       "/宫城母版/20_保和殿": "8f022637b6d624cece4841510fe51003cc4e16c289095fe825c6a13bd9a06694",
@@ -181,7 +181,7 @@
       "/宫城母版/30_太和殿檐脊": "ad81b5b85d6eefb3fd5ec5bca027beb14da6504547bbfc7e1d4a095848986022",
       "/宫城母版/31_中和殿四面": "e9332f92d546aba6e732552f27803cf69427fd0c6b440b2302cdcdf68673c752",
       "/宫城母版/40_三殿御路": "70723483745d26b98ddc8552b97f6b4704adc8a7dfb2457c992af14cde33d658",
-      "/宫城母版/41_三台石作": "e6fd6490b2a3607d1917d704954206f98e308b3708bef274c0c809ab10068b4c",
+      "/宫城母版/41_三台石作": "dee7124a65c9eca3fc3de1546bf18a386ff5c9eefba309ebaae7e32439f472ac",
       "/宫城母版/42_月台礼器": "8d67d4c7faf971bb4eb3a4d8ed8cae6d162e274308947869ede42ebecb8beee9",
       "/宫城母版/50_太和殿柱网与门窗": "5f604ae1d4481374405a75380076db55e45116daf2dd7a271842220bc5a85438",
       "/宫城母版/51_御座与地平": "3a6dd28cf08f93efccc245926df685f116a8ca9800685985bdb6c65453b6d64d",
@@ -256,10 +256,10 @@
     },
     "distinct_meshes": 633,
     "instances": {
-      "edges": 26651320,
-      "loops": 53230376,
-      "polygons": 12946503,
-      "vertices": 14526451
+      "edges": 26654487,
+      "loops": 53239186,
+      "polygons": 12950894,
+      "vertices": 14524696
     },
     "material_count": 113,
     "materials": "326db21ec3e542d5dee912bfdedb7c0d3a9a4e8b6927fb825b721a10c5e964f5",
@@ -271,7 +271,7 @@
       "resolution_x": 1920,
       "resolution_y": 1080
     },
-    "unique_faces": 4515147,
+    "unique_faces": 4519538,
     "unique_meshes": 633,
     "world": "a6b642a4d52a2ece4bf4810346aa64fd590088d65808a4a5f40533b1dcc3ec6c"
   }

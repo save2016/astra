@@ -110,10 +110,10 @@ def waterworks(group):
         else:
             # Reserve the actual 30 x 10 metre pond opening south of Wenyuan.
             for a, b, c, d in [
-                (138, 240, -480.5, 480.5),
-                (270, 376.5, -480.5, 480.5),
-                (240, 270, -480.5, -188),
-                (240, 270, -178, 480.5),
+                (138, 239.4, -480.5, 480.5),
+                (270.6, 376.5, -480.5, 480.5),
+                (239.4, 270.6, -480.5, -188.6),
+                (239.4, 270.6, -177.4, 480.5),
             ]:
                 soil.box("CourtyardStone", (a + b) / 2, (c + d) / 2, -1.5, b - a, d - c, 1.5)
     # A single strip per bank, with a true void through the full ground thickness.

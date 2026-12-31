@@ -286,7 +286,7 @@ def rail_runs(level):
             centers = (14, 26) if i == 0 else (18,)
             gaps.extend((length / 2 + s * x, 2.6) for s in (-1, 1) for x in centers)
         elif i in (3, 9):
-            gaps = [(abs(SIDE - p[1]), 2.75)]
+            gaps = [(abs(SIDE - p[1]), 2.50 if level == 2 else 2.66)]
         x0 = 0
         for j, (x, r) in enumerate(sorted(gaps) + [(length, 0)]):
             yield level, i, j, T, x0, x - r, length

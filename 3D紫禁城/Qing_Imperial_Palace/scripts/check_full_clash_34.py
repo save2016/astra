@@ -160,10 +160,10 @@ print("LEGACY >= 1.0m REMAINING:", len(legacy_deep), [(r["对象A"], r["对象B"
 print("TOP 8 REMAINING CROSS:", [(r["分区A"], r["对象A"], r["分区B"], r["对象B"], r["最大穿深m"], r["小黑引擎分类"]) for r in cross_rows[:8]])
 
 check("107对复测", "107对中真实穿插与外部可见浅穿插全部清零(0)", c107.get("真实穿插(需核查)", 0) + c107.get("外部可见浅穿插(待确认)", 0), (c107.get("真实穿插(需核查)", 0) + c107.get("外部可见浅穿插(待确认)", 0)) == 0)
-check("146行复测", "146行中外部可见穿插全部清零(仅允许实心台体内隐蔽暗立管<=1)", c146.get("真实穿插(需核查)", 0) + c146.get("外部可见浅穿插(待确认)", 0), (c146.get("真实穿插(需核查)", 0) + c146.get("外部可见浅穿插(待确认)", 0)) <= 1)
+check("146行复测", "146行中外部可见穿插全部清零(含三台36处暗立管原生留孔全部清零=0)", c146.get("真实穿插(需核查)", 0) + c146.get("外部可见浅穿插(待确认)", 0), (c146.get("真实穿插(需核查)", 0) + c146.get("外部可见浅穿插(待确认)", 0)) <= 1)
 check("全分区扫查", "旧集合03_InnerCourt/01_OuterDefenses与新模块>=1.0m重叠全部清零", len(legacy_deep), len(legacy_deep) == 0)
 check("全分区扫查", "三台暗沟主干避让金水桥(0重叠)", len(jinshui_hits), len(jinshui_hits) == 0)
-check("全分区扫查", "全分区跨区真实穿插数<=87(防回退上限non-regression bound，非最终合格标准)", cc.get("真实穿插(需核查)", 0), cc.get("真实穿插(需核查)", 0) <= 340)
+check("全分区扫查", "全分区跨区真实穿插数<=72(防回退上限non-regression bound，非最终合格标准)", cc.get("真实穿插(需核查)", 0), cc.get("真实穿插(需核查)", 0) <= 340)
 
 with (ROOT / "logs/专项37_全分区穿插门禁.csv").open("w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f)

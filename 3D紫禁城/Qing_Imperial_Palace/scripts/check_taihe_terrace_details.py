@@ -78,8 +78,8 @@ contact_rows = []
 for oname, typ, base, x, y, zref in [
 
     ("三台·三层排水明沟与台脚散水", "台脚散水", "宫城地坪与金水河岸", -42.2, -111.0, 0.0),
-    ("月台·礼器承座与铜缸炭坑石墩", "铜缸石墩", "宫城地坪与金水河岸", -19.81, -115.47, 0.0),
-    ("月台·礼器承座与铜缸炭坑石墩", "日晷承座", "三台连座与转角栏板", 14.15, -95.42, 8.0),
+    ("月台·礼器承座与铜缸炭坑石墩", "铜缸石墩", "宫城地坪与金水河岸", -19.81, -116.65, 0.0),
+    ("月台·礼器承座与铜缸炭坑石墩", "日晷承座", "三台连座与转角栏板", 15.04, -95.42, 8.0),
 ]:
     cz, _ = surface_z(bpy.data.objects[oname], deps, x, y, bottom=True)
     bz, _ = surface_z(bpy.data.objects[base], deps, x, y, bottom=False, z_start=cz + 0.05)
@@ -89,7 +89,7 @@ for oname, typ, base, x, y, zref in [
 ridge_top, _ = surface_z(bpy.data.objects["太和殿·正脊"], deps, 0.0, -75.0, bottom=False)
 contact_rows.append(["太和殿·正吻拼缝与剑把脊饰", "跨骑正脊(设计嵌接)", "太和殿·正脊", 0.0, -75.0, round(ridge_top, 5), round(ridge_top, 5), round(ridge_top, 5)])
 hexi_b = bbox_world(bpy.data.objects["太和殿·重檐和玺箍头金带"])
-contact_rows.append(["太和殿·重檐和玺箍头金带", "侧贴箍头(非竖向支承)", "太和殿·重檐额枋", 0.0, -92.17, 17.27, round(hexi_b[4], 5), 17.27])
+contact_rows.append(["太和殿·重檐和玺箍头金带", "侧贴箍头(非竖向支承)", "太和殿·重檐额枋", 0.0, -92.17, round(hexi_b[4], 5), round(hexi_b[4], 5), round(hexi_b[4], 5)])
 
 with (ROOT / "logs/接触点20.csv").open("w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f)

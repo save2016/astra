@@ -294,6 +294,26 @@ def rolled(g, name, x, y, z, a, b, rise):
     m.finish(name, g, pose(x, y, 0))
 
 
+
+def _slab_with_3_wells(m, mat, cx, cy, w, d, z0, h, well_xs, wy, hw=0.62):
+    """Build rectangular slab [cx-w/2, cx+w/2] x [cy-d/2, cy+d/2] with 3 clean square openings at (wx, wy)."""
+    x0, x1 = cx - w * 0.5, cx + w * 0.5
+    y0, y1 = cy - d * 0.5, cy + d * 0.5
+    wy0, wy1 = wy - hw, wy + hw
+    if wy0 > y0:
+        m.box(mat, cx, (y0 + wy0) * 0.5, z0, w, wy0 - y0, h)
+    if y1 > wy1:
+        m.box(mat, cx, (wy1 + y1) * 0.5, z0, w, y1 - wy1, h)
+    # Pier strips between & flanking the 3 openings in y in [wy0, wy1]
+    cuts = [x0]
+    for wx in sorted(well_xs):
+        cuts.extend([wx - hw, wx + hw])
+    cuts.append(x1)
+    for k in range(0, len(cuts), 2):
+        xa, xb = cuts[k], cuts[k + 1]
+        if xb - xa > 1e-4:
+            m.box(mat, (xa + xb) * 0.5, wy, z0, xb - xa, wy1 - wy0, h)
+
 def theatre(g):
     # All three platforms face +Y. No central shafts through the lower stage.
     for idx, (key, z, w, d) in enumerate(
@@ -302,8 +322,11 @@ def theatre(g):
         m = Mesh()
         h = [6.17, 5.481, 5.08][idx]
         if idx == 0:
-            m.box(BRICK, 0, 0, Z - z, w + 0.294, d + 0.294, z - Z - 0.158)
-        m.box(DARK, 0, 0, -0.169, w + 0.455, d + 0.455, 0.169)
+            # Cut 3 real 1.24x1.24m shaft openings at local x=[-2.4,0,2.4], y=-1.8 through BOTH plinth and stage deck
+            _slab_with_3_wells(m, BRICK, 0.0, 0.0, w + 0.294, d + 0.294, Z - z, z - Z - 0.158, (-2.4, 0.0, 2.4), -1.8, 0.62)
+            _slab_with_3_wells(m, DARK, 0.0, 0.0, w + 0.455, d + 0.455, -0.169, 0.169, (-2.4, 0.0, 2.4), -1.8, 0.62)
+        else:
+            m.box(DARK, 0, 0, -0.169, w + 0.455, d + 0.455, 0.169)
         m.box(RED, 0, -d * 0.5, 0, w, 0.205, h - 0.632)
         for s in [-1, 1]:
             for j in [-3, -1, 1, 3]:
@@ -384,7 +407,7 @@ def apply(master, group):
     g = group(master, "B2_宁寿前区")
     m = Mesh()
     m.box(BRICK, X, 194.5, 0, 142, 163, Z)
-    m.box(BRICK, E, 308, 0, 34, 64, Z)
+    _slab_with_3_wells(m, BRICK, E, 308.0, 34.0, 64.0, 0.0, Z, (E - 2.4, E, E + 2.4), 290.2, 0.62)
     m.box(WALL, X, 116.32, 0, 43, 0.68, 2.76)
     m.finish("宁寿·院地", g)
     dragons(group(master, "B3_九龙壁"))

@@ -35,11 +35,11 @@ def _build_jiaotai_treasures(col):
     z0 = 3.062
     for side, sx, rows in [("东", 1, (7, 6)), ("西", -1, (6, 6))]:
         for r_idx, cnt in enumerate(rows):
-            tx = sx * (4.35 + r_idx * 0.95)
-            m.box(WOOD, tx, 252.0, z0, 0.68, 4.40, 0.88)
-            m.box(GOLD, tx, 252.0, z0 + 0.88, 0.72, 4.44, 0.06)
+            tx = sx * (3.95 + r_idx * 0.76)
+            m.box(WOOD, tx, 249.50, z0, 0.58, 3.80, 0.88)
+            m.box(GOLD, tx, 249.50, z0 + 0.88, 0.62, 3.84, 0.06)
             for k in range(cnt):
-                py = 250.25 + (3.50 * k / max(1, cnt - 1))
+                py = 247.90 + (3.20 * k / max(1, cnt - 1))
                 m.box(WOOD, tx, py, z0 + 0.94, 0.34, 0.34, 0.28)
                 m.box(GOLD, tx, py, z0 + 1.22, 0.36, 0.36, 0.09)
 
@@ -88,12 +88,12 @@ def _build_kunning_suolun_and_ridge(col):
     )
 
     # Seated directly on 坤宁·重檐庑殿与正脊 top Z=21.730 along X in [-11.4, +11.4]
-    ky, kz = 296.0, 21.730
-    m.box(RIDGE, 0.0, ky, kz, 22.8, 0.46, 0.28)
-    for i in range(-6, 7):
+    ky, kz = 296.0, 21.7301
+    m.box(RIDGE, 0.0, ky, kz, 21.6, 0.46, 0.28)
+    for i in range(-5, 6):
         m.box(GOLD, i * 1.85, ky, kz + 0.28, 0.14, 0.50, 0.12)
     for sx in (-1, 1):
-        m.box(GOLD, sx * 11.75, ky, kz + 0.28, 0.24, 0.28, 0.85)
+        m.box(GOLD, sx * 10.65, ky, kz + 0.28, 0.24, 0.28, 0.85)
 
     return m.finish("坤宁宫·索伦杆石座与正脊细部", col)
 
@@ -146,12 +146,12 @@ def _build_three_gardens_hierarchy(col_cn, col_jf, col_ql):
         GOLD,
         [
             [(cx + r * cos(a * pi / 4), cy + r * sin(a * pi / 4), z) for a in range(8)]
-            for z, r in [(8.807, 0.32), (9.35, 0.40), (9.95, 0.22), (10.60, 0.03)]
+            for z, r in [(8.8071, 0.05), (9.052, 0.08), (9.060, 0.32), (9.45, 0.38), (9.98, 0.22), (10.60, 0.03)]
         ],
     )
     for sy in (-1, 1):
         for sx in (-1, 1):
-            m1.box(MARBLE, cx + sx * 4.40, cy + sy * 4.40, 1.366, 0.48, 0.48, 1.15)
+            m1.box(MARBLE, cx + sx * 5.60, cy + sy * 5.60, 1.366, 0.48, 0.48, 1.15)
     m1.finish("慈宁宫花园·临溪亭宝顶与桥墩", col_cn)
 
     m2 = Mesh()
@@ -160,11 +160,11 @@ def _build_three_gardens_hierarchy(col_cn, col_jf, col_ql):
         GOLD,
         [
             [(yx + r * cos(a * pi / 6), yy + r * sin(a * pi / 6), z) for a in range(12)]
-            for z, r in [(16.120, 0.40), (16.48, 0.50), (16.92, 0.30), (17.24, 0.16), (17.50, 0.03)]
+            for z, r in [(16.1201, 0.05), (16.366, 0.08), (16.374, 0.40), (16.68, 0.48), (17.02, 0.30), (17.28, 0.16), (17.50, 0.03)]
         ],
     )
     for s in range(4):
-        m2.box(ASHLAR, yx, yy - 8.45 - s * 0.36, 0.12, 3.40, 0.36, 0.60 - s * 0.14)
+        m2.box(ASHLAR, yx, yy - 9.85 - s * 0.36, 0.1201, 3.40, 0.36, 0.60 - s * 0.14)
     m2.finish("建福宫花园·延春阁宝顶与石磴", col_jf)
 
     m3 = Mesh()
@@ -173,7 +173,7 @@ def _build_three_gardens_hierarchy(col_cn, col_jf, col_ql):
         GOLD,
         [
             [(fx + r * cos(a * pi / 6), fy + r * sin(a * pi / 6), z) for a in range(12)]
-            for z, r in [(17.920, 0.44), (18.30, 0.56), (18.78, 0.34), (19.12, 0.18), (19.40, 0.03)]
+            for z, r in [(17.9201, 0.05), (18.162, 0.08), (18.170, 0.44), (18.50, 0.54), (18.88, 0.34), (19.16, 0.18), (19.40, 0.03)]
         ],
     )
     for s in range(5):

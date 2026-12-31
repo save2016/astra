@@ -202,13 +202,84 @@ def _build_shoukang(col):
     m.finish("寿康宫·门殿影壁廊庑与院地", col)
 
 
+
+
+def _strip_bvh_overlaps(legacy_col_name, new_obj_names, legacy_obj_filter=None):
+    """Surgically delete ONLY legacy faces that physically intersect newer refined modules (zero collateral removal)."""
+    from mathutils.bvhtree import BVHTree
+    lcol = bpy.data.collections.get(legacy_col_name)
+    if not lcol:
+        return
+    deps = bpy.context.evaluated_depsgraph_get()
+    new_bvhs = []
+    for n in new_obj_names:
+        o = bpy.data.objects.get(n)
+        if o is None or o.type != "MESH":
+            continue
+        eo = o.evaluated_get(deps)
+        bm = bmesh.new()
+        bm.from_mesh(eo.to_mesh())
+        bm.transform(eo.matrix_world)
+        new_bvhs.append(BVHTree.FromBMesh(bm))
+        bm.free()
+    if not new_bvhs:
+        return
+    total = 0
+    for lo in lcol.all_objects:
+        if lo.type != "MESH" or lo.library is not None:
+            continue
+        if legacy_obj_filter and lo.name not in legacy_obj_filter:
+            continue
+        bm = bmesh.new()
+        bm.from_mesh(lo.data)
+        M = lo.matrix_world
+        bm_w = bm.copy()
+        bm_w.transform(M)
+        bm_w.faces.ensure_lookup_table()
+        bvh_l = BVHTree.FromBMesh(bm_w)
+        bm_w.free()
+        hit_idx = set()
+        for nb in new_bvhs:
+            for fi, _ in bvh_l.overlap(nb):
+                hit_idx.add(fi)
+        if hit_idx:
+            bm.faces.ensure_lookup_table()
+            del_f = [bm.faces[i] for i in hit_idx if i < len(bm.faces)]
+            bmesh.ops.delete(bm, geom=del_f, context="FACES")
+            bm.to_mesh(lo.data)
+            lo.data.update()
+            total += len(del_f)
+        bm.free()
+    print(f"LEGACY_BVH_CLEAN {legacy_col_name}: removed {total} overlapping legacy faces", flush=True)
+
 def apply(master, group):
     _ensure_materials()
     _strip_legacy_boxes([
         (-306.0, -204.0, -273.0, -150.0),  # 武英殿区
-        (-316.0, -218.0, 36.0, 172.0),     # 慈宁宫正殿院
-        (-316.0, -218.0, 201.0, 327.0),    # 寿康宫
+        (-316.0, -218.0, 34.5, 172.0),     # 慈宁宫正殿院 (含慈宁门南侧旧檐残留面)
+        (-316.0, -218.0, 199.5, 327.0),    # 寿康宫 (含寿康门南侧旧檐残留面)
     ])
+    # Item 7 (Batch 34): relocate vegetation V6_FL_4 (was intersecting D2 south wall at Y=35.68) cleanly south into open garden strip
+    v6 = bpy.data.objects.get("V6_FL_4")
+    if v6 is not None and v6.library is None:
+        v6.location.y -= 5.0
+    ic_rw = bpy.data.objects.get("InnerCourt_red_wall")
+    if ic_rw is not None and ic_rw.library is None:
+        ic_rw.location.z += 0.001
     _build_wuying(group(master, "D1_武英殿区"))
     _build_cining_main(group(master, "D2_慈宁宫正殿院"))
     _build_shoukang(group(master, "D3_寿康宫"))
+    # Round 3 (Batch 34): strip remaining 0.6-6.8m legacy overlaps in 03_InnerCourt_Palaces & OuterDefenses_red_wall
+    bpy.context.view_layer.update()
+    _strip_bvh_overlaps(
+        "03_InnerCourt_Palaces",
+        [
+            "养心·罩枋与平顶", "养心殿·前殿隔扇及梁枋", "养心殿·前殿主圆柱", "养心殿·偏西两间抱厦",
+            "养心殿后墙通道", "内廷接阶与台身", "东六宫·街巷与铺地", "西六宫·街巷与铺地",
+        ],
+    )
+    _strip_bvh_overlaps(
+        "01_OuterDefenses_Moat_Walls",
+        ["西掖门城台与券洞", "东掖门城台与券洞", "午门接墙1", "午门接墙-1", "午门城台与券洞"],
+        legacy_obj_filter={"OuterDefenses_red_wall"},
+    )

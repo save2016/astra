@@ -79,7 +79,7 @@ bpy.ops.wm.open_mainfile(filepath=str(PALACE), load_ui=False, use_scripts=False)
 deps = bpy.context.evaluated_depsgraph_get()
 contact_rows = []
 for oname, typ, base, x, y, zref in [
-    ("交泰殿·二十五宝盝与钟漏细部", "宝盝案座", "交泰·金砖", 4.35, 252.0, 3.062),
+    ("交泰殿·二十五宝盝与钟漏细部", "宝盝案座", "交泰·金砖", 3.95, 249.6, 3.062),
     ("坤宁宫·索伦杆石座与正脊细部", "索伦杆石座", "InnerCourt_marble", 14.5, 283.2, 2.60),
     ("坤宁宫·索伦杆石座与正脊细部", "正脊细部", "坤宁·重檐庑殿与正脊", 0.0, 296.0, 21.73),
     ("宁寿宫·九龙壁框线与皇极门铜狮", "皇极门铜狮", "宁寿·院地", 300.4, 128.8, 0.12),

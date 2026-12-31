@@ -86,7 +86,7 @@ def _build_taihe_hexi_trim(col):
     m = Mesh()
     cy = -75.0
     # Lower architrave outer extent: X=+/-31.481, Y=-75+/-17.481; Upper architrave: X=+/-27.981, Y=-75+/-14.481
-    for hw, hd, z_band, nx, ny in [(31.42, 17.42, 17.02, 11, 5), (27.87, 14.37, 21.32, 9, 5)]:
+    for hw, hd, z_band, nx, ny in [(31.42, 17.42, 17.02, 11, 5), (27.87, 13.99, 21.32, 9, 5)]:
         for sy in (-1, 1):
             py = cy + sy * hd
             for i in range(nx + 1):
@@ -112,19 +112,32 @@ def _build_terrace_drainage(col):
     for level in range(3):
         z_deck = (level + 1) * RISE + 0.0001
         pts = profile(level, -0.72)
+        def _clip_1d(a, b, gaps):
+            lo, hi = (a, b) if a <= b else (b, a)
+            segs = [(lo, hi)]
+            for g0, g1 in gaps:
+                nxt = []
+                for s0, s1 in segs:
+                    if g1 <= s0 or g0 >= s1:
+                        nxt.append((s0, s1))
+                    else:
+                        if s0 < g0:
+                            nxt.append((s0, g0))
+                        if g1 < s1:
+                            nxt.append((g1, s1))
+                segs = nxt
+            return segs if a <= b else [(s1, s0) for s0, s1 in reversed(segs)]
+
+        south_gaps = [(-28.80, -23.20), (-16.80, -11.20), (-7.80, 7.80), (11.20, 16.80), (23.20, 28.80)]
+        north_gaps = [(-20.80, -15.20), (-7.80, 7.80), (15.20, 20.80)]
+        waist_gaps = [(-24.20, -18.80)]
         for p, q in pairwise(pts + pts[:1]):
-            if level == 2 and abs(abs(p[0]) - 16.0) < 1.5 and abs(abs(q[0]) - 16.0) < 1.5:
-                y_lo, y_hi = min(p[1], q[1]), max(p[1], q[1])
-                if y_lo < -20.2 and y_hi > -22.8:
-                    sub_segs = []
-                    if y_lo < -22.8:
-                        sub_segs.append(((p[0], y_lo), (p[0], -22.8)))
-                    if y_hi > -20.2:
-                        sub_segs.append(((p[0], -20.2), (p[0], y_hi)))
-                    if p[1] > q[1]:
-                        sub_segs = [(b, a) for a, b in reversed(sub_segs)]
-                else:
-                    sub_segs = [(p, q)]
+            if abs(p[1] - q[1]) < 0.05 and p[1] < -95.0:
+                sub_segs = [((x0, p[1]), (x1, q[1])) for x0, x1 in _clip_1d(p[0], q[0], south_gaps)]
+            elif abs(p[1] - q[1]) < 0.05 and p[1] > 55.0:
+                sub_segs = [((x0, p[1]), (x1, q[1])) for x0, x1 in _clip_1d(p[0], q[0], north_gaps)]
+            elif abs(p[0] - q[0]) < 0.05 and min(p[1], q[1]) < -18.8 and max(p[1], q[1]) > -24.2:
+                sub_segs = [((p[0], y0), (q[0], y1)) for y0, y1 in _clip_1d(p[1], q[1], waist_gaps)]
             else:
                 sub_segs = [(p, q)]
             for p, q in sub_segs:

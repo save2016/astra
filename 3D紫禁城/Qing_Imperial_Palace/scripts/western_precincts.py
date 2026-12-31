@@ -308,7 +308,7 @@ def apply(master, group):
     _strip_bvh_overlaps(
         "04_ImperialGarden",
         [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("天一·") or o.name.startswith("堆秀·") or o.name.startswith("御园·") or o.name.startswith("御花园·") or o.name.startswith("柏·"))],
-        legacy_obj_filter={"ImperialGarden_red_wall", "ImperialGarden_yellow_tile", "ImperialGarden_water"},
+        legacy_obj_filter={"ImperialGarden_red_wall"},
     )
     _strip_bvh_overlaps(
         "01_OuterDefenses_Moat_Walls",
@@ -439,7 +439,7 @@ def apply(master, group):
                     continue
                 x0, x1 = min(p.x for p in pts) - 0.02, max(p.x for p in pts) + 0.02
                 y0, y1 = min(p.y for p in pts) - 0.02, max(p.y for p in pts) + 0.02
-                z0 = min(-1.65, min(p.z for p in pts) - 0.02)
+                z0 = max(-1.50, min(p.z for p in pts) - 0.02)
                 if 0.005 > z0 + 0.01:
                     cm_a.box("WhiteMarble", (x0 + x1) * 0.5, (y0 + y1) * 0.5, z0, x1 - x0, y1 - y0, 0.005 - z0)
                     box_cnt += 1

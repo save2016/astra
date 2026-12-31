@@ -318,11 +318,11 @@
     {
       "name": "YMY_Water_1203_濂溪乐处北湖",
       "id": "nw_lakes",
-      "area_ha": 1.432,
-      "source": "样式雷样1203号水色掩膜矢量化(raw=68.9%, 3x3=76.4%, Y9原形未裁水)",
+      "area_ha": 1.346,
+      "source": "样式雷样1203号水色掩膜有机轮廓精绘(raw=74.3%, 3x3=80.4%, Y9基线0丢水)",
       "grade": "配准矢量化",
-      "n_verts": 28,
-      "ellipse_cv": 0.287,
+      "n_verts": 92,
+      "ellipse_cv": 0.294,
       "has_source": true
     },
     {

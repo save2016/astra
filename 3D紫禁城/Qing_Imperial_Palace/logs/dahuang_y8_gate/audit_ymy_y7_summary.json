@@ -93,11 +93,11 @@
       ]
     },
     "YMY_Park_Land": {
-      "n_verts": 4723,
-      "n_faces": 2606,
+      "n_verts": 4821,
+      "n_faces": 2655,
       "zmin": -0.5,
       "zmax": 0.4,
-      "top_area_ha": 263.7735,
+      "top_area_ha": 263.8299,
       "bbox_xy": [
         -1404.9,
         1369.5,
@@ -132,11 +132,11 @@
       ]
     },
     "YMY_Water_1780_Network": {
-      "n_verts": 5430,
-      "n_faces": 6243,
+      "n_verts": 5654,
+      "n_faces": 6518,
       "zmin": -0.5,
       "zmax": 0.0,
-      "top_area_ha": 92.5133,
+      "top_area_ha": 92.4568,
       "bbox_xy": [
         -1125.5,
         1283.8,

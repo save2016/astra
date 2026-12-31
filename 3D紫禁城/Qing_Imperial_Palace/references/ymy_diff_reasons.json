@@ -7261,6 +7261,25 @@
         }
       ],
       "geometry_changed": true
+    },
+    {
+      "id": "Y23_STAGEB_LIANXI_LAKE_RAW_OUTLINE",
+      "batch": "Y23 Stage B",
+      "title": "依样1203原始橄榄绿水色像素边界精绘濂溪乐处北湖有机轮廓（RAW重合度 68.9% → 74.3%，Y9基线真实水色丢失 0 px）",
+      "rule": "Y9 粗略 28 顶点多边形在北岸与西南/东南凹岸处以直线弦扫入 350 个非水色陆地像素导致 RAW 重合度 68.9% < 70%。本批通过外缘非水像素泛洪剔除仅移除干陆凹岸，并做外扩安全平滑保持严格简单有机轮廓（92 顶点，零自交），100% 保留 Y9 基线全部 776 个真实水色像素（丢失 0 px，实含 784 个真实水色像素），使样 1203 原始像素重合度由 6/7 升至 7/7 PASS。其余 4 项诚实 FAIL（石桥跨水 10/16、后湖九洲 3/9、外园墙 418/848、总水面 92.46 ha vs 140 ha）经逐项实测均受限于现有低分辨率扫图与配准残差，按反刷分准则如实保留 FAIL。",
+      "sources": [
+        "国家图书馆藏样式雷《圆明园地盘全图》样1203号（references/ymy_dipan_1203.png，800×537）",
+        "references/ymy_dipan_1203_reg.json（10 GCP / 6 CHK 仿射配准，RMS 28.00 / 25.79 m）",
+        "references/ymy_water_1203_y9_baseline.json（Y9 基线禁裁水校验，丢失 0 px）"
+      ],
+      "code_evidence": [
+        {
+          "file": "scripts/ymy_terrain.py",
+          "symbol": "build_1780_traced_waters",
+          "pattern": "YMY_Water_1203_濂溪乐处北湖"
+        }
+      ],
+      "geometry_changed": true
     }
   ]
 }

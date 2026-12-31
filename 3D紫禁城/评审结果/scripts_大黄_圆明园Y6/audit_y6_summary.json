@@ -1,0 +1,2577 @@
+{
+  "check1_terrain_objs": {
+    "YMY_Park_Footprint_Base": {
+      "exists": true,
+      "visible": true,
+      "hide_viewport": false,
+      "hide_render": false,
+      "top_area_ha": 353.6291,
+      "verts": 212,
+      "faces": 314,
+      "bbox": [
+        -1402.54,
+        1366.54,
+        -948.2,
+        996.2,
+        -1.2,
+        -1.0
+      ]
+    },
+    "YMY_Park_Land": {
+      "exists": true,
+      "visible": true,
+      "hide_viewport": false,
+      "hide_render": false,
+      "top_area_ha": 221.5543,
+      "verts": 5033,
+      "faces": 2778,
+      "bbox": [
+        -1402.54,
+        1366.54,
+        -948.2,
+        996.2,
+        -0.5,
+        0.4
+      ]
+    },
+    "YMY_Water_1780_Network": {
+      "exists": true,
+      "visible": true,
+      "hide_viewport": false,
+      "hide_render": false,
+      "top_area_ha": 132.0534,
+      "verts": 8906,
+      "faces": 8669,
+      "bbox": [
+        -1350.0,
+        1300.0,
+        -875.73,
+        846.27,
+        -0.5,
+        0.0
+      ]
+    },
+    "YMY_WaterRef_Fuhai_1780": {
+      "exists": true,
+      "visible": false,
+      "hide_viewport": true,
+      "hide_render": true,
+      "top_area_ha": 32.3079,
+      "verts": 1160,
+      "faces": 1073,
+      "bbox": [
+        -207.0,
+        501.67,
+        33.0,
+        770.0,
+        -0.65,
+        -0.55
+      ]
+    },
+    "YMY_Outer_Ground": {
+      "exists": true,
+      "visible": true,
+      "hide_viewport": false,
+      "hide_render": false,
+      "top_area_ha": 1656.0,
+      "verts": 8,
+      "faces": 6,
+      "bbox": [
+        -2300.0,
+        2300.0,
+        -1800.0,
+        1800.0,
+        -2.5,
+        -0.5
+      ]
+    },
+    "YMY_Outer_Wall": {
+      "exists": true,
+      "visible": true,
+      "hide_viewport": false,
+      "hide_render": false,
+      "top_area_ha": 2.5242,
+      "verts": 1680,
+      "faces": 1260,
+      "bbox": [
+        -1403.186,
+        1367.187,
+        -948.848,
+        996.847,
+        0.4,
+        4.48
+      ]
+    },
+    "YMY_Partition_Walls": {
+      "exists": true,
+      "visible": true,
+      "hide_viewport": false,
+      "hide_render": false,
+      "top_area_ha": 0.2048,
+      "verts": 128,
+      "faces": 96,
+      "bbox": [
+        -280.0,
+        880.0,
+        114.45,
+        910.0,
+        0.4,
+        4.05
+      ]
+    }
+  },
+  "check1_all_water_objs": [
+    "YMY_Water_1780_Network",
+    "YMY_WaterRef_Fuhai_1780"
+  ],
+  "check1_water_components_count": 31,
+  "check1_water_components_top20": [
+    {
+      "area_ha": 65.2452,
+      "area_m2": 652452.0,
+      "vert_count": 1743,
+      "cx": 465.0,
+      "cy": 439.6,
+      "dx": 1670.0,
+      "dy": 813.3
+    },
+    {
+      "area_ha": 21.5414,
+      "area_m2": 215413.6,
+      "vert_count": 961,
+      "cx": 481.6,
+      "cy": -454.2,
+      "dx": 814.6,
+      "dy": 829.7
+    },
+    {
+      "area_ha": 9.2387,
+      "area_m2": 92386.5,
+      "vert_count": 552,
+      "cx": -417.8,
+      "cy": -47.4,
+      "dx": 628.9,
+      "dy": 412.4
+    },
+    {
+      "area_ha": 6.7627,
+      "area_m2": 67627.1,
+      "vert_count": 396,
+      "cx": -937.7,
+      "cy": 75.4,
+      "dx": 394.6,
+      "dy": 522.3
+    },
+    {
+      "area_ha": 6.3,
+      "area_m2": 62999.9,
+      "vert_count": 128,
+      "cx": -725.0,
+      "cy": 720.4,
+      "dx": 600.0,
+      "dy": 246.9
+    },
+    {
+      "area_ha": 4.9496,
+      "area_m2": 49495.9,
+      "vert_count": 57,
+      "cx": -1152.8,
+      "cy": -182.2,
+      "dx": 188.3,
+      "dy": 474.4
+    },
+    {
+      "area_ha": 4.7183,
+      "area_m2": 47182.7,
+      "vert_count": 22,
+      "cx": -1245.0,
+      "cy": 445.0,
+      "dx": 210.0,
+      "dy": 287.0
+    },
+    {
+      "area_ha": 3.2341,
+      "area_m2": 32341.3,
+      "vert_count": 168,
+      "cx": -820.0,
+      "cy": 480.0,
+      "dx": 250.0,
+      "dy": 190.0
+    },
+    {
+      "area_ha": 2.4336,
+      "area_m2": 24336.2,
+      "vert_count": 25,
+      "cx": -1060.0,
+      "cy": 640.0,
+      "dx": 220.0,
+      "dy": 150.0
+    },
+    {
+      "area_ha": 1.6227,
+      "area_m2": 16226.5,
+      "vert_count": 27,
+      "cx": 626.3,
+      "cy": 665.0,
+      "dx": 262.6,
+      "dy": 76.0
+    },
+    {
+      "area_ha": 1.3629,
+      "area_m2": 13629.4,
+      "vert_count": 34,
+      "cx": -415.0,
+      "cy": 524.8,
+      "dx": 184.0,
+      "dy": 123.6
+    },
+    {
+      "area_ha": 1.155,
+      "area_m2": 11550.0,
+      "vert_count": 6,
+      "cx": -567.5,
+      "cy": -630.0,
+      "dx": 185.0,
+      "dy": 70.0
+    },
+    {
+      "area_ha": 0.8515,
+      "area_m2": 8515.0,
+      "vert_count": 44,
+      "cx": -798.8,
+      "cy": 267.8,
+      "dx": 93.3,
+      "dy": 157.4
+    },
+    {
+      "area_ha": 0.6665,
+      "area_m2": 6665.3,
+      "vert_count": 22,
+      "cx": -549.6,
+      "cy": 237.7,
+      "dx": 151.4,
+      "dy": 53.2
+    },
+    {
+      "area_ha": 0.5651,
+      "area_m2": 5651.3,
+      "vert_count": 80,
+      "cx": -731.4,
+      "cy": -331.0,
+      "dx": 140.2,
+      "dy": 157.4
+    },
+    {
+      "area_ha": 0.4638,
+      "area_m2": 4638.4,
+      "vert_count": 26,
+      "cx": 1097.5,
+      "cy": 801.4,
+      "dx": 139.3,
+      "dy": 61.3
+    },
+    {
+      "area_ha": 0.2766,
+      "area_m2": 2765.8,
+      "vert_count": 36,
+      "cx": 132.3,
+      "cy": -814.7,
+      "dx": 115.4,
+      "dy": 122.1
+    },
+    {
+      "area_ha": 0.2222,
+      "area_m2": 2222.3,
+      "vert_count": 20,
+      "cx": -254.5,
+      "cy": 621.0,
+      "dx": 85.1,
+      "dy": 32.4
+    },
+    {
+      "area_ha": 0.1139,
+      "area_m2": 1138.8,
+      "vert_count": 13,
+      "cx": 108.0,
+      "cy": -4.8,
+      "dx": 92.9,
+      "dy": 26.8
+    },
+    {
+      "area_ha": 0.0926,
+      "area_m2": 925.9,
+      "vert_count": 13,
+      "cx": 397.2,
+      "cy": 63.0,
+      "dx": 32.8,
+      "dy": 43.3
+    }
+  ],
+  "check2_houhu_center": [
+    -608.3,
+    -58.4
+  ],
+  "check2_houhu_scenes": {
+    "九洲清晏": {
+      "objs": [
+        "YMY_九洲清晏殿",
+        "YMY_九洲清晏_中路东配殿",
+        "YMY_九洲清晏_中路西配殿",
+        "YMY_九洲清晏_西路乐安和",
+        "YMY_九洲清晏_西路清晖阁",
+        "YMY_九洲清晏_东路正殿",
+        "YMY_九洲清晏_东路北阁",
+        "YMY_九洲清晏_外院墙"
+      ],
+      "cx": -565.1,
+      "cy": -239.0,
+      "dx": 234.9,
+      "dy": 109.0,
+      "dz": 12.1,
+      "azimuth_deg": 166.5,
+      "dist_from_houhu_m": 185.7,
+      "land_component_id": 0,
+      "land_component_info": {
+        "cells": 13012,
+        "area_ha": 20.819,
+        "touches_border_mainland": true
+      }
+    },
+    "镂月开云": {
+      "objs": [
+        "YMY_镂月开云_主殿",
+        "YMY_镂月开云_东配亭",
+        "YMY_镂月开云_西配殿",
+        "YMY_桥_镂月开云桥"
+      ],
+      "cx": -448.4,
+      "cy": -157.1,
+      "dx": 60.6,
+      "dy": 54.7,
+      "dz": 10.4,
+      "azimuth_deg": 121.7,
+      "dist_from_houhu_m": 187.9,
+      "land_component_id": 0,
+      "land_component_info": {
+        "cells": 13012,
+        "area_ha": 20.819,
+        "touches_border_mainland": true
+      }
+    },
+    "天然图画": {
+      "objs": [
+        "YMY_天然图画_主殿",
+        "YMY_天然图画_朗吟阁",
+        "YMY_天然图画_竹亭",
+        "YMY_桥_天然图画桥"
+      ],
+      "cx": -436.8,
+      "cy": -35.2,
+      "dx": 50.7,
+      "dy": 96.1,
+      "dz": 13.3,
+      "azimuth_deg": 82.3,
+      "dist_from_houhu_m": 173.1,
+      "land_component_id": 4,
+      "land_component_info": {
+        "cells": 1085,
+        "area_ha": 1.736,
+        "touches_border_mainland": false
+      }
+    },
+    "碧桐书院": {
+      "objs": [
+        "YMY_碧桐书院_主殿",
+        "YMY_碧桐书院_前殿",
+        "YMY_碧桐书院_东曲廊",
+        "YMY_桥_碧桐书院桥"
+      ],
+      "cx": -481.6,
+      "cy": 105.4,
+      "dx": 38.8,
+      "dy": 79.1,
+      "dz": 9.6,
+      "azimuth_deg": 37.7,
+      "dist_from_houhu_m": 207.1,
+      "land_component_id": 0,
+      "land_component_info": {
+        "cells": 13012,
+        "area_ha": 20.819,
+        "touches_border_mainland": true
+      }
+    },
+    "慈云普护": {
+      "objs": [
+        "YMY_慈云普护_主殿",
+        "YMY_慈云普护_东钟楼",
+        "YMY_慈云普护_西经堂",
+        "YMY_桥_慈云普护桥"
+      ],
+      "cx": -560.3,
+      "cy": 76.7,
+      "dx": 74.3,
+      "dy": 28.2,
+      "dz": 12.5,
+      "azimuth_deg": 19.6,
+      "dist_from_houhu_m": 143.3,
+      "land_component_id": 0,
+      "land_component_info": {
+        "cells": 13012,
+        "area_ha": 20.819,
+        "touches_border_mainland": true
+      }
+    },
+    "上下天光": {
+      "objs": [
+        "YMY_上下天光_主殿",
+        "YMY_上下天光_平安院后殿",
+        "YMY_上下天光_水榭曲廊",
+        "YMY_桥_上下天光桥"
+      ],
+      "cx": -646.4,
+      "cy": 43.3,
+      "dx": 86.4,
+      "dy": 44.5,
+      "dz": 13.3,
+      "azimuth_deg": 339.5,
+      "dist_from_houhu_m": 108.5,
+      "land_component_id": 0,
+      "land_component_info": {
+        "cells": 13012,
+        "area_ha": 20.819,
+        "touches_border_mainland": true
+      }
+    },
+    "杏花春馆": {
+      "objs": [
+        "YMY_杏花春馆_主殿",
+        "YMY_杏花春馆_西厢",
+        "YMY_杏花春馆_东轩"
+      ],
+      "cx": -764.5,
+      "cy": -45.5,
+      "dx": 53.1,
+      "dy": 31.8,
+      "dz": 7.5,
+      "azimuth_deg": 274.7,
+      "dist_from_houhu_m": 156.7,
+      "land_component_id": 0,
+      "land_component_info": {
+        "cells": 13012,
+        "area_ha": 20.819,
+        "touches_border_mainland": true
+      }
+    },
+    "坦坦荡荡": {
+      "objs": [
+        "YMY_坦坦荡荡_金鱼池",
+        "YMY_坦坦荡荡_主殿",
+        "YMY_坦坦荡荡_南亭殿",
+        "YMY_坦坦荡荡_东西游廊",
+        "YMY_桥_坦坦荡荡桥"
+      ],
+      "cx": -758.0,
+      "cy": -126.6,
+      "dx": 37.2,
+      "dy": 93.5,
+      "dz": 8.4,
+      "azimuth_deg": 245.5,
+      "dist_from_houhu_m": 164.5,
+      "land_component_id": 0,
+      "land_component_info": {
+        "cells": 13012,
+        "area_ha": 20.819,
+        "touches_border_mainland": true
+      }
+    },
+    "茹古涵今": {
+      "objs": [
+        "YMY_茹古涵今_主殿",
+        "YMY_茹古涵今_富春楼",
+        "YMY_桥_茹古涵今桥"
+      ],
+      "cx": -719.6,
+      "cy": -204.8,
+      "dx": 67.0,
+      "dy": 44.0,
+      "dz": 12.2,
+      "azimuth_deg": 217.2,
+      "dist_from_houhu_m": 183.9,
+      "land_component_id": 0,
+      "land_component_info": {
+        "cells": 13012,
+        "area_ha": 20.819,
+        "touches_border_mainland": true
+      }
+    }
+  },
+  "check2_distinct_land_components_for_9_scenes": 2,
+  "check3_total_vis_objs": 182,
+  "check3_non_whitelisted_water_hits": [
+    {
+      "name": "YMY_Outer_Wall",
+      "whitelisted": false,
+      "vert_water_hits": 38,
+      "total_verts": 1680,
+      "grid_water_hits": 38,
+      "grid_total_hits": 1680,
+      "water_pct": 2.3,
+      "est_water_area_m2": null
+    }
+  ],
+  "check3_whitelisted_water_hits": [
+    {
+      "name": "YMY_桥_扇面御河_中御河桥",
+      "whitelisted": true,
+      "vert_water_hits": 168,
+      "total_verts": 208,
+      "grid_water_hits": 140,
+      "grid_total_hits": 172,
+      "water_pct": 81.4,
+      "est_water_area_m2": 560.0
+    },
+    {
+      "name": "YMY_桥_扇面御河_西御河桥",
+      "whitelisted": true,
+      "vert_water_hits": 168,
+      "total_verts": 208,
+      "grid_water_hits": 105,
+      "grid_total_hits": 129,
+      "water_pct": 81.4,
+      "est_water_area_m2": 420.0
+    },
+    {
+      "name": "YMY_桥_扇面御河_东御河桥",
+      "whitelisted": true,
+      "vert_water_hits": 168,
+      "total_verts": 208,
+      "grid_water_hits": 105,
+      "grid_total_hits": 129,
+      "water_pct": 81.4,
+      "est_water_area_m2": 420.0
+    },
+    {
+      "name": "YMY_上下天光_水榭曲廊",
+      "whitelisted": true,
+      "vert_water_hits": 104,
+      "total_verts": 194,
+      "grid_water_hits": 32,
+      "grid_total_hits": 61,
+      "water_pct": 52.5,
+      "est_water_area_m2": 128.0
+    },
+    {
+      "name": "YMY_桥_九洲南主桥",
+      "whitelisted": true,
+      "vert_water_hits": 120,
+      "total_verts": 208,
+      "grid_water_hits": 50,
+      "grid_total_hits": 100,
+      "water_pct": 50.0,
+      "est_water_area_m2": 50.0
+    },
+    {
+      "name": "YMY_桥_茹古涵今桥",
+      "whitelisted": true,
+      "vert_water_hits": 124,
+      "total_verts": 208,
+      "grid_water_hits": 57,
+      "grid_total_hits": 95,
+      "water_pct": 60.0,
+      "est_water_area_m2": 57.0
+    },
+    {
+      "name": "YMY_蓬岛瑶台_西岛桥",
+      "whitelisted": true,
+      "vert_water_hits": 36,
+      "total_verts": 208,
+      "grid_water_hits": 10,
+      "grid_total_hits": 57,
+      "water_pct": 17.5,
+      "est_water_area_m2": 10.0
+    },
+    {
+      "name": "YMY_方壶胜境_临水月台",
+      "whitelisted": true,
+      "vert_water_hits": 24,
+      "total_verts": 32,
+      "grid_water_hits": 213,
+      "grid_total_hits": 410,
+      "water_pct": 52.0,
+      "est_water_area_m2": 852.0
+    },
+    {
+      "name": "YMY_万方安和_卍字殿",
+      "whitelisted": true,
+      "vert_water_hits": 118,
+      "total_verts": 213,
+      "grid_water_hits": 93,
+      "grid_total_hits": 284,
+      "water_pct": 32.7,
+      "est_water_area_m2": 372.0
+    },
+    {
+      "name": "YMY_桥_万方安和桥",
+      "whitelisted": true,
+      "vert_water_hits": 208,
+      "total_verts": 208,
+      "grid_water_hits": 92,
+      "grid_total_hits": 92,
+      "water_pct": 100.0,
+      "est_water_area_m2": 92.0
+    },
+    {
+      "name": "YMY_绮春园_残桥",
+      "whitelisted": true,
+      "vert_water_hits": 94,
+      "total_verts": 208,
+      "grid_water_hits": 48,
+      "grid_total_hits": 100,
+      "water_pct": 48.0,
+      "est_water_area_m2": 70.0
+    }
+  ],
+  "check3_bridge_audit": [
+    {
+      "name": "YMY_桥_扇面御河_中御河桥",
+      "cx": -566.7,
+      "cy": -630.0,
+      "dx": 7.8,
+      "dy": 86.2,
+      "grid_water_hits": 140,
+      "grid_total_hits": 172,
+      "water_pct": 81.4,
+      "over_water": true
+    },
+    {
+      "name": "YMY_桥_扇面御河_西御河桥",
+      "cx": -592.7,
+      "cy": -630.0,
+      "dx": 5.6,
+      "dy": 86.2,
+      "grid_water_hits": 105,
+      "grid_total_hits": 129,
+      "water_pct": 81.4,
+      "over_water": true
+    },
+    {
+      "name": "YMY_桥_扇面御河_东御河桥",
+      "cx": -540.7,
+      "cy": -630.0,
+      "dx": 5.6,
+      "dy": 86.2,
+      "grid_water_hits": 105,
+      "grid_total_hits": 129,
+      "water_pct": 81.4,
+      "over_water": true
+    },
+    {
+      "name": "YMY_桥_九洲南主桥",
+      "cx": -565.0,
+      "cy": -305.0,
+      "dx": 5.2,
+      "dy": 20.2,
+      "grid_water_hits": 50,
+      "grid_total_hits": 100,
+      "water_pct": 50.0,
+      "over_water": true
+    },
+    {
+      "name": "YMY_桥_镂月开云桥",
+      "cx": -471.0,
+      "cy": -175.0,
+      "dx": 15.5,
+      "dy": 18.8,
+      "grid_water_hits": 0,
+      "grid_total_hits": 94,
+      "water_pct": 0.0,
+      "over_water": false
+    },
+    {
+      "name": "YMY_桥_天然图画桥",
+      "cx": -441.0,
+      "cy": -63.5,
+      "dx": 7.3,
+      "dy": 39.5,
+      "grid_water_hits": 0,
+      "grid_total_hits": 76,
+      "water_pct": 0.0,
+      "over_water": false
+    },
+    {
+      "name": "YMY_桥_碧桐书院桥",
+      "cx": -471.5,
+      "cy": 81.0,
+      "dx": 18.6,
+      "dy": 30.3,
+      "grid_water_hits": 0,
+      "grid_total_hits": 97,
+      "water_pct": 0.0,
+      "over_water": false
+    },
+    {
+      "name": "YMY_桥_慈云普护桥",
+      "cx": -534.5,
+      "cy": 85.0,
+      "dx": 22.7,
+      "dy": 11.6,
+      "grid_water_hits": 0,
+      "grid_total_hits": 103,
+      "water_pct": 0.0,
+      "over_water": false
+    },
+    {
+      "name": "YMY_桥_上下天光桥",
+      "cx": -614.5,
+      "cy": 55.0,
+      "dx": 22.7,
+      "dy": 11.6,
+      "grid_water_hits": 0,
+      "grid_total_hits": 103,
+      "water_pct": 0.0,
+      "over_water": false
+    },
+    {
+      "name": "YMY_桥_坦坦荡荡桥",
+      "cx": -748.0,
+      "cy": -155.0,
+      "dx": 9.4,
+      "dy": 36.8,
+      "grid_water_hits": 0,
+      "grid_total_hits": 80,
+      "water_pct": 0.0,
+      "over_water": false
+    },
+    {
+      "name": "YMY_桥_茹古涵今桥",
+      "cx": -696.5,
+      "cy": -221.0,
+      "dx": 20.8,
+      "dy": 11.6,
+      "grid_water_hits": 57,
+      "grid_total_hits": 95,
+      "water_pct": 60.0,
+      "over_water": true
+    },
+    {
+      "name": "YMY_蓬岛瑶台_东岛桥",
+      "cx": 138.1,
+      "cy": 324.4,
+      "dx": 17.8,
+      "dy": 10.9,
+      "grid_water_hits": 0,
+      "grid_total_hits": 70,
+      "water_pct": 0.0,
+      "over_water": false
+    },
+    {
+      "name": "YMY_蓬岛瑶台_西岛桥",
+      "cx": 57.6,
+      "cy": 324.4,
+      "dx": 14.3,
+      "dy": 11.9,
+      "grid_water_hits": 10,
+      "grid_total_hits": 57,
+      "water_pct": 17.5,
+      "over_water": true
+    },
+    {
+      "name": "YMY_桥_万方安和桥",
+      "cx": -893.4,
+      "cy": 16.2,
+      "dx": 4.6,
+      "dy": 22.2,
+      "grid_water_hits": 92,
+      "grid_total_hits": 92,
+      "water_pct": 100.0,
+      "over_water": true
+    },
+    {
+      "name": "YMY_绮春园_残桥",
+      "cx": 629.2,
+      "cy": -462.9,
+      "dx": 30.2,
+      "dy": 5.2,
+      "grid_water_hits": 48,
+      "grid_total_hits": 100,
+      "water_pct": 48.0,
+      "over_water": true
+    }
+  ],
+  "check3_oob_issues": [
+    {
+      "name": "YMY_Hill_Qichun_West",
+      "oob_verts": 81,
+      "total_verts": 81,
+      "bbox": [
+        176.99,
+        252.05,
+        -547.55,
+        -503.55,
+        0.4,
+        5.6
+      ]
+    },
+    {
+      "name": "YMY_Outer_Wall",
+      "oob_verts": 832,
+      "total_verts": 1680,
+      "bbox": [
+        -1403.19,
+        1367.19,
+        -948.85,
+        996.85,
+        0.4,
+        4.48
+      ]
+    }
+  ],
+  "check3_z_issues": [
+    {
+      "name": "YMY_西洋楼_线法山顶亭",
+      "min_z": 7.6,
+      "max_z": 16.5,
+      "note": "floating"
+    },
+    {
+      "name": "YMY_海岳开襟_主阁",
+      "min_z": 1.2,
+      "max_z": 15.494,
+      "note": "floating"
+    }
+  ],
+  "check3_clashes_3d": [],
+  "check4_bldg_count": 166,
+  "check4_unique_vf_sigs": 30,
+  "check4_repeated_vf_total_objs": 151,
+  "check4_repeated_vf_groups": {
+    "v238_f155": {
+      "count": 56,
+      "sample": [
+        "YMY_大宫门_东朝房",
+        "YMY_大宫门_西朝房",
+        "YMY_出入贤良门",
+        "YMY_正大光明_东配殿",
+        "YMY_正大光明_西配殿",
+        "YMY_勤政亲贤_正殿",
+        "YMY_勤政亲贤_东配殿",
+        "YMY_勤政亲贤_西配殿"
+      ]
+    },
+    "v80_f60": {
+      "count": 23,
+      "sample": [
+        "YMY_勤政亲贤_院墙",
+        "YMY_长春仙馆_院墙",
+        "YMY_廓然大公_院墙",
+        "YMY_四宜书屋_院墙",
+        "YMY_鸿慈永祜_围墙",
+        "YMY_舍卫城_城墙",
+        "YMY_西洋楼_湖东线法画",
+        "YMY_含经堂_大院墙"
+      ]
+    },
+    "v174_f115": {
+      "count": 16,
+      "sample": [
+        "YMY_勤政亲贤_南门殿",
+        "YMY_九洲清晏_中路东配殿",
+        "YMY_九洲清晏_中路西配殿",
+        "YMY_镂月开云_西配殿",
+        "YMY_碧桐书院_前殿",
+        "YMY_慈云普护_主殿",
+        "YMY_慈云普护_西经堂",
+        "YMY_杏花春馆_主殿"
+      ]
+    },
+    "v208_f156": {
+      "count": 15,
+      "sample": [
+        "YMY_桥_扇面御河_中御河桥",
+        "YMY_桥_扇面御河_西御河桥",
+        "YMY_桥_扇面御河_东御河桥",
+        "YMY_桥_九洲南主桥",
+        "YMY_桥_镂月开云桥",
+        "YMY_桥_天然图画桥",
+        "YMY_桥_碧桐书院桥",
+        "YMY_桥_慈云普护桥"
+      ]
+    },
+    "v252_f166": {
+      "count": 8,
+      "sample": [
+        "YMY_九洲清晏_西路清晖阁",
+        "YMY_天然图画_主殿",
+        "YMY_茹古涵今_富春楼",
+        "YMY_方壶胜境_中阁",
+        "YMY_涵虚朗鉴_主殿",
+        "YMY_夹镜鸣琴_主殿",
+        "YMY_澡身浴德_主殿",
+        "YMY_含经堂_梵香楼"
+      ]
+    },
+    "v181_f119": {
+      "count": 7,
+      "sample": [
+        "YMY_镂月开云_东配亭",
+        "YMY_天然图画_竹亭",
+        "YMY_蓬岛瑶台_东小岛亭",
+        "YMY_涵虚朗鉴_南亭",
+        "YMY_西峰秀色_西敞亭",
+        "YMY_西洋楼_线法山顶亭",
+        "YMY_绮春园_鉴碧亭"
+      ]
+    },
+    "v188_f126": {
+      "count": 6,
+      "sample": [
+        "YMY_天然图画_朗吟阁",
+        "YMY_上下天光_主殿",
+        "YMY_蓬岛瑶台_畅襟楼",
+        "YMY_蓬岛瑶台_神洲三岛",
+        "YMY_方壶胜境_东阁",
+        "YMY_方壶胜境_西阁"
+      ]
+    },
+    "v302_f195": {
+      "count": 4,
+      "sample": [
+        "YMY_奉三无私殿",
+        "YMY_含经堂_淳化轩",
+        "YMY_澹怀堂_正殿",
+        "YMY_绮春园_敷春堂正殿"
+      ]
+    },
+    "v310_f201": {
+      "count": 3,
+      "sample": [
+        "YMY_正大光明殿",
+        "YMY_九洲清晏殿",
+        "YMY_含经堂_正殿"
+      ]
+    },
+    "v316_f206": {
+      "count": 3,
+      "sample": [
+        "YMY_蓬岛瑶台_中岛主殿",
+        "YMY_方壶胜境_琼华楼",
+        "YMY_正觉寺_最上楼"
+      ]
+    },
+    "v22_f17": {
+      "count": 2,
+      "sample": [
+        "YMY_大宫门_大影壁",
+        "YMY_碧桐书院_东曲廊"
+      ]
+    },
+    "v246_f161": {
+      "count": 2,
+      "sample": [
+        "YMY_大宫门",
+        "YMY_西洋楼_方外观"
+      ]
+    },
+    "v430_f275": {
+      "count": 2,
+      "sample": [
+        "YMY_大宫门_东曲尺朝房",
+        "YMY_大宫门_西曲尺朝房"
+      ]
+    },
+    "v96_f72": {
+      "count": 2,
+      "sample": [
+        "YMY_正大光明_院墙",
+        "YMY_九洲清晏_外院墙"
+      ]
+    },
+    "v16_f12": {
+      "count": 2,
+      "sample": [
+        "YMY_正大光明_御道",
+        "YMY_坦坦荡荡_金鱼池"
+      ]
+    }
+  },
+  "check4_unique_dim_sigs": 138,
+  "check4_present_40_scenes_count": 37,
+  "check4_missing_40_scenes": [
+    "日天琳宇",
+    "水木明瑟",
+    "鱼跃鸢飞"
+  ],
+  "check5_entry_yyg_objs": {
+    "YMY_1783_西洋楼_远瀛观": {
+      "collections": [
+        "1780后添建"
+      ],
+      "hide_viewport": false,
+      "hide_render": false,
+      "hide_get": false,
+      "visible_get": false,
+      "in_view_layer": false,
+      "verts": 146,
+      "faces": 95,
+      "bbox": [
+        785.88,
+        823.88,
+        801.81,
+        821.81,
+        0.4,
+        16.2
+      ]
+    },
+    "YMY_西洋楼_大水法与观水法": {
+      "collections": [
+        "YMY_西洋楼"
+      ],
+      "hide_viewport": false,
+      "hide_render": false,
+      "hide_get": false,
+      "visible_get": true,
+      "in_view_layer": true,
+      "verts": 204,
+      "faces": 150,
+      "bbox": [
+        793.33,
+        825.93,
+        744.01,
+        792.65,
+        0.4,
+        14.1
+      ]
+    }
+  },
+  "check5_entry_col_1780": {
+    "exists": true,
+    "hide_viewport": true,
+    "hide_render": true,
+    "objects": [
+      "YMY_1783_西洋楼_远瀛观"
+    ],
+    "layer_col_exclude": true,
+    "layer_col_hide_viewport": true
+  },
+  "check5_module_yyg_objs": {
+    "YMY_1783_西洋楼_远瀛观": {
+      "collections": [
+        "1780后添建"
+      ],
+      "hide_viewport": false,
+      "hide_render": false,
+      "hide_get": false,
+      "visible_get": false
+    }
+  },
+  "check5_module_col_1780": {
+    "exists": true,
+    "hide_viewport": true,
+    "hide_render": true,
+    "layer_col_exclude": false,
+    "layer_col_hide_viewport": false
+  },
+  "check1_restored_waters_count": 29,
+  "check1_restored_waters_raw_sum_ha": 93.466,
+  "check1_restored_waters_net_new_sum_ha": 52.262,
+  "check1_restored_waters": [
+    {
+      "name": "YMY_Water_1780_扇面御河",
+      "category": "forecourt",
+      "verts": 6,
+      "raw_area_ha": 1.155,
+      "net_new_area_ha": 1.125,
+      "overlap_y5_ha": 0.0,
+      "clipped_or_cutout_ha": 0.0,
+      "cx": -567.5,
+      "cy": -630.0,
+      "rx": 92.5,
+      "ry": 35.0,
+      "circularity": 0.6845,
+      "ellipse_rms_m": 14.3388,
+      "ellipse_max_m": 22.7363,
+      "is_math_ellipse": false
+    },
+    {
+      "name": "YMY_Water_1780_福海东湾",
+      "category": "fuhai_bay",
+      "verts": 20,
+      "raw_area_ha": 4.691,
+      "net_new_area_ha": 0.898,
+      "overlap_y5_ha": 3.709,
+      "clipped_or_cutout_ha": 0.173,
+      "cx": 295.0,
+      "cy": 385.0,
+      "rx": 92.0,
+      "ry": 165.0,
+      "circularity": 0.8759,
+      "ellipse_rms_m": 0.0032,
+      "ellipse_max_m": 0.005,
+      "is_math_ellipse": true
+    },
+    {
+      "name": "YMY_Water_1780_福海北湾",
+      "category": "fuhai_bay",
+      "verts": 20,
+      "raw_area_ha": 3.515,
+      "net_new_area_ha": 2.776,
+      "overlap_y5_ha": 0.696,
+      "clipped_or_cutout_ha": 0.072,
+      "cx": 95.0,
+      "cy": 705.0,
+      "rx": 175.0,
+      "ry": 65.0,
+      "circularity": 0.7062,
+      "ellipse_rms_m": 0.0038,
+      "ellipse_max_m": 0.0066,
+      "is_math_ellipse": true
+    },
+    {
+      "name": "YMY_Water_1780_福海南湾",
+      "category": "fuhai_bay",
+      "verts": 20,
+      "raw_area_ha": 3.257,
+      "net_new_area_ha": 0.142,
+      "overlap_y5_ha": 3.035,
+      "clipped_or_cutout_ha": 0.243,
+      "cx": 85.0,
+      "cy": 95.0,
+      "rx": 170.0,
+      "ry": 62.0,
+      "circularity": 0.698,
+      "ellipse_rms_m": 0.0034,
+      "ellipse_max_m": 0.0056,
+      "is_math_ellipse": true
+    },
+    {
+      "name": "YMY_Water_1780_福海西湾",
+      "category": "fuhai_bay",
+      "verts": 20,
+      "raw_area_ha": 3.226,
+      "net_new_area_ha": 0.6,
+      "overlap_y5_ha": 2.507,
+      "clipped_or_cutout_ha": 0.154,
+      "cx": -135.0,
+      "cy": 385.0,
+      "rx": 72.0,
+      "ry": 145.0,
+      "circularity": 0.8315,
+      "ellipse_rms_m": 0.0025,
+      "ellipse_max_m": 0.0047,
+      "is_math_ellipse": true
+    },
+    {
+      "name": "YMY_Water_1780_濂溪乐处大湖",
+      "category": "nw_lake",
+      "verts": 24,
+      "raw_area_ha": 3.688,
+      "net_new_area_ha": 1.403,
+      "overlap_y5_ha": 2.278,
+      "clipped_or_cutout_ha": 0.486,
+      "cx": -820.0,
+      "cy": 480.0,
+      "rx": 125.0,
+      "ry": 95.0,
+      "circularity": 0.9668,
+      "ellipse_rms_m": 0.0029,
+      "ellipse_max_m": 0.0051,
+      "is_math_ellipse": true
+    },
+    {
+      "name": "YMY_Water_1780_安佑宫前湖",
+      "category": "nw_lake",
+      "verts": 20,
+      "raw_area_ha": 2.114,
+      "net_new_area_ha": 1.906,
+      "overlap_y5_ha": 0.0,
+      "clipped_or_cutout_ha": 0.21,
+      "cx": -1040.0,
+      "cy": 265.0,
+      "rx": 95.0,
+      "ry": 72.0,
+      "circularity": 0.9638,
+      "ellipse_rms_m": 0.0023,
+      "ellipse_max_m": 0.0047,
+      "is_math_ellipse": true
+    },
+    {
+      "name": "YMY_Water_1780_汇芳书院湖",
+      "category": "nw_lake",
+      "verts": 20,
+      "raw_area_ha": 2.549,
+      "net_new_area_ha": 2.435,
+      "overlap_y5_ha": 0.0,
+      "clipped_or_cutout_ha": 0.11,
+      "cx": -1060.0,
+      "cy": 640.0,
+      "rx": 110.0,
+      "ry": 75.0,
+      "circularity": 0.9393,
+      "ellipse_rms_m": 0.0038,
+      "ellipse_max_m": 0.0053,
+      "is_math_ellipse": true
+    },
+    {
+      "name": "YMY_Water_1780_北远山村水网",
+      "category": "nw_lake",
+      "verts": 20,
+      "raw_area_ha": 2.837,
+      "net_new_area_ha": 1.803,
+      "overlap_y5_ha": 0.0,
+      "clipped_or_cutout_ha": 1.048,
+      "cx": -735.0,
+      "cy": 745.0,
+      "rx": 135.0,
+      "ry": 68.0,
+      "circularity": 0.8372,
+      "ellipse_rms_m": 0.0029,
+      "ellipse_max_m": 0.0043,
+      "is_math_ellipse": true
+    },
+    {
+      "name": "YMY_Water_1780_多稼如云湖",
+      "category": "nw_lake",
+      "verts": 20,
+      "raw_area_ha": 2.416,
+      "net_new_area_ha": 2.318,
+      "overlap_y5_ha": 0.0,
+      "clipped_or_cutout_ha": 0.101,
+      "cx": -540.0,
+      "cy": 665.0,
+      "rx": 115.0,
+      "ry": 68.0,
+      "circularity": 0.8964,
+      "ellipse_rms_m": 0.002,
+      "ellipse_max_m": 0.003,
+      "is_math_ellipse": true
+    },
+    {
+      "name": "YMY_Water_1780_西峰秀色水湾",
+      "category": "nw_lake",
+      "verts": 20,
+      "raw_area_ha": 1.763,
+      "net_new_area_ha": 1.363,
+      "overlap_y5_ha": 0.0,
+      "clipped_or_cutout_ha": 0.4,
+      "cx": -415.0,
+      "cy": 525.0,
+      "rx": 92.0,
+      "ry": 62.0,
+      "circularity": 0.9362,
+      "ellipse_rms_m": 0.0029,
+      "ellipse_max_m": 0.0046,
+      "is_math_ellipse": true
+    },
+    {
+      "name": "YMY_Water_1780_武陵春色水系",
+      "category": "nw_lake",
+      "verts": 20,
+      "raw_area_ha": 2.059,
+      "net_new_area_ha": 1.861,
+      "overlap_y5_ha": 0.128,
+      "clipped_or_cutout_ha": 0.075,
+      "cx": -945.0,
+      "cy": 155.0,
+      "rx": 98.0,
+      "ry": 68.0,
+      "circularity": 0.9439,
+      "ellipse_rms_m": 0.0033,
+      "ellipse_max_m": 0.0047,
+      "is_math_ellipse": true
+    },
+    {
+      "name": "YMY_Water_1780_山高水长西河",
+      "category": "nw_lake",
+      "verts": 20,
+      "raw_area_ha": 4.339,
+      "net_new_area_ha": 4.187,
+      "overlap_y5_ha": 0.152,
+      "clipped_or_cutout_ha": 0.0,
+      "cx": -1175.0,
+      "cy": -140.0,
+      "rx": 72.0,
+      "ry": 195.0,
+      "circularity": 0.7036,
+      "ellipse_rms_m": 0.003,
+      "ellipse_max_m": 0.005,
+      "is_math_ellipse": true
+    },
+    {
+      "name": "YMY_Water_1780_坦坦荡荡外湾",
+      "category": "nw_lake",
+      "verts": 18,
+      "raw_area_ha": 1.565,
+      "net_new_area_ha": 1.101,
+      "overlap_y5_ha": 0.443,
+      "clipped_or_cutout_ha": 0.037,
+      "cx": -845.0,
+      "cy": -105.0,
+      "rx": 62.0,
+      "ry": 80.8,
+      "circularity": 0.9614,
+      "ellipse_rms_m": 0.7377,
+      "ellipse_max_m": 1.202,
+      "is_math_ellipse": false
+    },
+    {
+      "name": "YMY_Water_1780_后湖东支河",
+      "category": "nw_lake",
+      "verts": 20,
+      "raw_area_ha": 2.665,
+      "net_new_area_ha": 1.336,
+      "overlap_y5_ha": 1.323,
+      "clipped_or_cutout_ha": 0.355,
+      "cx": -315.0,
+      "cy": -95.0,
+      "rx": 75.0,
+      "ry": 115.0,
+      "circularity": 0.9271,
+      "ellipse_rms_m": 0.0027,
+      "ellipse_max_m": 0.0058,
+      "is_math_ellipse": true
+    },
+    {
+      "name": "YMY_Water_1780_长春园西湾",
+      "category": "cc_lake",
+      "verts": 20,
+      "raw_area_ha": 2.889,
+      "net_new_area_ha": 1.704,
+      "overlap_y5_ha": 1.142,
+      "clipped_or_cutout_ha": 0.05,
+      "cx": 520.0,
+      "cy": 260.0,
+      "rx": 85.0,
+      "ry": 110.0,
+      "circularity": 0.9675,
+      "ellipse_rms_m": 0.0034,
+      "ellipse_max_m": 0.005,
+      "is_math_ellipse": true
+    },
+    {
+      "name": "YMY_Water_1780_长春园东湾",
+      "category": "cc_lake",
+      "verts": 20,
+      "raw_area_ha": 3.928,
+      "net_new_area_ha": 1.549,
+      "overlap_y5_ha": 1.843,
+      "clipped_or_cutout_ha": 0.539,
+      "cx": 1165.0,
+      "cy": 360.0,
+      "rx": 82.0,
+      "ry": 155.0,
+      "circularity": 0.8563,
+      "ellipse_rms_m": 0.0028,
+      "ellipse_max_m": 0.004,
+      "is_math_ellipse": true
+    },
+    {
+      "name": "YMY_Water_1780_长春园南河",
+      "category": "cc_lake",
+      "verts": 20,
+      "raw_area_ha": 2.299,
+      "net_new_area_ha": 0.95,
+      "overlap_y5_ha": 1.358,
+      "clipped_or_cutout_ha": 0.138,
+      "cx": 860.0,
+      "cy": 130.0,
+      "rx": 155.0,
+      "ry": 48.0,
+      "circularity": 0.6247,
+      "ellipse_rms_m": 0.0037,
+      "ellipse_max_m": 0.0061,
+      "is_math_ellipse": true
+    },
+    {
+      "name": "YMY_Water_1780_泽兰堂北河",
+      "category": "cc_lake",
+      "verts": 20,
+      "raw_area_ha": 1.703,
+      "net_new_area_ha": 1.624,
+      "overlap_y5_ha": 0.0,
+      "clipped_or_cutout_ha": 0.091,
+      "cx": 640.0,
+      "cy": 665.0,
+      "rx": 145.0,
+      "ry": 38.0,
+      "circularity": 0.5519,
+      "ellipse_rms_m": 0.0054,
+      "ellipse_max_m": 0.0094,
+      "is_math_ellipse": true
+    },
+    {
+      "name": "YMY_Water_1780_绮春园西湖",
+      "category": "qc_lake",
+      "verts": 22,
+      "raw_area_ha": 5.23,
+      "net_new_area_ha": 1.426,
+      "overlap_y5_ha": 0.115,
+      "clipped_or_cutout_ha": 3.69,
+      "cx": 260.0,
+      "cy": -295.0,
+      "rx": 125.0,
+      "ry": 133.6,
+      "circularity": 0.991,
+      "ellipse_rms_m": 0.8336,
+      "ellipse_max_m": 1.3449,
+      "is_math_ellipse": false
+    },
+    {
+      "name": "YMY_Water_1780_绮春园东湖",
+      "category": "qc_lake",
+      "verts": 22,
+      "raw_area_ha": 4.943,
+      "net_new_area_ha": 3.05,
+      "overlap_y5_ha": 1.69,
+      "clipped_or_cutout_ha": 0.205,
+      "cx": 775.0,
+      "cy": -355.0,
+      "rx": 110.0,
+      "ry": 143.5,
+      "circularity": 0.9654,
+      "ellipse_rms_m": 0.8745,
+      "ellipse_max_m": 1.4393,
+      "is_math_ellipse": false
+    },
+    {
+      "name": "YMY_Water_1780_绮春园南湾",
+      "category": "qc_lake",
+      "verts": 20,
+      "raw_area_ha": 3.127,
+      "net_new_area_ha": 1.333,
+      "overlap_y5_ha": 1.278,
+      "clipped_or_cutout_ha": 0.976,
+      "cx": 695.0,
+      "cy": -565.0,
+      "rx": 115.0,
+      "ry": 88.0,
+      "circularity": 0.9656,
+      "ellipse_rms_m": 0.003,
+      "ellipse_max_m": 0.0058,
+      "is_math_ellipse": true
+    },
+    {
+      "name": "YMY_Water_1780_圆明园中南湖",
+      "category": "nw_lake",
+      "verts": 22,
+      "raw_area_ha": 4.269,
+      "net_new_area_ha": 1.682,
+      "overlap_y5_ha": 0.632,
+      "clipped_or_cutout_ha": 1.96,
+      "cx": -180.0,
+      "cy": -165.0,
+      "rx": 145.0,
+      "ry": 94.0,
+      "circularity": 0.9297,
+      "ellipse_rms_m": 0.6595,
+      "ellipse_max_m": 0.9607,
+      "is_math_ellipse": false
+    },
+    {
+      "name": "YMY_Water_1780_福海西南湖",
+      "category": "nw_lake",
+      "verts": 22,
+      "raw_area_ha": 4.404,
+      "net_new_area_ha": 0.278,
+      "overlap_y5_ha": 0.0,
+      "clipped_or_cutout_ha": 4.112,
+      "cx": -65.0,
+      "cy": -215.0,
+      "rx": 145.0,
+      "ry": 97.0,
+      "circularity": 0.9384,
+      "ellipse_rms_m": 0.6699,
+      "ellipse_max_m": 0.9897,
+      "is_math_ellipse": false
+    },
+    {
+      "name": "YMY_Water_1780_鱼跃鸢飞湖",
+      "category": "nw_lake",
+      "verts": 22,
+      "raw_area_ha": 3.304,
+      "net_new_area_ha": 2.744,
+      "overlap_y5_ha": 0.0,
+      "clipped_or_cutout_ha": 0.566,
+      "cx": -895.0,
+      "cy": 775.0,
+      "rx": 130.0,
+      "ry": 81.2,
+      "circularity": 0.9185,
+      "ellipse_rms_m": 0.5704,
+      "ellipse_max_m": 0.8304,
+      "is_math_ellipse": false
+    },
+    {
+      "name": "YMY_Water_1780_四宜书屋西湖",
+      "category": "nw_lake",
+      "verts": 22,
+      "raw_area_ha": 2.789,
+      "net_new_area_ha": 2.458,
+      "overlap_y5_ha": 0.005,
+      "clipped_or_cutout_ha": 0.333,
+      "cx": -245.0,
+      "cy": 775.0,
+      "rx": 125.0,
+      "ry": 71.3,
+      "circularity": 0.8887,
+      "ellipse_rms_m": 0.5186,
+      "ellipse_max_m": 0.7328,
+      "is_math_ellipse": false
+    },
+    {
+      "name": "YMY_Water_1780_月地云居西湖",
+      "category": "nw_lake",
+      "verts": 22,
+      "raw_area_ha": 4.718,
+      "net_new_area_ha": 4.722,
+      "overlap_y5_ha": 0.0,
+      "clipped_or_cutout_ha": 0.0,
+      "cx": -1245.0,
+      "cy": 445.0,
+      "rx": 105.0,
+      "ry": 143.5,
+      "circularity": 0.9555,
+      "ellipse_rms_m": 0.8706,
+      "ellipse_max_m": 1.4388,
+      "is_math_ellipse": false
+    },
+    {
+      "name": "YMY_Water_1780_绮春园西南湖",
+      "category": "qc_lake",
+      "verts": 22,
+      "raw_area_ha": 4.455,
+      "net_new_area_ha": 1.475,
+      "overlap_y5_ha": 0.597,
+      "clipped_or_cutout_ha": 2.384,
+      "cx": 165.0,
+      "cy": -625.0,
+      "rx": 125.0,
+      "ry": 113.8,
+      "circularity": 0.9906,
+      "ellipse_rms_m": 0.7304,
+      "ellipse_max_m": 1.1494,
+      "is_math_ellipse": false
+    },
+    {
+      "name": "YMY_Water_1780_长春园东北湾",
+      "category": "cc_lake",
+      "verts": 20,
+      "raw_area_ha": 3.569,
+      "net_new_area_ha": 2.013,
+      "overlap_y5_ha": 1.477,
+      "clipped_or_cutout_ha": 0.082,
+      "cx": 1195.0,
+      "cy": 640.0,
+      "rx": 105.0,
+      "ry": 110.0,
+      "circularity": 0.991,
+      "ellipse_rms_m": 0.003,
+      "ellipse_max_m": 0.0047,
+      "is_math_ellipse": true
+    }
+  ],
+  "check3_dry_pads_count": 77,
+  "check3_dry_pads_total_ha": 52.229,
+  "check3_y5_water_carved_by_dry_pads_ha": 5.333,
+  "check3_y5_vs_y6_flagged_comparison": [
+    {
+      "name": "YMY_Hill_Shoushan",
+      "status": "MATCHED",
+      "y5_cx": -598.0,
+      "y5_cy": -304.6,
+      "y6_cx": -602.0,
+      "y6_cy": -304.6,
+      "move_dist_m": 4.0,
+      "y5_water_hits": "81/81"
+    },
+    {
+      "name": "YMY_Hill_Xifeng_Xiuse",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -814.3,
+      "y5_cy": 219.3,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "47/81"
+    },
+    {
+      "name": "YMY_Hill_Changchun_South",
+      "status": "MATCHED",
+      "y5_cx": 730.0,
+      "y5_cy": 163.1,
+      "y6_cx": 730.0,
+      "y6_cy": 203.4,
+      "move_dist_m": 40.32,
+      "y5_water_hits": "14/81"
+    },
+    {
+      "name": "YMY_Hill_Changchun_East",
+      "status": "MATCHED",
+      "y5_cx": 1134.5,
+      "y5_cy": 453.2,
+      "y6_cx": 1284.61,
+      "y6_cy": 509.57,
+      "move_dist_m": 160.3,
+      "y5_water_hits": "41/81"
+    },
+    {
+      "name": "YMY_Hill_Qichun_South",
+      "status": "MATCHED",
+      "y5_cx": 745.0,
+      "y5_cy": -611.1,
+      "y6_cx": 790.0,
+      "y6_cy": -566.06,
+      "move_dist_m": 63.65,
+      "y5_water_hits": "2/81"
+    },
+    {
+      "name": "YMY_Partition_Walls",
+      "status": "MATCHED",
+      "y5_cx": 300.0,
+      "y5_cy": 512.2,
+      "y6_cx": 300.0,
+      "y6_cy": 512.22,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "56/128"
+    },
+    {
+      "name": "YMY_正大光明_院墙",
+      "status": "MATCHED",
+      "y5_cx": -566.7,
+      "y5_cy": -355.6,
+      "y6_cx": -566.67,
+      "y6_cy": -355.57,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "16/96"
+    },
+    {
+      "name": "YMY_圆明园殿",
+      "status": "MATCHED",
+      "y5_cx": -565.1,
+      "y5_cy": -271.9,
+      "y6_cx": -565.07,
+      "y6_cy": -271.9,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "118/119"
+    },
+    {
+      "name": "YMY_九洲清晏殿",
+      "status": "MATCHED",
+      "y5_cx": -565.1,
+      "y5_cy": -214.2,
+      "y6_cx": -565.07,
+      "y6_cy": -211.7,
+      "move_dist_m": 2.5,
+      "y5_water_hits": "0/104"
+    },
+    {
+      "name": "YMY_九洲清晏_西路乐安和",
+      "status": "MATCHED",
+      "y5_cx": -633.1,
+      "y5_cy": -257.9,
+      "y6_cx": -639.07,
+      "y6_cy": -259.9,
+      "move_dist_m": 6.32,
+      "y5_water_hits": "17/119"
+    },
+    {
+      "name": "YMY_九洲清晏_西路清晖阁",
+      "status": "MATCHED",
+      "y5_cx": -633.1,
+      "y5_cy": -219.9,
+      "y6_cx": -639.07,
+      "y6_cy": -219.9,
+      "move_dist_m": 6.0,
+      "y5_water_hits": "0/84"
+    },
+    {
+      "name": "YMY_九洲清晏_东路正殿",
+      "status": "MATCHED",
+      "y5_cx": -497.1,
+      "y5_cy": -255.9,
+      "y6_cx": -491.07,
+      "y6_cy": -259.9,
+      "move_dist_m": 7.21,
+      "y5_water_hits": "22/119"
+    },
+    {
+      "name": "YMY_九洲清晏_东路北阁",
+      "status": "MATCHED",
+      "y5_cx": -497.1,
+      "y5_cy": -217.9,
+      "y6_cx": -491.07,
+      "y6_cy": -219.9,
+      "move_dist_m": 6.32,
+      "y5_water_hits": "0/119"
+    },
+    {
+      "name": "YMY_九洲清晏_外院墙",
+      "status": "MATCHED",
+      "y5_cx": -565.1,
+      "y5_cy": -237.0,
+      "y6_cx": -565.07,
+      "y6_cy": -238.95,
+      "move_dist_m": 2.0,
+      "y5_water_hits": "16/96"
+    },
+    {
+      "name": "YMY_镂月开云_主殿",
+      "status": "MATCHED",
+      "y5_cx": -445.7,
+      "y5_cy": -139.8,
+      "y6_cx": -445.73,
+      "y6_cy": -143.07,
+      "move_dist_m": 3.3,
+      "y5_water_hits": "0/119"
+    },
+    {
+      "name": "YMY_镂月开云_东配房",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -426.4,
+      "y5_cy": -152.8,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "0/87"
+    },
+    {
+      "name": "YMY_镂月开云_西配房",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -463.1,
+      "y5_cy": -152.8,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "0/87"
+    },
+    {
+      "name": "YMY_镂月开云_院墙",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -445.7,
+      "y5_cy": -144.8,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "16/80"
+    },
+    {
+      "name": "YMY_天然图画_主殿",
+      "status": "MATCHED",
+      "y5_cx": -438.0,
+      "y5_cy": 4.3,
+      "y6_cx": -438.0,
+      "y6_cy": 4.28,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "0/84"
+    },
+    {
+      "name": "YMY_天然图画_东配房",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -417.3,
+      "y5_cy": -8.8,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "0/87"
+    },
+    {
+      "name": "YMY_天然图画_西配房",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -456.8,
+      "y5_cy": -8.8,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "0/87"
+    },
+    {
+      "name": "YMY_天然图画_院墙",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -438.0,
+      "y5_cy": -0.8,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "0/80"
+    },
+    {
+      "name": "YMY_碧桐书院_主殿",
+      "status": "MATCHED",
+      "y5_cx": -488.4,
+      "y5_cy": 132.9,
+      "y6_cx": -488.43,
+      "y6_cy": 136.92,
+      "move_dist_m": 4.0,
+      "y5_water_hits": "0/119"
+    },
+    {
+      "name": "YMY_碧桐书院_东配房",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -468.4,
+      "y5_cy": 119.9,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "0/87"
+    },
+    {
+      "name": "YMY_碧桐书院_西配房",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -506.5,
+      "y5_cy": 119.9,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "0/87"
+    },
+    {
+      "name": "YMY_碧桐书院_院墙",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -488.4,
+      "y5_cy": 127.9,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "0/80"
+    },
+    {
+      "name": "YMY_慈云普护_主殿",
+      "status": "MATCHED",
+      "y5_cx": -573.8,
+      "y5_cy": 80.2,
+      "y6_cx": -573.84,
+      "y6_cy": 82.24,
+      "move_dist_m": 2.0,
+      "y5_water_hits": "0/119"
+    },
+    {
+      "name": "YMY_慈云普护_东配房",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -555.2,
+      "y5_cy": 67.2,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "0/87"
+    },
+    {
+      "name": "YMY_慈云普护_西配房",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -590.6,
+      "y5_cy": 67.2,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "0/87"
+    },
+    {
+      "name": "YMY_慈云普护_院墙",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -573.8,
+      "y5_cy": 75.2,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "0/80"
+    },
+    {
+      "name": "YMY_上下天光_主殿",
+      "status": "MATCHED",
+      "y5_cx": -657.2,
+      "y5_cy": 48.5,
+      "y6_cx": -657.19,
+      "y6_cy": 42.47,
+      "move_dist_m": 6.0,
+      "y5_water_hits": "0/84"
+    },
+    {
+      "name": "YMY_上下天光_东配房",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -637.9,
+      "y5_cy": 35.4,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "36/87"
+    },
+    {
+      "name": "YMY_上下天光_西配房",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -674.6,
+      "y5_cy": 35.4,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "26/87"
+    },
+    {
+      "name": "YMY_上下天光_院墙",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -657.2,
+      "y5_cy": 43.4,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "48/80"
+    },
+    {
+      "name": "YMY_杏花春馆_主殿",
+      "status": "MATCHED",
+      "y5_cx": -761.7,
+      "y5_cy": -36.9,
+      "y6_cx": -761.66,
+      "y6_cy": -36.93,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "0/119"
+    },
+    {
+      "name": "YMY_杏花春馆_东配房",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -743.0,
+      "y5_cy": -50.0,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "0/87"
+    },
+    {
+      "name": "YMY_杏花春馆_西配房",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -778.4,
+      "y5_cy": -50.0,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "0/87"
+    },
+    {
+      "name": "YMY_杏花春馆_院墙",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -761.7,
+      "y5_cy": -42.0,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "48/80"
+    },
+    {
+      "name": "YMY_坦坦荡荡_主殿",
+      "status": "MATCHED",
+      "y5_cx": -758.0,
+      "y5_cy": -98.7,
+      "y6_cx": -758.01,
+      "y6_cy": -87.18,
+      "move_dist_m": 11.5,
+      "y5_water_hits": "21/119"
+    },
+    {
+      "name": "YMY_坦坦荡荡_东配房",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -738.0,
+      "y5_cy": -111.7,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "63/87"
+    },
+    {
+      "name": "YMY_坦坦荡荡_西配房",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -776.1,
+      "y5_cy": -111.7,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "74/87"
+    },
+    {
+      "name": "YMY_坦坦荡荡_院墙",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -758.0,
+      "y5_cy": -103.7,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "16/80"
+    },
+    {
+      "name": "YMY_茹古涵今_主殿",
+      "status": "MATCHED",
+      "y5_cx": -739.5,
+      "y5_cy": -200.6,
+      "y6_cx": -739.45,
+      "y6_cy": -210.61,
+      "move_dist_m": 10.0,
+      "y5_water_hits": "0/119"
+    },
+    {
+      "name": "YMY_茹古涵今_东配房",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -718.8,
+      "y5_cy": -213.7,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "0/87"
+    },
+    {
+      "name": "YMY_茹古涵今_西配房",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -758.2,
+      "y5_cy": -213.7,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "0/87"
+    },
+    {
+      "name": "YMY_茹古涵今_院墙",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -739.5,
+      "y5_cy": -205.7,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "0/80"
+    },
+    {
+      "name": "YMY_长春仙馆_院墙",
+      "status": "MATCHED",
+      "y5_cx": -725.0,
+      "y5_cy": -349.4,
+      "y6_cx": -724.97,
+      "y6_cy": -349.41,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "16/80"
+    },
+    {
+      "name": "YMY_桥_九洲南主桥",
+      "status": "MATCHED",
+      "y5_cx": -565.0,
+      "y5_cy": -303.0,
+      "y6_cx": -565.0,
+      "y6_cy": -305.0,
+      "move_dist_m": 2.0,
+      "y5_water_hits": "104/104"
+    },
+    {
+      "name": "YMY_桥_镂月开云桥",
+      "status": "MATCHED",
+      "y5_cx": -472.0,
+      "y5_cy": -177.0,
+      "y6_cx": -471.0,
+      "y6_cy": -175.0,
+      "move_dist_m": 2.24,
+      "y5_water_hits": "0/104"
+    },
+    {
+      "name": "YMY_桥_天然图画桥",
+      "status": "MATCHED",
+      "y5_cx": -441.0,
+      "y5_cy": -61.5,
+      "y6_cx": -441.0,
+      "y6_cy": -63.5,
+      "move_dist_m": 2.0,
+      "y5_water_hits": "0/104"
+    },
+    {
+      "name": "YMY_桥_碧桐书院桥",
+      "status": "MATCHED",
+      "y5_cx": -471.5,
+      "y5_cy": 81.0,
+      "y6_cx": -471.5,
+      "y6_cy": 81.0,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "0/104"
+    },
+    {
+      "name": "YMY_桥_慈云普护桥",
+      "status": "MATCHED",
+      "y5_cx": -534.5,
+      "y5_cy": 85.0,
+      "y6_cx": -534.5,
+      "y6_cy": 85.0,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "0/104"
+    },
+    {
+      "name": "YMY_桥_上下天光桥",
+      "status": "MATCHED",
+      "y5_cx": -614.5,
+      "y5_cy": 55.0,
+      "y6_cx": -614.5,
+      "y6_cy": 55.0,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "0/104"
+    },
+    {
+      "name": "YMY_桥_坦坦荡荡桥",
+      "status": "MATCHED",
+      "y5_cx": -748.0,
+      "y5_cy": -153.5,
+      "y6_cx": -748.0,
+      "y6_cy": -155.0,
+      "move_dist_m": 1.5,
+      "y5_water_hits": "0/104"
+    },
+    {
+      "name": "YMY_桥_茹古涵今桥",
+      "status": "MATCHED",
+      "y5_cx": -696.5,
+      "y5_cy": -221.0,
+      "y6_cx": -696.5,
+      "y6_cy": -221.0,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "63/104"
+    },
+    {
+      "name": "YMY_蓬岛瑶台_中岛主殿",
+      "status": "MATCHED",
+      "y5_cx": 95.6,
+      "y5_cy": 334.1,
+      "y6_cx": 95.57,
+      "y6_cy": 341.9,
+      "move_dist_m": 7.8,
+      "y5_water_hits": "0/87"
+    },
+    {
+      "name": "YMY_蓬岛瑶台_东配阁",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": 117.6,
+      "y5_cy": 335.9,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "35/91"
+    },
+    {
+      "name": "YMY_蓬岛瑶台_西配阁",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": 73.6,
+      "y5_cy": 335.9,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "0/91"
+    },
+    {
+      "name": "YMY_蓬岛瑶台_东小岛亭",
+      "status": "MATCHED",
+      "y5_cx": 153.6,
+      "y5_cy": 315.9,
+      "y6_cx": 153.57,
+      "y6_cy": 315.9,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "80/91"
+    },
+    {
+      "name": "YMY_蓬岛瑶台_西小岛亭",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": 43.6,
+      "y5_cy": 312.9,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "91/91"
+    },
+    {
+      "name": "YMY_蓬岛瑶台_东岛桥",
+      "status": "MATCHED",
+      "y5_cx": 136.6,
+      "y5_cy": 324.6,
+      "y6_cx": 138.07,
+      "y6_cy": 324.35,
+      "move_dist_m": 1.52,
+      "y5_water_hits": "13/104"
+    },
+    {
+      "name": "YMY_蓬岛瑶台_西岛桥",
+      "status": "MATCHED",
+      "y5_cx": 57.1,
+      "y5_cy": 324.4,
+      "y6_cx": 57.57,
+      "y6_cy": 324.35,
+      "move_dist_m": 0.5,
+      "y5_water_hits": "104/104"
+    },
+    {
+      "name": "YMY_方壶胜境_中阁",
+      "status": "MATCHED",
+      "y5_cx": 279.6,
+      "y5_cy": 733.8,
+      "y6_cx": 279.58,
+      "y6_cy": 741.07,
+      "move_dist_m": 7.3,
+      "y5_water_hits": "31/87"
+    },
+    {
+      "name": "YMY_方壶胜境_东阁",
+      "status": "MATCHED",
+      "y5_cx": 305.6,
+      "y5_cy": 731.1,
+      "y6_cx": 307.58,
+      "y6_cy": 735.07,
+      "move_dist_m": 4.47,
+      "y5_water_hits": "81/94"
+    },
+    {
+      "name": "YMY_方壶胜境_西阁",
+      "status": "MATCHED",
+      "y5_cx": 253.6,
+      "y5_cy": 731.1,
+      "y6_cx": 251.58,
+      "y6_cy": 735.07,
+      "move_dist_m": 4.47,
+      "y5_water_hits": "34/94"
+    },
+    {
+      "name": "YMY_方壶胜境_北院墙",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": 279.6,
+      "y5_cy": 762.0,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "32/80"
+    },
+    {
+      "name": "YMY_涵虚朗鉴_主殿",
+      "status": "MATCHED",
+      "y5_cx": 332.1,
+      "y5_cy": 538.2,
+      "y6_cx": 332.11,
+      "y6_cy": 538.25,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "0/84"
+    },
+    {
+      "name": "YMY_涵虚朗鉴_院墙",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": 332.1,
+      "y5_cy": 539.2,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "16/80"
+    },
+    {
+      "name": "YMY_接秀山房_主殿",
+      "status": "MATCHED",
+      "y5_cx": 375.9,
+      "y5_cy": 226.2,
+      "y6_cx": 375.88,
+      "y6_cy": 226.15,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "0/119"
+    },
+    {
+      "name": "YMY_接秀山房_院墙",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": 375.9,
+      "y5_cy": 227.1,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "32/80"
+    },
+    {
+      "name": "YMY_别有洞天_主殿",
+      "status": "MATCHED",
+      "y5_cx": 348.8,
+      "y5_cy": 65.1,
+      "y6_cx": 348.79,
+      "y6_cy": 65.14,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "1/119"
+    },
+    {
+      "name": "YMY_别有洞天_院墙",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": 348.8,
+      "y5_cy": 66.1,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "48/80"
+    },
+    {
+      "name": "YMY_夹镜鸣琴_主殿",
+      "status": "MATCHED",
+      "y5_cx": 129.4,
+      "y5_cy": 32.7,
+      "y6_cx": 129.35,
+      "y6_cy": 32.69,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "0/84"
+    },
+    {
+      "name": "YMY_夹镜鸣琴_院墙",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": 129.4,
+      "y5_cy": 33.6,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "48/80"
+    },
+    {
+      "name": "YMY_平湖秋月_主殿",
+      "status": "MATCHED",
+      "y5_cx": -114.3,
+      "y5_cy": 594.4,
+      "y6_cx": -114.27,
+      "y6_cy": 594.4,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "0/119"
+    },
+    {
+      "name": "YMY_平湖秋月_院墙",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -114.3,
+      "y5_cy": 595.3,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "56/80"
+    },
+    {
+      "name": "YMY_廓然大公_主殿",
+      "status": "MATCHED",
+      "y5_cx": -255.7,
+      "y5_cy": 565.9,
+      "y6_cx": -255.68,
+      "y6_cy": 571.9,
+      "move_dist_m": 6.0,
+      "y5_water_hits": "3/119"
+    },
+    {
+      "name": "YMY_廓然大公_院墙",
+      "status": "MATCHED",
+      "y5_cx": -255.7,
+      "y5_cy": 566.8,
+      "y6_cx": -255.68,
+      "y6_cy": 566.85,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "48/80"
+    },
+    {
+      "name": "YMY_澡身浴德_院墙",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -197.3,
+      "y5_cy": 439.9,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "32/80"
+    },
+    {
+      "name": "YMY_万方安和_卍字殿",
+      "status": "MATCHED",
+      "y5_cx": -893.4,
+      "y5_cy": 54.2,
+      "y6_cx": -893.41,
+      "y6_cy": 54.19,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "56/107"
+    },
+    {
+      "name": "YMY_月地云居_院墙",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -1114.5,
+      "y5_cy": 108.1,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "16/80"
+    },
+    {
+      "name": "YMY_濂溪乐处_主殿",
+      "status": "MATCHED",
+      "y5_cx": -811.7,
+      "y5_cy": 483.3,
+      "y6_cx": -811.74,
+      "y6_cy": 483.26,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "119/119"
+    },
+    {
+      "name": "YMY_濂溪乐处_院墙",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -811.7,
+      "y5_cy": 484.2,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "80/80"
+    },
+    {
+      "name": "YMY_曲院风荷_主殿",
+      "status": "MATCHED",
+      "y5_cx": -280.8,
+      "y5_cy": -32.2,
+      "y6_cx": -280.75,
+      "y6_cy": -32.2,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "119/119"
+    },
+    {
+      "name": "YMY_曲院风荷_院墙",
+      "status": "RENAMED_OR_REMOVED",
+      "y5_cx": -280.8,
+      "y5_cy": -31.2,
+      "y6_cx": null,
+      "y6_cy": null,
+      "move_dist_m": null,
+      "y5_water_hits": "80/80"
+    },
+    {
+      "name": "YMY_西洋楼_湖东线法画",
+      "status": "MATCHED",
+      "y5_cx": 1160.7,
+      "y5_cy": 800.5,
+      "y6_cx": 1160.7,
+      "y6_cy": 800.47,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "64/80"
+    },
+    {
+      "name": "YMY_含经堂_大院墙",
+      "status": "MATCHED",
+      "y5_cx": 866.7,
+      "y5_cy": 338.9,
+      "y6_cx": 866.72,
+      "y6_cy": 338.93,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "32/80"
+    },
+    {
+      "name": "YMY_茜园_院墙",
+      "status": "MATCHED",
+      "y5_cx": 619.0,
+      "y5_cy": 30.7,
+      "y6_cx": 619.03,
+      "y6_cy": 30.66,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "20/80"
+    },
+    {
+      "name": "YMY_泽兰堂_院墙",
+      "status": "MATCHED",
+      "y5_cx": 791.0,
+      "y5_cy": 657.2,
+      "y6_cx": 790.97,
+      "y6_cy": 657.2,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "48/80"
+    },
+    {
+      "name": "YMY_如园_院墙",
+      "status": "MATCHED",
+      "y5_cx": 1223.0,
+      "y5_cy": 77.7,
+      "y6_cx": 1222.98,
+      "y6_cy": 77.73,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "16/80"
+    },
+    {
+      "name": "YMY_鉴园_主殿",
+      "status": "MATCHED",
+      "y5_cx": 1287.4,
+      "y5_cy": 156.9,
+      "y6_cx": 1287.44,
+      "y6_cy": 156.89,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "37/119"
+    },
+    {
+      "name": "YMY_鉴园_院墙",
+      "status": "MATCHED",
+      "y5_cx": 1287.4,
+      "y5_cy": 157.8,
+      "y6_cx": 1287.44,
+      "y6_cy": 157.84,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "40/80"
+    },
+    {
+      "name": "YMY_绮春园_迎晖殿",
+      "status": "MATCHED",
+      "y5_cx": 625.0,
+      "y5_cy": -633.0,
+      "y6_cx": 625.0,
+      "y6_cy": -632.95,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "119/119"
+    },
+    {
+      "name": "YMY_绮春园_鉴碧亭",
+      "status": "MATCHED",
+      "y5_cx": 673.0,
+      "y5_cy": -581.0,
+      "y6_cx": 673.0,
+      "y6_cy": -580.95,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "91/91"
+    },
+    {
+      "name": "YMY_绮春园_敷春堂正殿",
+      "status": "MATCHED",
+      "y5_cx": 637.0,
+      "y5_cy": -505.9,
+      "y6_cx": 637.0,
+      "y6_cy": -505.95,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "101/101"
+    },
+    {
+      "name": "YMY_绮春园_敷春堂院墙",
+      "status": "MATCHED",
+      "y5_cx": 637.0,
+      "y5_cy": -505.0,
+      "y6_cx": 637.0,
+      "y6_cy": -505.0,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "38/80"
+    },
+    {
+      "name": "YMY_春泽斋_院墙",
+      "status": "MATCHED",
+      "y5_cx": 441.8,
+      "y5_cy": -198.8,
+      "y6_cx": 441.79,
+      "y6_cy": -198.79,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "32/80"
+    },
+    {
+      "name": "YMY_展诗应律_院墙",
+      "status": "MATCHED",
+      "y5_cx": 540.7,
+      "y5_cy": -214.2,
+      "y6_cx": 540.7,
+      "y6_cy": -214.22,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "16/80"
+    },
+    {
+      "name": "YMY_庄严法界_院墙",
+      "status": "MATCHED",
+      "y5_cx": 555.7,
+      "y5_cy": -318.8,
+      "y6_cx": 555.73,
+      "y6_cy": -318.76,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "16/80"
+    },
+    {
+      "name": "YMY_绮春园_残桥",
+      "status": "MATCHED",
+      "y5_cx": 629.2,
+      "y5_cy": -462.9,
+      "y6_cx": 629.23,
+      "y6_cy": -462.86,
+      "move_dist_m": 0.0,
+      "y5_water_hits": "47/104"
+    }
+  ]
+}

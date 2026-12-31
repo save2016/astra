@@ -676,16 +676,21 @@ def ground(g):
                     if yy <= 11.42:
                         m.box(PAVERS[1], x + 0.629 * i, yy, 0.026, 0.054, 0.093, 0.021)
     m.finish("御园·花石子", g, pose(0, 351.02, 0.16))
+    # Module-owned avenue stone base (migrated from legacy ImperialGarden_royal_walkway; seated on Z=0.100 ground, top Z=0.160)
+    m_walk = Mesh()
+    m_walk.box(PAVERS[0], 0.0, 350.735, 0.101, 5.96, 23.43, 0.059)
+    m_walk.finish("御园·甬路石基", g)
     m = Mesh()
     for s in (-1, 1):
         for i in range(12):
-            m.box(PAVERS[(i + 1) % 4], 3.294 * s, 339.61 + 2.06 * i, 0.002, 0.52, 2.011, 0.157)
-    # Keep grade accessible between the east walk and the stone dragon forecourt.
-    m.box(PALE, 48, 429.40, 0.002, 3.20, 0.55, 0.065)
-    m.box(PALE, 51.27, 427.85, 0.002, 17.20, 1.15, 0.149)
-    m.box(PALE, 38.94, 427.85, 0.002, 5.80, 0.85, 0.149)
+            m.box(PAVERS[(i + 1) % 4], 3.294 * s, 339.61 + 2.06 * i, 0.101, 0.52, 2.011, 0.058)
+    # Keep grade accessible between the east walk and the stone dragon forecourt without intersecting 堆秀·石龙水法±1 or stone lanterns (Z=0.100).
+    m.box(PALE, 48.0, 429.40, 0.002, 3.20, 0.55, 0.065)
+    m.box(PALE, 48.0, 427.85, 0.002, 5.90, 1.15, 0.096)
+    m.box(PALE, 57.11, 427.85, 0.002, 5.52, 1.15, 0.096)
+    m.box(PALE, 38.845, 427.85, 0.002, 5.61, 0.85, 0.096)
     for x in (36.4, 59.6):
-        m.box(PALE, x, 428.60 if x > 50 else 428.60, 0.002, 1.20, 0.32, 0.149)
+        m.box(PALE, x, 428.60, 0.002, 1.20, 0.32, 0.096)
     m.finish("御园·路缘与山前铺石", g)
 
 

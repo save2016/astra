@@ -86,7 +86,7 @@ def _build_taihe_hexi_trim(col):
     m = Mesh()
     cy = -75.0
     # Lower architrave outer extent: X=+/-31.481, Y=-75+/-17.481; Upper architrave: X=+/-27.981, Y=-75+/-14.481
-    for hw, hd, z_band, nx, ny in [(30.78, 16.78, 17.02, 11, 5), (27.28, 13.78, 21.32, 9, 5)]:
+    for hw, hd, z_band, nx, ny in [(30.97, 16.97, 17.02, 11, 5), (27.31, 13.81, 21.32, 9, 5)]:
         for sy in (-1, 1):
             py = cy + sy * hd
             for i in range(nx + 1):

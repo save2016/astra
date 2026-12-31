@@ -344,10 +344,26 @@ def apply(master, group):
     v4_14 = bpy.data.objects.get("V4_T_14")
     if v4_14 is not None and v4_14.library is None:
         v4_14.location.z += 0.18
-    for ch_name, dz in [("乾清门通道", 0.036), ("穿堂通道", 0.025)]:
+    for ch_name, dz in [("乾清门通道", 0.285), ("穿堂通道", 0.025)]:
         cho = bpy.data.objects.get(ch_name)
         if cho is not None and cho.library is None:
             cho.location.z += dz
+    # Round 4 (Batch 36): remove migrated legacy ImperialGarden_royal_walkway (now owned by garden.py 御园·甬路石基)
+    ig_rw = bpy.data.objects.get("ImperialGarden_royal_walkway")
+    if ig_rw is not None and ig_rw.library is None:
+        bpy.data.objects.remove(ig_rw, do_unlink=True)
+    # Strip legacy InnerCourt_yellow_ridge (overlaps 养心殿 roof/facade) & InnerCourt_gold (overlaps 乾清宫月台礼器)
+    _strip_bvh_overlaps(
+        "03_InnerCourt_Palaces",
+        ["养心殿·歇山顶", "养心殿·前殿隔扇及梁枋", "乾清宫·月台龟鹤日晷与嘉量细部"],
+        legacy_obj_filter={"InnerCourt_yellow_ridge", "InnerCourt_gold"},
+    )
+    # Strip legacy 13_内廷与门厅 corridor shells (后寝通道 / 养心殿后墙通道) where they intersect 养心殿 module parts or InnerCourt_marble
+    _strip_bvh_overlaps(
+        "13_内廷与门厅",
+        [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name == "养寝·隔断梁顶" or o.name.startswith("养寝分隔·") or o.name == "养心殿·前殿主圆柱" or o.name == "InnerCourt_marble")],
+        legacy_obj_filter={"后寝通道", "养心殿后墙通道"},
+    )
     _strip_bvh_overlaps(
         "02_OuterCourt_ThreeGreatHalls",
         [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("中和") or o.name.startswith("保和"))],

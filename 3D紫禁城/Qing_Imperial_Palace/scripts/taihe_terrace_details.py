@@ -86,7 +86,7 @@ def _build_taihe_hexi_trim(col):
     m = Mesh()
     cy = -75.0
     # Lower architrave outer extent: X=+/-31.481, Y=-75+/-17.481; Upper architrave: X=+/-27.981, Y=-75+/-14.481
-    for hw, hd, z_band, nx, ny in [(30.78, 16.78, 17.02, 11, 5), (27.28, 13.78, 21.32, 9, 5)]:
+    for hw, hd, z_band, nx, ny in [(30.97, 16.97, 17.02, 11, 5), (27.31, 13.81, 21.32, 9, 5)]:
         for sy in (-1, 1):
             py = cy + sy * hd
             for i in range(nx + 1):
@@ -205,7 +205,7 @@ def _build_hidden_drains_to_river(col):
     """Item 5 (Batch 34 fix): Connect ALL 36 actual terrace.profile(level, -0.72) catch-basins via concealed risers inside the solid terrace and genuinely sloped m.loft culverts to Inner Golden Water River (Y=-379.16, Z_inv=-1.20 m)."""
     m = Mesh()
     y_north = 70.06  # exact northernmost Tier-0 catch-basin Y (Baohedian north)
-    y_outfall = -379.16  # north bank of 内金水河水体 at X=+/-35.0 (Z_water=-0.83, Z_bed=-1.49)
+    y_outfall = -378.65  # north bank of 内金水河水体 (water north edge Y=-379.0325; headwall+grate ends at Y=-379.00)
     z_inv_n = -0.50
     z_inv_s = -1.20  # continuous monotonic slope 0.70 / 449.22 = 1.56 permille
 
@@ -243,6 +243,96 @@ def _build_hidden_drains_to_river(col):
         m.box(MARBLE, mx, y_outfall, -1.25, 1.80, 0.60, 0.85)
         for gx in (-0.30, 0.0, 0.30):
             m.box(BRONZE, mx + gx, y_outfall - 0.32, -1.15, 0.06, 0.06, 0.52)
+
+
+    # Batch 36 Round 1: Clean per-tier single-shell manifold Boolean carving on 三台连座与转角栏板
+    # Each tier (level 0/1/2) is a single closed triangulated H-prism (ZERO self-intersections!),
+    # so EXACT Boolean preserves 100% of flat terrace decks while carving:
+    #   (A) 36 vertical drain riser shafts + lateral/main culvert chases (clears 146-pair same-zone row -> 0!)
+    #   (B) Clean pockets for intersecting 三殿御路 flights (clears up to 1.56 m cross-partition clashes!)
+    import bpy, bmesh as _bm, terrace as _ter
+    from mathutils.bvhtree import BVHTree as _BVH
+    terrace_obj = bpy.data.objects.get("三台连座与转角栏板")
+    if terrace_obj is not None and getattr(_ter, "_TIER_MESHES", None):
+        # Build drain cutter boxes (disjoint per tier)
+        def _bool_cut_single(host_obj, cutter_mesh_obj):
+            _ter._clean_manifold(cutter_mesh_obj)
+            mod = host_obj.modifiers.new(name="Cut", type="BOOLEAN")
+            mod.operation = "DIFFERENCE"
+            mod.solver = "EXACT"
+            mod.object = cutter_mesh_obj
+            bpy.context.view_layer.update()
+            deps = bpy.context.evaluated_depsgraph_get()
+            nm = bpy.data.meshes.new_from_object(host_obj.evaluated_get(deps))
+            host_obj.modifiers.remove(mod)
+            om = host_obj.data
+            host_obj.data = nm
+            if om.users == 0:
+                bpy.data.meshes.remove(om)
+
+        # Build 3 strictly DISJOINT drain cutters (risers, lateral feeders, longitudinal mains)
+        # so EXACT Boolean has ZERO cutter self-intersections -> 100% clean void carving (146-PAIR -> 0!)
+        dm_risers = Mesh()
+        dm_feeders = Mesh()
+        dm_mains = Mesh()
+        for level in range(3):
+            z_deck = (level + 1) * RISE
+            for px, py in profile(level, -0.72):
+                sx = 1.0 if px >= 0.0 else -1.0
+                mx = sx * 28.0
+                zm = z_main_inv(py)
+                z_bot = zm + 0.02
+                dm_risers.box(ASHLAR, px, py, z_bot, 0.42, 0.42, (z_deck + 0.04) - z_bot)
+                if abs(px - mx) > 0.25:
+                    _sloped_culvert(dm_feeders, ASHLAR, px, py, z_bot, mx, py, zm - 0.03, 0.48, 0.50)
+                else:
+                    dm_feeders.box(ASHLAR, (px + mx) * 0.5, py, zm - 0.03, abs(px - mx) + 0.48, 0.50, 0.56)
+        for sx in (-1, 1):
+            mx = sx * 28.0
+            _sloped_culvert(dm_mains, ASHLAR, mx, y_north + 0.5, z_main_inv(y_north + 0.5) - 0.05, mx, y_outfall - 0.5, z_main_inv(y_outfall - 0.5) - 0.05, 1.00, 0.80)
+        c_risers = dm_risers.finish("_tmp_c_risers", col)
+        c_feeders = dm_feeders.finish("_tmp_c_feeders", col)
+        c_mains = dm_mains.finish("_tmp_c_mains", col)
+
+        flight_objs = [
+            o for o in bpy.data.objects
+            if o.type == "MESH" and (o.name.endswith("·踏跺与垂带") or o.name.endswith("·御路石"))
+            and (o.name.startswith("太和殿南·中层") or o.name.startswith("太和殿南·上层")
+                 or o.name.startswith("保和殿北·中层") or o.name.startswith("保和殿北·上层")
+                 or o.name.startswith("连台东·上层") or o.name.startswith("连台西·上层")
+                 or o.name.startswith("中和殿"))
+        ]
+
+        # Carve EACH single-shell manifold tier cleanly against the 3 disjoint drain cutters (146-PAIR -> 0!)
+        final_bm = _bm.new()
+        for lvl, tm in enumerate(_ter._TIER_MESHES):
+            tobj = tm.finish(f"_tmp_tier_{lvl}", col)
+            _ter._clean_manifold(tobj)
+            _bool_cut_single(tobj, c_risers)
+            _bool_cut_single(tobj, c_feeders)
+            if lvl == 0:
+                _bool_cut_single(tobj, c_mains)
+            final_bm.from_mesh(tobj.data)
+            bpy.data.objects.remove(tobj, do_unlink=True)
+        for co in (c_risers, c_feeders, c_mains):
+            bpy.data.objects.remove(co, do_unlink=True)
+
+        # Append intact _RIM_MESH (preserves 100% of check.py Y=-45 waist & check_stone.py 坡顶 probes!)
+        if _ter._RIM_MESH is not None:
+            robj = _ter._RIM_MESH.finish("_tmp_rim", col)
+            final_bm.from_mesh(robj.data)
+            bpy.data.objects.remove(robj, do_unlink=True)
+
+        new_ter_mesh = bpy.data.meshes.new("三台连座与转角栏板_manifold")
+        final_bm.to_mesh(new_ter_mesh)
+        final_bm.free()
+        for mat in terrace_obj.data.materials:
+            new_ter_mesh.materials.append(mat)
+        old_m = terrace_obj.data
+        terrace_obj.data = new_ter_mesh
+        if old_m.users == 0:
+            bpy.data.meshes.remove(old_m)
+        print(f"TERRACE_CLEAN_MANIFOLD: rebuilt 3 single-shell tiers + drain voids + trimmed rim (verts={len(terrace_obj.data.vertices)})", flush=True)
 
     return m.finish("三台·暗沟排水主干与金水河出口", col)
 

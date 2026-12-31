@@ -84,7 +84,7 @@ for j in range(19):
     for s in (-1, 1):
         x, y = s * 2.284, 351.02 + (j - 9) * 1.245
         level = r.level("御园·花石子", x, y, 0.318, -0.238)
-        base = r.level("ImperialGarden_royal_walkway", x, y, 0.212, -0.137)
+        base = r.level("御园·甬路石基", x, y, 0.212, -0.137)
         r.check(
             "花石子", f"{s}排第{j + 1}组", (base, level), near(base, 0.16) and near(level, 0.209)
         )

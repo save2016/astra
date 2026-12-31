@@ -103,17 +103,17 @@ def waterworks(group):
     assert edit("OuterCourt_marble", lambda p: -415 < p.y < -370) == 8 * (56 + 25 * 5)
     soil = Mesh()
     for side in (-1, 1):
-        soil.box("DarkStone", side * 387.25, 0, -1.5, 21.5, 1004, 1.5)
-        soil.box("DarkStone", 0, side * 491.25, -1.5, 753, 21.5, 1.5)
+        soil.box("DarkStone", side * 386.225, 0, -1.5, 19.45, 999.9, 1.5)
+        soil.box("DarkStone", 0, side * 490.225, -1.5, 753, 19.45, 1.5)
         if side < 0:
             soil.box("CourtyardStone", side * 257.25, 0, -1.5, 238.5, 961, 1.5)
         else:
             # Reserve the actual 30 x 10 metre pond opening south of Wenyuan.
             for a, b, c, d in [
-                (138, 240, -480.5, 480.5),
-                (270, 376.5, -480.5, 480.5),
-                (240, 270, -480.5, -188),
-                (240, 270, -178, 480.5),
+                (138, 239.4, -480.5, 480.5),
+                (270.6, 376.5, -480.5, 480.5),
+                (239.4, 270.6, -480.5, -188.6),
+                (239.4, 270.6, -177.4, 480.5),
             ]:
                 soil.box("CourtyardStone", (a + b) / 2, (c + d) / 2, -1.5, b - a, d - c, 1.5)
     # A single strip per bank, with a true void through the full ground thickness.

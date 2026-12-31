@@ -1,15 +1,15 @@
 {
   "blender/宫城_结构校核.blend": {
-    "bytes": 1391615,
-    "sha256": "0549ec4b09290292967dde32e2aa35a09a9aedb9865211d717b6e9d368342acf"
+    "bytes": 1383464,
+    "sha256": "294f2bd2332d19ee38c2ae5f583464e15828336baf2ab627c4ba6ca95856a0b3"
   },
   "modules/palace/三台与礼器.blend": {
-    "bytes": 1377984,
-    "sha256": "5822ce566c45979f40a9a0072609566aa73162fa1fe4f57ea1ecfb14dac5c059"
+    "bytes": 1482673,
+    "sha256": "94a37e03f871b2448ce4d896951c480c50e8c3d296561188e034d181f7bd6371"
   },
   "modules/palace/三殿御路.blend": {
-    "bytes": 24154643,
-    "sha256": "cc51f3d2cdda3d902f488acbe6dd6941f44cab60a4142b8a3b7de697cbe2c5f9"
+    "bytes": 24155310,
+    "sha256": "8a93707218f74349f6202b567784c3e9ab1bab2f2c13691aefd40c9454614b6e"
   },
   "modules/palace/东六宫.blend": {
     "bytes": 604194,
@@ -60,16 +60,16 @@
     "sha256": "c2fbebdd349c3c50d08b30db3d4a5523bf5c54c63564f6cc3dd3e52a12a3252a"
   },
   "modules/palace/城门角楼与金水河.blend": {
-    "bytes": 968395,
-    "sha256": "eaec044bff48253bfec89933a0a917077e4533c6e47128a3452b5f1438c9c857"
+    "bytes": 1097001,
+    "sha256": "0425f6b3cd1a2f60d137e1d8dc7eae1deec673095fe59001466f5921e78c683f"
   },
   "modules/palace/太和殿内景.blend": {
-    "bytes": 3326520,
-    "sha256": "b0da67b418dd42ee3e57b883270ddff2b8e82435eda28b388ae83595a38742f3"
+    "bytes": 3331883,
+    "sha256": "2274e1963573a1bb2f21c53d73fc779efd4d222295bc2c973a9745b2587dfe61"
   },
   "modules/palace/太和殿外檐.blend": {
-    "bytes": 5783671,
-    "sha256": "3bbd10d79cdf636fc757f0ef099bf16ef13cc280cb6c4057449b6895100263d1"
+    "bytes": 5776084,
+    "sha256": "983b8f651db762a05e0842e9e1ef1876706a70031f9cdf6d8b0a07c4210062f5"
   },
   "modules/palace/宁寿前区.blend": {
     "bytes": 5804532,
@@ -92,8 +92,8 @@
     "sha256": "246a45f4c453a488dabd9dc80f7039c0788512bea4a39a4bfbddfc35ba637f94"
   },
   "modules/palace/御花园植物铺地.blend": {
-    "bytes": 16829232,
-    "sha256": "fecd1758dd3cca12b1cb3bcd4a5446adb98d1484bf85b107d8f193f34f1429ec"
+    "bytes": 16815138,
+    "sha256": "c8bd5a3d6bae7f003ca8d2b0c264d0ec7b18192ca2961bffe2b20cfa65ddebef"
   },
   "modules/palace/慈宁宫正殿院.blend": {
     "bytes": 106701,

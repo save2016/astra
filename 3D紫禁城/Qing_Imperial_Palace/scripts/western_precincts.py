@@ -335,14 +335,147 @@ def apply(master, group):
         legacy_obj_filter={"InnerCourt_red_wood"},
     )
     # Nudge V6 flowerbeds that overlap V4 trees or ImperialGarden_royal_walkway
-    for fl_name, dx, dy in [("V6_FL_0", 2.2, 0.0), ("V6_FL_3", 2.4, 0.0), ("V6_FL_4", -3.2, -2.5), ("V6_FL_18", 4.5, 0.0)]:
+    for fl_name, dx, dy in [("V6_FL_0", 2.2, 0.0), ("V6_FL_3", 2.4, 0.0), ("V6_FL_4", -5.0, -4.0), ("V6_FL_18", 7.8, 0.0)]:
         flo = bpy.data.objects.get(fl_name)
         if flo is not None and flo.library is None:
             flo.location.x += dx
             flo.location.y += dy
-    # Keep 13_内廷与门厅 intact for check_yangxin.py floor & axis elevation checks
+    # Lift V4_T_14 onto royal walkway & clear the 2 visible shallow overlaps (乾清门通道 / 穿堂通道 x InnerCourt_marble)
+    v4_14 = bpy.data.objects.get("V4_T_14")
+    if v4_14 is not None and v4_14.library is None:
+        v4_14.location.z += 0.18
+    for ch_name, dz in [("乾清门通道", 0.285), ("穿堂通道", 0.025)]:
+        cho = bpy.data.objects.get(ch_name)
+        if cho is not None and cho.library is None:
+            cho.location.z += dz
+    # Round 4 (Batch 36): remove migrated legacy ImperialGarden_royal_walkway (now owned by garden.py 御园·甬路石基)
+    ig_rw = bpy.data.objects.get("ImperialGarden_royal_walkway")
+    if ig_rw is not None and ig_rw.library is None:
+        bpy.data.objects.remove(ig_rw, do_unlink=True)
+    ig_wall = bpy.data.objects.get("ImperialGarden_red_wall")
+    if ig_wall is not None and ig_wall.library is None:
+        ig_wall.location.z += 0.101
+    # Strip legacy InnerCourt_yellow_ridge (overlaps 养心殿 roof/facade) & InnerCourt_gold (overlaps 乾清宫月台礼器)
+    _strip_bvh_overlaps(
+        "03_InnerCourt_Palaces",
+        ["养心殿·歇山顶", "养心殿·前殿隔扇及梁枋", "乾清宫·月台龟鹤日晷与嘉量细部"],
+        legacy_obj_filter={"InnerCourt_yellow_ridge", "InnerCourt_gold"},
+    )
+    # Strip legacy 13_内廷与门厅 corridor shells (后寝通道 / 养心殿后墙通道) where they intersect 养心殿 module parts or InnerCourt_marble
+    _strip_bvh_overlaps(
+        "13_内廷与门厅",
+        [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name == "养寝·隔断梁顶" or o.name.startswith("养寝分隔·") or o.name in ("养心殿·前殿主圆柱", "养心殿·前殿隔扇及梁枋", "养心·罩枋与平顶", "InnerCourt_marble"))],
+        legacy_obj_filter={"后寝通道", "养心殿后墙通道"},
+    )
     _strip_bvh_overlaps(
         "02_OuterCourt_ThreeGreatHalls",
         [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("中和") or o.name.startswith("保和"))],
         legacy_obj_filter={"OuterCourt_red_wood", "OuterCourt_yellow_tile", "OuterCourt_caihua"},
     )
+
+    # Round 2+6 (Batch 36): Carve clean underground recesses in 宫城地坪与金水河岸 (Z in [-1.5, 0.0])
+    # Run each disjoint cutter group separately so EXACT Boolean never sees self-intersecting cutters,
+    # and keep z_cap = -0.003 under stairs/drains so the walkable Z=0.0 ground skin stays 100% intact!
+    g_obj = bpy.data.objects.get("宫城地坪与金水河岸")
+    if g_obj is not None and g_obj.type == "MESH" and g_obj.library is None:
+        _bg = bmesh.new()
+        _bg.from_mesh(g_obj.data)
+        bmesh.ops.remove_doubles(_bg, verts=_bg.verts[:], dist=1e-4)
+        bmesh.ops.triangulate(_bg, faces=_bg.faces[:])
+        bmesh.ops.recalc_face_normals(_bg, faces=_bg.faces[:])
+        _bg.to_mesh(g_obj.data)
+        _bg.free()
+        g_obj.data.update()
+
+        def _apply_gcut(cm, tag):
+            if not getattr(cm, 'points', True):
+                return
+            gcut = cm.finish(f"_tmp_gcut_{tag}", bpy.context.scene.collection)
+            mod = g_obj.modifiers.new(name=f"GroundCut_{tag}", type="BOOLEAN")
+            mod.operation = "DIFFERENCE"
+            mod.solver = "EXACT"
+            mod.object = gcut
+            bpy.context.view_layer.update()
+            d2 = bpy.context.evaluated_depsgraph_get()
+            nm = bpy.data.meshes.new_from_object(g_obj.evaluated_get(d2))
+            g_obj.modifiers.remove(mod)
+            om = g_obj.data
+            g_obj.data = nm
+            if om.users == 0:
+                bpy.data.meshes.remove(om)
+            bpy.data.objects.remove(gcut, do_unlink=True)
+
+        deps_g = bpy.context.evaluated_depsgraph_get()
+        box_cnt = 0
+
+        # Batch A: Moat culverts & bridges (disjoint outer perimeter boxes, z_cap = 0.005)
+        cm_a = Mesh()
+        for co in bpy.data.objects:
+            if co.type == "MESH" and (co.name in ("西北进水涵洞闸口", "午门西涵洞闸口", "午门东涵洞闸口", "东南出水涵洞闸口") or co.name.endswith("护城河桥")):
+                eo = co.evaluated_get(deps_g)
+                mw = co.matrix_world
+                pts = [mw @ v.co for v in eo.data.vertices if (mw @ v.co).z < -0.002]
+                if not pts:
+                    continue
+                x0, x1 = min(p.x for p in pts) - 0.02, max(p.x for p in pts) + 0.02
+                y0, y1 = min(p.y for p in pts) - 0.02, max(p.y for p in pts) + 0.02
+                z0 = min(-1.65, min(p.z for p in pts) - 0.02)
+                if 0.005 > z0 + 0.01:
+                    cm_a.box("WhiteMarble", (x0 + x1) * 0.5, (y0 + y1) * 0.5, z0, x1 - x0, y1 - y0, 0.005 - z0)
+                    box_cnt += 1
+        _apply_gcut(cm_a, "moat")
+
+        # Batch B: Lower royal ramp toes (only 踏跺与垂带 — disjoint AABBs that already enclose 御路石; z_cap = -0.003 keeps walkable Z=0.0 intact!)
+        cm_b = Mesh()
+        for co in bpy.data.objects:
+            if co.type == "MESH" and co.name.endswith("·踏跺与垂带") and (
+                co.name.startswith("保和殿北·下层") or co.name.startswith("太和殿南·下层")
+                or co.name.startswith("连台西·下层") or co.name.startswith("连台东·下层")
+            ):
+                eo = co.evaluated_get(deps_g)
+                mw = co.matrix_world
+                pts = [mw @ v.co for v in eo.data.vertices if (mw @ v.co).z < -0.002]
+                if not pts:
+                    continue
+                x0, x1 = min(p.x for p in pts) - 0.02, max(p.x for p in pts) + 0.02
+                y0, y1 = min(p.y for p in pts) - 0.02, max(p.y for p in pts) + 0.02
+                z0 = min(-1.65, min(p.z for p in pts) - 0.02)
+                z1 = -0.003
+                if z1 > z0 + 0.01:
+                    cm_b.box("WhiteMarble", (x0 + x1) * 0.5, (y0 + y1) * 0.5, z0, x1 - x0, y1 - y0, z1 - z0)
+                    box_cnt += 1
+        _apply_gcut(cm_b, "ramps")
+
+        # Batch C: 2 longitudinal underground drain mains (disjoint at X=+/-28.0)
+        cm_c = Mesh()
+        for sx in (-1, 1):
+            cm_c.box("WhiteMarble", sx * 28.0, (-379.05 + 86.0) * 0.5, -1.65, 1.10, 86.0 - (-379.05), 1.645)
+            box_cnt += 1
+        _apply_gcut(cm_c, "drain_mains")
+
+        # Batch D: Outfall headwalls (disjoint at X=+/-28.0, Y=-378.65)
+        cm_d = Mesh()
+        for sx in (-1, 1):
+            cm_d.box("WhiteMarble", sx * 28.0, -378.65, -1.65, 2.20, 1.10, 1.645)
+            box_cnt += 1
+        _apply_gcut(cm_d, "drain_outfalls")
+
+        # Batch E: 36 lateral drain feeders (cut per tier level so feeders at distinct Y never self-intersect)
+        from terrace import profile as _tprof
+        for _lv in range(3):
+            cm_e = Mesh()
+            for _px, _py in _tprof(_lv, -0.72):
+                _mx = 28.0 if _px >= 0.0 else -28.0
+                cm_e.box("WhiteMarble", (_px + _mx) * 0.5, _py, -1.65, abs(_px - _mx) + 0.60, 0.60, 1.645)
+                box_cnt += 1
+            _apply_gcut(cm_e, f"feeders_{_lv}")
+
+        # Batch F: 36 drain riser shafts strictly inside the solid Three Terraces footprint (Z in [-1.65, +0.02])
+        for _lv in range(3):
+            cm_f = Mesh()
+            for _px, _py in _tprof(_lv, -0.72):
+                cm_f.box("WhiteMarble", _px, _py, -1.65, 0.46, 0.46, 1.67)
+                box_cnt += 1
+            _apply_gcut(cm_f, f"risers_{_lv}")
+
+        print(f"GROUND_VOIDS: carved {box_cnt} disjoint AABB underground recesses in 宫城地坪与金水河岸 (verts={len(g_obj.data.vertices)})", flush=True)

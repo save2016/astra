@@ -286,7 +286,7 @@ def rail_runs(level):
             centers = (14, 26) if i == 0 else (18,)
             gaps.extend((length / 2 + s * x, 2.6) for s in (-1, 1) for x in centers)
         elif i in (3, 9):
-            gaps = [(abs(SIDE - p[1]), 2.5)]
+            gaps = [(abs(SIDE - p[1]), 2.50 if level == 2 else 2.72)]
         x0 = 0
         for j, (x, r) in enumerate(sorted(gaps) + [(length, 0)]):
             yield level, i, j, T, x0, x - r, length
@@ -512,31 +512,51 @@ def panel():
     return m
 
 
+_TIER_MESHES = []
+_RIM_MESH = None
+
+
+def _clean_manifold(obj):
+    import bmesh as _bm
+    _b = _bm.new()
+    _b.from_mesh(obj.data)
+    _bm.ops.remove_doubles(_b, verts=_b.verts[:], dist=1e-4)
+    _bm.ops.triangulate(_b, faces=_b.faces[:])
+    _bm.ops.recalc_face_normals(_b, faces=_b.faces[:])
+    _b.to_mesh(obj.data)
+    _b.free()
+    obj.data.update()
+
+
 def make_rails(group):
+    global _TIER_MESHES, _RIM_MESH
     runs = plan()
+    _TIER_MESHES = []
     cores = Mesh()
     for level in range(3):
         z = RISE * level
-        cores.loft(
-            MARBLE,
-            [
-                [(x, y, z + h) for x, y in profile(level, offset, bearing=True)]
-                for h, offset in [
-                    (0, 0.22),
-                    (0.22, 0.22),
-                    (0.36, 0.075),
-                    (0.69, 0.075),
-                    (0.92, -0.036),
-                    (1.65, -0.036),
-                    (1.84, 0.083),
-                    (2.02, 0.083),
-                    (2.19, 0.22),
-                    (RISE - 0.43, 0.22),
-                    (RISE - 0.43, -0.44),
-                    (RISE, -0.44),
-                ]
-            ],
-        )
+        rings = [
+            [(x, y, z + h) for x, y in profile(level, offset, bearing=True)]
+            for h, offset in [
+                (0.001 if level > 0 else 0, 0.22),
+                (0.22, 0.22),
+                (0.36, 0.075),
+                (0.69, 0.075),
+                (0.92, -0.036),
+                (1.65, -0.036),
+                (1.84, 0.083),
+                (2.02, 0.083),
+                (2.19, 0.22),
+                (RISE - 0.43, 0.22),
+                (RISE - 0.43, -0.44),
+                (RISE, -0.44),
+            ]
+        ]
+        cores.loft(MARBLE, rings)
+        tm = Mesh()
+        tm.loft(MARBLE, rings)
+        _TIER_MESHES.append(tm)
+    rim_only = Mesh()
 
     # The rim occupies the top 43 cm above the stepped core. The centre of
     # each drain is left open and the bottom falls towards the mouth.
@@ -544,16 +564,15 @@ def make_rails(group):
         def at(x, y, z):
             return tuple(T @ Vector((x, y, z)))
 
-        cores.loft(
-            MARBLE,
+        _rim_rings = [
             [
-                [
-                    at(x + k * y, y, z)
-                    for y, z in [(-0.22, -0.43), (0.44, -0.43), (0.44, 0), (-0.22, 0)]
-                ]
-                for x, k in ((x0, lo), (x1, hi))
-            ],
-        )
+                at(x + k * y, y, z)
+                for y, z in [(-0.22, -0.43), (0.44, -0.43), (0.44, 0), (-0.22, 0)]
+            ]
+            for x, k in ((x0, lo), (x1, hi))
+        ]
+        cores.loft(MARBLE, _rim_rings)
+        rim_only.loft(MARBLE, _rim_rings)
 
     for l in range(3):
         points = profile(l, 0)
@@ -570,26 +589,26 @@ def make_rails(group):
             start = 0
             for x in sorted(stations)[1:-1]:
                 part(T, start, x - SLOT, lo if start == 0 else 0)
-                cores.loft(
-                    MARBLE,
+                _slot_rings = [
                     [
-                        [
-                            tuple(T @ Vector((u, y, z)))
-                            for y, z in [
-                                (-0.22, -0.43),
-                                (0.44, -0.43),
-                                (0.44, 0),
-                                (0.16, -0.151),
-                                (-0.22, -0.199),
-                            ]
+                        tuple(T @ Vector((u, y, z)))
+                        for y, z in [
+                            (-0.22, -0.43),
+                            (0.44, -0.43),
+                            (0.44, 0),
+                            (0.16, -0.151),
+                            (-0.22, -0.199),
                         ]
-                        for u in [x - SLOT, x + SLOT]
-                    ],
-                )
+                    ]
+                    for u in [x - SLOT, x + SLOT]
+                ]
+                cores.loft(MARBLE, _slot_rings)
+                rim_only.loft(MARBLE, _slot_rings)
                 start = x + SLOT
             part(T, start, L, lo if start == 0 else 0, hi)
     old = bpy.data.objects["三台连座与转角栏板"]
     bpy.data.objects.remove(old, do_unlink=True)
+    _RIM_MESH = rim_only
     cores.finish("三台连座与转角栏板", group)
     sample = {}
     used = set()

@@ -302,7 +302,7 @@ def timber(group, name, cy, w, d, base, top, nx, ny, steps):
         span = 2 * a / n
         for j in range(n):
             x = -a + (j + 0.5) * span
-            y_off, y_sc = (-b - 0.74, 0.45) if name == "太和殿下" else ((-b - 0.58, 0.45) if name == "太和殿上" else (-b - 0.3, 1.0))
+            y_off, y_sc = (-b - 0.72, 0.45) if name == "太和殿下" else ((-b - 0.56, 0.45) if name == "太和殿上" else (-b - 0.3, 1.0))
             frames.append(
                 (
                     f"_{side}_{j:02}",

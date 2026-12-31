@@ -2,9 +2,9 @@
   "config": "200a07b74c9bfd80b2bf65bb6aca76a0ec6274f86a6944ca32b82c9cbb8bf11a",
   "files": {
     "blender/宫城_结构校核.blend": {
-      "bytes": 1383464,
-      "input": "c74fb1760881460214282f135ca2d0cbc3dc4d13726ef061a9fb3a978ba1f47d",
-      "sha256": "294f2bd2332d19ee38c2ae5f583464e15828336baf2ab627c4ba6ca95856a0b3"
+      "bytes": 1379685,
+      "input": "a2163736ea7c103978aae17050cf07edc531256c5f749effaa846b689425795d",
+      "sha256": "c1dce9823755cbff0148d89c63f4050d9969330cc2ed4b908c0d8e02fa82d3c3"
     },
     "modules/palace/三台与礼器.blend": {
       "bytes": 1482673,
@@ -87,9 +87,9 @@
       "sha256": "2274e1963573a1bb2f21c53d73fc779efd4d222295bc2c973a9745b2587dfe61"
     },
     "modules/palace/太和殿外檐.blend": {
-      "bytes": 5776084,
-      "input": "5a51186eaacf895472caf62507b8fcbfec44a38087fbec36eac50965c9b08f6b",
-      "sha256": "983b8f651db762a05e0842e9e1ef1876706a70031f9cdf6d8b0a07c4210062f5"
+      "bytes": 5775493,
+      "input": "aee152fc45dcd721c97a6f79089d6d6f2a07d90c461c42b0f892a10062660716",
+      "sha256": "75f09091f0e28765ac0aa18414680395ea1e07411d270950eb905af275f4396f"
     },
     "modules/palace/宁寿前区.blend": {
       "bytes": 5804532,
@@ -164,21 +164,21 @@
       "/Cameras": "b2566c0c6a055b8714ee91c3d7a2342d3c8c32fc2ebdcdc6fc9ba7ed175e0c81",
       "/Lighting": "6d2ae5e575c19db69569e81f77958a144e64fd2f26792e16bde13ad64c51b76a",
       "/宫城母版": "36f7ac51c68cd129cf991e7e9dc00bffe68a7a261b79fa9ab8a349d3263e4b4d",
-      "/宫城母版/01_OuterDefenses_Moat_Walls": "6c7795a8d8e1e94c18e06b8ce911f34308ef79aeb9c9156c7b9d8d8f358a032c",
-      "/宫城母版/02_OuterCourt_ThreeGreatHalls": "a7580208cbd62af6459a062199a43f326e24566377f067c52a976dfa1d730ef2",
-      "/宫城母版/03_InnerCourt_Palaces": "863bbdb54895a3d366bb06b6857a9102cdbe20f2618b961e9394754f7007ce6b",
-      "/宫城母版/04_ImperialGarden": "55eb53c109dbbdad9f444e6183dff5247b2e58e847f41bd9ac58f3c373d66964",
+      "/宫城母版/01_OuterDefenses_Moat_Walls": "cf81fffb5e09208274388fa7a5b3dc785a8df70fc06a7b53bb457deef6dffc32",
+      "/宫城母版/02_OuterCourt_ThreeGreatHalls": "a19c57f3e6e8d0151690a53b133720c8c96320ca50be400174428e02f1ea530b",
+      "/宫城母版/03_InnerCourt_Palaces": "58a729898fc688e4c3fbccd09adf6bd36ec373bae00981b8f5ec12133a46adbc",
+      "/宫城母版/04_ImperialGarden": "4a4e7fcbcc4cf4381c144df0be86c5ac8b30953267d0cfd4703aac094b469c75",
       "/宫城母版/05_Interiors": "fcd4746d35ff49230d9f33595053bc8b8078a396134f9a5c23f15283df167fbd",
       "/宫城母版/09_InnerGardens": "3aba967322c5070394ddaee64419e1f654fe7109246eb641a6c181c6715381c6",
       "/宫城母版/10_城门与接墙": "4d8274986f136b20071acb7b18a34c69f7f228b4ca7ad88e345193623987d5a0",
       "/宫城母版/11_金水河与石桥": "71c044496d361d2f4b658c7ef7e15c845b465c25438e0f50352ae168c6af9099",
       "/宫城母版/12_三台": "36f7ac51c68cd129cf991e7e9dc00bffe68a7a261b79fa9ab8a349d3263e4b4d",
-      "/宫城母版/13_内廷与门厅": "567c1acc2a4df85bae74d138815f7199ee426854ce0e5ca663fc1395f426ebcd",
+      "/宫城母版/13_内廷与门厅": "27ba4ee33037f269c1079156f5d81bd493d4f96c01805ae1fbfcd2f61ed3961a",
       "/宫城母版/20_保和殿": "8f022637b6d624cece4841510fe51003cc4e16c289095fe825c6a13bd9a06694",
       "/宫城母版/21_钦安殿": "d10692cfb79f8cd0619ba9665238f3e169da6db5d17cb75eaddca13c47769865",
       "/宫城母版/22_养心殿": "b7bf671b081766bb2aad9a8d8c854f229223753dc9a1b9505cfd0f1eedbd59d9",
       "/宫城母版/23_文华殿区": "b7c2089bd05b702a125f4ea36dd633142a8de811f882f6482df19e607df455c8",
-      "/宫城母版/30_太和殿檐脊": "ad81b5b85d6eefb3fd5ec5bca027beb14da6504547bbfc7e1d4a095848986022",
+      "/宫城母版/30_太和殿檐脊": "c95261266aa02216400ad1a48a7bb68cd21031bb98c909cc44852ff8b3d42255",
       "/宫城母版/31_中和殿四面": "e9332f92d546aba6e732552f27803cf69427fd0c6b440b2302cdcdf68673c752",
       "/宫城母版/40_三殿御路": "70723483745d26b98ddc8552b97f6b4704adc8a7dfb2457c992af14cde33d658",
       "/宫城母版/41_三台石作": "841d9e398e59a64da736e72c339777a627e3be9132b1bedf293b70673f7e1fbc",
@@ -256,10 +256,10 @@
     },
     "distinct_meshes": 633,
     "instances": {
-      "edges": 26657010,
-      "loops": 53244144,
-      "polygons": 12951686,
-      "vertices": 14526373
+      "edges": 26657165,
+      "loops": 53244632,
+      "polygons": 12951808,
+      "vertices": 14526421
     },
     "material_count": 113,
     "materials": "326db21ec3e542d5dee912bfdedb7c0d3a9a4e8b6927fb825b721a10c5e964f5",
@@ -271,7 +271,7 @@
       "resolution_x": 1920,
       "resolution_y": 1080
     },
-    "unique_faces": 4520330,
+    "unique_faces": 4520452,
     "unique_meshes": 633,
     "world": "a6b642a4d52a2ece4bf4810346aa64fd590088d65808a4a5f40533b1dcc3ec6c"
   }

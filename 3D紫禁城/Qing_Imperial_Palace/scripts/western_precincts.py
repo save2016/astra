@@ -279,7 +279,20 @@ def apply(master, group):
         ],
         legacy_obj_filter={"InnerCourt_caihua", "InnerCourt_yellow_tile", "InnerCourt_red_wood", "InnerCourt_red_wall"},
     )
-    _strip_bvh_overlaps("03_InnerCourt_Palaces", ["养心殿·偏西两间抱厦"])
+    _strip_bvh_overlaps("03_InnerCourt_Palaces", ["养心殿·偏西两间抱厦"], legacy_obj_filter={"InnerCourt_caihua", "InnerCourt_yellow_tile", "InnerCourt_red_wood", "InnerCourt_red_wall"})
+    # Trim ONLY the protruding porch foundation of 养心殿·偏西两间抱厦 (Y < 198.10) from InnerCourt_marble so 养心殿·前殿隔扇及梁枋 (Y >= 198.17) keeps 100% support
+    _icm = bpy.data.objects.get("InnerCourt_marble")
+    _bx = bpy.data.objects.get("养心殿·偏西两间抱厦")
+    if _icm is not None and _bx is not None and _icm.library is None:
+        _bm = bmesh.new()
+        _bm.from_mesh(_icm.data)
+        _mw = _icm.matrix_world
+        _del = [f for f in _bm.faces if -116.0 <= (_mw @ f.calc_center_median()).x <= -80.0 and 191.5 <= (_mw @ f.calc_center_median()).y <= 198.05]
+        if _del:
+            bmesh.ops.delete(_bm, geom=_del, context="FACES")
+            _bm.to_mesh(_icm.data)
+            _icm.data.update()
+        _bm.free()
     _strip_bvh_overlaps(
         "01_OuterDefenses_Moat_Walls",
         ["西掖门城台与券洞", "东掖门城台与券洞", "午门接墙1", "午门接墙-1", "午门城台与券洞"],
@@ -295,7 +308,7 @@ def apply(master, group):
     _strip_bvh_overlaps(
         "04_ImperialGarden",
         [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("天一·") or o.name.startswith("堆秀·") or o.name.startswith("御园·") or o.name.startswith("御花园·") or o.name.startswith("柏·"))],
-        legacy_obj_filter={"ImperialGarden_red_wall", "ImperialGarden_marble", "ImperialGarden_yellow_tile", "ImperialGarden_water"},
+        legacy_obj_filter={"ImperialGarden_red_wall", "ImperialGarden_yellow_tile", "ImperialGarden_water"},
     )
     _strip_bvh_overlaps(
         "01_OuterDefenses_Moat_Walls",
@@ -319,11 +332,7 @@ def apply(master, group):
     print(f"VEG_LIFT: lifted {lifted} dipping V4/V6 vegetation objects to Z>=0.002m", flush=True)
 
     # Round 3A (Batch 35): clear remaining 01/02/03 legacy overlaps (incl. all 3 visible shallow) & separate V6_FL_0/4/18 from V4 trees
-    _strip_bvh_overlaps(
-        "01_OuterDefenses_Moat_Walls",
-        [o.name for o in bpy.data.objects if o.type == "MESH" and ("城台与券洞" in o.name or "护城河桥" in o.name or o.name == "筒子河石砌驳岸" or o.name.startswith("保和殿北·下层"))],
-        legacy_obj_filter={"OuterDefenses_dark_stone", "OuterDefenses_outer_ground"},
-    )
+    # Batch 37: kept OuterDefenses_dark_stone & OuterDefenses_outer_ground intact (restores support for 12 moat/bridge/ground objects)
     _strip_bvh_overlaps(
         "02_OuterCourt_ThreeGreatHalls",
         ["保和·山墙与檐枋", "保和殿·下檐与五进深", "太和殿下和玺_南_05"],
@@ -352,9 +361,7 @@ def apply(master, group):
     ig_rw = bpy.data.objects.get("ImperialGarden_royal_walkway")
     if ig_rw is not None and ig_rw.library is None:
         bpy.data.objects.remove(ig_rw, do_unlink=True)
-    ig_wall = bpy.data.objects.get("ImperialGarden_red_wall")
-    if ig_wall is not None and ig_wall.library is None:
-        ig_wall.location.z += 0.101
+    # Batch 37: keep ImperialGarden_red_wall seated on Z=0.0 (reverted +0.101m lift that left it floating)
     # Strip legacy InnerCourt_yellow_ridge (overlaps 养心殿 roof/facade) & InnerCourt_gold (overlaps 乾清宫月台礼器)
     _strip_bvh_overlaps(
         "03_InnerCourt_Palaces",
@@ -365,7 +372,7 @@ def apply(master, group):
     _strip_bvh_overlaps(
         "13_内廷与门厅",
         [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name == "养寝·隔断梁顶" or o.name.startswith("养寝分隔·") or o.name in ("养心殿·前殿主圆柱", "养心殿·前殿隔扇及梁枋", "养心·罩枋与平顶", "InnerCourt_marble"))],
-        legacy_obj_filter={"后寝通道", "养心殿后墙通道"},
+        legacy_obj_filter={"养心殿后墙通道"},
     )
     _strip_bvh_overlaps(
         "02_OuterCourt_ThreeGreatHalls",

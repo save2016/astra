@@ -140,7 +140,9 @@ def flight(group, label, at, y, angle, level, run, half, steps, ramp=None):
                 h - 0.001,
             )
         x = sign * (half - 0.2)
-        slope(m, MARBLE, x, 0.4, 0, run, low + 0.16, high + 0.16, low + 0.001)
+        r_end = run if ramp else (run - 0.028)
+        z_end = high if ramp else (low + r_end / run * RISE)
+        slope(m, MARBLE, x, 0.4, 0, r_end, low + 0.16, z_end + 0.16, low + 0.001)
         # Continuous sloping stone parapet and coping.
         m.loft(
             MARBLE,
@@ -149,13 +151,13 @@ def flight(group, label, at, y, angle, level, run, half, steps, ramp=None):
                     (x + u, t, low + t / run * RISE + v)
                     for u, v in [(-0.095, 0.16), (0.095, 0.16), (0.095, 0.84), (-0.095, 0.84)]
                 ]
-                for t in (0, run)
+                for t in (0, r_end)
             ],
         )
         stroke(
             m,
             MARBLE,
-            [(x, t, low + t / run * RISE + 0.884) for t in (0, run)],
+            [(x, t, low + t / run * RISE + 0.884) for t in (0, r_end)],
             [0.085, 0.085],
             10,
         )

@@ -691,7 +691,7 @@ def ground(g):
     m = Mesh()
     for s in (-1, 1):
         for i in range(12):
-            m.box(PAVERS[(i + 1) % 4], 3.404 * s, 339.61 + 2.06 * i, 0.101, 0.74, 2.011, 0.250)
+            m.box(PAVERS[(i + 1) % 4], 3.484 * s, 339.61 + 2.06 * i, 0.101, 0.90, 2.011, 0.300)
     # Keep grade accessible between the east walk and the stone dragon forecourt without intersecting 堆秀·石龙水法±1 or stone lanterns (Z=0.100).
     m.box(PALE, 48.0, 429.40, 0.002, 3.20, 0.55, 0.065)
     m.box(PALE, 48.0, 427.85, 0.002, 5.90, 1.15, 0.096)

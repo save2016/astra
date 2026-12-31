@@ -157,10 +157,10 @@ def _build_baohe_details(col):
             _hollow_collar(m_col, GOLD, x, cy, F + 0.38, 0.08, 0.568, 0.62, sides=sides)
             # Hollow capital dougong collar strictly BELOW Z=15.181 (Z=14.32..15.175) & clear of 保和·御额 (Y<=46.982)
             dg_sides = tuple(sd for sd in sides if not (s > 0 and i == 3 and sd in ("S", "E")) and not (s > 0 and i == 4 and sd in ("S", "W")))
-            _hollow_collar(m_col, GOLD, x, cy, 14.34, 0.16, 0.568, 0.69, sides=dg_sides)
-            _hollow_collar(m_col, GREEN, x, cy, 14.50, 0.28, 0.568, 0.78, sides=dg_sides)
-            _hollow_collar(m_col, GOLD, x, cy, 14.78, 0.20, 0.568, 0.86, sides=dg_sides)
-            _hollow_collar(m_col, GREEN, x, cy, 14.98, 0.19, 0.568, 0.92, sides=dg_sides)
+            _hollow_collar(m_col, GOLD, x, cy, 14.34, 0.16, 0.568, 0.74, sides=dg_sides)
+            _hollow_collar(m_col, GREEN, x, cy, 14.50, 0.28, 0.568, 0.84, sides=dg_sides)
+            _hollow_collar(m_col, GOLD, x, cy, 14.78, 0.20, 0.568, 0.92, sides=dg_sides)
+            _hollow_collar(m_col, GREEN, x, cy, 14.98, 0.19, 0.568, 0.98, sides=dg_sides)
     m_col.finish("保和殿·金柱柱础与斗栱细部", col)
 
     # 2. 7-panel screen gilded dragon cresting (host 屏心 top = 12.014 - 0.134*|k|), dais finials (outside 地平 X=+/-3.891) & bronze censers

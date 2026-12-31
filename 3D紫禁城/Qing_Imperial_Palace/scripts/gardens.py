@@ -225,7 +225,7 @@ def boundary(g, label, x, y, w, d, gate_x, back=False):
             fence(m, s * (w / 4 + 1), d / 2, w / 2 - 2, 3.216)
     if not back:
         fence(m, 0, d / 2, w, 3.216)
-    m.finish(label + "·园地", g, pose(x, y, 0))
+    m.finish(label + "·园地", g, pose(x, y, 0.002 if label == "乾隆园" else 0))
     gate(g, label, pose(gate_x, y - d / 2, Z))
 
 

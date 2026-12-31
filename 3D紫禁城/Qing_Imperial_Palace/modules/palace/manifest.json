@@ -12,9 +12,9 @@
       "sha256": "45d5832e2128fe57de69e4480273aa1e3adc6573ddb560e0bdf5f94cfdfb4c73"
     },
     "modules/palace/三殿御路.blend": {
-      "bytes": 24155286,
-      "input": "79bd6603a2ee49aefa9aa5759f85b3a6721390a0fd889c0490372d671bf58f3d",
-      "sha256": "17a08b9219c715ed87e52f8c2790ff01cd0c01354efe458a7254f7caa44057f8"
+      "bytes": 24154840,
+      "input": "3384768d51deb6e954d3f4a02cb58a88df5f7a36c7d6b4afdd6a092959281a1b",
+      "sha256": "29501a6df75ae5bd780b4a5bda4b6e22c06c8f90d2cfaf82ee4e83d7c3304da7"
     },
     "modules/palace/东六宫.blend": {
       "bytes": 605109,
@@ -32,19 +32,19 @@
       "sha256": "6fcc4004e84da0c547e6781341e9cfa346a41cf6560ad4b5b89abe19f9c355f4"
     },
     "modules/palace/乾清宫.blend": {
-      "bytes": 918747,
-      "input": "07bf0835b0334bd58403b922d82d24730fe7a758abc923d97e8c458eb333fbc6",
-      "sha256": "29df1939113c4906c4a617cd0d2827a9b75ebad1bd8e3006003a8d12c81752c8"
+      "bytes": 918226,
+      "input": "3a0ee0c8bb83a76ce8b611b9b1ded3ca4fd478f910adb3695cb50f48b9e83dd1",
+      "sha256": "56922bc74814f0879422cf3a34ce2c318c436c56c889200d938f06990f6431a9"
     },
     "modules/palace/乾隆花园.blend": {
-      "bytes": 5179226,
-      "input": "7e1b56c854884996581d89d0b3fbf76fa6b947143d1da875ed7c1235140386ce",
-      "sha256": "59c7d015b93a1a51c5dd4ddf9f31f352fdb59045c21e8cd86eec62e6bc9c8775"
+      "bytes": 5179148,
+      "input": "e7be56d3a6de5874b556c320a5f4ad8fb451b5889523c8ae5a381868af44983b",
+      "sha256": "c4f26909532fec20a207e95df8d6356a7ef67afceb1a4a62ca52b694e24e5fe0"
     },
     "modules/palace/交泰殿.blend": {
-      "bytes": 1101103,
-      "input": "e0e66889ac4cac34f279edf02fe2149b70ae157a484ea5d751c1573f75f86c79",
-      "sha256": "7ba02d2afffdc1a730fbaf66aa370aaa296389cd9e48818f402a0b3e52677f0f"
+      "bytes": 1101274,
+      "input": "48f450c6717e4f0c022a89a603fab65d21d6d10e817fd878916faa0e51d4149e",
+      "sha256": "47d7a5901919da71ecdbee264d7a2d5816610be1b760386b91a569a6bc30f3db"
     },
     "modules/palace/保和殿.blend": {
       "bytes": 5372283,
@@ -72,14 +72,14 @@
       "sha256": "b809f2f3ec39b1578391893d816722da6ede52a046cd05e3ebd7bed5dc921cf9"
     },
     "modules/palace/城垣与马道.blend": {
-      "bytes": 302918,
-      "input": "4822d6014e48994c1b82fc084c97bfd9c5be4696d19caa45e95b69e6e4f4b7f5",
-      "sha256": "39fb8e05a90289d6fc21dc51d385fcbfea980f2ef24c0c6cc7577ac434188907"
+      "bytes": 301444,
+      "input": "4d12ad5951e8744af60a7348cda386969af9d427af0ec87911fdfea7c9a00286",
+      "sha256": "8c458932931d762b2f57b7deb9b87acb2c32aba146805050d62c1d35b86ab231"
     },
     "modules/palace/城门角楼与金水河.blend": {
-      "bytes": 1084836,
-      "input": "64dce12d1c306184d82731d8b6523617c03de3c593b1bf1dbf07434c6f3db255",
-      "sha256": "245d834db1f3306f7afd0f711037aa7391ba79513283eb02b30cd86a0b3fc764"
+      "bytes": 1083126,
+      "input": "63c6d1aa7bf6a7c581b5c66d91c23969c176f3b958d6e415f5621068e250b080",
+      "sha256": "be7aada778bb21592875e7ab5e22a7297832f7725c683f9e47f4f702c2ba2cc4"
     },
     "modules/palace/太和殿内景.blend": {
       "bytes": 3326256,
@@ -112,9 +112,9 @@
       "sha256": "d05f155bca45cbd958c9744a8da119a6b8f0c0e6ca3e77926233f04bc12bd5d1"
     },
     "modules/palace/御花园建筑.blend": {
-      "bytes": 4332123,
-      "input": "57d71f049e88d4f80071735c0e81390dcd2c5f157db598e0dc851d268652de94",
-      "sha256": "daf2a7cadc9fb2e46309a89536cecc97763686ba33c249ed12ef4ac193ab0375"
+      "bytes": 4333030,
+      "input": "a3204b998356034dce8cb181a522f5b40a8b9869c06196a6d37fa49258ba6a2d",
+      "sha256": "fd571bf462f5b8ccacd0e6b11830589874e8d6bc985a0c6c7d0d4bbfcfb8ac82"
     },
     "modules/palace/御花园植物铺地.blend": {
       "bytes": 16815631,
@@ -137,9 +137,9 @@
       "sha256": "0491797f406e9f223e370e5def75e2776d5bc12a2fb3d929176844fb5ec5b063"
     },
     "modules/palace/文华殿区.blend": {
-      "bytes": 6383768,
-      "input": "a0c674a876e6c344105489b03097796821fe9dcc564caa09a8de4cd3d35f50dd",
-      "sha256": "bf985f9725b38a8acf513a7508d692e9104d5f8014d8faebf7d22c86ae4996e0"
+      "bytes": 6383431,
+      "input": "9eb97bc0ef1aa845ab912e3ee8f9fbad2d6b1dd2bcd1fdef8183e0c1b0f680ac",
+      "sha256": "b1d31f263747c6f4dc46382a34b5c2022951dc1faad4cbffddd8eee927df084a"
     },
     "modules/palace/武英殿区.blend": {
       "bytes": 106386,
@@ -171,16 +171,16 @@
       "/宫城母版/05_Interiors": "735deaf59e18a02c09e7b54c18c1110dc43e273858b8795381442f007aa6e4f7",
       "/宫城母版/09_InnerGardens": "886bed0821ef6cc43acea6f2ae033d37b3c7fc47b1002ad70f083804e86f1232",
       "/宫城母版/10_城门与接墙": "259897205c269a8e7a6cf7feaa317002c04d249d2b3ef532e5526484a290773a",
-      "/宫城母版/11_金水河与石桥": "f3da460e82bedf66df5b0d018b25a3771b5287e14b2ced4bc62102bf17f2d964",
+      "/宫城母版/11_金水河与石桥": "651bbfe248d12d4eb2ef7c608f7a4e06d7534c9c71e2a399b2f7d1b38866dbad",
       "/宫城母版/12_三台": "36f7ac51c68cd129cf991e7e9dc00bffe68a7a261b79fa9ab8a349d3263e4b4d",
       "/宫城母版/13_内廷与门厅": "f5bfbe9158cdb1464381bcb7885dc189e9dacaef29a129d0bcb047e9ada5ac84",
       "/宫城母版/20_保和殿": "8f022637b6d624cece4841510fe51003cc4e16c289095fe825c6a13bd9a06694",
-      "/宫城母版/21_钦安殿": "d10692cfb79f8cd0619ba9665238f3e169da6db5d17cb75eaddca13c47769865",
+      "/宫城母版/21_钦安殿": "7f9065b1948d277373a7356d69e376aa38d2f2849d3eabab4917e4051242d994",
       "/宫城母版/22_养心殿": "2bf1051788f497633fd88d4f0756aaaa8033c3962d6fe2552176690cd18317a3",
-      "/宫城母版/23_文华殿区": "b7c2089bd05b702a125f4ea36dd633142a8de811f882f6482df19e607df455c8",
+      "/宫城母版/23_文华殿区": "a86b7e393be692bc038cee37c66fe37f83806dd09c13f198de1db89137e5b7fb",
       "/宫城母版/30_太和殿檐脊": "54b0a1137a5334478365d50a2706171f4f1c1172a4b340e2b8e3415e63f5facb",
       "/宫城母版/31_中和殿四面": "e9332f92d546aba6e732552f27803cf69427fd0c6b440b2302cdcdf68673c752",
-      "/宫城母版/40_三殿御路": "7bbd73f61c1ad2b7f992e2be80be83f767c6da045e4e4cd85dacbd2dbc5c3bb3",
+      "/宫城母版/40_三殿御路": "b33b0728751205d9b8c0808f1552807ec9078bf8e936454d92eed3d62d12ba31",
       "/宫城母版/41_三台石作": "841d9e398e59a64da736e72c339777a627e3be9132b1bedf293b70673f7e1fbc",
       "/宫城母版/42_月台礼器": "8d67d4c7faf971bb4eb3a4d8ed8cae6d162e274308947869ede42ebecb8beee9",
       "/宫城母版/50_太和殿柱网与门窗": "4d7fc399451861247062ca67d8c92dc783317848242db27311c526db6e40beff",
@@ -210,13 +210,13 @@
       "/宫城母版/B4_畅音阁与阅是楼": "2db66595bdccb86646f23045d2988f77a33c948ff6f1b5684ccfd5d0f93a1f39",
       "/宫城母版/B5_慈宁宫花园": "7810260b411639b54b26c80d6cf2f4f0c768d7bf7aef3a3c92283d718b9437c3",
       "/宫城母版/B6_建福宫花园": "81b737204ddf1e29b3ba6e15f596ce7e66dd5b7c9228245b4f27b14270965642",
-      "/宫城母版/B7_乾隆花园": "dab075d4614dd83ef4dfb52c75060fa57ab1e71bb203b8b5c52cf450ce3ec8d8",
+      "/宫城母版/B7_乾隆花园": "784b43160ef10475bfb595d12f859b3aa64b2568b94fa512311737ca5fec0a6e",
       "/宫城母版/B8_宁寿后寝": "5b3338201eba04ead1a5e3df1a3a909923928fa9a3ab5ee7ecf6d5113a99744c",
-      "/宫城母版/B9_城墙与马道": "3ce54f21a0ea65baf9e6f5541c0f6f27aab8e9297a98470a5bc3822e0586e8d8",
+      "/宫城母版/B9_城墙与马道": "8b8db66ece3f2dd9ba1fa6cf39d5c56e939d7227062f4258c3b6af877139251b",
       "/宫城母版/C0_筒子河与桥台": "5c8def2efd95536cf3fe7e75cad6217842aed09e553e2127d3c352fb959e9df0",
       "/宫城母版/C2_太和三台细部": "371dba7b763f30399a6122fea18e477e08e701aa376197ae90f578adc4a018aa",
       "/宫城母版/C2a_太和殿外檐细部": "297b6c09fe6154dde4376e801ba12b19e7cb0f5c01a6975c4ad3c463dd303511",
-      "/宫城母版/C3a_交泰殿细部": "587940d809e8c062ac4bdebc483ff605a682f2a824111320a5f13a944dd6f9bd",
+      "/宫城母版/C3a_交泰殿细部": "523320064df9324ee9f18ec0b0db52fa4f88cc95338218165281f971fc31067d",
       "/宫城母版/C3b_坤宁宫细部": "2c37ecb12c0a8f20a40d60f1760578d28dc39ccba3cc2ddd78c6318657bbc8ce",
       "/宫城母版/C3c_宁寿前区细部": "c938882c523eb63251ecf49504ac6b2bc42791a60ab3108e6ecbac93050291f6",
       "/宫城母版/C3d_慈宁园细部": "f4cdf848e2dfa02e9f37646e0c70e8b928a5a89e6f3a088aaf9f536a6897cdac",
@@ -226,7 +226,7 @@
       "/宫城母版/C4a_东六宫细部": "31961dd92c473af84bc895a1899bb97b2e984b702d19f9ca92307ec04188a140",
       "/宫城母版/C4b_西六宫细部": "8cb6cc46576e7ae105d8a47eedfe8f2baf5ad48cfc978e11deafc200288a271c",
       "/宫城母版/C4c_保和殿细部": "82a42afbd528eabcde7aa7d4b9e13a39ece05f3bdf2cef02545c67adad449d80",
-      "/宫城母版/C5_乾清养心御园细部": "77c32e5ce36229716b64defec986fdd6bce2f5672394dd7b63b84fc24127ffe8",
+      "/宫城母版/C5_乾清养心御园细部": "0dbc38d9adca956da4dc24b1190d53421afa3f8c4cfaa1eecce988033e46cfed",
       "/宫城母版/C5b_养心殿细部": "a40555705294223a7325f70262d31618e9ade75b773b2e61d4541465bef440a6",
       "/宫城母版/C5c_御花园细部": "15f93ebcf9ad65d1646dbee36a4f4f4f658905f4a01359a183ee5b0f099e4cfc",
       "/宫城母版/C6_外朝文华畅音细部": "31e7b033a2e745a7d8915e99b458d3cd445be82a33628a03ed19962f704a3cf9",

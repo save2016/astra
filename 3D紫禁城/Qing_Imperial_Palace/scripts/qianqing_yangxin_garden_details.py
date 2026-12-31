@@ -39,7 +39,7 @@ def _oct(m, mat, cx, cy, z0, z1, r0, r1=None):
 def _build_qianqing_terrace_ritual(col):
     """Qianqinggong south terrace (Z=2.60): East sundial (日晷), West standard measure (嘉量), bronze tortoises & cranes (龟鹤), and balustrade finials."""
     m = Mesh()
-    zt = 2.60
+    zt = 2.602
     # 1. East Equatorial Sundial (日晷) at (+10.50, 186.50)
     sx, sy = 10.50, 186.50
     m.box(MARBLE, sx, sy, zt, 2.20, 2.20, 0.32)

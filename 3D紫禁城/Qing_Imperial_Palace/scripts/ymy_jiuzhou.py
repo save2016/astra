@@ -147,8 +147,8 @@ def build_jiuzhou_module():
     # 5.3 碧桐书院 (OSM: -488.4, 127.9)
     bx, by = lm_xy(osm, "碧桐书院", (-488.4, 127.9))
     build_chinese_hall(col_jz, "YMY_碧桐书院_主殿", bx, by, LAND_Z, 19.0, 9.5, 4.2, 2.8, 0.8, "xieshan", "YMY_GreyTile", bays=5, xumi=True, true_xieshan=True, verandah="front_back", stairs="front_back")
-    build_chinese_hall(col_jz, "YMY_碧桐书院_东书斋", bx + 17.5, by - 4.0, LAND_Z, 11.0, 6.0, 3.4, 2.2, 0.6, "juanpeng", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, verandah="front", stairs=False)
-    build_chinese_hall(col_jz, "YMY_碧桐书院_西书斋", bx - 17.5, by - 4.0, LAND_Z, 11.0, 6.0, 3.4, 2.2, 0.6, "juanpeng", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, verandah="front", stairs=False)
+    build_chinese_hall(col_jz, "YMY_碧桐书院_东书斋", bx + 16.0, by - 4.0, LAND_Z, 11.0, 6.0, 3.4, 2.2, 0.6, "juanpeng", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, verandah="front", stairs=False)
+    build_chinese_hall(col_jz, "YMY_碧桐书院_西书斋", bx - 16.0, by - 4.0, LAND_Z, 11.0, 6.0, 3.4, 2.2, 0.6, "juanpeng", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, verandah="front", stairs=False)
     build_pavilion_obj(col_jz, "YMY_碧桐书院_桐荫亭", bx, by - 16.0, LAND_Z, radius=4.2, eave_h=3.4, roof_h=2.4, sides=6, tile_mat="YMY_GreyTile", railing=True)
 
     # 5.4 慈云普护 (OSM: -573.8, 75.2) — 观音大士殿 + 欢喜佛楼

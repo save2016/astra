@@ -1,17 +1,17 @@
 {
   "stage": "整体模型",
-  "completed_batch": 47,
-  "next_batch": 48,
-  "next_task": "第 48 批：当前全部 29 项真实穿插与 2 项外部可见浅穿插均已核定建档（0 项未处理）；后续按用户决策开展三殿御路体系重构或整城地形与独立台基重绘",
+  "completed_batch": 48,
+  "next_batch": 49,
+  "next_task": "第 49 批：穿插（real=29/vis_shallow=2 全建档）与支承缩减回归（12/29/30/6 全审计收紧）均已闭环；后续按用户决策开展第五节暂缓项或三殿御路/整城地形重绘",
   "next_prompt": "../评审结果/下一步制作提示词.md",
-  "input_revision": "4b0a6beae2ecfce3f4e42dea0662a28fb7955071",
+  "input_revision": "9ba8a269c94c92681995ee4f9aef47a748685366",
   "assets": [
     "blender/宫城_结构校核.blend",
     "scenes/北京城_对位.blend"
   ],
   "preview_range": [
-    489,
-    492
+    493,
+    496
   ],
   "checks": [
     [
@@ -200,7 +200,7 @@
       6
     ]
   ],
-  "evidence": "references/第47批依据.md",
+  "evidence": "references/第48批依据.md",
   "pending": [
     "高清 1080p 检查图重出与 Cycles/EEVEE 渲染对比评测已按用户指示顺延留档（当前阶段仅做模型与静态检查）。",
     "宫城外围、城墙与护城河",

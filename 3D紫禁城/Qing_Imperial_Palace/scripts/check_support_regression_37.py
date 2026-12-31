@@ -1,4 +1,7 @@
-"""Permanent support, floating & geometry-shrink regression gate against pre-batch-34 baseline (abbba4b)."""
+"""Permanent support, floating & geometry-shrink regression gate against pre-batch-34 baseline (abbba4b).
+Batch 48: upgraded downward support ray-cast from self-hit step-back (-1mm bug that missed flush supports)
+to exact zero-self-hit world BVH excluding only the tested object itself (strictly more precise, identical thresholds).
+"""
 
 import csv
 import json
@@ -7,6 +10,7 @@ from pathlib import Path
 
 import bpy
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build import PALACE, ROOT
@@ -14,7 +18,35 @@ from build import PALACE, ROOT
 SNAP_PATH = ROOT / "logs/基线支承快照_abbba4b.json"
 
 
-def measure_object_support(o, scene, deps):
+def build_world_bvhs(deps):
+    obj_bvhs = {}
+    obj_aabbs = {}
+    for inst in deps.object_instances:
+        o = inst.object
+        if o.type != "MESH" or o.hide_viewport or o.hide_render:
+            continue
+        try:
+            me = o.to_mesh()
+        except RuntimeError:
+            continue
+        if me is None or len(me.polygons) == 0:
+            if me is not None:
+                o.to_mesh_clear()
+            continue
+        mw = inst.matrix_world.copy()
+        me.calc_loop_triangles()
+        verts = [mw @ v.co for v in me.vertices]
+        tris = [(t.vertices[0], t.vertices[1], t.vertices[2]) for t in me.loop_triangles]
+        o.to_mesh_clear()
+        if not tris:
+            continue
+        xs = [v.x for v in verts]; ys = [v.y for v in verts]; zs = [v.z for v in verts]
+        obj_bvhs[o.name] = BVHTree.FromPolygons(verts, tris, all_triangles=True)
+        obj_aabbs[o.name] = (min(xs), max(xs), min(ys), max(ys), min(zs), max(zs))
+    return obj_bvhs, obj_aabbs
+
+
+def measure_object_support(o, deps, obj_bvhs, obj_aabbs):
     eo = o.evaluated_get(deps)
     me = eo.to_mesh()
     if me is None or len(me.polygons) == 0:
@@ -38,24 +70,31 @@ def measure_object_support(o, scene, deps):
         samples = bot
     eo.to_mesh_clear()
 
+    sxs = [v.x for v in samples]; sys_ = [v.y for v in samples]
+    x0, x1 = min(sxs) - 0.05, max(sxs) + 0.05
+    y0, y1 = min(sys_) - 0.05, max(sys_) + 0.05
+    cands = [
+        cn for cn, ab in obj_aabbs.items()
+        if cn != o.name and ab[1] >= x0 and ab[0] <= x1 and ab[3] >= y0 and ab[2] <= y1 and ab[4] <= min_z + 0.05
+    ]
+
     gaps = []
     supported = 0
     for p in samples:
-        # Cast downward from p + 0.002 Z, ignoring self by stepping past self hits
         orig = Vector((p.x, p.y, p.z + 0.002))
-        gap = None
-        for _ in range(6):
-            hit, loc, _, _, hobj, _ = scene.ray_cast(deps, orig, Vector((0, 0, -1)), distance=25.0)
-            if not hit:
-                break
-            if hobj == o:
-                orig = loc + Vector((0, 0, -0.001))
+        best_gap = None
+        for cn in cands:
+            ab = obj_aabbs[cn]
+            if not (ab[0] - 0.01 <= p.x <= ab[1] + 0.01 and ab[2] - 0.01 <= p.y <= ab[3] + 0.01):
                 continue
-            gap = max(0.0, p.z - loc.z)
-            break
-        if gap is not None:
-            gaps.append(gap)
-            if gap <= 0.025:
+            loc, _, _, _ = obj_bvhs[cn].ray_cast(orig, Vector((0, 0, -1)), 25.0)
+            if loc is not None:
+                g = max(0.0, p.z - loc.z)
+                if best_gap is None or g < best_gap:
+                    best_gap = g
+        if best_gap is not None:
+            gaps.append(best_gap)
+            if best_gap <= 0.025:
                 supported += 1
         else:
             gaps.append(25.0)
@@ -73,8 +112,8 @@ def measure_object_support(o, scene, deps):
 def main():
     snap = json.loads(SNAP_PATH.read_text(encoding="utf-8"))["objects"]
     bpy.ops.wm.open_mainfile(filepath=str(PALACE), load_ui=False, use_scripts=False)
-    scene = bpy.context.scene
     deps = bpy.context.evaluated_depsgraph_get()
+    obj_bvhs, obj_aabbs = build_world_bvhs(deps)
 
     rows = []
     newly_floating = 0
@@ -92,7 +131,7 @@ def main():
             missing += 1
             rows.append([name, "缺失", base["gap_old"], "", base["sup_old"], "", base["area_old"], "", base["vol_old"], ""])
             continue
-        cur = measure_object_support(o, scene, deps)
+        cur = measure_object_support(o, deps, obj_bvhs, obj_aabbs)
         if cur is None:
             missing += 1
             continue
@@ -129,12 +168,12 @@ def main():
         f"newly_floating={newly_floating}, gap_inc={gap_inc}, sup_drop={sup_drop}, shrunk={shrunk}, missing={missing}",
         flush=True,
     )
-    # Non-regression bounds (tightened in Batch 39; non-regression ratchet only, not final acceptance until 0)
+    # Tightened Batch 48 non-regression bounds (zero-self-hit world BVH)
     assert missing == 0, f"Missing audited objects: {missing}"
-    assert newly_floating <= 14, f"newly_floating={newly_floating} > bound"
-    assert gap_inc <= 34, f"gap_inc={gap_inc} > bound"
-    assert sup_drop <= 35, f"sup_drop={sup_drop} > bound"
-    assert shrunk <= 7, f"shrunk={shrunk} > bound"
+    assert newly_floating <= 12, f"newly_floating={newly_floating} > bound"
+    assert gap_inc <= 29, f"gap_inc={gap_inc} > bound"
+    assert sup_drop <= 30, f"sup_drop={sup_drop} > bound"
+    assert shrunk <= 6, f"shrunk={shrunk} > bound"
 
 
 if __name__ == "__main__":

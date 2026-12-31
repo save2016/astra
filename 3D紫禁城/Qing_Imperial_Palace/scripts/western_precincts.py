@@ -420,12 +420,7 @@ def apply(master, group):
         ["养心殿·歇山顶", "养心殿·前殿隔扇及梁枋", "乾清宫·月台龟鹤日晷与嘉量细部"],
         legacy_obj_filter={"InnerCourt_yellow_ridge", "InnerCourt_gold"},
     )
-    # Strip legacy 13_内廷与门厅 corridor shells (后寝通道 / 养心殿后墙通道) where they intersect 养心殿 module parts or InnerCourt_marble
-    _strip_bvh_overlaps(
-        "13_内廷与门厅",
-        [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name == "养寝·隔断梁顶" or o.name.startswith("养寝分隔·") or o.name in ("养心殿·前殿主圆柱", "养心殿·前殿隔扇及梁枋", "养心·罩枋与平顶", "InnerCourt_marble"))],
-        legacy_obj_filter={"养心殿后墙通道"},
-    )
+    # Batch 48: 养心殿后墙通道 restored as solid non-overlapping wall in courts.py (eliminated -54.6% area shrink)
     _strip_bvh_overlaps(
         "02_OuterCourt_ThreeGreatHalls",
         [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("中和") or o.name.startswith("保和"))],

@@ -73,6 +73,25 @@ HALLS = [
 
 def passage(group, hall):
     name, x, y, w, d, z, h, pitch = hall
+    if name == "养心殿后墙":
+        # Sit behind 养心殿·前殿主圆柱 (Y<=211.345), clear 养心·罩枋与平顶 (Y=212.0), and step over InnerCourt_marble 穿堂 plinths (Z<=1.88)
+        m = Mesh()
+        y0, d0, h_top = 211.35, 0.78, 6.95
+        opening, height = 2.55, min(5.2 * 0.78, 4.75)
+        for side in (-1, 1):
+            # Outer wing (X_local in [5.50, 15.45]) seated on Z=1.751 floor slab
+            m.box(RED, x + side * 10.475, y0 + d0 / 2, 1.751, 9.95, d0, h_top - 1.751)
+            # Inner wing (X_local in [1.275, 5.50]) seated on Z=1.881 over 穿堂 column plinths
+            m.box(RED, x + side * 3.3875, y0 + d0 / 2, 1.881, 4.225, d0, h_top - 1.881)
+        m.box(WOOD, x, y0 + d0 / 2, 1.751 + height, opening, d0, h_top - (1.751 + height))
+        for v in (y0, y0 + d0):
+            for side in (-1, 1):
+                m.box(WOOD, x + side * (opening / 2 + 0.035), v, 1.881, 0.21, 0.34, height - 0.13)
+                m.box(STONE, x + side * (opening / 2 + 0.035), v, 1.881, 0.28, 0.42, 0.22)
+            m.box("CaihuaBlueGreen", x, v, 1.751 + height, opening + 0.34, 0.48, 0.32)
+            m.box("GildedGold", x, v, 1.751 + height + 0.32, opening + 0.34, 0.49, 0.055)
+        m.finish(name + "通道", group)
+        return
     m = Mesh()
     front = y - d / 2
     bays = [-pitch, 0, pitch] if pitch else [0]

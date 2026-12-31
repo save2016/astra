@@ -100,7 +100,7 @@ def check_internal_clashes(obj):
             ox = min(ai[1], aj[1]) - max(ai[0], aj[0])
             oy = min(ai[3], aj[3]) - max(ai[2], aj[2])
             oz = min(ai[5], aj[5]) - max(ai[4], aj[4])
-            if ox > 0.0001 and oy > 0.0001 and oz > 0.0001:
+            if ox > 0.0 and oy > 0.0 and oz > 0.0:
                 if bi.overlap(bj):
                     n_all += 1
                     if min(ox, oy, oz) > 0.08:
@@ -142,7 +142,7 @@ def main():
                 if hits:
                     clashes.append(("对象间BVH穿插(>1mm)", oi.name, oj.name, f"{len(hits)} faces", round(ox, 3), round(oy, 3), round(oz, 3)))
 
-    # 2. Intra-object loose-part BVH clash (> 0.1 mm)
+    # 2. Intra-object loose-part BVH clash (strict > 0.0 mm, Y14 tightened)
     int_total = 0
     int_deep = 0
     int_rows = []
@@ -201,7 +201,7 @@ def main():
         w.writerows(all_issues)
 
     bldg_out = [r for r in out_of_park if r[1] != "YMY_Outer_Wall"]
-    print(f"Y9 STRICT CLASH GATE ({n} objs): obj_clashes(>1mm)={len(clashes)}, internal_all(>0.1mm)={int_total} (deep>8cm={int_deep}), water_verts={len(water_v_overlaps)}, water_edges(0.5m)={len(water_e_overlaps)}, bldg_out_of_park={len(bldg_out)}, wall_overhang={len(out_of_park)-len(bldg_out)}")
+    print(f"Y9 STRICT CLASH GATE ({n} objs): obj_clashes(>1mm)={len(clashes)}, internal_all(>0.0mm)={int_total} (deep>8cm={int_deep}), water_verts={len(water_v_overlaps)}, water_edges(0.5m)={len(water_e_overlaps)}, bldg_out_of_park={len(bldg_out)}, wall_overhang={len(out_of_park)-len(bldg_out)}")
     for c in all_issues[:40]:
         print(f"  [{c[0]}] {c[1]} <-> {c[2]} ({c[3]})")
 

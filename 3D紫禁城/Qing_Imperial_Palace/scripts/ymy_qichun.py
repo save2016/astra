@@ -38,18 +38,19 @@ def build_qichun_module():
     col_zj = get_or_create_collection("YMY_正觉寺", col_root)
 
     # =========================================================================
-    # 1. 正觉寺 (1773建成; 圆明园管理处2010-2011复建实测 + 国图样式雷《正觉寺地盘图》:
+    # 1. 正觉寺 (1773建成; 依据拆分标注: 山门/文殊亭/东西配廊为【原存古建实测】(1773年留存至今原构);
+    #    天王殿/三圣殿/最上楼/钟楼/鼓楼为【原存基址+样式雷+2011复建实测】(国图《圆明园卷续编》第十一函页8-12[据凡例细目转载，未核原书] + 老照片):
     #    山门/钟楼/鼓楼/天王殿/三圣殿/文殊亭(八角重檐标志建筑)/最上楼/东西配廊/寺墙, 10对象)
     # =========================================================================
     ss_x, ss_y = lm_xy(osm, "三圣殿", (527.68, -642.18))
     zs_x, zs_y = lm_xy(osm, "最上楼", (518.14, -588.58))
-    build_chinese_hall(col_zj, "YMY_正觉寺_山门", ss_x, ss_y - 46.0, LAND_Z, 16.0, 8.5, 4.2, 2.8, 0.8, "xieshan", "YMY_GreyTile", bays=3, true_xieshan=True, stairs="front_back", col_r=0.20)
+    build_chinese_hall(col_zj, "YMY_正觉寺_山门", ss_x, ss_y - 46.0, LAND_Z, 16.0, 8.5, 4.2, 2.8, 0.8, "xieshan", "YMY_GreyTile", bays=3, xumi=True, true_xieshan=True, front_terrace=(9.2, 2.6), stairs="front_back", col_r=0.20)
     build_pavilion_obj(col_zj, "YMY_正觉寺_钟楼", ss_x + 19.5, ss_y - 42.0, LAND_Z, radius=3.6, eave_h=4.1, roof_h=2.7, platform_h=0.85, sides=4, tile_mat="YMY_YellowTile", double_eave=True, xumi=True, railing=True)
     build_pavilion_obj(col_zj, "YMY_正觉寺_鼓楼", ss_x - 19.5, ss_y - 42.0, LAND_Z, radius=3.6, eave_h=4.1, roof_h=2.7, platform_h=0.85, sides=4, tile_mat="YMY_YellowTile", double_eave=True, xumi=True, railing=True)
-    build_chinese_hall(col_zj, "YMY_正觉寺_天王殿", ss_x, ss_y - 24.0, LAND_Z, 20.0, 10.5, 4.4, 3.0, 0.9, "xieshan", "YMY_GreyTile", bays=5, xumi=True, true_xieshan=True, stairs="front_back", col_r=0.22)
-    build_chinese_hall(col_zj, "YMY_正觉寺_三圣殿", ss_x, ss_y, LAND_Z, 26.0, 13.5, 5.0, 3.8, 1.1, "xieshan", "YMY_YellowTile", bays=5, xumi=True, true_xieshan=True, verandah="all", stairs="triple", col_r=0.24)
+    build_chinese_hall(col_zj, "YMY_正觉寺_天王殿", ss_x, ss_y - 24.0, LAND_Z, 20.0, 10.5, 4.4, 3.0, 0.9, "xieshan", "YMY_GreyTile", bays=5, xumi=True, true_xieshan=True, verandah="front_back", front_terrace=(11.6, 2.8), stairs="front_back", col_r=0.22)
+    build_chinese_hall(col_zj, "YMY_正觉寺_三圣殿", ss_x, ss_y, LAND_Z, 26.0, 13.5, 5.0, 3.8, 1.1, "xieshan", "YMY_YellowTile", double_eave=True, bays=5, xumi=True, true_xieshan=True, verandah="all", front_terrace=(18.5, 4.4), stairs="triple", col_r=0.24)
     build_pavilion_obj(col_zj, "YMY_正觉寺_文殊亭", 0.5 * (ss_x + zs_x), 0.5 * (ss_y + zs_y) + 1.0, LAND_Z, radius=5.6, eave_h=4.4, roof_h=3.6, platform_h=1.0, sides=8, tile_mat="YMY_YellowTile", double_eave=True, xumi=True, railing=True)
-    build_chinese_hall(col_zj, "YMY_正觉寺_最上楼", zs_x, zs_y, LAND_Z, 26.0, 12.0, 4.8, 4.0, 1.0, "xieshan", "YMY_GreyTile", two_story=True, true_xieshan=True, bays=7, col_r=0.22)
+    build_chinese_hall(col_zj, "YMY_正觉寺_最上楼", zs_x, zs_y, LAND_Z, 26.0, 12.0, 4.8, 4.0, 1.0, "xieshan", "YMY_GreyTile", two_story=True, xumi=True, true_xieshan=True, verandah="front_back", stairs="triple", bays=7, col_r=0.22)
     build_corridor_obj(col_zj, "YMY_正觉寺_西配廊", (ss_x - 19.5, ss_y - 20.0), (ss_x - 19.5, ss_y - 4.0), LAND_Z, 2.4, 3.0, roof_type="juanpeng", wall_back=True)
     build_corridor_obj(col_zj, "YMY_正觉寺_东配廊", (ss_x + 19.5, ss_y - 20.0), (ss_x + 19.5, ss_y - 4.0), LAND_Z, 2.4, 3.0, roof_type="juanpeng", wall_back=True)
     build_wall_obj(col_zj, "YMY_正觉寺_寺墙", [

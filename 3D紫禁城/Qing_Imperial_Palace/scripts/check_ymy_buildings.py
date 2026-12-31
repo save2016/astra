@@ -149,7 +149,7 @@ def main():
             floating.append(f"{o.name}(z0={z0:.3f})")
     check("对象级落座/防悬空检查", f"异常={len(floating)}", "0", "0悬空", len(floating) == 0)
 
-    # 5. Y9 NEW: PER-PART vertical support check (EVERY loose part <= 1 mm gap!)
+    # 5. Y9/Y15 STRICT: PER-PART vertical support check (EVERY loose part <= 0.5 mm gap!)
     total_parts = 0
     bad_support_parts = []
     max_part_gap_mm = 0.0
@@ -182,9 +182,9 @@ def main():
             else:
                 gz = pz0 - best_sup_z
                 max_part_gap_mm = max(max_part_gap_mm, gz * 1000.0)
-                if gz > 0.00105:  # strictly <= 1 mm!
+                if gz > 0.0005:  # Y15 strictly <= 0.5 mm!
                     bad_support_parts.append(f"{o.name}#{idx}(gap={gz*1000:.2f}mm)")
-    check("逐部件支承接触检查(Y9新门禁<=1mm)", f"异常={len(bad_support_parts)}/{total_parts} (max_gap={max_part_gap_mm:.2f}mm)", "0", "0–1mm实支承", len(bad_support_parts) == 0)
+    check("逐部件支承接触检查(Y15收严门禁<=0.5mm)", f"异常={len(bad_support_parts)}/{total_parts} (max_gap={max_part_gap_mm:.4f}mm)", "0", "0–0.5mm实支承", len(bad_support_parts) == 0)
 
     # 6. Y9 NEW: Frozen scene inventory & parts-per-scene floor
     missing_scenes = [sn for sn in FROZEN_SCENES if scene_parts.get(sn, 0) == 0]

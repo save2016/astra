@@ -329,7 +329,7 @@ def new_parts():
 
 
 def _add_single_roof(parts, cx, cy, z_roof, sx, sy, roof_h, roof_type, tile_mat, rot_z, true_xieshan=False):
-    GAP = 0.0005
+    GAP = 0.0004
     if true_xieshan and roof_type == "xieshan":
         skirt_h = roof_h * 0.44
         up_sx = max(1.6, sx * 0.74)
@@ -371,7 +371,7 @@ def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
     stairs ('single'/'front_back'/'triple'), and col_r by 《工程做法则例》 grade."""
     if col_r is None:
         col_r = col_r_from_zeli(eave_h)
-    GAP = 0.0005
+    GAP = 0.0004
     BEAM_H = 0.40
     plat_sx = length + 2.6
     plat_sy = depth + 2.6
@@ -547,7 +547,7 @@ def add_pavilion_parts(parts, cx, cy, z0, radius=4.5, eave_h=3.6, roof_h=2.8,
                        double_eave=False, rot_z=0.0, xumi=False, railing=False):
     """Append a polygonal garden pavilion with 0.5 mm contact joints and zero overlaps.
     Pavilion columns strictly keep segs=6 (Y11 gate)."""
-    GAP = 0.0005
+    GAP = 0.0004
     BEAM_H = 0.35
     if xumi:
         h1 = platform_h * 0.45
@@ -613,7 +613,7 @@ def build_pavilion_obj(col, name, cx, cy, z0, radius=4.5, eave_h=3.6, roof_h=2.8
 def add_corridor_parts(parts, p0, p1, z0, width=2.4, h=3.0, tile_mat="YMY_GreyTile",
                        platform_h=0.45, roof_type="yingshan", wall_back=False, bench=False):
     """Append a covered garden veranda corridor with 0.5 mm contact joints and zero overlaps."""
-    GAP = 0.0005
+    GAP = 0.0004
     BEAM_H = 0.30
     dx, dy = p1[0] - p0[0], p1[1] - p0[1]
     L = math.hypot(dx, dy)
@@ -657,7 +657,7 @@ def build_corridor_obj(col, name, p0, p1, z0, width=2.4, h=3.0, tile_mat="YMY_Gr
 def add_wall_loop_parts(parts, pts, z0, wall_h=3.0, thick=0.6, wall_mat="YMY_RedWall",
                         cap_mat="YMY_GreyTile", closed=True, gaps=None):
     """Append a polygonal wall with exact corner clearance (0.5 mm) and 0.5 mm cap contact."""
-    GAP = 0.0005
+    GAP = 0.0004
     n = len(pts)
     m = n if closed else n - 1
     gaps = gaps or {}
@@ -721,7 +721,7 @@ def build_courtyard_enclosure(col, name, cx, cy, z0, sx, sy, wall_h=3.2, thick=0
 def add_paifang_parts(parts, cx, cy, z0, width=10.0, h=6.5, rot_z=0.0, tile_mat="YMY_YellowTile"):
     """Append a 4-pillar ceremonial archway (牌坊) where EVERY part rests on its support within 0.5 mm and ZERO overlaps:
     lower pillars -> continuous lintel beam -> upper pillars -> stepped main & side roofs."""
-    GAP = 0.0005
+    GAP = 0.0004
     tf = Matrix.Translation((cx, cy, 0.0)) @ Matrix.Rotation(rot_z, 4, "Z")
     xs = [-width * 0.48, -width * 0.16, width * 0.16, width * 0.48]
     r_pil = 0.24
@@ -794,7 +794,7 @@ def _add_curved_arch_strip(bm, p0, p1, half_w, z_bot_fn, z_top_fn, segs=12, y_of
 
 def build_arch_bridge(col, name, p0, p1, width=4.5, arch_h=1.8, z0=LAND_Z):
     """Build a continuous stone arched garden bridge with 0.5 mm pier-to-deck contact, ZERO voids, ZERO overlaps."""
-    GAP = 0.0005
+    GAP = 0.0004
     parts = {"YMY_Marble": bmesh.new()}
     dx = p1[0] - p0[0]
     dy = p1[1] - p0[1]

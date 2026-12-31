@@ -103,8 +103,8 @@ def waterworks(group):
     assert edit("OuterCourt_marble", lambda p: -415 < p.y < -370) == 8 * (56 + 25 * 5)
     soil = Mesh()
     for side in (-1, 1):
-        soil.box("DarkStone", side * 386.80, 0, -1.5, 20.6, 1002.2, 1.5)
-        soil.box("DarkStone", 0, side * 490.80, -1.5, 753, 20.6, 1.5)
+        soil.box("DarkStone", side * 386.225, 0, -1.5, 19.45, 999.9, 1.5)
+        soil.box("DarkStone", 0, side * 490.225, -1.5, 753, 19.45, 1.5)
         if side < 0:
             soil.box("CourtyardStone", side * 257.25, 0, -1.5, 238.5, 961, 1.5)
         else:

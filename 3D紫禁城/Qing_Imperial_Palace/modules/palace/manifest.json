@@ -2,9 +2,9 @@
   "config": "200a07b74c9bfd80b2bf65bb6aca76a0ec6274f86a6944ca32b82c9cbb8bf11a",
   "files": {
     "blender/宫城_结构校核.blend": {
-      "bytes": 1383397,
-      "input": "07d26d0ef2057aa8dc31c93c84b72d6fdda6205b86d90be54a00168c35a30a65",
-      "sha256": "d6b23fb7b7476d4266f91c82349c980fc7d86cca56d2ef9c4e6989d841e2c4d2"
+      "bytes": 1383913,
+      "input": "b9fb0de542e6bd72d63967c6452ef7d1ef6eff598b00125ba11f178538b61caa",
+      "sha256": "97920b9c2ed3e539d6eed804f2b621792d4671844dbd905262cdb7d7c6b2a519"
     },
     "modules/palace/三台与礼器.blend": {
       "bytes": 1483171,
@@ -77,9 +77,9 @@
       "sha256": "c2fbebdd349c3c50d08b30db3d4a5523bf5c54c63564f6cc3dd3e52a12a3252a"
     },
     "modules/palace/城门角楼与金水河.blend": {
-      "bytes": 1054670,
-      "input": "8e2911dc25387597b9b2d3af2b3206db32eac3d2503e36287d7bd3cffb266815",
-      "sha256": "21527f0c18726c70f95ed9c201455a295c4633cf496a12e44884d3c6e6d751fb"
+      "bytes": 1049392,
+      "input": "f750f1eaa5d75a63d996b8b34ba17de0b8f6bf4b09b35535d23939216d0048ab",
+      "sha256": "8aaa469ffbe281d87a8bb00170854a1783f5ea299efec01323d2b24a63ddcab3"
     },
     "modules/palace/太和殿内景.blend": {
       "bytes": 3331883,
@@ -167,11 +167,11 @@
       "/宫城母版/01_OuterDefenses_Moat_Walls": "6c7795a8d8e1e94c18e06b8ce911f34308ef79aeb9c9156c7b9d8d8f358a032c",
       "/宫城母版/02_OuterCourt_ThreeGreatHalls": "a7580208cbd62af6459a062199a43f326e24566377f067c52a976dfa1d730ef2",
       "/宫城母版/03_InnerCourt_Palaces": "863bbdb54895a3d366bb06b6857a9102cdbe20f2618b961e9394754f7007ce6b",
-      "/宫城母版/04_ImperialGarden": "1e1601d47d5fbc897b2f8353fbfeed9daf914f695fe55213b9eca517014b9cd6",
+      "/宫城母版/04_ImperialGarden": "240e517c6418ebf59b9c69145589151d3d6f5c8835582a6be6f2ad93f94d356f",
       "/宫城母版/05_Interiors": "fcd4746d35ff49230d9f33595053bc8b8078a396134f9a5c23f15283df167fbd",
       "/宫城母版/09_InnerGardens": "3aba967322c5070394ddaee64419e1f654fe7109246eb641a6c181c6715381c6",
       "/宫城母版/10_城门与接墙": "4d8274986f136b20071acb7b18a34c69f7f228b4ca7ad88e345193623987d5a0",
-      "/宫城母版/11_金水河与石桥": "b481ff615011587fa42b92648b4668a50aba0bf27600f8f2d8b64c20b99f78c6",
+      "/宫城母版/11_金水河与石桥": "d17a6297ba71dd2a20114e3defa2e371bd452c0005f8c95abe684fa4a275dbe0",
       "/宫城母版/12_三台": "36f7ac51c68cd129cf991e7e9dc00bffe68a7a261b79fa9ab8a349d3263e4b4d",
       "/宫城母版/13_内廷与门厅": "c8dea9b7b68099db3efcd8aff75af14d5248a17bfc6ffe8079d5ee287dc5f36d",
       "/宫城母版/20_保和殿": "8f022637b6d624cece4841510fe51003cc4e16c289095fe825c6a13bd9a06694",
@@ -256,10 +256,10 @@
     },
     "distinct_meshes": 633,
     "instances": {
-      "edges": 26654407,
-      "loops": 53238878,
-      "polygons": 12950802,
-      "vertices": 14524669
+      "edges": 26654222,
+      "loops": 53238416,
+      "polygons": 12950724,
+      "vertices": 14524566
     },
     "material_count": 113,
     "materials": "326db21ec3e542d5dee912bfdedb7c0d3a9a4e8b6927fb825b721a10c5e964f5",
@@ -271,7 +271,7 @@
       "resolution_x": 1920,
       "resolution_y": 1080
     },
-    "unique_faces": 4519446,
+    "unique_faces": 4519368,
     "unique_meshes": 633,
     "world": "a6b642a4d52a2ece4bf4810346aa64fd590088d65808a4a5f40533b1dcc3ec6c"
   }

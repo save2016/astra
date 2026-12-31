@@ -352,6 +352,9 @@ def apply(master, group):
     ig_rw = bpy.data.objects.get("ImperialGarden_royal_walkway")
     if ig_rw is not None and ig_rw.library is None:
         bpy.data.objects.remove(ig_rw, do_unlink=True)
+    ig_wall = bpy.data.objects.get("ImperialGarden_red_wall")
+    if ig_wall is not None and ig_wall.library is None:
+        ig_wall.location.z += 0.101
     # Strip legacy InnerCourt_yellow_ridge (overlaps 养心殿 roof/facade) & InnerCourt_gold (overlaps 乾清宫月台礼器)
     _strip_bvh_overlaps(
         "03_InnerCourt_Palaces",

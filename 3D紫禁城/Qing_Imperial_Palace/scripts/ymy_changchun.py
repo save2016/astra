@@ -153,16 +153,21 @@ def build_changchun_module():
     #    彻底废除通用 4 栋院落模板，每景独立平面、独特建筑尺度与真实构筑物，零穿插零压水
     # =========================================================================
 
-    # 5.1 如园 (1772, 仿南京瞻园 + 2017-2019考古发掘 + 样式雷平面: 延清堂/宫门/披青崦/挹霞轩/观丰榭/明漪楼/含碧亭/西曲廊, 8对象)
+    # 5.1 如园 (1767建成, 1780乾隆盛期状态; 据周秋彤《如园延清堂建筑复原研究》2024、国图样式雷《如园[地盘全样]》第八函页25、2012/2016-2017考古发掘:
+    # 仿南京瞻园东西两院格局: 西院主殿敦素堂+园西宫门+西院曲廊; 东院正殿深宁堂(1811嘉庆重修易名延清堂)+隔池二层楼阁明漪楼(1811易名含碧楼, 非六角亭)+新赏室(乾隆原名)+东院书轩+叠山石景, 8对象)
     rx, ry = 1223.0, 77.8
-    build_chinese_hall(col_cc, "YMY_如园_延清堂", rx, ry + 4.5, LAND_Z, 23.6, 11.4, 4.7, 3.3, 0.95, "xieshan", "YMY_GreyTile", bays=5, front_terrace=(14.0, 4.5))
-    build_chinese_hall(col_cc, "YMY_如园_如园宫门", rx, ry - 26.0, LAND_Z, 13.4, 7.2, 3.9, 2.5, 0.80, "yingshan", "YMY_GreyTile", bays=3)
-    build_chinese_hall(col_cc, "YMY_如园_披青崦东配殿", rx + 21.0, ry - 7.0, LAND_Z, 17.2, 7.6, 3.8, 2.4, 0.72, "yingshan", "YMY_GreyTile", rot_z=math.pi / 2, bays=5, stairs=False)
-    build_chinese_hall(col_cc, "YMY_如园_挹霞轩西书斋", rx - 21.0, ry - 7.0, LAND_Z, 13.8, 7.2, 3.7, 2.3, 0.70, "yingshan", "YMY_GreyTile", rot_z=math.pi / 2, bays=3, stairs=False)
-    build_chinese_hall(col_cc, "YMY_如园_观丰榭", rx + 18.5, ry - 25.0, LAND_Z, 9.6, 6.4, 3.4, 2.1, 0.65, "xieshan", "YMY_GreenTile", bays=3, stairs=False)
-    build_chinese_hall(col_cc, "YMY_如园_明漪楼", rx - 20.5, ry - 26.0, LAND_Z, 15.4, 8.2, 4.3, 3.0, 0.82, "xieshan", "YMY_GreyTile", double_eave=True, bays=5, stairs=False)
-    build_pavilion_obj(col_cc, "YMY_如园_含碧亭", rx + 20.0, ry + 8.5, LAND_Z, radius=3.3, eave_h=3.4, roof_h=2.5, sides=6, tile_mat="YMY_GreenTile")
-    build_corridor_obj(col_cc, "YMY_如园_西曲廊", (rx - 21.0, ry + 2.5), (rx - 21.0, ry + 10.5), LAND_Z, width=2.2, h=2.85, tile_mat="YMY_GreyTile")
+    build_chinese_hall(col_cc, "YMY_如园_深宁堂", rx + 12.0, ry + 8.5, LAND_Z, 23.6, 11.4, 4.7, 3.3, 0.95, "xieshan", "YMY_GreyTile", bays=5, front_terrace=(14.0, 4.5))
+    build_chinese_hall(col_cc, "YMY_如园_敦素堂", rx - 18.0, ry + 6.0, LAND_Z, 19.6, 9.8, 4.5, 3.1, 0.90, "xieshan", "YMY_GreyTile", bays=5, front_terrace=(11.5, 3.6))
+    build_chinese_hall(col_cc, "YMY_如园_如园宫门", rx - 18.0, ry - 26.0, LAND_Z, 13.4, 7.2, 3.9, 2.5, 0.80, "yingshan", "YMY_GreyTile", bays=3)
+    build_chinese_hall(col_cc, "YMY_如园_明漪楼", rx + 8.0, ry - 26.5, LAND_Z, 16.2, 8.6, 4.6, 3.1, 0.85, "xieshan", "YMY_GreyTile", double_eave=True, bays=5, stairs=False)
+    build_chinese_hall(col_cc, "YMY_如园_新赏室", rx + 23.5, ry - 14.0, LAND_Z, 13.6, 7.2, 3.8, 2.4, 0.72, "xieshan", "YMY_GreyTile", rot_z=math.pi / 2, bays=3, stairs=False)
+    build_chinese_hall(col_cc, "YMY_如园_东院书轩", rx - 3.5, ry - 13.0, LAND_Z, 10.4, 6.4, 3.5, 2.2, 0.68, "yingshan", "YMY_GreenTile", bays=3, stairs=False)
+    build_corridor_obj(col_cc, "YMY_如园_西院曲廊", (rx - 26.5, ry - 18.0), (rx - 26.5, ry - 6.0), LAND_Z, width=2.2, h=2.85, tile_mat="YMY_GreyTile")
+    p_ru = new_parts()
+    add_box(p_ru["YMY_Marble"], rx - 3.8, ry + 6.5, LAND_Z, 3.4, 8.4, 0.65)
+    add_box(p_ru["YMY_BaroqueStone"], rx - 3.8, ry + 4.8, LAND_Z + 0.6505, 2.4, 3.4, 2.8)
+    add_box(p_ru["YMY_BaroqueStone"], rx - 3.8, ry + 8.6, LAND_Z + 0.6505, 2.2, 2.4, 3.6)
+    merge_part_bmeshes("YMY_如园_叠山石景", p_ru, col_cc)
 
     # 5.2 玉玲珑馆 (1754, 仿江南名石园 + 遗址考古: 正殿/映翠楼南厅/凝辉堂东殿/烟霞阁西斋/翠微亭/赏石台/西游廊, 7对象)
     yx, yy = 1069.5, 309.2

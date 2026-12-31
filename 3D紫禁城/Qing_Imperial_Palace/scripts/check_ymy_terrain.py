@@ -214,6 +214,33 @@ def main():
         if ov_den < 75.0:
             low_den.append(f"{nm}({ov_den:.1f}%)")
     check("样1203水体原始像素掩膜重合度(RAW>=70%)", f"通过={len(traced_polys)-len(low_raw)}/{len(traced_polys)} (raw_min={min_raw:.1f}%, 3x3_min={min_den:.1f}%)", "100%>=70%", "无双重平滑真实像素", len(traced_polys) > 0 and len(low_raw) == 0)
+    # Y11 NEW permanent gate: traced water bodies must NEVER drop real water pixels vs Y9 baseline
+    y9_base_path = ROOT / "references" / "ymy_water_1203_y9_baseline.json"
+    lost_water_total = 0
+    lost_water_details = []
+    if y9_base_path.exists():
+        y9_base = json.loads(y9_base_path.read_text(encoding="utf-8"))
+        cur_px_map = {nm: pts for nm, pts in traced_polys}
+        for nm, bpts in y9_base.items():
+            cpts = cur_px_map.get(nm)
+            if not cpts:
+                lost_water_details.append(f"{nm}(MISSING)")
+                lost_water_total += 9999
+                continue
+            bx0 = max(0, int(min(p[0] for p in bpts)) - 1)
+            bx1 = min(W - 1, int(max(p[0] for p in bpts)) + 1)
+            by0 = max(0, int(min(p[1] for p in bpts)) - 1)
+            by1 = min(H - 1, int(max(p[1] for p in bpts)) + 1)
+            lost_px = 0
+            for py in range(by0, by1 + 1):
+                for px in range(bx0, bx1 + 1):
+                    if raw_m[py][px] and pip(px + 0.5, py + 0.5, bpts):
+                        if not pip(px + 0.5, py + 0.5, cpts):
+                            lost_px += 1
+            if lost_px > 0:
+                lost_water_total += lost_px
+                lost_water_details.append(f"{nm}(-{lost_px}px)")
+    check("样1203水体禁裁真实水色像素(较Y9基线=0px)", f"丢失={lost_water_total}px" + (f" ({', '.join(lost_water_details)})" if lost_water_details else ""), "0px", "禁止裁真实水色过线", lost_water_total == 0)
     check("样1203水体零轴对齐矩形", f"矩形数={len(rect_polys)}", "0", "有机轮廓", len(rect_polys) == 0)
 
     # --- G. Houhu 9-island connectivity (4m grid, honest FAIL without fake canals) ---

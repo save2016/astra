@@ -18,7 +18,6 @@
 模块-模块,三台与礼器,三台连座与转角栏板,三殿御路,保和殿北·上层·御路石,3356,0.2869,0.0934,是,10,真实穿插(需核查)
 本地-模块,本地:03_InnerCourt_Palaces,InnerCourt_marble,养心殿,养心殿·前殿隔扇及梁枋,88,0.2498,0.065,否,0,真实穿插(需核查)
 本地-模块,本地:01_OuterDefenses_Moat_Walls,OuterDefenses_outer_ground,三殿御路,保和殿北·下层·御路石,1342,0.2225,0.0725,否,0,真实穿插(需核查)
-本地-模块,本地:13_内廷与门厅,后寝通道,养心殿,养寝·隔断梁顶,250,0.195,0.1834,否,0,真实穿插(需核查)
 模块-模块,三台与礼器,三台连座与转角栏板,三殿御路,中和殿北·踏跺与垂带,39,0.19,0.296,是,1,真实穿插(需核查)
 模块-模块,三台与礼器,三台连座与转角栏板,三殿御路,中和殿南·踏跺与垂带,39,0.19,0.296,是,1,真实穿插(需核查)
 模块-模块,城门角楼与金水河,宫城地坪与金水河岸,三殿御路,太和殿南·下层·御路石,3158,0.17,0.0934,是,16,真实穿插(需核查)
@@ -38,8 +37,6 @@
 模块-模块,城门角楼与金水河,宫城地坪与金水河岸,御花园植物铺地,柏·01,748,0.0515,0.0283,是,11,真实穿插(需核查)
 模块-模块,城门角楼与金水河,宫城地坪与金水河岸,城垣与马道,南墙西段,183,0.04,0.022,是,6,外部可见浅穿插(待确认)
 模块-模块,城门角楼与金水河,宫城地坪与金水河岸,城垣与马道,南墙东段,201,0.04,0.022,是,13,外部可见浅穿插(待确认)
-本地-本地,本地:02_OuterCourt_ThreeGreatHalls,OuterCourt_marble,本地:13_内廷与门厅,太和门通道,341,0.0356,0.0056,是,8,外部可见浅穿插(待确认)
-本地-本地,本地:03_InnerCourt_Palaces,InnerCourt_marble,本地:13_内廷与门厅,乾清门通道,323,0.0339,0.0088,是,10,外部可见浅穿插(待确认)
 本地-本地,本地:03_InnerCourt_Palaces,InnerCourt_marble,本地:13_内廷与门厅,穿堂通道,15,0.025,0.0065,否,0,可接受嵌接
 本地-模块,本地:04_ImperialGarden,ImperialGarden_water,御花园植物铺地,御园·路缘与山前铺石,9,0.023,0.0576,否,0,可接受嵌接
 本地-模块,乾清宫,乾清·内匾框,本地:05_Interiors,Plaque_ZhengDaGuangMing,3880,0.0199,0.1171,否,0,可接受嵌接
@@ -185,6 +182,7 @@
 本地-模块,本地:03_InnerCourt_Palaces,InnerCourt_marble,坤宁宫,坤宁宫·索伦杆石座与正脊细部,32,0.0,0.0,否,0,共面/贴合(<=2mm)
 本地-模块,本地:03_InnerCourt_Palaces,InnerCourt_marble,乾清宫,乾清柱·1-4,48,0.0,0.0,否,0,共面/贴合(<=2mm)
 本地-模块,本地:03_InnerCourt_Palaces,InnerCourt_marble,乾清宫,乾清柱·6-4,48,0.0,0.0,否,0,共面/贴合(<=2mm)
+本地-本地,本地:03_InnerCourt_Palaces,InnerCourt_marble,本地:13_内廷与门厅,乾清门通道,224,0.0,0.0,是,13,共面/贴合(<=2mm)
 本地-模块,本地:03_InnerCourt_Palaces,InnerCourt_marble,交泰殿,交泰·金砖,6,0.0,0.0,是,12,共面/贴合(<=2mm)
 本地-本地,本地:03_InnerCourt_Palaces,InnerCourt_marble,本地:13_内廷与门厅,坤宁门通道,80,0.0,0.0,是,10,共面/贴合(<=2mm)
 本地-模块,本地:03_InnerCourt_Palaces,InnerCourt_marble,乾清宫,乾清柱·1-5,48,0.0,0.0,否,0,共面/贴合(<=2mm)
@@ -212,6 +210,7 @@
 本地-模块,本地:02_OuterCourt_ThreeGreatHalls,OuterCourt_marble,保和殿,保和殿·下檐与五进深,256,0.0,0.0,否,0,共面/贴合(<=2mm)
 本地-模块,本地:02_OuterCourt_ThreeGreatHalls,OuterCourt_marble,保和殿,保和·山墙与檐枋,16,0.0,0.0,否,0,共面/贴合(<=2mm)
 本地-模块,本地:02_OuterCourt_ThreeGreatHalls,OuterCourt_marble,保和殿,保和·金砖,8,0.0,0.0,是,12,共面/贴合(<=2mm)
+本地-本地,本地:02_OuterCourt_ThreeGreatHalls,OuterCourt_marble,本地:13_内廷与门厅,太和门通道,224,0.0,0.0,是,13,共面/贴合(<=2mm)
 本地-模块,本地:02_OuterCourt_ThreeGreatHalls,OuterCourt_marble,中和殿,中和殿·西立面,58,0.0,0.0,是,9,共面/贴合(<=2mm)
 本地-模块,本地:02_OuterCourt_ThreeGreatHalls,OuterCourt_marble,中和殿,中和殿·四廊与金砖地,385,0.0,0.0,是,14,共面/贴合(<=2mm)
 本地-模块,本地:02_OuterCourt_ThreeGreatHalls,OuterCourt_marble,中和殿,中和殿·南立面,40,0.0,0.0,是,13,共面/贴合(<=2mm)

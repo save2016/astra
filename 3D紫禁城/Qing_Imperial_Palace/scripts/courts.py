@@ -90,12 +90,17 @@ def passage(group, hall):
     if pitch:
         for side in (-1, 1):
             m.box(WOOD, x + side * pitch / 2, y, z, pitch - opening, d, h)
-    m.box(WOOD, x, y, z + height, 2 * max(bays) + opening, d, h - height)
+    if name == "后寝":
+        m.box(WOOD, x, front + 0.2, z + height, 2 * max(bays) + opening, 0.4, h - height)
+    else:
+        m.box(WOOD, x, y, z + height, 2 * max(bays) + opening, d, h - height)
     for u in bays:
-        for v in [front, y + d / 2] if name != "后寝" else [front]:
+        v_list = [(front, 1), (y + d / 2, -1)] if name != "后寝" else [(front, 1)]
+        for v, inward in v_list:
+            v_jamb = v + inward * 0.215 if name in ("太和门", "乾清门") else v
             for side in (-1, 1):
-                m.box(WOOD, x + u + side * (opening / 2 + 0.035), v, z, 0.21, 0.34, height)
-                m.box(STONE, x + u + side * (opening / 2 + 0.035), v, z, 0.28, 0.42, 0.22)
+                m.box(WOOD, x + u + side * (opening / 2 + 0.035), v_jamb, z, 0.21, 0.34, height)
+                m.box(STONE, x + u + side * (opening / 2 + 0.035), v_jamb, z, 0.28, 0.42, 0.22)
             m.box("CaihuaBlueGreen", x + u, v, z + height, opening + 0.34, 0.48, 0.32)
             m.box("GildedGold", x + u, v, z + height + 0.32, opening + 0.34, 0.49, 0.055)
     # Framed leaves parked open on the inner jambs.

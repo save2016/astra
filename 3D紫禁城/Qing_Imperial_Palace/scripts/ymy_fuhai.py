@@ -234,14 +234,14 @@ def build_fuhai_module():
     build_chinese_hall(col_nw, "YMY_山高水长_东配房", sgx + 25.0, sgy - 8.0, LAND_Z, 14.0, 6.5, 3.5, 2.2, 0.65, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=5, stairs=False)
     build_chinese_hall(col_nw, "YMY_山高水长_西配房", sgx - 25.0, sgy - 8.0, LAND_Z, 14.0, 6.5, 3.5, 2.2, 0.65, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=5, stairs=False)
 
+    # 舍卫城（Y21 Stage A 依清《日下旧闻考》与北京市文物局《圆明园舍卫城初探》更名并撤回Y19无依据月台）：
+    # 史料载城内中轴由南至北为：南城门 → 寿国寿民殿 → 仁慈殿 → 普福宫 → 最胜阁；无样式雷内部细图，考古仅揭露南城门。
+    # 冻结292对象清单下保留城墙及中轴前/主两殿，布局与20m间距标为【示意（无锚点）】，0挪楼、0缩斗口。
     swx, swy = lm_xy(osm, "舍卫城", (-412.8, 520.0))
     build_courtyard_enclosure(col_nw, "YMY_舍卫城_城墙", swx, swy, LAND_Z, 52.0, 56.0, wall_h=4.2, thick=0.9, wall_mat="YMY_GreyWall", gate_south=8.0)
-    # Y19 Stage B: 舍卫城三世佛殿增设前出月台、汉白玉栏板与东西铜香炉座（乾隆敕建佛城正殿形制）
-    p = new_parts()
-    add_hall_parts(p, swx, swy + 4.0, LAND_Z, 22.0, 11.5, 5.0, 3.4, 1.0, "xieshan", "YMY_YellowTile", double_eave=True, bays=5, front_terrace=(14.5, 3.8), xumi=True, true_xieshan=True, verandah="front_back", stairs="triple", dashi_doukou=0.08, dashi_cai=6)
-    add_terrace_balustrade_parts(p, swx, swy + 4.0, LAND_Z, 22.0, 11.5, 5.0, 1.0, 14.5, 3.8, rail_h=0.88, rail_t=0.30, south_segments=True, side_pedestals=(1.35, 1.35, 1.18, 5.1), dashi_doukou=0.08, dashi_cai=6)
-    merge_part_bmeshes("YMY_舍卫城_三世佛殿", p, col_nw)
-    build_chinese_hall(col_nw, "YMY_舍卫城_天王殿", swx, swy - 16.0, LAND_Z, 16.0, 8.0, 4.0, 2.6, 0.8, "xieshan", "YMY_YellowTile", bays=5, xumi=True, true_xieshan=True, verandah="front_back", stairs="front_back", dashi_doukou=0.064, dashi_cai=3)
+    # 撤回Y19无依据增设的前出月台front_terrace=(14.5, 3.8)及月台栏板，三出陛直接落于须弥座
+    build_chinese_hall(col_nw, "YMY_舍卫城_仁慈殿", swx, swy + 4.0, LAND_Z, 22.0, 11.5, 5.0, 3.4, 1.0, "xieshan", "YMY_YellowTile", double_eave=True, bays=5, xumi=True, true_xieshan=True, verandah="front_back", stairs="triple", dashi_doukou=0.08, dashi_cai=6)
+    build_chinese_hall(col_nw, "YMY_舍卫城_寿国寿民殿", swx, swy - 16.0, LAND_Z, 16.0, 8.0, 4.0, 2.6, 0.8, "xieshan", "YMY_YellowTile", bays=5, xumi=True, true_xieshan=True, verandah="front_back", stairs="front_back", dashi_doukou=0.064, dashi_cai=3)
 
     xfx, xfy = lm_xy(osm, "含韵斋", (-412.8, 636.8))
     build_chinese_hall(col_nw, "YMY_西峰秀色_含韵斋", xfx, xfy, LAND_Z, 19.0, 9.5, 4.2, 2.8, 0.8, "xieshan", "YMY_GreyTile", bays=5, xumi=True, true_xieshan=True, baosha="front", verandah="front", stairs="front_back")

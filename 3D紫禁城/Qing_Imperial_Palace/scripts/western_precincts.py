@@ -364,7 +364,7 @@ def apply(master, group):
     # Strip legacy 13_内廷与门厅 corridor shells (后寝通道 / 养心殿后墙通道) where they intersect 养心殿 module parts or InnerCourt_marble
     _strip_bvh_overlaps(
         "13_内廷与门厅",
-        [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name == "养寝·隔断梁顶" or o.name.startswith("养寝分隔·") or o.name == "养心殿·前殿主圆柱" or o.name == "InnerCourt_marble")],
+        [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name == "养寝·隔断梁顶" or o.name.startswith("养寝分隔·") or o.name in ("养心殿·前殿主圆柱", "养心殿·前殿隔扇及梁枋", "养心·罩枋与平顶", "InnerCourt_marble"))],
         legacy_obj_filter={"后寝通道", "养心殿后墙通道"},
     )
     _strip_bvh_overlaps(
@@ -373,11 +373,11 @@ def apply(master, group):
         legacy_obj_filter={"OuterCourt_red_wood", "OuterCourt_yellow_tile", "OuterCourt_caihua"},
     )
 
-    # Round 2 (Batch 36): Carve clean underground recesses in 宫城地坪与金水河岸 (Z in [-1.5, 0.0])
-    # using clean 8-vertex underground AABB boxes (fast, watertight, zero bloat, keeps walkable Z=0.0 intact!)
+    # Round 2+6 (Batch 36): Carve clean underground recesses in 宫城地坪与金水河岸 (Z in [-1.5, 0.0])
+    # Run each disjoint cutter group separately so EXACT Boolean never sees self-intersecting cutters,
+    # and keep z_cap = -0.003 under stairs/drains so the walkable Z=0.0 ground skin stays 100% intact!
     g_obj = bpy.data.objects.get("宫城地坪与金水河岸")
     if g_obj is not None and g_obj.type == "MESH" and g_obj.library is None:
-        from mathutils import Vector as _GV
         _bg = bmesh.new()
         _bg.from_mesh(g_obj.data)
         bmesh.ops.remove_doubles(_bg, verts=_bg.verts[:], dist=1e-4)
@@ -387,40 +387,11 @@ def apply(master, group):
         _bg.free()
         g_obj.data.update()
 
-        deps_g = bpy.context.evaluated_depsgraph_get()
-        cut_specs = [
-            # Moat culverts & bridges (only outer perimeter DarkStone bands |X|>=376.5 or |Y|>=480.5)
-            ("护城河桥涵", [o for o in bpy.data.objects if o.type == "MESH" and (o.name in ("西北进水涵洞闸口", "午门西涵洞闸口", "午门东涵洞闸口", "东南出水涵洞闸口") or o.name.endswith("护城河桥"))], 0.005),
-            # Lower royal ramp toes (buried Z < -0.002)
-            ("御路埋趾", [o for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("保和殿北·下层") or o.name.startswith("太和殿南·下层"))], -0.05),
-        ]
-        cm_g = Mesh()
-        box_cnt = 0
-        for tag, objs, z_cap in cut_specs:
-            for co in objs:
-                eo = co.evaluated_get(deps_g)
-                mw = co.matrix_world
-                pts = [mw @ v.co for v in eo.data.vertices if (mw @ v.co).z < -0.002]
-                if not pts:
-                    continue
-                x0 = min(p.x for p in pts) - 0.02
-                x1 = max(p.x for p in pts) + 0.02
-                y0 = min(p.y for p in pts) - 0.02
-                y1 = max(p.y for p in pts) + 0.02
-                z0 = max(-1.55, min(p.z for p in pts) - 0.02)
-                z1 = z_cap
-                if z1 > z0 + 0.01:
-                    cm_g.box("WhiteMarble", (x0 + x1) * 0.5, (y0 + y1) * 0.5, z0, x1 - x0, y1 - y0, z1 - z0)
-                    box_cnt += 1
-        # Also carve the 2 longitudinal underground drain mains (X = +/-28.0, Y in [-379.5, 86.0], Z in [-1.55, -0.005])
-        for sx in (-1, 1):
-            cm_g.box("WhiteMarble", sx * 28.0, (-379.5 + 86.0) * 0.5, -1.55, 1.05, 86.0 - (-379.5), 1.545)
-            cm_g.box("WhiteMarble", sx * 28.0, -379.16, -1.55, 2.20, 1.10, 1.545)
-            box_cnt += 2
-        # Trim outer perimeter moat overlap (|X| > 395.5 or |Y| > 499.5) where 筒子河石砌驳岸 sits at Z in [-1.5, 0]
-        if box_cnt > 0:
-            gcut = cm_g.finish("_tmp_gcut_boxes", bpy.context.scene.collection)
-            mod = g_obj.modifiers.new(name="GroundBoxesCut", type="BOOLEAN")
+        def _apply_gcut(cm, tag):
+            if not getattr(cm, 'points', True):
+                return
+            gcut = cm.finish(f"_tmp_gcut_{tag}", bpy.context.scene.collection)
+            mod = g_obj.modifiers.new(name=f"GroundCut_{tag}", type="BOOLEAN")
             mod.operation = "DIFFERENCE"
             mod.solver = "EXACT"
             mod.object = gcut
@@ -433,4 +404,70 @@ def apply(master, group):
             if om.users == 0:
                 bpy.data.meshes.remove(om)
             bpy.data.objects.remove(gcut, do_unlink=True)
-        print(f"GROUND_VOIDS: carved {box_cnt} fast AABB underground recesses in 宫城地坪与金水河岸 (verts={len(g_obj.data.vertices)})", flush=True)
+
+        deps_g = bpy.context.evaluated_depsgraph_get()
+        box_cnt = 0
+
+        # Batch A: Moat culverts & bridges (disjoint outer perimeter boxes, z_cap = 0.005)
+        cm_a = Mesh()
+        for co in bpy.data.objects:
+            if co.type == "MESH" and (co.name in ("西北进水涵洞闸口", "午门西涵洞闸口", "午门东涵洞闸口", "东南出水涵洞闸口") or co.name.endswith("护城河桥")):
+                eo = co.evaluated_get(deps_g)
+                mw = co.matrix_world
+                pts = [mw @ v.co for v in eo.data.vertices if (mw @ v.co).z < -0.002]
+                if not pts:
+                    continue
+                x0, x1 = min(p.x for p in pts) - 0.02, max(p.x for p in pts) + 0.02
+                y0, y1 = min(p.y for p in pts) - 0.02, max(p.y for p in pts) + 0.02
+                z0 = max(-1.55, min(p.z for p in pts) - 0.02)
+                if 0.005 > z0 + 0.01:
+                    cm_a.box("WhiteMarble", (x0 + x1) * 0.5, (y0 + y1) * 0.5, z0, x1 - x0, y1 - y0, 0.005 - z0)
+                    box_cnt += 1
+        _apply_gcut(cm_a, "moat")
+
+        # Batch B: Lower royal ramp toes (only 踏跺与垂带 — disjoint AABBs that already enclose 御路石; z_cap = -0.003 keeps walkable Z=0.0 intact!)
+        cm_b = Mesh()
+        for co in bpy.data.objects:
+            if co.type == "MESH" and co.name.endswith("·踏跺与垂带") and (
+                co.name.startswith("保和殿北·下层") or co.name.startswith("太和殿南·下层")
+                or co.name.startswith("连台西·下层") or co.name.startswith("连台东·下层")
+            ):
+                eo = co.evaluated_get(deps_g)
+                mw = co.matrix_world
+                pts = [mw @ v.co for v in eo.data.vertices if (mw @ v.co).z < -0.002]
+                if not pts:
+                    continue
+                x0, x1 = min(p.x for p in pts) - 0.02, max(p.x for p in pts) + 0.02
+                y0, y1 = min(p.y for p in pts) - 0.02, max(p.y for p in pts) + 0.02
+                z0 = max(-1.55, min(p.z for p in pts) - 0.02)
+                z1 = -0.003
+                if z1 > z0 + 0.01:
+                    cm_b.box("WhiteMarble", (x0 + x1) * 0.5, (y0 + y1) * 0.5, z0, x1 - x0, y1 - y0, z1 - z0)
+                    box_cnt += 1
+        _apply_gcut(cm_b, "ramps")
+
+        # Batch C: 2 longitudinal underground drain mains (disjoint at X=+/-28.0)
+        cm_c = Mesh()
+        for sx in (-1, 1):
+            cm_c.box("WhiteMarble", sx * 28.0, (-379.05 + 86.0) * 0.5, -1.55, 1.10, 86.0 - (-379.05), 1.545)
+            box_cnt += 1
+        _apply_gcut(cm_c, "drain_mains")
+
+        # Batch D: Outfall headwalls (disjoint at X=+/-28.0, Y=-378.65)
+        cm_d = Mesh()
+        for sx in (-1, 1):
+            cm_d.box("WhiteMarble", sx * 28.0, -378.65, -1.55, 2.20, 1.10, 1.545)
+            box_cnt += 1
+        _apply_gcut(cm_d, "drain_outfalls")
+
+        # Batch E: 36 lateral drain feeders (cut per tier level so feeders at distinct Y never self-intersect)
+        from terrace import profile as _tprof
+        for _lv in range(3):
+            cm_e = Mesh()
+            for _px, _py in _tprof(_lv, -0.72):
+                _mx = 28.0 if _px >= 0.0 else -28.0
+                cm_e.box("WhiteMarble", (_px + _mx) * 0.5, _py, -1.55, abs(_px - _mx) + 0.60, 0.60, 1.545)
+                box_cnt += 1
+            _apply_gcut(cm_e, f"feeders_{_lv}")
+
+        print(f"GROUND_VOIDS: carved {box_cnt} disjoint AABB underground recesses in 宫城地坪与金水河岸 (verts={len(g_obj.data.vertices)})", flush=True)

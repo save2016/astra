@@ -205,7 +205,7 @@ def _build_hidden_drains_to_river(col):
     """Item 5 (Batch 34 fix): Connect ALL 36 actual terrace.profile(level, -0.72) catch-basins via concealed risers inside the solid terrace and genuinely sloped m.loft culverts to Inner Golden Water River (Y=-379.16, Z_inv=-1.20 m)."""
     m = Mesh()
     y_north = 70.06  # exact northernmost Tier-0 catch-basin Y (Baohedian north)
-    y_outfall = -379.16  # north bank of 内金水河水体 at X=+/-35.0 (Z_water=-0.83, Z_bed=-1.49)
+    y_outfall = -378.65  # north bank of 内金水河水体 (water north edge Y=-379.0325; headwall+grate ends at Y=-379.00)
     z_inv_n = -0.50
     z_inv_s = -1.20  # continuous monotonic slope 0.70 / 449.22 = 1.56 permille
 

@@ -257,7 +257,11 @@ def yangxin(group):
             column(inserts, x, -6, 1.75, 7.25, 0.30, square=True)
     inserts.finish("养心殿·前檐六方柱", group, place)
     m = Mesh()
-    m.box(STONE, 0, 0, 1.201, 37.12, 13.45, 0.549)
+    # Step floor slab cleanly around InnerCourt_marble 穿堂 terrace (X_local in [-5.8,5.8], Y_local>=5.7, Z=1.2..1.6) & plinths (Y_local>=6.14)
+    m.box(STONE, 0, -0.5135, 1.201, 37.12, 12.423, 0.549)
+    for sx in (-1, 1):
+        m.box(STONE, sx * 12.181, 6.2125, 1.201, 12.758, 1.025, 0.549)
+    m.box(STONE, 0, 5.9175, 1.601, 11.60, 0.435, 0.149)
     m.box("JinzhuanFloor", 0, 0, 1.75, 34.9, 11.5, 0.12)
     for s in (-1, 1):
         m.box(WALL, s * 17.36, 0.2, 1.75, 0.44, 12.45, 5.55)

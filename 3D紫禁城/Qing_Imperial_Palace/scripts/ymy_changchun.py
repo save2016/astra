@@ -189,6 +189,7 @@ def build_huanghuazhen_maze(col, name, cx, cy, z0, sx=59.0, sy=89.0):
     """黄花阵(万花阵)外墙与内部曲折迷宫矮墙 (伊兰泰铜版画第4-5幅《花园门北面》《花园正面》;
     1873年奥尔末(Ernst Ohlmer)玻璃干版; 1877年托马斯·查尔德(Thomas Child)历史照片):
     按考古实测与铜版画目录重建东西宽59m×南北长89m历史矩形外围花墙与南侧西式花园门;
+    Y22补注: 59×89m出自文献记载的历史尺度(大黄Y15复核引资料)，非本园考古发掘实测，标【文献记载尺度，非考古实测】;
     内部四环曲折迷宫矮墙路网属【简化示意】(无完整原始路径实测图, 墙高1.25m, 避让中心八方亭)."""
     p = new_parts()
     wall_h, thick = 1.80, 0.45
@@ -684,6 +685,7 @@ def build_changchun_module():
         (hj_x - 54.0, hj_y - 138.0), (hj_x - 75.0, hj_y - 138.0),
     ], LAND_Z, wall_h=3.6, thick=0.75, closed=True, gaps={0: 12.0})
     build_chinese_hall(col_cc, "YMY_含经堂_南门殿", hj_x, hj_y - 96.0, LAND_Z, 24.0, 11.0, 4.6, 3.2, 1.0, "xieshan", "YMY_GreyTile", bays=5)
+    # Y22 Stage A 出处标注: 本文件各 front_terrace 月台/平台的具体尺寸均无考古或样式雷实测出处，统一标【示意尺寸】（月台构件本身是否有史料记载另见各批依据文档）。
     build_chinese_hall(col_cc, "YMY_含经堂_正殿", hj_x, hj_y - 22.0, LAND_Z, 38.0, 17.0, 5.6, 4.2, 1.3, "xieshan", "YMY_YellowTile", double_eave=True, bays=7, front_terrace=(32.0, 9.0), xumi=True, true_xieshan=True, verandah="front_back", stairs="triple", dashi_doukou=0.08, dashi_cai=6)
     build_chinese_hall(col_cc, "YMY_含经堂_淳化轩", hj_x, hj_y + 48.0, LAND_Z, 32.0, 14.0, 5.0, 3.6, 1.1, "xieshan", "YMY_GreyTile", bays=7, true_xieshan=True, verandah="front_back", stairs="front_back")
     build_chinese_hall(col_cc, "YMY_含经堂_蕴真斋", hj_x, hj_y + 94.0, LAND_Z, 26.0, 12.0, 4.6, 3.4, 0.95, "xieshan", "YMY_GreyTile", double_eave=True, bays=5, stairs=False, dashi_doukou=0.08, dashi_cai=3)
@@ -718,7 +720,7 @@ def build_changchun_module():
     # 北京市文物研究所2016-2017如园遗址考古发掘报告校正:
     # - 敦素堂主体地位高于深宁堂属文献定性解读，其24.2x12.6m尺度无直接考古实测、标为[推算](约305m²)；
     # - 深宁堂(嘉庆后易名延清堂)按考古实测五间19.4x16.6m、台基高1.10m(约322m²，大于敦素堂推算面积，不人为放大敦素堂)；
-    # - 宫门位于西墙最西部、坐东朝西(考古实测6.7x5.25m)；明漪楼二层七间；新赏室10.7x6.55m, 8对象)
+    # - 宫门位于西墙最西部、坐东朝西(考古实测6.7x5.25m)；明漪楼二层七间(考古仅载上下两层、面阔七间，18.2x8.6m为【示意尺寸】)；新赏室10.7x6.55m, 8对象)
     rx, ry = 1223.0, 77.8
     build_chinese_hall(col_cc, "YMY_如园_敦素堂", rx - 19.5, ry + 7.0, LAND_Z, 24.2, 12.6, 4.95, 3.45, 1.08, "xieshan", "YMY_GreyTile", bays=5, front_terrace=(15.4, 4.6), xumi=True, true_xieshan=True, verandah="front_back", stairs="triple", col_r=0.22)
     build_chinese_hall(col_cc, "YMY_如园_深宁堂", rx + 13.0, ry + 8.5, LAND_Z, 19.4, 16.6, 4.45, 3.05, 1.10, "xieshan", "YMY_GreyTile", bays=5, front_terrace=(12.2, 3.8), true_xieshan=True, verandah="front", col_r=0.20)

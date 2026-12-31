@@ -44,10 +44,13 @@ def build_qichun_module():
     # =========================================================================
     ss_x, ss_y = lm_xy(osm, "三圣殿", (527.68, -642.18))
     zs_x, zs_y = lm_xy(osm, "最上楼", (518.14, -588.58))
+    # Y22 Stage A 出处标注: 本文件各 front_terrace 月台/平台的具体尺寸均无考古或样式雷实测出处，统一标【示意尺寸】（月台构件本身是否有史料记载另见各批依据文档）。
     build_chinese_hall(col_zj, "YMY_正觉寺_山门", ss_x, ss_y - 46.0, LAND_Z, 16.0, 8.5, 4.2, 2.8, 0.8, "xieshan", "YMY_GreyTile", bays=3, xumi=True, true_xieshan=True, verandah="front", front_terrace=(9.2, 2.6), stairs="front_back", col_r=0.20)
     build_pavilion_obj(col_zj, "YMY_正觉寺_钟楼", ss_x + 19.5, ss_y - 42.0, LAND_Z, radius=3.6, eave_h=4.1, roof_h=2.7, platform_h=0.85, sides=4, tile_mat="YMY_YellowTile", double_eave=True, xumi=True, railing=True)
     build_pavilion_obj(col_zj, "YMY_正觉寺_鼓楼", ss_x - 19.5, ss_y - 42.0, LAND_Z, radius=3.6, eave_h=4.1, roof_h=2.7, platform_h=0.85, sides=4, tile_mat="YMY_YellowTile", double_eave=True, xumi=True, railing=True)
     # Y21 Stage A: 依2011复建工程实录（圆明园管理处公开报道：单檐歇山五间，单翘单昂五踩斗栱），补九等五踩大式出檐（原构斗口未能核实）
+    # Y22 Stage A 出处标注: 正觉寺天王殿斗栱【2011原址复建实录推定，1780原构斗口未能核实】；与1773年原存部分（山门/文殊亭/东西配廊【原存古建实测】）区分。
+    #   正觉寺山门为1773年原存三券式砖石拱门、歇山顶，无木构官式斗栱，维持无斗栱规则（Y18所称“斗栱带”仅为verandah双层额枋示意，非斗栱）。
     build_chinese_hall(col_zj, "YMY_正觉寺_天王殿", ss_x, ss_y - 24.0, LAND_Z, 20.0, 10.5, 4.4, 3.0, 0.9, "xieshan", "YMY_GreyTile", bays=5, xumi=True, true_xieshan=True, verandah="front_back", front_terrace=(11.6, 2.8), stairs="front_back", col_r=0.22, dashi_doukou=0.064, dashi_cai=6)
     build_chinese_hall(col_zj, "YMY_正觉寺_三圣殿", ss_x, ss_y, LAND_Z, 26.0, 13.5, 5.0, 3.8, 1.1, "xieshan", "YMY_YellowTile", double_eave=True, bays=5, xumi=True, true_xieshan=True, verandah="all", front_terrace=(18.5, 4.4), stairs="triple", col_r=0.24, dashi_doukou=0.08, dashi_cai=6)
     build_pavilion_obj(col_zj, "YMY_正觉寺_文殊亭", 0.5 * (ss_x + zs_x), 0.5 * (ss_y + zs_y) + 1.0, LAND_Z, radius=5.6, eave_h=4.4, roof_h=3.6, platform_h=1.0, sides=8, tile_mat="YMY_YellowTile", double_eave=True, xumi=True, railing=True)

@@ -68,6 +68,7 @@ def build_jiuzhou_module():
 
     # Y19 Stage B: 大宫门正门增设前月台、东西汉白玉栏板与门前左右石狮须弥座基（四十景图咏第1景+清代宫门通制）
     p = new_parts()
+    # Y22 Stage A 出处标注: 本文件各 front_terrace 月台/平台的具体尺寸均无考古或样式雷实测出处，统一标【示意尺寸】（月台构件本身是否有史料记载另见各批依据文档）。
     add_hall_parts(p, -566.7, -532.0, LAND_Z, 26.0, 12.0, 5.4, 3.6, 1.1, "xieshan", "YMY_YellowTile", double_eave=True, bays=5, front_terrace=(16.0, 4.2), xumi=True, true_xieshan=True, verandah="front_back", stairs="front_back", dashi_doukou=0.08, dashi_cai=6)
     add_terrace_balustrade_parts(p, -566.7, -532.0, LAND_Z, 26.0, 12.0, 5.4, 1.1, 16.0, 4.2, rail_h=0.90, rail_t=0.32, south_segments=True, side_pedestals=(1.65, 1.65, 1.35, 5.6), dashi_doukou=0.08, dashi_cai=6)
     # Y21 Stage B: 大宫门正门月台中路御道石板与门额阶石（四十景图咏第1景）
@@ -91,6 +92,7 @@ def build_jiuzhou_module():
     add_hall_parts(p, zd_x, zd_y - 4.0, LAND_Z, 34.0, 16.5, 6.2, 4.2, 1.35, "xieshan", "YMY_YellowTile", double_eave=True, bays=7, front_terrace=(24.0, 8.0), xumi=True, true_xieshan=True, verandah="front_back", stairs="triple", dashi_doukou=0.096, dashi_cai=6)
     add_terrace_balustrade_parts(p, zd_x, zd_y - 4.0, LAND_Z, 34.0, 16.5, 6.2, 1.35, 24.0, 8.0, rail_h=0.96, rail_t=0.34, south_segments=True, side_pedestals=(1.80, 1.80, 1.48, 8.8), dashi_doukou=0.096, dashi_cai=6)
     # Y21 Stage B: 正大光明殿丹陛中路御路石雕座、东侧日晷须弥座、西侧嘉量须弥座（清代前朝正殿“左日晷右嘉量”通制与四十景图咏第1景）
+    # Y22 Stage A 出处标注: 正大光明殿日晷/嘉量【按前朝正殿通制类推（紫禁城太和殿、乾清宫），原设未能核实】；《日下旧闻考》与四十景图咏均无直接记载。
     _zd_ft_cy = (zd_y - 4.0) - (0.48 * 16.5 + 0.80 * 27.0 * 0.096 + 4.0 + 0.0004)
     _zd_ztop = LAND_Z + 1.3504
     add_box(p["YMY_Marble"], zd_x, _zd_ft_cy - 1.2, _zd_ztop, 3.15, 2.75, 0.36)
@@ -152,6 +154,7 @@ def build_jiuzhou_module():
 
     # 中路三进: 圆明园殿 -> 奉三无私殿 (OSM landmark 九洲清晏) -> 九洲清晏殿
     # Y21 Stage B: 圆明园殿补前月台、汉白玉栏板与石狮座基；奉三无私殿既有月台补三面栏板、东西铜鼎座与御路石（四十景图咏第3景《九洲清晏》）
+    # Y22 Stage A 出处标注: 圆明园殿前月台15.5×3.6m——月台构件本身有史料记载，具体尺寸【示意尺寸，未核考古/样式雷实测】。
     p = new_parts()
     add_hall_parts(p, -565.1, -236.0, LAND_Z, 26.0, 9.5, 5.2, 3.6, 1.0, "xieshan", "YMY_YellowTile", double_eave=True, bays=7, front_terrace=(15.5, 3.6), xumi=True, true_xieshan=True, verandah="front_back", stairs="front_back", dashi_doukou=0.08, dashi_cai=6)
     add_terrace_balustrade_parts(p, -565.1, -236.0, LAND_Z, 26.0, 9.5, 5.2, 1.0, 15.5, 3.6, rail_h=0.88, rail_t=0.29, south_segments=True, side_pedestals=(1.42, 1.42, 1.22, 5.5), dashi_doukou=0.08, dashi_cai=6)

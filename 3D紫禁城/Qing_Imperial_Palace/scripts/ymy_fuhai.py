@@ -52,6 +52,7 @@ def build_fuhai_module():
     # =========================================================================
     # Y19 Stage B: 蓬岛瑶台中岛主殿增设前月台与东西汉白玉栏板（四十景图咏第20景《蓬岛瑶台》）
     p = new_parts()
+    # Y22 Stage A 出处标注: 本文件各 front_terrace 月台/平台的具体尺寸均无考古或样式雷实测出处，统一标【示意尺寸】（月台构件本身是否有史料记载另见各批依据文档）。
     add_hall_parts(p, 92.0, 341.0, LAND_Z, 22.0, 11.0, 5.2, 3.8, 1.0, "xieshan", "YMY_YellowTile", two_story=True, true_xieshan=True, xumi=True, front_terrace=(14.4, 3.4), stairs="triple", bays=7, col_r=0.22, dashi_doukou=0.08, dashi_cai=3)
     add_terrace_balustrade_parts(p, 92.0, 341.0, LAND_Z, 22.0, 11.0, 5.2, 1.0, 14.4, 3.4, rail_h=0.86, rail_t=0.29, south_segments=True, side_pedestals=(1.30, 1.30, 1.12, 5.0), dashi_doukou=0.08, dashi_cai=3)
     merge_part_bmeshes("YMY_蓬岛瑶台_中岛主殿", p, col_fh)
@@ -348,6 +349,7 @@ def build_fuhai_module():
     # 坐石临流 (OSM: -428.4, 346.1) — 同乐园戏台 + 兰亭
     zlx, zly = lm_xy(osm, "坐石临流", (-428.4, 346.1))
     # Y21 Stage B: 同乐园清音阁大戏台补前出观戏平台与汉白玉石栏板（四十景图咏第33景《坐石临流》）
+    # Y22 Stage A 出处标注: 同乐园大戏台前观戏平台13.6×3.4m——戏台与台前平台本身有史料记载，具体尺寸【示意尺寸，未核考古/样式雷实测】。
     p = new_parts()
     add_hall_parts(p, zlx, zly, LAND_Z, 20.0, 12.0, 5.4, 3.6, 1.0, "xieshan", "YMY_YellowTile", two_story=True, true_xieshan=True, xumi=True, front_terrace=(13.6, 3.4), stairs="front", bays=5, dashi_doukou=0.08, dashi_cai=3)
     add_terrace_balustrade_parts(p, zlx, zly, LAND_Z, 20.0, 12.0, 5.4, 1.0, 13.6, 3.4, rail_h=0.82, rail_t=0.26, south_segments=True, dashi_doukou=0.08, dashi_cai=3)

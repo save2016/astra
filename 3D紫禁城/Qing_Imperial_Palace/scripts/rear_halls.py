@@ -62,15 +62,19 @@ def clear():
 def links(g):
     m = Mesh()
     for s in [-1, 1]:
-        # Interrupt only the railings, keeping the continuous 2.50 m walk below.
-        for lo, hi in [(153, 186), (224, 236.22), (267.78, 280.22), (311.78, 322)]:
-            m.box(STONE, s * 6.8, (lo + hi) / 2, 2.5, 0.32, hi - lo, 0.9)
-        for y, end in [(236.22, 15.8), (267.78, 15.8), (280.22, 28.8)]:
-            m.box(STONE, s * (end + 6.8) / 2, y, 2.60, end - 6.8, 0.24, 0.95)
-            m.box(STONE, s * 6.8, y, 2.59, 0.35, 0.35, 1.25)
-        m.box(STONE, s * 5.5, 311.78, 2.6, 2.60, 0.24, 0.95)
-    for y in [235.61, 268.39, 279.61, 312.39]:
-        m.box(STONE, 0, y, 2.5, 8.26, 0.48, 0.10)
+        # Interrupt only the railings between terrace copings, keeping the continuous 2.50 m walk below.
+        for lo, hi in [(153.002, 185.418), (224.002, 235.848), (268.152, 279.848), (312.152, 321.998)]:
+            m.box(STONE, s * 6.8, (lo + hi) / 2, 2.501, 0.32, hi - lo, 0.899)
+        for y, spans in [
+            (236.22, [(6.977, 11.118), (11.382, 15.618)]),
+            (267.78, [(6.977, 11.118), (11.382, 15.618)]),
+            (280.22, [(6.977, 10.926), (11.190, 15.349), (15.613, 19.772), (20.036, 24.195), (24.459, 28.618)]),
+        ]:
+            for xa, xb in spans:
+                m.box(STONE, s * (xa + xb) / 2, y, 2.601, xb - xa, 0.24, 0.949)
+            m.box(STONE, s * 6.8, y, 2.601, 0.35, 0.35, 1.239)
+    for y in [235.60, 268.40, 279.60, 312.40]:
+        m.box(STONE, 0, y, 2.501, 8.26, 0.48, 0.099)
     m.finish("后三宫·连台收口与栏端", g)
     for s in [-1, 1]:
         a = pi if s > 0 else 0

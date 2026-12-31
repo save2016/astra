@@ -153,18 +153,22 @@ def inner(group):
     assert edit("InnerCourt_marble", remove_rail) > 0
     m = Mesh()
     for side in (-1, 1):
-        m.box(RED, -98 + side * 16.95, 166, 0, 24.1, 1, 5)
-        m.box(STONE, -98 + side * 12.4, 214.28, 1.2, 12.8, 0.24, 0.95)
+        m.box(RED, -98 + side * 16.95, 166, 0.001, 24.1, 1, 4.999)
+        m.box(STONE, -98 + side * 12.4, 214.28, 1.201, 12.8, 0.24, 0.949)
     for y, w, d, h in [(166, 12.6, 7.8, 0.4), (215.5, 11.6, 9.6, 1.2), (225.5, 31.6, 13.1, 1.2)]:
-        m.box(STONE, -98, y, 0, w, d, h)
-    m.box(STONE, 0, 332, 0, 16.6, 10.6, 0.6)
+        m.box(STONE, -98, y, 0.001, w, d, h - 0.001)
+    # Central section X in [-5.75, 5.75] sits on Z=0.16 central royal road; side wings sit on Z=0.0 courtyard
+    m.box(STONE, 0, 332, 0.161, 11.50, 10.6, 0.439)
+    for sx in (-1, 1):
+        m.box(STONE, sx * 7.026, 332, 0.001, 2.548, 10.6, 0.599)
     # Steps from the raised avenue and from courtyard levels to the gate floors.
     for i in range(9):
-        m.box(STONE, 0, 322 + (i + 0.5) * 4.7 / 9, 0, 9, 4.7 / 9, 2.5 - (i + 1) * 1.5 / 9)
+        m.box(STONE, 0, 322.002 + (i + 0.5) * 4.7 / 9, 0.161, 9, 4.7 / 9, 2.5 - (i + 1) * 1.5 / 9 - 0.161)
     for x, y, d, h in [(-98, 166, 7.8, 0.8), (0, 332, 10.6, 1)]:
+        z0 = 0.001 if x else 0.161
         for side in (-1, 1) if x else (1,):
             for i in range(4):
                 m.box(
-                    STONE, x, y + side * (d / 2 + 0.38 * (i + 0.5)), 0, 4.8, 0.38, h * (4 - i) / 5
+                    STONE, x, y + side * (d / 2 + 0.38 * (i + 0.5)), z0, 4.8, 0.38, h * (4 - i) / 5 - z0
                 )
     m.finish("内廷接阶与台身", group)

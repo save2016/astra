@@ -104,7 +104,9 @@ def flight(group, label, at, y, angle, level, run, half, steps, ramp=None):
         thickness = 1.70 if side == "保和" and level == 0 else 0.34
         # The structural core follows the underside, including the buried toe.
         pad = thickness * length / run
-        slope(m, MARBLE, 0, width, 0, run, low - pad, high - pad, low - pad - 0.16)
+        # Solid structural masonry foundation seated directly on lower deck / outer ground (eliminates 1.6-2.1m underside void)
+        sub_base = (level - 1) * RISE + 0.001 if level > 0 else (-3.499 if side == "保和" else -1.499)
+        slope(m, MARBLE, 0, width, 0, run, low - pad, high - pad, sub_base)
         carving = Carving(width, length, 0.011 if length > 9 else 0.014).draw(side, n)
         carving.install(
             label + "·御路石", group, (at, y, low), atan2(RISE, run), side == "保和", thickness
@@ -138,7 +140,9 @@ def flight(group, label, at, y, angle, level, run, half, steps, ramp=None):
                 h - 0.001,
             )
         x = sign * (half - 0.2)
-        slope(m, MARBLE, x, 0.4, 0, run, low + 0.16, high + 0.16, low + 0.001)
+        r_end = run if ramp else (run - 0.028)
+        z_end = high if ramp else (low + r_end / run * RISE)
+        slope(m, MARBLE, x, 0.4, 0, r_end, low + 0.16, z_end + 0.16, low + 0.001)
         # Continuous sloping stone parapet and coping.
         m.loft(
             MARBLE,
@@ -147,13 +151,13 @@ def flight(group, label, at, y, angle, level, run, half, steps, ramp=None):
                     (x + u, t, low + t / run * RISE + v)
                     for u, v in [(-0.095, 0.16), (0.095, 0.16), (0.095, 0.84), (-0.095, 0.84)]
                 ]
-                for t in (0, run)
+                for t in (0, r_end)
             ],
         )
         stroke(
             m,
             MARBLE,
-            [(x, t, low + t / run * RISE + 0.884) for t in (0, run)],
+            [(x, t, low + t / run * RISE + 0.884) for t in (0, r_end)],
             [0.085, 0.085],
             10,
         )

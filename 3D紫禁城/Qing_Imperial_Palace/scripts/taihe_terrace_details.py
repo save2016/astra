@@ -37,77 +37,111 @@ def _hollow_rect(m, mat, cx, cy, z0, h, rx_in, ry_in, t):
 
 
 def _build_taihe_ridge_and_chiwen(col):
-    """Taihedian main ridge ribs, central lotus-pearl (top=33.130m), chiwen exterior joint seams & outer sword hilts (zero overlap)."""
+    """Taihedian main ridge ribs, central lotus-pearl (top=33.130m), chiwen exterior joint seams, outer sword hilts & dorsal beasts (zero self-intersections, clean abbba4b form)."""
     m = Mesh()
     cy = -75.0
     # Host 太和殿·正脊 top Z=32.560, X in [-14.560, 14.560]; 东/西正吻 X in +/-[13.207, 15.894], Y in [-75.470, -74.530], Z in [31.650, 35.050]
     z_top = 32.562
 
-    # 1. Glazed ridge tile joint ribs & dragon-scroll plaques seated cleanly ON TOP of 正脊 (|X| <= 12.4, clear of chiwen |X|>=13.207)
+    # 1. Glazed ridge tile joint ribs (18 ribs, i!=0 so central lotus-pearl never overlaps) & gilded medallions
     for i in range(-9, 10):
-        rx = i * 1.36
-        m.box(GLAZE, rx, cy, z_top, 0.22, 0.72, 0.24)
-        m.box(GOLD, rx, cy, z_top + 0.24, 0.18, 0.66, 0.08)
-        if i != 0:
+        if i == 0:
+            continue
+        rx = i * 1.30
+        # Single watertight lofted ridge rib (zero touching/overlapping boxes)
+        m.loft(
+            GLAZE,
+            [
+                [(rx + dx, cy + dy, z_top) for dx, dy in [(-0.14, -0.39), (0.14, -0.39), (0.14, 0.39), (-0.14, 0.39)]],
+                [(rx + dx, cy + dy, z_top + 0.44) for dx, dy in [(-0.14, -0.39), (0.14, -0.39), (0.14, 0.39), (-0.14, 0.39)]],
+                [(rx + dx, cy + dy, z_top + 0.56) for dx, dy in [(-0.10, -0.33), (0.10, -0.33), (0.10, 0.33), (-0.10, 0.33)]],
+            ],
+        )
+        if i % 2 == 0:
+            # Gilded dragon medallions cleanly outside rib Y in [-0.39, +0.39] (strictly at Y = +/-0.45, dy=0.06 -> [0.42, 0.48])
             for sy in (-1, 1):
-                m.box(GOLD, rx, cy + sy * 0.40, z_top + 0.02, 0.46, 0.06, 0.22)
+                m.box(GOLD, rx, cy + sy * 0.45, z_top + 0.06, 0.52, 0.06, 0.34)
 
-    # 2. Central gilded ridge lotus-pearl medallion (top EXACTLY 33.130 m for check_taihe_terrace_details)
-    m.box(GLAZE, 0.0, cy, z_top, 1.12, 0.84, 0.18)
-    m.box(GOLD, 0.0, cy, z_top + 0.18, 0.86, 0.70, 0.08)
+    # 2. Central gilded ridge lotus-pearl medallion (ONE watertight loft from z_top=32.562 to apex 33.130m)
     m.loft(
         GOLD,
         [
             [(r * cos(a * pi / 6), cy + r * sin(a * pi / 6), z) for a in range(12)]
-            for z, r in [(z_top + 0.26, 0.30), (z_top + 0.38, 0.36), (z_top + 0.48, 0.20), (33.130, 0.04)]
+            for z, r in [
+                (z_top, 0.56),
+                (z_top + 0.14, 0.52),
+                (z_top + 0.24, 0.34),
+                (z_top + 0.38, 0.40),
+                (z_top + 0.49, 0.22),
+                (33.130, 0.04),
+            ]
         ],
     )
 
-    # 3. East & West Chiwen exterior joint seams (outside Y in [-75.470, -74.530]), outer sword hilts (|X|=16.08 > 15.894) & dorsal beasts
+    # 3. East & West Chiwen exterior sculpted assembly ribs, outer sword hilts (剑把) & dorsal beasts (背兽)
     for sx in (-1, 1):
         cx = sx * 14.54
-        # Full sculpted horizontal glazed assembly ribs & vertical seam moldings outside south & north faces of chiwen
-        for k, dz in enumerate((0.02, 0.56, 1.10, 1.64, 2.12)):
-            w_rib = 1.72 - k * 0.14
+        # 4 clean horizontal glazed assembly joint ribs on south & north faces strictly outside chiwen Y in [-75.470, -74.530]
+        for k, dz in enumerate((0.04, 0.68, 1.32, 1.96)):
+            w_rib = 1.82 - k * 0.16
             for sy in (-1, 1):
-                m.box(GLAZE, cx + sx * 0.05, cy + sy * 0.52, z_top + dz, w_rib, 0.08, 0.16)
-                m.box(GOLD, cx + sx * 0.05, cy + sy * 0.57, z_top + dz + 0.03, w_rib * 0.85, 0.04, 0.08)
-        for sy in (-1, 1):
-            m.box(GLAZE, cx - sx * 0.55, cy + sy * 0.52, z_top + 0.02, 0.14, 0.08, 2.24)
-            m.box(GLAZE, cx + sx * 0.55, cy + sy * 0.52, z_top + 0.02, 0.14, 0.08, 2.24)
-        # Sword hilt (剑把) rising vertically cleanly outside chiwen outer back (|X|=16.08 > 15.894, Z<=35.18)
-        hx = sx * 16.08
-        m.box(GLAZE, hx, cy, 33.42, 0.28, 0.36, 1.48)
-        m.box(GOLD, hx, cy, 34.32, 0.34, 0.44, 0.18)
-        m.box(GOLD, hx, cy, 34.92, 0.30, 0.40, 0.24)
-        # Dorsal beast (背兽) seated on 正脊 cleanly inside chiwen (|X|=12.70 < 13.207)
-        m.box(GLAZE, sx * 12.70, cy, z_top, 0.62, 0.52, 0.64)
-        m.box(GOLD, sx * 12.70, cy, z_top + 0.64, 0.32, 0.32, 0.24)
+                m.box(GLAZE, cx + sx * 0.05, cy + sy * 0.54, z_top + dz, w_rib, 0.10, 0.20)
+        # Sword hilt (剑把): ONE continuous watertight loft strictly outside chiwen outer back (|X|=16.12 > 15.894)
+        hx = sx * 16.12
+        m.loft(
+            GOLD,
+            [
+                [(hx + dx, cy + dy, z) for dx, dy in [(-rx, -ry), (rx, -ry), (rx, ry), (-rx, ry)]]
+                for z, rx, ry in [
+                    (32.562, 0.17, 0.20),
+                    (34.18, 0.17, 0.20),
+                    (34.24, 0.32, 0.26),
+                    (34.42, 0.32, 0.26),
+                    (34.48, 0.16, 0.19),
+                    (34.92, 0.16, 0.19),
+                    (34.96, 0.22, 0.23),
+                    (35.16, 0.20, 0.21),
+                ]
+            ],
+        )
+        # Dorsal beast (背兽): ONE continuous watertight loft seated on 正脊 cleanly inside chiwen (|X|=12.66 < 13.207)
+        bx = sx * 12.66
+        m.loft(
+            GLAZE,
+            [
+                [(bx + dx, cy + dy, z) for dx, dy in [(-rx, -ry), (rx, -ry), (rx, ry), (-rx, ry)]]
+                for z, rx, ry in [
+                    (z_top, 0.36, 0.30),
+                    (z_top + 0.68, 0.32, 0.26),
+                    (z_top + 0.74, 0.20, 0.18),
+                    (z_top + 1.08, 0.16, 0.16),
+                ]
+            ],
+        )
 
     return m.finish("太和殿·正吻拼缝与剑把脊饰", col)
-
 
 def _build_taihe_hexi_trim(col):
     """Taihedian upper & lower eave Hexi caihua gold collar bands seated cleanly OUTSIDE architrave faces (zero overlap)."""
     m = Mesh()
     cy = -75.0
     # Lower architrave outer extent: X=+/-31.481, Y=-75+/-17.481; Upper architrave: X=+/-27.981, Y=-75+/-14.481
-    for hw, hd, z_band, nx, ny in [(31.42, 17.42, 17.02, 11, 5), (27.87, 13.99, 21.32, 9, 5)]:
+    for hw, hd, z_band, nx, ny in [(31.42, 17.42, 17.02, 11, 5), (27.87, 14.32, 21.32, 9, 5)]:
         for sy in (-1, 1):
             py = cy + sy * hd
             for i in range(nx + 1):
                 px = -hw + (2.0 * hw) * (i / nx)
-                m.box(GOLD, px, py, z_band, 0.18, 0.12, 0.38)
-                m.box(BLUE, px, py + sy * 0.07, z_band + 0.06, 0.12, 0.05, 0.26)
+                m.box(GOLD, px, py, z_band, 0.20, 0.16, 0.64)
+                m.box(BLUE, px, py + sy * 0.09, z_band + 0.06, 0.14, 0.08, 0.42)
         for sx in (-1, 1):
             px = sx * hw
             for j in range(ny + 1):
                 py = cy - hd + (2.0 * hd) * (j / ny)
-                m.box(GOLD, px, py, z_band, 0.12, 0.18, 0.38)
-                m.box(BLUE, px + sx * 0.07, py, z_band + 0.06, 0.05, 0.12, 0.26)
+                m.box(GOLD, px, py, z_band, 0.16, 0.20, 0.64)
+                m.box(BLUE, px + sx * 0.09, py, z_band + 0.06, 0.08, 0.14, 0.42)
         for sx in (-1, 1):
             for sy in (-1, 1):
-                m.box(GOLD, sx * (hw + 0.35), cy + sy * (hd + 0.35), z_band, 0.24, 0.24, 0.38)
+                m.box(GOLD, sx * (hw + 0.35), cy + sy * (hd + 0.35), z_band, 0.26, 0.26, 0.46)
 
     return m.finish("太和殿·重檐和玺箍头金带", col)
 
@@ -186,8 +220,8 @@ def _build_ritual_pedestal_details(col):
     z0 = 0.0001
 
     # 1. Sundial (东: X[13.405,14.895], Y[-96.915,-94.675]) & Grain Measure (西: X[-15.176,-13.124], Y[-96.985,-94.500])
-    _hollow_rect(m, MARBLE, 14.15, -95.795, z8, 0.14, 0.78, 1.15, 0.22)
-    _hollow_rect(m, MARBLE, -14.15, -95.742, z8, 0.14, 1.05, 1.26, 0.22)
+    _hollow_rect(m, MARBLE, 14.15, -95.795, z8, 0.20, 0.78, 1.15, 0.28)
+    _hollow_rect(m, MARBLE, -14.15, -95.742, z8, 0.20, 1.05, 1.26, 0.28)
     for cx, cy, rx, ry in [(14.15, -95.795, 0.90, 1.27), (-14.15, -95.742, 1.17, 1.38)]:
         for dx in (-rx, rx):
             for dy in (-ry, ry):
@@ -195,14 +229,14 @@ def _build_ritual_pedestal_details(col):
 
     # 2. Bronze Tortoises (|X| in [2.797,5.118], Y in [-98.133,-95.481]) & Cranes (|X| in [5.986,7.862], Y in [-95.351,-93.404])
     for sx in (-1, 1):
-        _hollow_rect(m, MARBLE, sx * 3.958, -96.807, z8, 0.12, 1.18, 1.35, 0.18)
-        _hollow_rect(m, MARBLE, sx * 6.924, -94.378, z8, 0.12, 0.96, 1.00, 0.18)
+        _hollow_rect(m, MARBLE, sx * 3.958, -96.807, z8, 0.18, 1.18, 1.35, 0.24)
+        _hollow_rect(m, MARBLE, sx * 6.924, -94.378, z8, 0.18, 0.96, 1.00, 0.24)
 
     # 3. Four ground-level Bronze Fire Vats (radius 1.02 at (+/-19.81, -115.47) & (+/-32.10, -115.47)): hollow stone fire-pit collars
     for sx in (-1, 1):
         for vx in (19.81, 32.10):
             cx, cy = sx * vx, -115.47
-            _hollow_rect(m, ASHLAR, cx, cy, z0, 0.34, 1.05, 1.05, 0.26)
+            _hollow_rect(m, ASHLAR, cx, cy, z0, 0.40, 1.05, 1.05, 0.34)
             m.box(BRONZE, cx, cy - 1.36, 0.04, 0.36, 0.08, 0.26)
 
     return m.finish("月台·礼器承座与铜缸炭坑石墩", col)
@@ -256,7 +290,7 @@ def _build_hidden_drains_to_river(col):
         for k in range(n_seg):
             y0 = y_north - (y_north - y_outfall) * (k / n_seg)
             y1 = y_north - (y_north - y_outfall) * ((k + 1) / n_seg)
-            _sloped_culvert(m, ASHLAR, mx, y0, z_main_inv(y0), mx, y1, z_main_inv(y1), 0.90, 0.65)
+            _sloped_culvert(m, ASHLAR, mx, y0, z_main_inv(y0), mx, y1, z_main_inv(y1), 0.90, 0.56)
 
         # 3. Arched masonry outfall headwall & bronze grate at north bank of 内金水河 (Y=-379.16, Z_inv=-1.20 m)
         m.box(MARBLE, mx, y_outfall, -1.25, 1.80, 0.60, 0.85)

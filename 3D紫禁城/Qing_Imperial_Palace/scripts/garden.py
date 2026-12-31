@@ -634,7 +634,7 @@ def garden_plants(g):
         (15, 379),
         (28, 413),
         (57.51, 425),
-        (31.08, 428.6),
+        (33.50, 425.2),
         (25.76, 426),
         (-36, 408),
     ]:
@@ -648,7 +648,11 @@ def garden_plants(g):
             for k in range(5):
                 q = tip + Vector((0.075 * cos(k * 1.257), 0.075 * sin(k * 1.257), 0.116))
                 oval(m, PETAL, q, (0.069, 0.061, 0.061), 6)
-    m.finish("御园·花木与新梢", g)
+    o_fl = m.finish("御园·花木与新梢", g)
+    for v in o_fl.data.vertices:
+        if v.co.z < 0.002:
+            v.co.z = 0.002
+    o_fl.data.update()
 
 
 def ground(g):
@@ -687,7 +691,7 @@ def ground(g):
     m = Mesh()
     for s in (-1, 1):
         for i in range(12):
-            m.box(PAVERS[(i + 1) % 4], 3.294 * s, 339.61 + 2.06 * i, 0.101, 0.52, 2.011, 0.058)
+            m.box(PAVERS[(i + 1) % 4], 3.484 * s, 339.61 + 2.06 * i, 0.101, 0.90, 2.011, 0.300)
     # Keep grade accessible between the east walk and the stone dragon forecourt without intersecting 堆秀·石龙水法±1 or stone lanterns (Z=0.100).
     m.box(PALE, 48.0, 429.40, 0.002, 3.20, 0.55, 0.065)
     m.box(PALE, 48.0, 427.85, 0.002, 5.90, 1.15, 0.096)

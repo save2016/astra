@@ -230,6 +230,19 @@ def add_pitched_roof(bm, cx, cy, z_eave, sx, sy, roof_h, roof_type="xieshan", ro
         bm.faces.new((b2, b3, top)); bm.faces.new((b3, b0, top))
         return
 
+    if roof_type == "juanpeng":
+        # Authentic Qing garden roll-ridge roof (卷棚顶: 8 verts, 6 faces, no central ridge)
+        ty = hy * 0.28
+        b0 = v(-hx, -hy, z_eave); b1 = v(hx, -hy, z_eave)
+        b2 = v(hx, hy, z_eave); b3 = v(-hx, hy, z_eave)
+        t0 = v(-hx, -ty, z_eave + roof_h); t1 = v(hx, -ty, z_eave + roof_h)
+        t2 = v(hx, ty, z_eave + roof_h); t3 = v(-hx, ty, z_eave + roof_h)
+        bm.faces.new((b0, b3, b2, b1))
+        bm.faces.new((t0, t1, t2, t3))
+        bm.faces.new((b0, b1, t1, t0)); bm.faces.new((b1, b2, t2, t1))
+        bm.faces.new((b2, b3, t3, t2)); bm.faces.new((b3, b0, t0, t3))
+        return
+
     if roof_type == "yingshan":
         rx = hx
     elif roof_type == "xieshan":
@@ -246,7 +259,7 @@ def add_pitched_roof(bm, cx, cy, z_eave, sx, sy, roof_h, roof_type="xieshan", ro
 
 
 def add_truncated_hip_skirt(bm, cx, cy, z_eave, sx, sy, top_sx, top_sy, skirt_h, rot_z=0.0):
-    """Build a truncated hip roof skirt for double-eave halls so the upper story sits cleanly on top with ZERO overlap."""
+    """Build a truncated hip roof skirt for double-eave/true-xieshan halls so the upper part sits cleanly on top with ZERO overlap."""
     tf = Matrix.Translation((cx, cy, 0.0)) @ Matrix.Rotation(rot_z, 4, "Z")
     hx, hy = sx * 0.5, sy * 0.5
     tx, ty = min(hx - 0.1, top_sx * 0.5), min(hy - 0.1, top_sy * 0.5)
@@ -310,39 +323,145 @@ def new_parts():
         "YMY_Gold": bmesh.new(),
         "YMY_BaroqueStone": bmesh.new(),
         "YMY_WesternPlaster": bmesh.new(),
+        "YMY_Window": bmesh.new(),
         "YMY_Road": bmesh.new(),
     }
+
+
+def _add_single_roof(parts, cx, cy, z_roof, sx, sy, roof_h, roof_type, tile_mat, rot_z, true_xieshan=False):
+    GAP = 0.0005
+    if true_xieshan and roof_type == "xieshan":
+        skirt_h = roof_h * 0.44
+        up_sx = max(1.6, sx * 0.74)
+        up_sy = max(1.4, sy * 0.58)
+        add_truncated_hip_skirt(parts[tile_mat], cx, cy, z_roof, sx, sy, up_sx + 0.16, up_sy + 0.16, skirt_h, rot_z=rot_z)
+        z_up = z_roof + skirt_h + GAP
+        up_h = roof_h - skirt_h - GAP
+        add_pitched_roof(parts[tile_mat], cx, cy, z_up, up_sx, up_sy, up_h, roof_type="yingshan", rot_z=rot_z)
+        add_box(parts["YMY_Gold"], cx, cy, z_up + up_h + GAP, max(0.8, up_sx - 0.1), 0.36, 0.40, rot_z=rot_z)
+        return
+
+    add_pitched_roof(parts[tile_mat], cx, cy, z_roof, sx, sy, roof_h, roof_type=roof_type, rot_z=rot_z)
+    if roof_type == "cuanjian":
+        add_cylinder(parts["YMY_Gold"], cx, cy, z_roof + roof_h + GAP, 0.35, 1.1, segs=8)
+    elif roof_type == "juanpeng":
+        pass  # Authentic 卷棚顶 has no central 正脊 ridge
+    else:
+        factor = 0.0 if roof_type == "yingshan" else (0.45 if roof_type == "xieshan" else 0.85)
+        ridge_len = max(0.8, (sx + 0.2) - (sy + 0.2) * factor)
+        add_box(parts["YMY_Gold"], cx, cy, z_roof + roof_h + GAP, ridge_len, 0.35, 0.38, rot_z=rot_z)
+
+
+def col_r_from_zeli(eave_h):
+    """Derive eave column radius by Qing 《工程做法则例》 rule (H/D ≈ 10–12, target 11.0),
+    snapped to 0.02 m timber grades (0.16, 0.18, 0.20, 0.22, 0.24, 0.26, 0.28 m).
+    Pure deterministic function of eave_h (no random/hash/seed/index rotation)."""
+    r = round((eave_h / 22.0) / 0.02) * 0.02
+    return round(max(0.16, min(0.30, r)), 2)
 
 
 def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
                    platform_h=0.9, roof_type="xieshan", tile_mat="YMY_GreyTile",
                    wall_mat="YMY_RedWall", rot_z=0.0, double_eave=False, bays=5,
-                   front_terrace=None, stairs=True):
-    """Append a multi-material Chinese hall with 0.5 mm contact joints (0–1 mm support, ZERO overlap, Y7 real dims)."""
+                   front_terrace=None, stairs=True, xumi=False, true_xieshan=False,
+                   verandah=None, two_story=False, baosha=None, col_r=None):
+    """Append a multi-material Chinese hall with 0.5 mm contact joints (0-1 mm support, ZERO overlap).
+    Y12 adds documented Qing typological options: xumi (须弥座), true_xieshan (真歇山山花),
+    juanpeng (卷棚顶), verandah (双层额枋+散水), two_story (二层平坐楼阁), baosha (出抱厦),
+    stairs ('single'/'front_back'/'triple'), and col_r by 《工程做法则例》 grade."""
+    if col_r is None:
+        col_r = col_r_from_zeli(eave_h)
     GAP = 0.0005
     BEAM_H = 0.40
     plat_sx = length + 2.6
     plat_sy = depth + 2.6
-    add_box(parts["YMY_Marble"], cx, cy, z0, plat_sx, plat_sy, platform_h, rot_z=rot_z)
     tf = Matrix.Translation((cx, cy, 0.0)) @ Matrix.Rotation(rot_z, 4, "Z")
 
+    if xumi:
+        h1 = platform_h * 0.34
+        h2 = platform_h * 0.30
+        h3 = max(0.12, platform_h - h1 - h2 - 2.0 * GAP)
+        add_box(parts["YMY_Marble"], cx, cy, z0, plat_sx + 0.5, plat_sy + 0.5, h1, rot_z=rot_z)
+        add_box(parts["YMY_Marble"], cx, cy, z0 + h1 + GAP, plat_sx - 0.36, plat_sy - 0.36, h2, rot_z=rot_z)
+        add_box(parts["YMY_Marble"], cx, cy, z0 + h1 + h2 + 2.0 * GAP, plat_sx, plat_sy, h3, rot_z=rot_z)
+        plat_outer_x = (plat_sx + 0.5) * 0.5
+        plat_outer_y = (plat_sy + 0.5) * 0.5
+        z_floor = z0 + h1 + h2 + h3 + 3.0 * GAP
+    else:
+        add_box(parts["YMY_Marble"], cx, cy, z0, plat_sx, plat_sy, platform_h, rot_z=rot_z)
+        plat_outer_x = plat_sx * 0.5
+        plat_outer_y = plat_sy * 0.5
+        z_floor = z0 + platform_h + GAP
+
+    # Optional baosha (出抱厦 projecting porch wings)
+    front_baosha_ext = 0.0
+    back_baosha_ext = 0.0
+    if baosha:
+        bw_fb = min(max(3.6, length * 0.42), 7.2)
+        bd_fb = min(max(2.4, depth * 0.30), 3.4)
+        b_ph = platform_h * 0.85
+        b_ch = eave_h * 0.72
+        b_rh = roof_h * 0.44
+        sides_list = []
+        if baosha in ("front", "front_back", "four"):
+            sides_list.append((0.0, -(plat_outer_y + bd_fb * 0.5 + 0.04), bw_fb, bd_fb, 0.0))
+            front_baosha_ext = bd_fb + 0.04
+        if baosha in ("front_back", "four"):
+            sides_list.append((0.0, +(plat_outer_y + bd_fb * 0.5 + 0.04), bw_fb, bd_fb, 0.0))
+            back_baosha_ext = bd_fb + 0.04
+        if baosha == "four":
+            bw_lr = min(max(3.6, depth * 0.42), 7.2)
+            bd_lr = min(max(2.4, length * 0.30), 3.4)
+            sides_list.append((+(plat_outer_x + bd_lr * 0.5 + 0.04), 0.0, bw_lr, bd_lr, math.pi * 0.5))
+            sides_list.append((-(plat_outer_x + bd_lr * 0.5 + 0.04), 0.0, bw_lr, bd_lr, math.pi * 0.5))
+        for bx, by, bw, bd, brot in sides_list:
+            bc = tf @ Vector((bx, by, 0.0))
+            add_box(parts["YMY_Marble"], bc.x, bc.y, z0, bw, bd, b_ph, rot_z=rot_z + brot)
+            add_box(parts[wall_mat], bc.x, bc.y, z0 + b_ph + GAP, max(1.2, bw - 0.8), max(1.2, bd - 0.8), b_ch, rot_z=rot_z + brot)
+            zb = z0 + b_ph + b_ch + 2.0 * GAP
+            add_box(parts["YMY_RedWood"], bc.x, bc.y, zb, bw - 0.1, bd - 0.1, 0.26, rot_z=rot_z + brot)
+            add_pitched_roof(parts[tile_mat], bc.x, bc.y, zb + 0.26 + GAP, bw + 0.3, bd + 0.04, b_rh, roof_type="juanpeng", rot_z=rot_z + brot)
+
+    # Optional side stone apron (散水) for verandah halls (strictly on sides without baosha)
+    if verandah and baosha != "four":
+        ap_w = 0.65
+        ap_h = min(0.22, platform_h * 0.28)
+        for sx_sign in (-1.0, 1.0):
+            ac = tf @ Vector((sx_sign * (plat_outer_x + ap_w * 0.5 + GAP), 0.0, 0.0))
+            add_box(parts["YMY_Marble"], ac.x, ac.y, z0, ap_w, plat_sy - 0.4, ap_h, rot_z=rot_z)
+
+    # Front terrace & stairs
+    stair_mode = "single" if stairs is True else (stairs if stairs else None)
+    front_edge_y = plat_outer_y + front_baosha_ext
     if front_terrace:
         ft_w, ft_d = front_terrace
-        fc = tf @ Vector((0.0, -(plat_sy * 0.5 + ft_d * 0.5 + GAP), 0.0))
+        fc = tf @ Vector((0.0, -(front_edge_y + ft_d * 0.5 + GAP), 0.0))
         add_box(parts["YMY_Marble"], fc.x, fc.y, z0, ft_w, ft_d, platform_h, rot_z=rot_z)
-        if stairs:
-            st_d = 2.2
-            sc = tf @ Vector((0.0, -(plat_sy * 0.5 + ft_d + st_d * 0.5 + 2.0 * GAP), 0.0))
-            add_box(parts["YMY_Marble"], sc.x, sc.y, z0, min(ft_w * 0.35, 5.5), st_d, platform_h * 0.55, rot_z=rot_z)
-    elif stairs:
+        st_y_base = front_edge_y + ft_d + GAP
+        st_d = 2.2
+        st_w_max = min(ft_w * 0.35, 5.5)
+    else:
+        st_y_base = front_edge_y
         st_d = 1.8
-        sc = tf @ Vector((0.0, -(plat_sy * 0.5 + st_d * 0.5 + GAP), 0.0))
-        add_box(parts["YMY_Marble"], sc.x, sc.y, z0, min(length * 0.28, 4.0), st_d, platform_h * 0.5, rot_z=rot_z)
+        st_w_max = min(length * 0.28, 4.0)
 
-    z_floor = z0 + platform_h + GAP
+    if stair_mode == "single":
+        sc = tf @ Vector((0.0, -(st_y_base + st_d * 0.5 + GAP), 0.0))
+        add_box(parts["YMY_Marble"], sc.x, sc.y, z0, st_w_max, st_d, platform_h * (0.55 if front_terrace else 0.5), rot_z=rot_z)
+    elif stair_mode == "front_back":
+        sc = tf @ Vector((0.0, -(st_y_base + st_d * 0.5 + GAP), 0.0))
+        add_box(parts["YMY_Marble"], sc.x, sc.y, z0, st_w_max, st_d, platform_h * 0.52, rot_z=rot_z)
+        bc = tf @ Vector((0.0, +(plat_outer_y + back_baosha_ext + st_d * 0.5 + GAP), 0.0))
+        add_box(parts["YMY_Marble"], bc.x, bc.y, z0, max(2.2, st_w_max * 0.85), st_d, platform_h * 0.50, rot_z=rot_z)
+    elif stair_mode == "triple":
+        cw = min(st_w_max * 0.72, 3.2)
+        sw = min(st_w_max * 0.48, 2.0)
+        off = min((front_terrace[0] if front_terrace else length) * 0.32, cw * 0.5 + sw * 0.5 + 1.4)
+        for ox, w, hf in ((0.0, cw, 0.58), (-off, sw, 0.50), (off, sw, 0.50)):
+            sc = tf @ Vector((ox, -(st_y_base + st_d * 0.5 + GAP), 0.0))
+            add_box(parts["YMY_Marble"], sc.x, sc.y, z0, w, st_d, platform_h * hf, rot_z=rot_z)
+
     col_h = eave_h
-    col_r = 0.20
-    # Core wall inset cleanly inside colonnade while matching Y7 real dimensions (length - 1.2)
     core_w = max(1.0, min(length - 1.2, length * 0.96 - 2.0 * col_r - 0.002))
     core_d = max(1.0, min(depth - 1.2, depth * 0.96 - 2.0 * col_r - 0.002))
     add_box(parts[wall_mat], cx, cy, z_floor, core_w, core_d, col_h, rot_z=rot_z)
@@ -355,10 +474,45 @@ def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
             add_cylinder(parts["YMY_RedWood"], p.x, p.y, z_floor, col_r, col_h, segs=8)
 
     z_beam = z_floor + col_h + GAP
-    add_box(parts["YMY_RedWood"], cx, cy, z_beam, length + 0.4, depth + 0.4, BEAM_H, rot_z=rot_z)
+    if verandah:
+        # Two-tier architrave + bracket-set cornice (额枋 + 斗栱平枋)
+        bh1 = BEAM_H * 0.55
+        bh2 = BEAM_H - bh1 - GAP
+        add_box(parts["YMY_RedWood"], cx, cy, z_beam, length + 0.35, depth + 0.35, bh1, rot_z=rot_z)
+        add_box(parts["YMY_RedWood"], cx, cy, z_beam + bh1 + GAP, length + 0.90, depth + 0.90, bh2, rot_z=rot_z)
+        z_roof = z_beam + bh1 + bh2 + 2.0 * GAP
+    else:
+        add_box(parts["YMY_RedWood"], cx, cy, z_beam, length + 0.4, depth + 0.4, BEAM_H, rot_z=rot_z)
+        z_roof = z_beam + BEAM_H + GAP
 
-    z_roof = z_beam + BEAM_H + GAP
-    if double_eave:
+    if two_story:
+        # Authentic two-story pavilion/tower (二层楼阁: 下层腰檐 + 平坐枋 + 四面平坐栏杆 + 二层殿身 + 顶檐)
+        skirt_h = roof_h * 0.36
+        up_sx, up_sy = length * 0.82, depth * 0.76
+        add_truncated_hip_skirt(parts[tile_mat], cx, cy, z_roof, length + 2.2, depth + 2.2, up_sx + 0.7, up_sy + 0.7, skirt_h, rot_z=rot_z)
+        z_ping = z_roof + skirt_h + GAP
+        ping_h = 0.30
+        add_box(parts["YMY_RedWood"], cx, cy, z_ping, up_sx + 0.55, up_sy + 0.55, ping_h, rot_z=rot_z)
+        z_up = z_ping + ping_h + GAP
+        up_h = eave_h * 0.58
+        add_box(parts[wall_mat], cx, cy, z_up, max(1.4, up_sx - 1.3), max(1.4, up_sy - 1.3), up_h, rot_z=rot_z)
+        # 4 non-overlapping balustrade rails (平坐栏杆) around upper gallery perimeter
+        rl_t = 0.16
+        rl_h = 0.82
+        hx_r = (up_sx + 0.55) * 0.5 - rl_t * 0.5
+        hy_r = (up_sy + 0.55) * 0.5 - rl_t * 0.5
+        for sy_s in (-1.0, 1.0):
+            rc = tf @ Vector((0.0, sy_s * hy_r, 0.0))
+            add_box(parts["YMY_Marble"], rc.x, rc.y, z_up, up_sx + 0.55, rl_t, rl_h, rot_z=rot_z)
+        side_len = max(0.4, (up_sy + 0.55) - 2.0 * rl_t - 0.02)
+        for sx_s in (-1.0, 1.0):
+            rc = tf @ Vector((sx_s * hx_r, 0.0, 0.0))
+            add_box(parts["YMY_Marble"], rc.x, rc.y, z_up, rl_t, side_len, rl_h, rot_z=rot_z)
+        z_up_beam = z_up + up_h + GAP
+        add_box(parts["YMY_RedWood"], cx, cy, z_up_beam, up_sx + 0.15, up_sy + 0.15, 0.34, rot_z=rot_z)
+        z_top_eave = z_up_beam + 0.34 + GAP
+        _add_single_roof(parts, cx, cy, z_top_eave, up_sx + 1.8, up_sy + 1.8, roof_h * 0.68, roof_type, tile_mat, rot_z, true_xieshan=true_xieshan)
+    elif double_eave:
         skirt_h = roof_h * 0.42
         up_sx, up_sy = length * 0.78, depth * 0.72
         add_truncated_hip_skirt(parts[tile_mat], cx, cy, z_roof, length + 2.4, depth + 2.4, up_sx + 0.2, up_sy + 0.2, skirt_h, rot_z=rot_z)
@@ -366,45 +520,64 @@ def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
         up_h = eave_h * 0.36
         add_box(parts["YMY_RedWood"], cx, cy, z_up, up_sx, up_sy, up_h, rot_z=rot_z)
         z_top_eave = z_up + up_h + GAP
-        add_pitched_roof(parts[tile_mat], cx, cy, z_top_eave, length * 0.92 + 1.6, depth * 0.86 + 1.6, roof_h * 0.68, roof_type=roof_type, rot_z=rot_z)
-        ridge_len = max(1.0, (length * 0.92 + 1.6) - (depth * 0.86 + 1.6) * (0.45 if roof_type == "xieshan" else 0.85))
-        add_box(parts["YMY_Gold"], cx, cy, z_top_eave + roof_h * 0.68 + GAP, ridge_len, 0.42, 0.45, rot_z=rot_z)
+        _add_single_roof(parts, cx, cy, z_top_eave, length * 0.92 + 1.6, depth * 0.86 + 1.6, roof_h * 0.68, roof_type, tile_mat, rot_z, true_xieshan=true_xieshan)
     else:
-        add_pitched_roof(parts[tile_mat], cx, cy, z_roof, length + 2.2, depth + 2.2, roof_h, roof_type=roof_type, rot_z=rot_z)
-        if roof_type == "cuanjian":
-            add_cylinder(parts["YMY_Gold"], cx, cy, z_roof + roof_h + GAP, 0.35, 1.1, segs=8)
-        else:
-            factor = 0.0 if roof_type == "yingshan" else (0.45 if roof_type == "xieshan" else 0.85)
-            ridge_len = max(0.8, (length + 2.4) - (depth + 2.4) * factor)
-            add_box(parts["YMY_Gold"], cx, cy, z_roof + roof_h + GAP, ridge_len, 0.35, 0.38, rot_z=rot_z)
+        _add_single_roof(parts, cx, cy, z_roof, length + 2.2, depth + 2.2, roof_h, roof_type, tile_mat, rot_z, true_xieshan=true_xieshan)
 
 
 def build_chinese_hall(col, name, cx, cy, z0, length, depth, eave_h=4.6, roof_h=3.2,
                        platform_h=1.0, roof_type="xieshan", tile_mat="YMY_GreyTile",
                        wall_mat="YMY_RedWall", rot_z=0.0, front_terrace=None,
-                       double_eave=False, bays=5, stairs=True):
+                       double_eave=False, bays=5, stairs=True, xumi=False,
+                       true_xieshan=False, verandah=None, two_story=False,
+                       baosha=None, col_r=None):
     """Build a standalone multi-material Chinese hall object with 0.5 mm contact joints and zero overlaps."""
     p = new_parts()
     add_hall_parts(p, cx, cy, z0, length, depth, eave_h=eave_h, roof_h=roof_h,
                    platform_h=platform_h, roof_type=roof_type, tile_mat=tile_mat,
                    wall_mat=wall_mat, rot_z=rot_z, double_eave=double_eave, bays=bays,
-                   front_terrace=front_terrace, stairs=stairs)
+                   front_terrace=front_terrace, stairs=stairs, xumi=xumi,
+                   true_xieshan=true_xieshan, verandah=verandah, two_story=two_story,
+                   baosha=baosha, col_r=col_r)
     return merge_part_bmeshes(name, p, col)
 
 
 def add_pavilion_parts(parts, cx, cy, z0, radius=4.5, eave_h=3.6, roof_h=2.8,
                        platform_h=0.7, sides=6, tile_mat="YMY_GreyTile",
-                       double_eave=False, rot_z=0.0):
-    """Append a polygonal garden pavilion with 0.5 mm contact joints and zero overlaps."""
+                       double_eave=False, rot_z=0.0, xumi=False, railing=False):
+    """Append a polygonal garden pavilion with 0.5 mm contact joints and zero overlaps.
+    Pavilion columns strictly keep segs=6 (Y11 gate)."""
     GAP = 0.0005
     BEAM_H = 0.35
-    add_cylinder(parts["YMY_Marble"], cx, cy, z0, radius + 1.0, platform_h, segs=sides)
-    z_floor = z0 + platform_h + GAP
+    if xumi:
+        h1 = platform_h * 0.45
+        h2 = max(0.15, platform_h - h1 - GAP)
+        add_cylinder(parts["YMY_Marble"], cx, cy, z0, radius + 1.35, h1, segs=sides)
+        add_cylinder(parts["YMY_Marble"], cx, cy, z0 + h1 + GAP, radius + 1.0, h2, segs=sides)
+        z_floor = z0 + h1 + h2 + 2.0 * GAP
+    else:
+        add_cylinder(parts["YMY_Marble"], cx, cy, z0, radius + 1.0, platform_h, segs=sides)
+        z_floor = z0 + platform_h + GAP
+
     col_h = eave_h
+    col_ring_r = radius * 0.85
     for k in range(sides):
         ang = rot_z + 2.0 * math.pi * k / sides
         add_cylinder(parts["YMY_RedWood"], cx + math.cos(ang) * radius * 0.85,
-                     cy + math.sin(ang) * radius * 0.85, z_floor, 0.18, col_h, segs=8)
+                     cy + math.sin(ang) * radius * 0.85, z_floor, 0.18, col_h, segs=6)
+    if railing:
+        # Non-overlapping polygonal balustrade rails between columns (skip 1 front bay for entry)
+        for k in range(1, sides):
+            a0 = rot_z + 2.0 * math.pi * k / sides
+            a1 = rot_z + 2.0 * math.pi * ((k + 1) % sides) / sides
+            p0x, p0y = cx + math.cos(a0) * col_ring_r, cy + math.sin(a0) * col_ring_r
+            p1x, p1y = cx + math.cos(a1) * col_ring_r, cy + math.sin(a1) * col_ring_r
+            chord = math.hypot(p1x - p0x, p1y - p0y)
+            rlen = chord - 0.50
+            if rlen > 0.4:
+                rang = math.atan2(p1y - p0y, p1x - p0x)
+                add_box(parts["YMY_Marble"], 0.5 * (p0x + p1x), 0.5 * (p0y + p1y), z_floor, rlen, 0.14, 0.72, rot_z=rang)
+
     z_beam = z_floor + col_h + GAP
     add_cylinder(parts["YMY_RedWood"], cx, cy, z_beam, radius * 0.95, BEAM_H, segs=sides)
     z_roof = z_beam + BEAM_H + GAP
@@ -429,15 +602,16 @@ def add_pavilion_parts(parts, cx, cy, z0, radius=4.5, eave_h=3.6, roof_h=2.8,
 
 def build_pavilion_obj(col, name, cx, cy, z0, radius=4.5, eave_h=3.6, roof_h=2.8,
                        platform_h=0.7, sides=6, tile_mat="YMY_GreyTile",
-                       double_eave=False, rot_z=0.0):
+                       double_eave=False, rot_z=0.0, xumi=False, railing=False):
     p = new_parts()
     add_pavilion_parts(p, cx, cy, z0, radius=radius, eave_h=eave_h, roof_h=roof_h,
                        platform_h=platform_h, sides=sides, tile_mat=tile_mat,
-                       double_eave=double_eave, rot_z=rot_z)
+                       double_eave=double_eave, rot_z=rot_z, xumi=xumi, railing=railing)
     return merge_part_bmeshes(name, p, col)
 
 
-def add_corridor_parts(parts, p0, p1, z0, width=2.4, h=3.0, tile_mat="YMY_GreyTile", platform_h=0.45):
+def add_corridor_parts(parts, p0, p1, z0, width=2.4, h=3.0, tile_mat="YMY_GreyTile",
+                       platform_h=0.45, roof_type="yingshan", wall_back=False, bench=False):
     """Append a covered garden veranda corridor with 0.5 mm contact joints and zero overlaps."""
     GAP = 0.0005
     BEAM_H = 0.30
@@ -447,24 +621,36 @@ def add_corridor_parts(parts, p0, p1, z0, width=2.4, h=3.0, tile_mat="YMY_GreyTi
         return
     ang = math.atan2(dy, dx)
     mx, my = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
-    add_box(parts["YMY_Marble"], mx, my, z0, L, width + 0.5, platform_h, rot_z=ang)
+    plat_w = width + (0.95 if wall_back else 0.5)
+    add_box(parts["YMY_Marble"], mx, my, z0, L, plat_w, platform_h, rot_z=ang)
     z_floor = z0 + platform_h + GAP
     col_h = h
     n_bays = max(2, int(L / 3.5))
-    nx, ny = -math.sin(ang) * (width * 0.42), math.cos(ang) * (width * 0.42)
+    ux, uy = -math.sin(ang), math.cos(ang)
+    nx, ny = ux * (width * 0.42), uy * (width * 0.42)
     for k in range(n_bays + 1):
         t = 0.03 + 0.94 * (k / n_bays)
         px, py = p0[0] + dx * t, p0[1] + dy * t
         add_cylinder(parts["YMY_RedWood"], px + nx, py + ny, z_floor, 0.14, col_h, segs=6)
         add_cylinder(parts["YMY_RedWood"], px - nx, py - ny, z_floor, 0.14, col_h, segs=6)
+    if wall_back:
+        # Half-walled corridor (半壁游廊): rear wall cleanly outside +ny colonnade
+        wo = width * 0.42 + 0.27
+        add_box(parts["YMY_GreyWall"], mx + ux * wo, my + uy * wo, z_floor, L - 0.1, 0.18, h * 0.78, rot_z=ang)
+    if bench:
+        # Garden bench railing (美人靠/坐凳) cleanly inside -ny colonnade
+        bo = -(width * 0.42 - 0.34)
+        add_box(parts["YMY_RedWood"], mx + ux * bo, my + uy * bo, z_floor, max(0.8, L - 0.8), 0.30, 0.48, rot_z=ang)
     z_beam = z_floor + col_h + GAP
     add_box(parts["YMY_RedWood"], mx, my, z_beam, L, width + 0.1, BEAM_H, rot_z=ang)
-    add_pitched_roof(parts[tile_mat], mx, my, z_beam + BEAM_H + GAP, L + 0.4, width + 1.0, 0.95, roof_type="yingshan", rot_z=ang)
+    add_pitched_roof(parts[tile_mat], mx, my, z_beam + BEAM_H + GAP, L + 0.4, width + 1.0, 0.95, roof_type=roof_type, rot_z=ang)
 
 
-def build_corridor_obj(col, name, p0, p1, z0, width=2.4, h=3.0, tile_mat="YMY_GreyTile", platform_h=0.45):
+def build_corridor_obj(col, name, p0, p1, z0, width=2.4, h=3.0, tile_mat="YMY_GreyTile",
+                       platform_h=0.45, roof_type="yingshan", wall_back=False, bench=False):
     p = new_parts()
-    add_corridor_parts(p, p0, p1, z0, width=width, h=h, tile_mat=tile_mat, platform_h=platform_h)
+    add_corridor_parts(p, p0, p1, z0, width=width, h=h, tile_mat=tile_mat, platform_h=platform_h,
+                       roof_type=roof_type, wall_back=wall_back, bench=bench)
     return merge_part_bmeshes(name, p, col)
 
 

@@ -1,0 +1,282 @@
+{
+  "counts": {
+    "all_mesh": 313,
+    "bldg_objs": 292,
+    "loose_parts": 4452,
+    "fp_ha": 356.2867,
+    "water_ha": 92.5133,
+    "land_ha": 263.7734,
+    "inter_gt0mm": 0,
+    "internal_gt0mm": 0,
+    "max_gap_mm": 0.5007,
+    "bad_gt1mm": 0,
+    "no_support": 0,
+    "islands_4m": 3,
+    "pav_col_vf": {
+      "12v_8f": 264
+    }
+  },
+  "repetition": {
+    "all_292": {
+      "parts": 4452,
+      "uniq": 1474,
+      "excess_pct": 66.89,
+      "non_singleton_pct": 76.77
+    },
+    "bldg_276": {
+      "parts": 4340,
+      "uniq": 1423,
+      "excess_pct": 67.21,
+      "non_singleton_pct": 76.45
+    },
+    "by_group": {
+      "NW10": {
+        "parts": 917,
+        "uniq": 381,
+        "excess_pct": 58.45,
+        "non_singleton_pct": 68.27
+      },
+      "绮春4景": {
+        "parts": 306,
+        "uniq": 131,
+        "excess_pct": 57.19,
+        "non_singleton_pct": 67.65
+      },
+      "正觉寺": {
+        "parts": 183,
+        "uniq": 74,
+        "excess_pct": 59.56,
+        "non_singleton_pct": 75.41
+      },
+      "长春7景": {
+        "parts": 602,
+        "uniq": 250,
+        "excess_pct": 58.47,
+        "non_singleton_pct": 65.12
+      }
+    },
+    "by_scene": {
+      "北远山村": {
+        "parts": 68,
+        "uniq": 32,
+        "excess_pct": 52.94,
+        "non_singleton_pct": 61.76
+      },
+      "多稼如云": {
+        "parts": 77,
+        "uniq": 34,
+        "excess_pct": 55.84,
+        "non_singleton_pct": 64.94
+      },
+      "如园": {
+        "parts": 137,
+        "uniq": 67,
+        "excess_pct": 51.09,
+        "non_singleton_pct": 59.85
+      },
+      "展诗应律": {
+        "parts": 65,
+        "uniq": 32,
+        "excess_pct": 50.77,
+        "non_singleton_pct": 60.0
+      },
+      "思永斋": {
+        "parts": 99,
+        "uniq": 40,
+        "excess_pct": 59.6,
+        "non_singleton_pct": 70.71
+      },
+      "敷春堂": {
+        "parts": 102,
+        "uniq": 46,
+        "excess_pct": 54.9,
+        "non_singleton_pct": 66.67
+      },
+      "日天琳宇": {
+        "parts": 121,
+        "uniq": 56,
+        "excess_pct": 53.72,
+        "non_singleton_pct": 66.12
+      },
+      "映水兰香": {
+        "parts": 72,
+        "uniq": 33,
+        "excess_pct": 54.17,
+        "non_singleton_pct": 63.89
+      },
+      "映清斋": {
+        "parts": 63,
+        "uniq": 27,
+        "excess_pct": 57.14,
+        "non_singleton_pct": 63.49
+      },
+      "春泽斋": {
+        "parts": 78,
+        "uniq": 34,
+        "excess_pct": 56.41,
+        "non_singleton_pct": 67.95
+      },
+      "月地云居": {
+        "parts": 110,
+        "uniq": 57,
+        "excess_pct": 48.18,
+        "non_singleton_pct": 59.09
+      },
+      "正觉寺": {
+        "parts": 183,
+        "uniq": 74,
+        "excess_pct": 59.56,
+        "non_singleton_pct": 75.41
+      },
+      "武陵春色": {
+        "parts": 102,
+        "uniq": 46,
+        "excess_pct": 54.9,
+        "non_singleton_pct": 65.69
+      },
+      "水木明瑟": {
+        "parts": 73,
+        "uniq": 34,
+        "excess_pct": 53.42,
+        "non_singleton_pct": 63.01
+      },
+      "汇芳书院": {
+        "parts": 121,
+        "uniq": 59,
+        "excess_pct": 51.24,
+        "non_singleton_pct": 67.77
+      },
+      "泽兰堂": {
+        "parts": 74,
+        "uniq": 33,
+        "excess_pct": 55.41,
+        "non_singleton_pct": 62.16
+      },
+      "洞天深处": {
+        "parts": 87,
+        "uniq": 40,
+        "excess_pct": 54.02,
+        "non_singleton_pct": 66.67
+      },
+      "玉玲珑馆": {
+        "parts": 89,
+        "uniq": 41,
+        "excess_pct": 53.93,
+        "non_singleton_pct": 60.67
+      },
+      "生冬室": {
+        "parts": 61,
+        "uniq": 27,
+        "excess_pct": 55.74,
+        "non_singleton_pct": 67.21
+      },
+      "茜园": {
+        "parts": 80,
+        "uniq": 35,
+        "excess_pct": 56.25,
+        "non_singleton_pct": 62.5
+      },
+      "鉴园": {
+        "parts": 60,
+        "uniq": 30,
+        "excess_pct": 50.0,
+        "non_singleton_pct": 63.33
+      },
+      "鱼跃鸢飞": {
+        "parts": 86,
+        "uniq": 32,
+        "excess_pct": 62.79,
+        "non_singleton_pct": 77.91
+      }
+    }
+  },
+  "diff_audit": {
+    "pos_matched": 1132,
+    "pos_shrunk": 619,
+    "pos_grown": 642,
+    "pos_objs": 186,
+    "name_matched": 98,
+    "name_shrunk": 63,
+    "name_grown": 46,
+    "name_objs": 17,
+    "union_objs": 186,
+    "registered_objs": 255,
+    "missing_union": [],
+    "shuanghezhai_cause": "C11_Y12_TYPOLOGY_FUHAI_JIUZHOU",
+    "danhuaitang_cause": "C01_HALL_ZERO_CLASH_JOINTS"
+  },
+  "ruyuan_layout": [
+    {
+      "name": "YMY_如园_东院书轩",
+      "cx": 1249.0,
+      "cy": 64.8,
+      "sx": 8.8,
+      "sy": 14.3,
+      "sz": 6.66,
+      "parts": 15
+    },
+    {
+      "name": "YMY_如园_叠山石景",
+      "cx": 1220.8,
+      "cy": 84.3,
+      "sx": 3.4,
+      "sy": 8.4,
+      "sz": 4.25,
+      "parts": 3
+    },
+    {
+      "name": "YMY_如园_如园宫门",
+      "cx": 1189.5,
+      "cy": 66.3,
+      "sx": 11.45,
+      "sy": 9.3,
+      "sz": 7.54,
+      "parts": 15
+    },
+    {
+      "name": "YMY_如园_敦素堂",
+      "cx": 1203.5,
+      "cy": 81.4,
+      "sx": 28.6,
+      "sy": 22.5,
+      "sz": 10.28,
+      "parts": 27
+    },
+    {
+      "name": "YMY_如园_新赏室",
+      "cx": 1208.0,
+      "cy": 61.8,
+      "sx": 13.3,
+      "sy": 9.15,
+      "sz": 6.88,
+      "parts": 12
+    },
+    {
+      "name": "YMY_如园_明漪楼",
+      "cx": 1234.5,
+      "cy": 51.3,
+      "sx": 20.8,
+      "sy": 11.2,
+      "sz": 12.35,
+      "parts": 30
+    },
+    {
+      "name": "YMY_如园_深宁堂",
+      "cx": 1236.0,
+      "cy": 83.3,
+      "sx": 23.3,
+      "sy": 19.6,
+      "sz": 9.22,
+      "parts": 23
+    },
+    {
+      "name": "YMY_如园_西院曲廊",
+      "cx": 1197.5,
+      "cy": 62.3,
+      "sx": 3.2,
+      "sy": 13.4,
+      "sz": 4.55,
+      "parts": 12
+    }
+  ]
+}

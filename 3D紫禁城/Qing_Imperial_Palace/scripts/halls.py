@@ -197,7 +197,7 @@ def qinan(group):
     m.finish("钦安殿·鎏金宝瓶", group, place)
     # The three-bay portico has its own object because its exact 1780 profile is uncertain.
     m = Mesh()
-    m.box(STONE, 0, -8.52, 1.4, 14.3, 2.02, 0.4)
+    m.box(STONE, 0, -8.52, 1.8001, 14.3, 2.02, 0.04)
     for x in Q_X[1:-1]:
         column(m, x, -8.89, 1.8, 5.73)
     m.box(BLUE, 0, -8.89, 5.57, 13.8, 0.60, 0.65)

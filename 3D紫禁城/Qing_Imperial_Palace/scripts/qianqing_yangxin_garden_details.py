@@ -39,16 +39,16 @@ def _oct(m, mat, cx, cy, z0, z1, r0, r1=None):
 def _build_qianqing_terrace_ritual(col):
     """Qianqinggong south terrace (Z=2.60): East sundial (日晷), West standard measure (嘉量), bronze tortoises & cranes (龟鹤), and balustrade finials."""
     m = Mesh()
-    zt = 2.60
+    zt = 2.6001
     # 1. East Equatorial Sundial (日晷) at (+10.50, 186.50)
-    sx, sy = 10.50, 186.50
+    sx, sy = 10.50, 187.40
     m.box(MARBLE, sx, sy, zt, 2.20, 2.20, 0.32)
     _oct(m, MARBLE, sx, sy, zt + 0.32, zt + 1.32, 0.74, 0.58)
     m.box(MARBLE, sx, sy, zt + 1.32, 1.32, 0.24, 1.18)
     m.box(BRONZE, sx, sy - 0.14, zt + 1.88, 0.06, 0.96, 0.06)
 
     # 2. West Imperial Standard Measure Pavilion (嘉量铜亭) at (-10.50, 186.50)
-    jx, jy = -10.50, 186.50
+    jx, jy = -10.50, 187.40
     m.box(MARBLE, jx, jy, zt, 2.20, 2.20, 0.32)
     _oct(m, MARBLE, jx, jy, zt + 0.32, zt + 1.32, 0.78, 0.68)
     for dx in (-0.52, 0.52):
@@ -75,7 +75,7 @@ def _build_qianqing_terrace_ritual(col):
 
     # 4. South terrace corner balustrade lotus finials
     for s in (-1, 1):
-        for py in (183.60, 187.60, 191.60):
+        for py in (183.60, 187.60, 190.80):
             m.box(MARBLE, s * 22.40, py, zt, 0.36, 0.36, 1.18)
             _oct(m, MARBLE, s * 22.40, py, zt + 1.18, zt + 1.42, 0.18, 0.06)
 

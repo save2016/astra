@@ -1,7 +1,7 @@
 {
   "blender/宫城_结构校核.blend": {
-    "bytes": 1381243,
-    "sha256": "3dc2529db78e21ae6bd1d57f4042e61890e5a4ef0e889b93c75e55636129e82f"
+    "bytes": 1381763,
+    "sha256": "3a2cd0275f0049cd4338b787b030d6afbb73fbfd994bbd19b9c9faf2b42e3aa3"
   },
   "modules/palace/三台与礼器.blend": {
     "bytes": 1501620,
@@ -24,8 +24,8 @@
     "sha256": "6fcc4004e84da0c547e6781341e9cfa346a41cf6560ad4b5b89abe19f9c355f4"
   },
   "modules/palace/乾清宫.blend": {
-    "bytes": 919861,
-    "sha256": "d541bd3f03c7ca143da9d6be860f0f0840fedb581730d2a0ee8fa6420b2d4859"
+    "bytes": 939882,
+    "sha256": "18dd0cd058528d251aec13227c3152d6d5d7dc9bedd0dc92d02568e5749fa5a8"
   },
   "modules/palace/乾隆花园.blend": {
     "bytes": 5179831,
@@ -48,8 +48,8 @@
     "sha256": "c26c20bd81e205258634856e45204d94df62d5ab602553cc5db9de392679eda9"
   },
   "modules/palace/后三宫连台.blend": {
-    "bytes": 90512,
-    "sha256": "11f72e9654ee82c53655f4084fc12a9742d8d1a658800eb980f13763c9ad9fa8"
+    "bytes": 91707,
+    "sha256": "a3bfd9e702869eee1001ef3e0165bbb2ad4f036a04a1da1f9379125b1936afaa"
   },
   "modules/palace/坤宁宫.blend": {
     "bytes": 2340746,

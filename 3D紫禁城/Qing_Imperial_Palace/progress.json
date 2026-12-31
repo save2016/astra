@@ -1,8 +1,8 @@
 {
   "stage": "整体模型",
-  "completed_batch": 43,
-  "next_batch": 44,
-  "next_task": "第 44 批：继续压降紫禁城剩余非锁定跨区穿插（含 养心殿/乾清宫/后三宫连台/内廷接阶/门通道 等）与可复原几何/支承项",
+  "completed_batch": 44,
+  "next_batch": 45,
+  "next_task": "第 45 批：继续压降紫禁城剩余非锁定跨区穿插（含 养心殿前殿/后寝、内廷接阶、太和/乾清门通道、御园红墙 等）与可复原几何/支承项",
   "next_prompt": "../评审结果/下一步制作提示词.md",
   "input_revision": "4b0a6beae2ecfce3f4e42dea0662a28fb7955071",
   "assets": [
@@ -10,8 +10,8 @@
     "scenes/北京城_对位.blend"
   ],
   "preview_range": [
-    473,
-    476
+    477,
+    480
   ],
   "checks": [
     [
@@ -200,7 +200,7 @@
       6
     ]
   ],
-  "evidence": "references/第43批依据.md",
+  "evidence": "references/第44批依据.md",
   "pending": [
     "高清 1080p 检查图重出与 Cycles/EEVEE 渲染对比评测已按用户指示顺延留档（当前阶段仅做模型与静态检查）。",
     "宫城外围、城墙与护城河",

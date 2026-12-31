@@ -32,9 +32,9 @@
       "sha256": "6fcc4004e84da0c547e6781341e9cfa346a41cf6560ad4b5b89abe19f9c355f4"
     },
     "modules/palace/乾清宫.blend": {
-      "bytes": 919861,
-      "input": "40366c4f32493c44595ce1ca8e9757a9c6afb4d8fbdf9dd27e8c0819b3adcaaa",
-      "sha256": "d541bd3f03c7ca143da9d6be860f0f0840fedb581730d2a0ee8fa6420b2d4859"
+      "bytes": 939882,
+      "input": "292e66a8f872ea8179bd1ec6c6f7665d4a3c390e916209a41a419d00daa895f0",
+      "sha256": "18dd0cd058528d251aec13227c3152d6d5d7dc9bedd0dc92d02568e5749fa5a8"
     },
     "modules/palace/乾隆花园.blend": {
       "bytes": 5179831,
@@ -62,9 +62,9 @@
       "sha256": "c26c20bd81e205258634856e45204d94df62d5ab602553cc5db9de392679eda9"
     },
     "modules/palace/后三宫连台.blend": {
-      "bytes": 90512,
-      "input": "61cbf8813a95d5635c2d09ad6dad6569793ba598cf0dbc9f7af360c29455ec2b",
-      "sha256": "11f72e9654ee82c53655f4084fc12a9742d8d1a658800eb980f13763c9ad9fa8"
+      "bytes": 91707,
+      "input": "1da507a85a923d95531f6006fd25febc5b4c1936310ee415a325e0cdb2ea170e",
+      "sha256": "a3bfd9e702869eee1001ef3e0165bbb2ad4f036a04a1da1f9379125b1936afaa"
     },
     "modules/palace/坤宁宫.blend": {
       "bytes": 2340746,
@@ -188,7 +188,7 @@
       "/宫城母版/52_七扇围屏": "c75e74e9e1fce4710699203aa55a6b61fd0953abe760a11efe6da475a12a4fb1",
       "/宫城母版/53_殿内礼器": "71b14b53215d653434941d06a4d49aff03c8200b32715e303cb6f88f54c0232f",
       "/宫城母版/54_天花与藻井": "ae0302d9008347480fde23b9b21d1783cfce16a7324775406c3248a5a0c79089",
-      "/宫城母版/60_乾清宫柱网门窗": "c3213c070d2c2362cf087082def533622581e433bd7d67a17585b677fbc7e7f8",
+      "/宫城母版/60_乾清宫柱网门窗": "6468185791849d15b748effaea05180f3890a25bb71da791829281db3af20e34",
       "/宫城母版/61_乾清宫陈设": "54b357275fae294cdf80d056bd5df6b9628c44829000192df75ce2f9d97600fd",
       "/宫城母版/70_养心明间": "9b71548caa1ef53a45b47f005ce79f927b103b3d0563da446dae81658ad224d7",
       "/宫城母版/71_前殿暖阁": "b7b6ce2c18c24d5bb2954f17d9758029632247d192f33328775c7533a1588640",
@@ -202,7 +202,7 @@
       "/宫城母版/A0_保和殿减柱与陈设": "b5f16f52b6e9cb433d39a2aaac873c333459b84a72ef822c102b5768c2cfaa7c",
       "/宫城母版/A1_交泰殿": "edba504b2441839acbe1afd7bec55f6c4b4a7e60aca36f48aaa042fa46244396",
       "/宫城母版/A2_坤宁宫": "89d6a5713ec3a06d142e60078f59eb3b9ac43de1a429c67771497a9984eb05bd",
-      "/宫城母版/A3_后三宫连台": "085bc393748d8eaa242cecb6d6dc751dfd9c9662ae88454be1d1fdbb7d392309",
+      "/宫城母版/A3_后三宫连台": "782dd9e526b83e4efdd698ca346eb89b5415b0116cbc0aa011c9a2e7a6eacc14",
       "/宫城母版/B0_东六宫": "9040d46a505de98b063f17590106d25058ad6788816de54eadc357f860248ba9",
       "/宫城母版/B1_西六宫": "218b43e8c90af269dba0daf0cab6c143c989901f115bef630fb0b7ef31a6d8d6",
       "/宫城母版/B2_宁寿前区": "fe0321ef706ffd32a6657a949111e057ca504b370f59c2edfdfb371d85bf9c1a",
@@ -256,10 +256,10 @@
     },
     "distinct_meshes": 633,
     "instances": {
-      "edges": 26657292,
-      "loops": 53245157,
-      "polygons": 12952078,
-      "vertices": 14526429
+      "edges": 26657652,
+      "loops": 53245877,
+      "polygons": 12952258,
+      "vertices": 14526669
     },
     "material_count": 113,
     "materials": "326db21ec3e542d5dee912bfdedb7c0d3a9a4e8b6927fb825b721a10c5e964f5",
@@ -271,7 +271,7 @@
       "resolution_x": 1920,
       "resolution_y": 1080
     },
-    "unique_faces": 4520722,
+    "unique_faces": 4520902,
     "unique_meshes": 633,
     "world": "a6b642a4d52a2ece4bf4810346aa64fd590088d65808a4a5f40533b1dcc3ec6c"
   }

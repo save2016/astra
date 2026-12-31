@@ -59,6 +59,36 @@ for path in (PALACE, CITY):
         check(tag, "太和殿正脊中心落位Y=-75m", round((b[2] + b[3]) / 2, 2), abs((b[2] + b[3]) / 2 + 75.0) < 0.1)
         hit_name, hit_z, _ = assembly_first_hit(deps, 0.0, -75.0)
         check(tag, "太和殿正脊总装首碰外露(33.13m)", (hit_name, round(hit_z, 4)), hit_name == "太和殿·正吻拼缝与剑把脊饰" and abs(hit_z - 33.13) < 0.01)
+        if tag == PALACE.stem:
+            import bmesh as _bm
+            from mathutils.bvhtree import BVHTree as _BVH
+            _me = ridge.evaluated_get(deps).to_mesh()
+            _me.transform(ridge.matrix_world)
+            _me.calc_loop_triangles()
+            _verts = [v.co.copy() for v in _me.vertices]
+            _tris = [(t.vertices[0], t.vertices[1], t.vertices[2]) for t in _me.loop_triangles]
+            _area = sum(t.area for t in _me.loop_triangles)
+            _bvh = _BVH.FromPolygons(_verts, _tris)
+            _self_hits = sum(1 for i, j in _bvh.overlap(_bvh) if i < j and not (set(_tris[i]) & set(_tris[j])))
+            # Connected components via BFS on vertex adjacency
+            _adj = [set() for _ in range(len(_verts))]
+            for a, b_, c in _tris:
+                _adj[a].update((b_, c)); _adj[b_].update((a, c)); _adj[c].update((a, b_))
+            _seen = [False] * len(_verts)
+            _comps = 0
+            for _vi in range(len(_verts)):
+                if not _seen[_vi] and _adj[_vi]:
+                    _comps += 1
+                    _q = [_vi]; _seen[_vi] = True
+                    while _q:
+                        _u = _q.pop()
+                        for _w in _adj[_u]:
+                            if not _seen[_w]:
+                                _seen[_w] = True; _q.append(_w)
+            ridge.evaluated_get(deps).to_mesh_clear()
+            check(tag, "太和殿正吻内部非相邻自交=0", _self_hits, _self_hits == 0)
+            check(tag, "太和殿正吻独立组件数<=65(禁内部填盒)", _comps, _comps <= 65)
+            check(tag, "太和殿正吻表面积贴合基线(60..75m2)", round(_area, 2), 60.0 <= _area <= 75.0)
 
     drain = bpy.data.objects.get("三台·三层排水明沟与台脚散水")
     if drain:

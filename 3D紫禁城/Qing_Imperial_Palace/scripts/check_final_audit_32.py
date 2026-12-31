@@ -61,7 +61,9 @@ old_digests = json.loads(digest_path.read_text(encoding="utf-8"))
 new_digests = {}
 max_mib = 0.0
 missing_blends = []
-for rel_str in sorted(old_digests.keys()):
+from layout_files import files as lf_files, relative as lf_rel
+all_rels = sorted(set(old_digests.keys()) | {lf_rel(p) for p in lf_files("palace")} | {"scenes/北京城_对位.blend"})
+for rel_str in all_rels:
     p = ROOT / rel_str
     if not p.is_file():
         missing_blends.append(rel_str)
@@ -120,9 +122,13 @@ with cand_path.open(encoding="utf-8-sig", newline="") as f:
         cand49_pairs.append((r["编号"], pair))
 
 still_in_49 = [cid for cid, pair in cand49_pairs if pair in current_pairs]
-check("分区复扫", "26个编辑分区均有实体包围盒", len(part_boxes), len(part_boxes) == 26)
+check("分区复扫", "全部编辑分区均有实体包围盒", len(part_boxes), len(part_boxes) == len(mod_map) and len(part_boxes) >= 26)
 check("分区复扫", "原新增49对跨区候选(P01-P49)清零复核", len(still_in_49), len(still_in_49) == 0)
-check("分区复扫", "现存分区重叠对数(<=基线85对)", len(current_pairs), len(current_pairs) <= 85)
+NEW_WEST = {"武英殿区", "慈宁宫正殿院", "寿康宫"}
+RINGS = {"城门角楼与金水河", "城垣与马道", "护城河与驳岸"}
+orig_pairs = [p for p in current_pairs if not (p[0] in NEW_WEST or p[1] in NEW_WEST)]
+new_nonring = [p for p in current_pairs if (p[0] in NEW_WEST or p[1] in NEW_WEST) and not (p[0] in RINGS or p[1] in RINGS)]
+check("分区复扫", "原26分区重叠对数(<=基线85对)且新3西侧分区零非环重叠", (len(orig_pairs), len(new_nonring)), len(orig_pairs) <= 85 and len(new_nonring) == 0)
 
 # 3. Live BVH re-measurement of all 107 object pairs
 bvh_cache = {}

@@ -1,7 +1,7 @@
 {
   "blender/宫城_结构校核.blend": {
-    "bytes": 1598415,
-    "sha256": "afea83cb88c595c6bae7ba4f1cdab16a3cd08d9655b55a6c6ef438a99c978bdd"
+    "bytes": 1360582,
+    "sha256": "b7e856455f6e7259109464f0c6d056e1a9e2aa60679a794d748836224d74c78c"
   },
   "modules/palace/三台与礼器.blend": {
     "bytes": 1372793,
@@ -79,6 +79,10 @@
     "bytes": 6117461,
     "sha256": "42c0e8af552e91860ed0e7248e8a9d02c61628b4fcd3cffe400b42d8d630f076"
   },
+  "modules/palace/寿康宫.blend": {
+    "bytes": 105608,
+    "sha256": "579529369ff0e0ceb553fafd38195558a298369aa288950c8f23d4b3d318bfb9"
+  },
   "modules/palace/建福宫花园.blend": {
     "bytes": 6793112,
     "sha256": "372f7fcde22dad0c8f00ccbe51022b03274f73dda32ed55c02655b758a85ad22"
@@ -91,6 +95,10 @@
     "bytes": 16829232,
     "sha256": "fecd1758dd3cca12b1cb3bcd4a5446adb98d1484bf85b107d8f193f34f1429ec"
   },
+  "modules/palace/慈宁宫正殿院.blend": {
+    "bytes": 106701,
+    "sha256": "b936018c7aa707eeacf20ad2c02c61864a44df6199dd68e084023c05ed799d54"
+  },
   "modules/palace/慈宁宫花园.blend": {
     "bytes": 5112133,
     "sha256": "3dde2ec0f7fa12aadf85fda801500fbc8a05d4aefc85a1060c295f96db96719a"
@@ -102,6 +110,10 @@
   "modules/palace/文华殿区.blend": {
     "bytes": 6383268,
     "sha256": "7fcca511614d4a6a45ad3bfda45aafe4d92e4ac9ad7e32aeacfd8595843ce4b6"
+  },
+  "modules/palace/武英殿区.blend": {
+    "bytes": 106386,
+    "sha256": "ed4919d7cc13a52884de195d569e86c5c2ee7c7ec960254e70b5909affda1d60"
   },
   "modules/palace/畅音阁与阅是楼.blend": {
     "bytes": 2979353,

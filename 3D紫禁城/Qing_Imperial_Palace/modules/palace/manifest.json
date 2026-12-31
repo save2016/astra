@@ -1,10 +1,10 @@
 {
-  "config": "e4d840410dc374b74dee9168e0a1a9931a7fc37c4bd837d1cafdadf8f22ab342",
+  "config": "200a07b74c9bfd80b2bf65bb6aca76a0ec6274f86a6944ca32b82c9cbb8bf11a",
   "files": {
     "blender/宫城_结构校核.blend": {
-      "bytes": 1598415,
-      "input": "f37a54f301f902a6e70e849e6877bf1eadc5764d749511b4d2efb279c1e38e74",
-      "sha256": "afea83cb88c595c6bae7ba4f1cdab16a3cd08d9655b55a6c6ef438a99c978bdd"
+      "bytes": 1360582,
+      "input": "36ada8c22e1f49d6663481f4762462460a507a959cce13bc7e662d88bb0ade31",
+      "sha256": "b7e856455f6e7259109464f0c6d056e1a9e2aa60679a794d748836224d74c78c"
     },
     "modules/palace/三台与礼器.blend": {
       "bytes": 1372793,
@@ -101,6 +101,11 @@
       "input": "cfa23775dac5798b3e0379ad8e9bec1a49e13814dba7437e09a8c69990b2ec8c",
       "sha256": "42c0e8af552e91860ed0e7248e8a9d02c61628b4fcd3cffe400b42d8d630f076"
     },
+    "modules/palace/寿康宫.blend": {
+      "bytes": 105608,
+      "input": "d0921048c19c406baa2dfe7d4636cb337a39df0abfc3d687bc7ddd6c2da57bc9",
+      "sha256": "579529369ff0e0ceb553fafd38195558a298369aa288950c8f23d4b3d318bfb9"
+    },
     "modules/palace/建福宫花园.blend": {
       "bytes": 6793112,
       "input": "e3baf757950f2b00623ab5d2acd99e094d629cb5f4e0d0cbf0556cac1c40b889",
@@ -116,6 +121,11 @@
       "input": "7296ad4f18105cd139f1ec5ac06f203fc59e835a037cf8284a68bf194a9b118a",
       "sha256": "fecd1758dd3cca12b1cb3bcd4a5446adb98d1484bf85b107d8f193f34f1429ec"
     },
+    "modules/palace/慈宁宫正殿院.blend": {
+      "bytes": 106701,
+      "input": "d3d990795b68cc53701214091e607369e349cc91d66f1bfa62900ba120017d43",
+      "sha256": "b936018c7aa707eeacf20ad2c02c61864a44df6199dd68e084023c05ed799d54"
+    },
     "modules/palace/慈宁宫花园.blend": {
       "bytes": 5112133,
       "input": "b005bd8f0f5471da2e3905aa869f25383c513327bfcdb06528bce8c7e51aa220",
@@ -130,6 +140,11 @@
       "bytes": 6383268,
       "input": "34f1d680ea5fbbceeb1854c46e2d633f755e514c9c272dc6c1d9f1cb7d9f34a3",
       "sha256": "7fcca511614d4a6a45ad3bfda45aafe4d92e4ac9ad7e32aeacfd8595843ce4b6"
+    },
+    "modules/palace/武英殿区.blend": {
+      "bytes": 106386,
+      "input": "cfedfb63fadd68ffc1aed34a95104766aa0ab865b6245f666bb79a7a4d534a8b",
+      "sha256": "ed4919d7cc13a52884de195d569e86c5c2ee7c7ec960254e70b5909affda1d60"
     },
     "modules/palace/畅音阁与阅是楼.blend": {
       "bytes": 2979353,
@@ -151,7 +166,7 @@
       "/宫城母版": "36f7ac51c68cd129cf991e7e9dc00bffe68a7a261b79fa9ab8a349d3263e4b4d",
       "/宫城母版/01_OuterDefenses_Moat_Walls": "b8ce7235dad858c11127002b89dfcf3ff81f013c432a8fcb042338082c1a32dd",
       "/宫城母版/02_OuterCourt_ThreeGreatHalls": "520e5db10e19fd8a755ece6b8cb473735ed3cba4ca6542d9a70f393d48d5a11b",
-      "/宫城母版/03_InnerCourt_Palaces": "92652f6420b60ba15ef7ae3ebeff4f5c7f42df6d14e5671cf686f7f7882bde95",
+      "/宫城母版/03_InnerCourt_Palaces": "caf70abb808bfe7ec66e64b7734477f4ab051b88ab582d1c7b538975c0f6c2f7",
       "/宫城母版/04_ImperialGarden": "2a25b7ef330689b22e8e47f7755f76b284939b74ba14ee91143188a35456c4b5",
       "/宫城母版/05_Interiors": "fcd4746d35ff49230d9f33595053bc8b8078a396134f9a5c23f15283df167fbd",
       "/宫城母版/09_InnerGardens": "3aba967322c5070394ddaee64419e1f654fe7109246eb641a6c181c6715381c6",
@@ -217,6 +232,9 @@
       "/宫城母版/C6_外朝文华畅音细部": "d9863d9f47541c735cbe24a46e794a35e2a4cf1f9562505b9b113106c7b0c386",
       "/宫城母版/C6a_太和殿内景细部": "f442d9d5426e8908ece85646fa9701a92d8d05ae69fc16954d56d8ddd799c679",
       "/宫城母版/C6b_文华殿区细部": "4ab561ac8d0a7c4b777ce2e09efc2c4448a557ec05bbea7e5efc0555b4ddfe8e",
+      "/宫城母版/D1_武英殿区": "4e361531ab71373267360856e09604e6c7edf46a82585985c21dd0c0a645e538",
+      "/宫城母版/D2_慈宁宫正殿院": "0cc1eb40937f898ec397280576043eedce923d77a208b4bafc1232ba9bd7e154",
+      "/宫城母版/D3_寿康宫": "27a245cb40ebaca9cabfc751b8da0319f8f325feb8ee3e0b10bc592195cdcae5",
       "/宫城母版/V10_CornerTowers": "925df03f706c837375de413459e4b6e97d2c1329501a147b306003fa0ab77e25",
       "/宫城母版/V10_Interiors": "d237c2c27753e460c0114a50f3c824be63325fbe33923e81b442278104a76ad6",
       "/宫城母版/V10_TaihedianDetail": "36f7ac51c68cd129cf991e7e9dc00bffe68a7a261b79fa9ab8a349d3263e4b4d",
@@ -234,14 +252,14 @@
       "EMPTY": 28,
       "FONT": 36,
       "LIGHT": 17,
-      "MESH": 7604
+      "MESH": 7607
     },
-    "distinct_meshes": 630,
+    "distinct_meshes": 633,
     "instances": {
-      "edges": 26658633,
-      "loops": 53244466,
-      "polygons": 12949578,
-      "vertices": 14531507
+      "edges": 26643225,
+      "loops": 53214946,
+      "polygons": 12942642,
+      "vertices": 14521523
     },
     "material_count": 112,
     "materials": "2e89631e2dab633f14c5f67d00e6bc772ead57d3bfb23b8d179b9da8484f0155",
@@ -253,8 +271,8 @@
       "resolution_x": 1920,
       "resolution_y": 1080
     },
-    "unique_faces": 4518222,
-    "unique_meshes": 630,
+    "unique_faces": 4511286,
+    "unique_meshes": 633,
     "world": "a6b642a4d52a2ece4bf4810346aa64fd590088d65808a4a5f40533b1dcc3ec6c"
   }
 }

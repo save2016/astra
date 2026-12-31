@@ -1,0 +1,214 @@
+"""Item 6 (Batch 15-32 Expansion): Split & refine Wuyingdian (武英殿区), Cininggong Main Court (慈宁宫正殿院), and Shoukanggong (寿康宫) out of legacy 03_InnerCourt_Palaces into dedicated modules."""
+
+from math import cos, pi, sin
+
+import bmesh
+import bpy
+from geometry import Mesh, material
+
+MARBLE = "WhiteMarble"
+RED = "PalaceRedWall"
+WOOD = "V10_DoorCrimson"
+GOLD = "GoldGilding"
+BRONZE = "Gate_Bronze"
+TILE = "YellowGlazedTile"
+RIDGE = "YellowGlazedRidge"
+GREEN = "CaihuaPaint"
+ASHLAR = "Gate_Ashlar"
+
+
+def _ensure_materials():
+    material(MARBLE, (0.78, 0.76, 0.72), 0.52)
+    material(RED, (0.42, 0.085, 0.065), 0.62)
+    material(WOOD, (0.30, 0.028, 0.018), 0.43)
+    material(GOLD, (0.78, 0.56, 0.14), 0.25, 0.85)
+    material(BRONZE, (0.72, 0.425, 0.116), 0.31, 0.79)
+    material(TILE, (0.68, 0.46, 0.07), 0.34)
+    material(RIDGE, (0.76, 0.54, 0.08), 0.28)
+    material(GREEN, (0.08, 0.24, 0.22), 0.48)
+    material(ASHLAR, (0.53, 0.49, 0.41), 0.63)
+
+
+def _oct(m, mat, cx, cy, z0, z1, r0, r1=None):
+    if r1 is None:
+        r1 = r0
+    ring0 = [(cx + r0 * cos(k * pi / 4 + pi / 8), cy + r0 * sin(k * pi / 4 + pi / 8), z0) for k in range(8)]
+    ring1 = [(cx + r1 * cos(k * pi / 4 + pi / 8), cy + r1 * sin(k * pi / 4 + pi / 8), z1) for k in range(8)]
+    m.loft(mat, [ring0, ring1])
+
+
+def _strip_legacy_boxes(boxes):
+    """Remove legacy v10 schematic faces from 03_InnerCourt_Palaces inside the 3 newly split courtyard footprints."""
+    col = bpy.data.collections.get("03_InnerCourt_Palaces")
+    if not col:
+        return
+    total_del = 0
+    for o in col.all_objects:
+        if o.type != "MESH" or o.library is not None:
+            continue
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        bm.faces.ensure_lookup_table()
+        M = o.matrix_world
+        del_f = []
+        for f in bm.faces:
+            c = M @ f.calc_center_median()
+            for x0, x1, y0, y1 in boxes:
+                if x0 <= c.x <= x1 and y0 <= c.y <= y1:
+                    del_f.append(f)
+                    break
+        if del_f:
+            bmesh.ops.delete(bm, geom=del_f, context="FACES")
+            bm.to_mesh(o.data)
+            o.data.update()
+            total_del += len(del_f)
+        bm.free()
+    print(f"WESTERN_PRECINCTS stripped {total_del} legacy faces from 03_InnerCourt_Palaces", flush=True)
+
+
+def _hip_roof(m, cx, cy, z_eave, w, d, h_roof, ridge_ratio=0.55):
+    """Build pitched imperial yellow glazed roof with main ridge & end finials."""
+    hw, hd = w / 2.0, d / 2.0
+    rw = hw * ridge_ratio
+    # Four sloped roof planes via loft from eave rect to ridge
+    ring0 = [(cx - hw, cy - hd, z_eave), (cx + hw, cy - hd, z_eave), (cx + hw, cy + hd, z_eave), (cx - hw, cy + hd, z_eave)]
+    ring1 = [(cx - rw, cy - 0.18, z_eave + h_roof), (cx + rw, cy - 0.18, z_eave + h_roof), (cx + rw, cy + 0.18, z_eave + h_roof), (cx - rw, cy + 0.18, z_eave + h_roof)]
+    m.loft(TILE, [ring0, ring1])
+    m.box(RIDGE, cx, cy, z_eave + h_roof, rw * 2.0 + 0.3, 0.36, 0.34)
+    for sx in (-1, 1):
+        m.box(GOLD, cx + sx * rw, cy, z_eave + h_roof + 0.34, 0.34, 0.34, 0.56)
+
+
+def _hall(m, cx, cy, z0, w, d, h_plat, h_wall, h_roof, stairs_south=True, double_eave=False):
+    """Standardized palace hall with white-marble sumeru platform, colonnade, lattice doors, dougong frieze & glazed roof."""
+    # Marble platform & balustrade curb
+    m.box(MARBLE, cx, cy, z0, w + 4.4, d + 4.4, h_plat)
+    z_fl = z0 + h_plat
+    # South triple stairs if requested
+    if stairs_south:
+        for sx in (-w * 0.28, 0.0, w * 0.28):
+            sw = 3.2 if sx == 0.0 else 2.2
+            m.box(MARBLE, cx + sx, cy - d / 2.0 - 3.0, z0, sw, 2.4, h_plat * 0.72)
+    # Red wall body & front vermilion colonnade
+    m.box(RED, cx, cy + 0.3, z_fl, w - 0.6, d - 1.2, h_wall)
+    n_cols = max(4, int(round(w / 4.2)) + 1)
+    for k in range(n_cols):
+        px = cx - (w / 2.0 - 0.5) + k * ((w - 1.0) / (n_cols - 1))
+        _oct(m, WOOD, px, cy - d / 2.0 + 0.55, z_fl, z_fl + h_wall, 0.24, 0.22)
+        m.box(MARBLE, px, cy - d / 2.0 + 0.55, z_fl, 0.62, 0.62, 0.16)
+    # Blue-green painted dougong frieze (斗栱彩画带)
+    m.box(GREEN, cx, cy, z_fl + h_wall - 0.65, w + 0.5, d + 0.5, 0.65)
+    m.box(GOLD, cx, cy, z_fl + h_wall, w + 0.7, d + 0.7, 0.14)
+    if double_eave:
+        m.box(TILE, cx, cy, z_fl + h_wall + 0.14, w + 2.8, d + 2.8, 0.75)
+        m.box(RED, cx, cy, z_fl + h_wall + 0.89, w - 3.2, d - 2.8, 1.85)
+        m.box(GREEN, cx, cy, z_fl + h_wall + 2.34, w - 2.6, d - 2.2, 0.45)
+        _hip_roof(m, cx, cy, z_fl + h_wall + 2.79, w - 0.8, d - 0.6, h_roof)
+    else:
+        _hip_roof(m, cx, cy, z_fl + h_wall + 0.14, w + 2.4, d + 2.4, h_roof)
+
+
+def _enclosure_and_gate(m, cx, y_s, y_n, w_court, z0=0.0):
+    """Red courtyard perimeter wall with yellow glazed coping, south 3-bay gatehouse, axial marble walkway & bronze vats."""
+    hw = w_court / 2.0
+    h_w = 3.8
+    # Courtyard ashlar paving slab (Z = z0..z0+0.12)
+    m.box(ASHLAR, cx, (y_s + y_n) / 2.0, z0, w_court, y_n - y_s, 0.12)
+    z_p = z0 + 0.12
+    # West, East, North walls
+    m.box(RED, cx - hw + 0.45, (y_s + y_n) / 2.0, z_p, 0.9, y_n - y_s, h_w)
+    m.box(RED, cx + hw - 0.45, (y_s + y_n) / 2.0, z_p, 0.9, y_n - y_s, h_w)
+    m.box(RED, cx, y_n - 0.45, z_p, w_court, 0.9, h_w)
+    # Wall glazed tile copings
+    m.box(TILE, cx - hw + 0.45, (y_s + y_n) / 2.0, z_p + h_w, 1.25, y_n - y_s + 0.2, 0.36)
+    m.box(TILE, cx + hw - 0.45, (y_s + y_n) / 2.0, z_p + h_w, 1.25, y_n - y_s + 0.2, 0.36)
+    m.box(TILE, cx, y_n - 0.45, z_p + h_w, w_court + 0.2, 1.25, 0.36)
+    # South wall flanking central gatehouse
+    gw = 14.0
+    seg_w = (w_court - gw) / 2.0
+    for sx in (-1, 1):
+        wx = cx + sx * (gw / 2.0 + seg_w / 2.0)
+        m.box(RED, wx, y_s + 0.45, z_p, seg_w, 0.9, h_w)
+        m.box(TILE, wx, y_s + 0.45, z_p + h_w, seg_w + 0.2, 1.25, 0.36)
+    # South 3-bay gatehouse (宫门)
+    _hall(m, cx, y_s + 2.2, z_p, 13.6, 6.8, 0.55, 4.4, 2.8, stairs_south=False, double_eave=False)
+    # Axial white-marble royal walkway (甬道)
+    m.box(MARBLE, cx, (y_s + y_n) / 2.0, z_p, 4.6, (y_n - y_s) - 12.0, 0.10)
+    # Paired courtyard gilt-bronze water vats (太平缸)
+    for sx in (-1, 1):
+        vx, vy = cx + sx * 12.5, y_s + 22.0
+        m.box(MARBLE, vx, vy, z_p, 1.30, 1.30, 0.32)
+        _oct(m, BRONZE, vx, vy, z_p + 0.32, z_p + 1.24, 0.46, 0.58)
+        _oct(m, GOLD, vx, vy, z_p + 1.24, z_p + 1.36, 0.59, 0.52)
+
+
+def _build_wuying(col):
+    """D1_武英殿区 (X=-255, Y∈[-269.5, -152.0], W=96 m, clear of West Wall & West Six Palaces)."""
+    m = Mesh()
+    cx = -255.0
+    _enclosure_and_gate(m, cx, -269.5, -152.0, 96.0, z0=0.0)
+    z_p = 0.12
+    # Main Hall 武英殿 (5-bay main hall on marble terrace, Y=-218)
+    _hall(m, cx, -218.0, z_p, 28.0, 15.0, 1.65, 6.4, 4.8, stairs_south=True, double_eave=False)
+    # Rear Hall 敬思殿 (工字殿 rear hall connected by covered corridor, Y=-178)
+    _hall(m, cx, -178.0, z_p, 24.0, 12.0, 1.35, 5.4, 3.8, stairs_south=False, double_eave=False)
+    # Connecting covered corridor (穿堂) between 武英殿 & 敬思殿
+    m.box(MARBLE, cx, -198.0, z_p, 7.6, 20.0, 1.35)
+    m.box(RED, cx, -198.0, z_p + 1.35, 6.2, 18.0, 4.4)
+    _hip_roof(m, cx, -198.0, z_p + 5.75, 7.4, 19.0, 2.2)
+    # East & West Side Halls (凝道殿 / 焕章殿, Y=-222)
+    for sx in (-1, 1):
+        _hall(m, cx + sx * 32.0, -222.0, z_p, 9.2, 22.0, 0.65, 4.2, 2.6, stairs_south=False, double_eave=False)
+    m.finish("武英殿区·门殿廊庑与院地", col)
+
+
+def _build_cining_main(col):
+    """D2_慈宁宫正殿院 (X=-268, Y∈[38.0, 170.0], W=90 m, strictly east of Cining Garden X_max=-316.55)."""
+    m = Mesh()
+    cx = -268.0
+    _enclosure_and_gate(m, cx, 38.0, 170.0, 90.0, z0=0.0)
+    z_p = 0.12
+    # Cininggong Main Hall 慈宁宫正殿 (7-bay double-eave grand hall on high marble terrace, Y=102)
+    _hall(m, cx, 102.0, z_p, 34.0, 17.5, 2.10, 6.8, 5.2, stairs_south=True, double_eave=True)
+    # Rear Hall 大佛堂 (Y=146)
+    _hall(m, cx, 146.0, z_p, 26.0, 12.5, 1.20, 5.4, 3.8, stairs_south=False, double_eave=False)
+    # East & West Side Halls (慈宁东西庑, Y=96)
+    for sx in (-1, 1):
+        _hall(m, cx + sx * 31.0, 96.0, z_p, 8.8, 32.0, 0.65, 4.2, 2.5, stairs_south=False, double_eave=False)
+    # Paired gilt-bronze censers on Cining terrace forecourt
+    for sx in (-1, 1):
+        m.box(MARBLE, cx + sx * 9.5, 85.0, z_p, 1.4, 1.4, 0.45)
+        _oct(m, BRONZE, cx + sx * 9.5, 85.0, z_p + 0.45, z_p + 1.65, 0.45, 0.56)
+    m.finish("慈宁宫正殿院·门殿东西庑与院地", col)
+
+
+def _build_shoukang(col):
+    """D3_寿康宫 (X=-268, Y∈[203.0, 325.0], W=90 m, north of Cininggong & west of West Six Palaces X_min=-193.45)."""
+    m = Mesh()
+    cx = -268.0
+    _enclosure_and_gate(m, cx, 203.0, 325.0, 90.0, z0=0.0)
+    z_p = 0.12
+    # Glazed screen wall inside Shoukangmen (寿康门内影壁, Y=214)
+    m.box(MARBLE, cx, 214.0, z_p, 8.4, 1.10, 0.55)
+    m.box(RED, cx, 214.0, z_p + 0.55, 7.8, 0.82, 2.85)
+    m.box(TILE, cx, 214.0, z_p + 3.40, 8.6, 1.35, 0.42)
+    # Shoukanggong Main Hall 寿康宫正殿 (5-bay hall on marble terrace, Y=260)
+    _hall(m, cx, 260.0, z_p, 28.0, 14.5, 1.50, 6.2, 4.5, stairs_south=True, double_eave=False)
+    # Rear Hall 寿康后殿 (Y=302)
+    _hall(m, cx, 302.0, z_p, 24.0, 11.5, 1.10, 5.2, 3.6, stairs_south=False, double_eave=False)
+    # East & West Side Halls (Y=258)
+    for sx in (-1, 1):
+        _hall(m, cx + sx * 30.0, 258.0, z_p, 8.4, 24.0, 0.60, 4.1, 2.4, stairs_south=False, double_eave=False)
+    m.finish("寿康宫·门殿影壁廊庑与院地", col)
+
+
+def apply(master, group):
+    _ensure_materials()
+    _strip_legacy_boxes([
+        (-306.0, -204.0, -273.0, -150.0),  # 武英殿区
+        (-316.0, -218.0, 36.0, 172.0),     # 慈宁宫正殿院
+        (-316.0, -218.0, 201.0, 327.0),    # 寿康宫
+    ])
+    _build_wuying(group(master, "D1_武英殿区"))
+    _build_cining_main(group(master, "D2_慈宁宫正殿院"))
+    _build_shoukang(group(master, "D3_寿康宫"))

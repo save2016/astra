@@ -132,7 +132,9 @@ def build_fuhai_module():
     # Central core 9x9 + 4 swastika arms strictly non-overlapping (1 cm seam!)
     add_box(p["YMY_Marble"], wfx, wfy, LAKEBED_Z, 9.0, 9.0, 1.3)
     add_box(p["YMY_RedWall"], wfx, wfy, LAKEBED_Z + 1.3004, 8.2, 8.2, 4.0)
-    add_box(p["YMY_YellowTile"], wfx, wfy, LAKEBED_Z + 5.3008, 8.9, 8.9, 2.0)
+    add_box(p["YMY_YellowTile"], wfx, wfy, LAKEBED_Z + 5.3008, 8.9, 8.9, 1.25)
+    add_box(p["YMY_YellowTile"], wfx, wfy, LAKEBED_Z + 6.5512, 6.2, 6.2, 0.95)
+    add_box(p["YMY_YellowTile"], wfx, wfy, LAKEBED_Z + 7.5016, 2.8, 2.8, 0.65)
     # 4 L-shaped swastika wings (N->E, E->S, S->W, W->N)
     wings = [
         (0.0, 9.1, 6.0, 9.0), (5.6, 11.6, 5.0, 4.0),   # N arm + E hook
@@ -143,7 +145,8 @@ def build_fuhai_module():
     for ox, oy, sx, sy in wings:
         add_box(p["YMY_Marble"], wfx + ox, wfy + oy, LAKEBED_Z, sx, sy, 1.3)
         add_box(p["YMY_RedWall"], wfx + ox, wfy + oy, LAKEBED_Z + 1.3004, sx - 0.6, sy - 0.6, 3.6)
-        add_box(p["YMY_YellowTile"], wfx + ox, wfy + oy, LAKEBED_Z + 4.9008, sx - 0.1, sy - 0.1, 1.5)
+        add_box(p["YMY_YellowTile"], wfx + ox, wfy + oy, LAKEBED_Z + 4.9008, sx - 0.1, sy - 0.1, 0.95)
+        add_box(p["YMY_YellowTile"], wfx + ox, wfy + oy, LAKEBED_Z + 5.8512, sx - 1.6, sy - 1.6, 0.65)
     merge_part_bmeshes("YMY_万方安和_卍字殿", p, col_nw)
 
     # 4.2 澹泊宁静 (OSM: -583.2, 300.4) — 真“田”字形十字合院大殿 (中心殿 + 十字四翼 + 四角围房!)
@@ -167,7 +170,7 @@ def build_fuhai_module():
         add_box(p["YMY_RedWall"], dbx + ox, dby + oy, LAND_Z + 0.8004, sx - 0.6, sy - 0.6, 3.4)
         add_box(p["YMY_GreyTile"], dbx + ox, dby + oy, LAND_Z + 4.2008, sx - 0.1, sy - 0.1, 1.5)
     merge_part_bmeshes("YMY_淡泊宁静_田字房", p, col_nw)
-    build_chinese_hall(col_nw, "YMY_澹泊宁静_后殿", dbx, dby + 30.0, LAND_Z, 18.0, 8.5, 4.0, 2.6, 0.75, "xieshan", "YMY_GreyTile", bays=5, stairs=False)
+    build_chinese_hall(col_nw, "YMY_澹泊宁静_后殿", dbx, dby + 30.0, LAND_Z, 18.0, 8.5, 4.0, 2.6, 0.75, "xieshan", "YMY_GreyTile", bays=5, true_xieshan=True, verandah="front", stairs=False)
 
     # 4.3 汇芳书院 (OSM: -982.9, 574.7; 四十景图第36景 + 待核初编档号) — 眉月正轩/东西眉月轩/月角亭/北墙 + 新增后二层翠照楼 (7对象)
     hfx, hfy = lm_xy(osm, "汇芳书院", (-982.9, 574.7))
@@ -278,7 +281,7 @@ def build_fuhai_module():
     # 坐石临流 (OSM: -428.4, 346.1) — 同乐园戏台 + 兰亭
     zlx, zly = lm_xy(osm, "坐石临流", (-428.4, 346.1))
     build_chinese_hall(col_nw, "YMY_坐石临流_同乐园大戏台", zlx, zly, LAND_Z, 20.0, 12.0, 5.4, 3.6, 1.0, "xieshan", "YMY_YellowTile", two_story=True, true_xieshan=True, xumi=True, bays=5)
-    build_pavilion_obj(col_nw, "YMY_坐石临流_兰亭", zlx - 18.0, zly + 6.0, LAND_Z, radius=4.4, eave_h=3.5, roof_h=2.6, sides=8, tile_mat="YMY_YellowTile")
+    build_pavilion_obj(col_nw, "YMY_坐石临流_兰亭", zlx - 18.0, zly + 6.0, LAND_Z, radius=4.4, eave_h=3.5, roof_h=2.6, sides=8, tile_mat="YMY_YellowTile", double_eave=True, xumi=True, railing=True)
 
     # 洞天深处 (OSM: -190.6, -256.1; 四十景图第40景 + 待核初编档号) — 院墙/主殿/后书房 + 如意馆西画院/东书斋 (5对象)
     dtx, dty = lm_xy(osm, "洞天深处", (-190.6, -256.1))

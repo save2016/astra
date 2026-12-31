@@ -64,13 +64,13 @@ def links(g):
     for s in [-1, 1]:
         # Interrupt only the railings, keeping the continuous 2.50 m walk below.
         for lo, hi in [(153, 186), (224, 236.22), (267.78, 280.22), (311.78, 322)]:
-            m.box(STONE, s * 6.8, (lo + hi) / 2, 2.5, 0.32, hi - lo, 0.9)
+            m.box(STONE, s * 6.8, (lo + hi) / 2, 2.501, 0.32, hi - lo - 0.004, 0.899)
         for y, end in [(236.22, 15.8), (267.78, 15.8), (280.22, 28.8)]:
-            m.box(STONE, s * (end + 6.8) / 2, y, 2.60, end - 6.8, 0.24, 0.95)
-            m.box(STONE, s * 6.8, y, 2.59, 0.35, 0.35, 1.25)
-        m.box(STONE, s * 5.5, 311.78, 2.6, 2.60, 0.24, 0.95)
+            m.box(STONE, s * (end + 6.8) / 2, y, 2.601, end - 6.8, 0.24, 0.949)
+            m.box(STONE, s * 6.8, y, 2.601, 0.35, 0.35, 1.239)
+        m.box(STONE, s * 5.5, 311.78, 2.601, 2.60, 0.24, 0.949)
     for y in [235.61, 268.39, 279.61, 312.39]:
-        m.box(STONE, 0, y, 2.5, 8.26, 0.48, 0.10)
+        m.box(STONE, 0, y, 2.501, 8.26, 0.48, 0.099)
     m.finish("后三宫·连台收口与栏端", g)
     for s in [-1, 1]:
         a = pi if s > 0 else 0

@@ -147,45 +147,45 @@
   },
   "check1_merged_and_templates": {
     "bld_obj_count": 276,
-    "obj_level_unique_vf": 88,
-    "obj_level_repeated": 233,
-    "obj_level_repeat_pct": 84.42,
+    "obj_level_unique_vf": 91,
+    "obj_level_repeated": 229,
+    "obj_level_repeat_pct": 82.97,
     "multi_part_objs": 275,
-    "total_loose_parts": 5249,
+    "total_loose_parts": 5395,
     "part_level_unique_vf": 7,
-    "part_level_vf_repeated": 5248,
+    "part_level_vf_repeated": 5394,
     "part_level_vf_repeat_pct": 99.98,
-    "part_level_unique_vfd": 1858,
-    "part_level_vfd_repeated": 3979,
-    "part_level_vfd_repeat_pct": 75.8,
+    "part_level_unique_vfd": 1920,
+    "part_level_vfd_repeated": 4091,
+    "part_level_vfd_repeat_pct": 75.83,
     "top_part_vf": [
       {
         "vf": [
           8,
           6
         ],
-        "count": 2556
+        "count": 2696
       },
       {
         "vf": [
           16,
           10
         ],
-        "count": 2046
+        "count": 2041
       },
       {
         "vf": [
           12,
           8
         ],
-        "count": 501
+        "count": 515
       },
       {
         "vf": [
           6,
           5
         ],
-        "count": 131
+        "count": 128
       },
       {
         "vf": [
@@ -1459,7 +1459,7 @@
       {
         "name": "YMY_水木明瑟_水法亭",
         "zmin": 0.4,
-        "zmax": 7.952
+        "zmax": 9.309
       },
       {
         "name": "YMY_水木明瑟_水车闸房",
@@ -1579,7 +1579,7 @@
       {
         "name": "YMY_濂溪乐处_荷风亭",
         "zmin": 0.4,
-        "zmax": 8.102
+        "zmax": 9.498
       },
       {
         "name": "YMY_舍卫城_三世佛殿",
@@ -1594,7 +1594,7 @@
       {
         "name": "YMY_舍卫城_天王殿",
         "zmin": 0.4,
-        "zmax": 8.582
+        "zmax": 8.602
       },
       {
         "name": "YMY_蓬岛瑶台_东小岛亭",
@@ -1639,7 +1639,7 @@
       {
         "name": "YMY_西峰秀色_花港亭",
         "zmin": 0.4,
-        "zmax": 8.102
+        "zmax": 9.498
       },
       {
         "name": "YMY_鱼跃鸢飞_东翼轩",
@@ -1669,7 +1669,7 @@
       {
         "name": "YMY_鸿慈永祜_大宫门",
         "zmin": 0.4,
-        "zmax": 9.682
+        "zmax": 9.702
       },
       {
         "name": "YMY_鸿慈永祜_安佑宫大殿",
@@ -1684,17 +1684,17 @@
       {
         "name": "YMY_鸿慈永祜_琉璃牌坊",
         "zmin": 0.4,
-        "zmax": 8.6
+        "zmax": 8.222
       },
       {
         "name": "YMY_天心水面_临水亭",
         "zmin": 0.4,
-        "zmax": 7.802
+        "zmax": 9.12
       },
       {
         "name": "YMY_天心水面_主殿",
         "zmin": 0.4,
-        "zmax": 9.332
+        "zmax": 9.352
       },
       {
         "name": "YMY_展诗应律_东书房",
@@ -1719,12 +1719,12 @@
       {
         "name": "YMY_庄严法界_佛殿",
         "zmin": 0.4,
-        "zmax": 11.562
+        "zmax": 11.582
       },
       {
         "name": "YMY_庄严法界_钟楼",
         "zmin": 0.4,
-        "zmax": 8.202
+        "zmax": 9.608
       },
       {
         "name": "YMY_春泽斋_主殿",
@@ -2159,7 +2159,7 @@
       {
         "name": "YMY_西洋楼_线法山顶西洋八角亭",
         "zmin": 7.58,
-        "zmax": 16.182
+        "zmax": 17.822
       },
       {
         "name": "YMY_西洋楼_蓄水楼",
@@ -2719,7 +2719,7 @@
           "n_verts": 184,
           "n_faces": 122,
           "n_parts": 15,
-          "cx": -472.4,
+          "cx": -470.9,
           "cy": 123.9,
           "dx": 8.6,
           "dy": 14.9,
@@ -2769,7 +2769,7 @@
           "n_verts": 184,
           "n_faces": 122,
           "n_parts": 15,
-          "cx": -504.4,
+          "cx": -505.9,
           "cy": 123.9,
           "dx": 8.6,
           "dy": 14.9,
@@ -3233,17 +3233,17 @@
         },
         {
           "obj": "YMY_武陵春色_石洞门",
-          "n_verts": 174,
-          "n_faces": 115,
-          "n_parts": 14,
+          "n_verts": 222,
+          "n_faces": 151,
+          "n_parts": 20,
           "cx": -834.6,
-          "cy": 119.0,
-          "dx": 14.0,
-          "dy": 10.6,
+          "cy": 119.9,
+          "dx": 15.8,
+          "dy": 12.9,
           "dz": 7.3,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 5,
+            "8v/6f": 11,
             "16v/10f": 8,
             "6v/5f": 1
           }
@@ -3288,17 +3288,17 @@
         },
         {
           "obj": "YMY_山高水长_主楼",
-          "n_verts": 478,
-          "n_faces": 319,
-          "n_parts": 40,
+          "n_verts": 502,
+          "n_faces": 337,
+          "n_parts": 43,
           "cx": -918.4,
-          "cy": -197.3,
+          "cy": -200.2,
           "dx": 34.4,
-          "dy": 17.4,
+          "dy": 23.3,
           "dz": 15.0,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 19,
+            "8v/6f": 22,
             "16v/10f": 20,
             "6v/5f": 1
           }
@@ -3434,17 +3434,17 @@
       "objects": [
         {
           "obj": "YMY_鸿慈永祜_大宫门",
-          "n_verts": 238,
-          "n_faces": 155,
-          "n_parts": 18,
+          "n_verts": 302,
+          "n_faces": 203,
+          "n_parts": 26,
           "cx": -1135.0,
           "cy": 558.0,
-          "dx": 22.6,
-          "dy": 13.9,
+          "dx": 24.4,
+          "dy": 14.4,
           "dz": 9.3,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 5,
+            "8v/6f": 13,
             "16v/10f": 12,
             "6v/5f": 1
           }
@@ -3483,19 +3483,17 @@
         },
         {
           "obj": "YMY_鸿慈永祜_琉璃牌坊",
-          "n_verts": 154,
-          "n_faces": 101,
-          "n_parts": 12,
+          "n_verts": 128,
+          "n_faces": 96,
+          "n_parts": 16,
           "cx": -1135.0,
           "cy": 540.9,
-          "dx": 12.7,
-          "dy": 1.8,
-          "dz": 8.2,
+          "dx": 13.6,
+          "dy": 2.8,
+          "dz": 7.8,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 1,
-            "16v/10f": 8,
-            "6v/5f": 3
+            "8v/6f": 16
           }
         }
       ]
@@ -3786,33 +3784,34 @@
         },
         {
           "obj": "YMY_映水兰香_北画舫斋",
-          "n_verts": 160,
-          "n_faces": 104,
-          "n_parts": 12,
+          "n_verts": 192,
+          "n_faces": 128,
+          "n_parts": 16,
           "cx": -669.1,
-          "cy": 241.1,
-          "dx": 17.4,
-          "dy": 12.2,
+          "cy": 240.5,
+          "dx": 18.6,
+          "dy": 13.5,
           "dz": 6.7,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 4,
+            "8v/6f": 8,
             "16v/10f": 8
           }
         },
         {
           "obj": "YMY_映水兰香_水月亭",
-          "n_verts": 124,
-          "n_faces": 82,
-          "n_parts": 10,
+          "n_verts": 176,
+          "n_faces": 120,
+          "n_parts": 16,
           "cx": -694.1,
           "cy": 220.1,
-          "dx": 8.5,
-          "dy": 9.8,
+          "dx": 8.7,
+          "dy": 10.1,
           "dz": 7.4,
           "zmin": 0.4,
           "part_vf_summary": {
-            "12v/8f": 9,
+            "8v/6f": 5,
+            "12v/8f": 10,
             "16v/10f": 1
           }
         },
@@ -3855,33 +3854,34 @@
         },
         {
           "obj": "YMY_水木明瑟_水法亭",
-          "n_verts": 124,
-          "n_faces": 82,
-          "n_parts": 10,
+          "n_verts": 200,
+          "n_faces": 136,
+          "n_parts": 18,
           "cx": -481.5,
           "cy": 294.5,
-          "dx": 8.8,
-          "dy": 10.2,
-          "dz": 7.6,
+          "dx": 9.1,
+          "dy": 10.5,
+          "dz": 8.9,
           "zmin": 0.4,
           "part_vf_summary": {
-            "12v/8f": 9,
+            "8v/6f": 5,
+            "12v/8f": 12,
             "16v/10f": 1
           }
         },
         {
           "obj": "YMY_水木明瑟_水车闸房",
-          "n_verts": 166,
-          "n_faces": 109,
-          "n_parts": 13,
+          "n_verts": 206,
+          "n_faces": 139,
+          "n_parts": 18,
           "cx": -500.0,
           "cy": 311.5,
-          "dx": 14.4,
-          "dy": 8.8,
+          "dx": 16.2,
+          "dy": 9.3,
           "dz": 6.9,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 4,
+            "8v/6f": 9,
             "16v/10f": 8,
             "6v/5f": 1
           }
@@ -3943,17 +3943,18 @@
         },
         {
           "obj": "YMY_濂溪乐处_荷风亭",
-          "n_verts": 124,
-          "n_faces": 82,
-          "n_parts": 10,
+          "n_verts": 200,
+          "n_faces": 136,
+          "n_parts": 18,
           "cx": -793.7,
           "cy": 619.0,
-          "dx": 9.0,
-          "dy": 10.4,
-          "dz": 7.7,
+          "dx": 9.3,
+          "dy": 10.7,
+          "dz": 9.1,
           "zmin": 0.4,
           "part_vf_summary": {
-            "12v/8f": 9,
+            "8v/6f": 5,
+            "12v/8f": 12,
             "16v/10f": 1
           }
         }
@@ -3964,34 +3965,35 @@
       "objects": [
         {
           "obj": "YMY_多稼如云_水磨农舍",
-          "n_verts": 166,
-          "n_faces": 109,
-          "n_parts": 13,
+          "n_verts": 190,
+          "n_faces": 127,
+          "n_parts": 16,
           "cx": -646.8,
           "cy": 659.0,
           "dx": 8.8,
-          "dy": 14.8,
+          "dy": 16.1,
           "dz": 7.0,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 4,
+            "8v/6f": 7,
             "16v/10f": 8,
             "6v/5f": 1
           }
         },
         {
           "obj": "YMY_多稼如云_稻香亭",
-          "n_verts": 124,
-          "n_faces": 82,
-          "n_parts": 10,
+          "n_verts": 176,
+          "n_faces": 120,
+          "n_parts": 16,
           "cx": -684.3,
           "cy": 653.5,
-          "dx": 8.7,
-          "dy": 10.1,
+          "dx": 9.0,
+          "dy": 10.4,
           "dz": 7.5,
           "zmin": 0.4,
           "part_vf_summary": {
-            "12v/8f": 9,
+            "8v/6f": 5,
+            "12v/8f": 10,
             "16v/10f": 1
           }
         },
@@ -4171,9 +4173,9 @@
         },
         {
           "obj": "YMY_北远山村_田家凉亭",
-          "n_verts": 88,
-          "n_faces": 60,
-          "n_parts": 8,
+          "n_verts": 112,
+          "n_faces": 78,
+          "n_parts": 11,
           "cx": -765.3,
           "cy": 699.5,
           "dx": 9.5,
@@ -4181,7 +4183,7 @@
           "dz": 7.3,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 3,
+            "8v/6f": 6,
             "12v/8f": 4,
             "16v/10f": 1
           }
@@ -4205,17 +4207,17 @@
         },
         {
           "obj": "YMY_北远山村_课农轩",
-          "n_verts": 256,
-          "n_faces": 168,
-          "n_parts": 20,
+          "n_verts": 288,
+          "n_faces": 192,
+          "n_parts": 24,
           "cx": -750.8,
-          "cy": 685.1,
+          "cy": 683.8,
           "dx": 21.5,
-          "dy": 13.0,
+          "dy": 15.6,
           "dz": 7.6,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 8,
+            "8v/6f": 12,
             "16v/10f": 12
           }
         }
@@ -4226,34 +4228,35 @@
       "objects": [
         {
           "obj": "YMY_西峰秀色_含韵斋",
-          "n_verts": 270,
-          "n_faces": 179,
-          "n_parts": 22,
+          "n_verts": 326,
+          "n_faces": 221,
+          "n_parts": 29,
           "cx": -412.8,
-          "cy": 635.9,
-          "dx": 22.9,
-          "dy": 13.9,
+          "cy": 635.3,
+          "dx": 23.4,
+          "dy": 19.1,
           "dz": 8.6,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 9,
+            "8v/6f": 16,
             "16v/10f": 12,
             "6v/5f": 1
           }
         },
         {
           "obj": "YMY_西峰秀色_花港亭",
-          "n_verts": 124,
-          "n_faces": 82,
-          "n_parts": 10,
-          "cx": -396.8,
+          "n_verts": 200,
+          "n_faces": 136,
+          "n_parts": 18,
+          "cx": -395.0,
           "cy": 631.8,
-          "dx": 9.0,
-          "dy": 10.4,
-          "dz": 7.7,
+          "dx": 9.3,
+          "dy": 10.7,
+          "dz": 9.1,
           "zmin": 0.4,
           "part_vf_summary": {
-            "12v/8f": 9,
+            "8v/6f": 5,
+            "12v/8f": 12,
             "16v/10f": 1
           }
         }
@@ -4407,17 +4410,17 @@
         },
         {
           "obj": "YMY_澡身浴德_澄虚榭",
-          "n_verts": 264,
-          "n_faces": 174,
-          "n_parts": 21,
+          "n_verts": 296,
+          "n_faces": 198,
+          "n_parts": 25,
           "cx": -194.7,
           "cy": 439.9,
-          "dx": 16.8,
-          "dy": 21.9,
+          "dx": 17.3,
+          "dy": 22.4,
           "dz": 8.2,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 9,
+            "8v/6f": 13,
             "16v/10f": 12
           }
         }
@@ -4567,17 +4570,17 @@
         },
         {
           "obj": "YMY_蓬岛瑶台_西小岛轩",
-          "n_verts": 160,
-          "n_faces": 104,
-          "n_parts": 12,
+          "n_verts": 200,
+          "n_faces": 134,
+          "n_parts": 17,
           "cx": 34.0,
           "cy": 384.0,
-          "dx": 12.6,
-          "dy": 8.1,
+          "dx": 14.4,
+          "dy": 8.6,
           "dz": 6.5,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 4,
+            "8v/6f": 9,
             "16v/10f": 8
           }
         }
@@ -4627,17 +4630,17 @@
       "objects": [
         {
           "obj": "YMY_别有洞天_主殿",
-          "n_verts": 256,
-          "n_faces": 168,
-          "n_parts": 20,
+          "n_verts": 312,
+          "n_faces": 210,
+          "n_parts": 27,
           "cx": 348.8,
-          "cy": 65.2,
-          "dx": 19.9,
-          "dy": 12.9,
+          "cy": 64.8,
+          "dx": 20.4,
+          "dy": 17.8,
           "dz": 7.8,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 8,
+            "8v/6f": 15,
             "16v/10f": 12
           }
         },

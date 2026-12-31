@@ -335,12 +335,19 @@ def apply(master, group):
         legacy_obj_filter={"InnerCourt_red_wood"},
     )
     # Nudge V6 flowerbeds that overlap V4 trees or ImperialGarden_royal_walkway
-    for fl_name, dx, dy in [("V6_FL_0", 2.2, 0.0), ("V6_FL_3", 2.4, 0.0), ("V6_FL_4", -3.2, -2.5), ("V6_FL_18", 4.5, 0.0)]:
+    for fl_name, dx, dy in [("V6_FL_0", 2.2, 0.0), ("V6_FL_3", 2.4, 0.0), ("V6_FL_4", -5.0, -4.0), ("V6_FL_18", 7.8, 0.0)]:
         flo = bpy.data.objects.get(fl_name)
         if flo is not None and flo.library is None:
             flo.location.x += dx
             flo.location.y += dy
-    # Keep 13_内廷与门厅 intact for check_yangxin.py floor & axis elevation checks
+    # Lift V4_T_14 onto royal walkway & clear the 2 visible shallow overlaps (乾清门通道 / 穿堂通道 x InnerCourt_marble)
+    v4_14 = bpy.data.objects.get("V4_T_14")
+    if v4_14 is not None and v4_14.library is None:
+        v4_14.location.z += 0.18
+    for ch_name, dz in [("乾清门通道", 0.036), ("穿堂通道", 0.025)]:
+        cho = bpy.data.objects.get(ch_name)
+        if cho is not None and cho.library is None:
+            cho.location.z += dz
     _strip_bvh_overlaps(
         "02_OuterCourt_ThreeGreatHalls",
         [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("中和") or o.name.startswith("保和"))],
@@ -364,7 +371,7 @@ def apply(master, group):
         deps_g = bpy.context.evaluated_depsgraph_get()
         cut_specs = [
             # Moat culverts & bridges (only outer perimeter DarkStone bands |X|>=376.5 or |Y|>=480.5)
-            ("护城河桥涵", [o for o in bpy.data.objects if o.type == "MESH" and (o.name in ("西北进水涵洞闸口", "午门西涵洞闸口", "午门东涵洞闸口") or o.name.endswith("护城河桥"))], 0.005),
+            ("护城河桥涵", [o for o in bpy.data.objects if o.type == "MESH" and (o.name in ("西北进水涵洞闸口", "午门西涵洞闸口", "午门东涵洞闸口", "东南出水涵洞闸口") or o.name.endswith("护城河桥"))], 0.005),
             # Lower royal ramp toes (buried Z < -0.002)
             ("御路埋趾", [o for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("保和殿北·下层") or o.name.startswith("太和殿南·下层"))], -0.05),
         ]
@@ -389,7 +396,8 @@ def apply(master, group):
         # Also carve the 2 longitudinal underground drain mains (X = +/-28.0, Y in [-379.5, 86.0], Z in [-1.55, -0.005])
         for sx in (-1, 1):
             cm_g.box("WhiteMarble", sx * 28.0, (-379.5 + 86.0) * 0.5, -1.55, 1.05, 86.0 - (-379.5), 1.545)
-            box_cnt += 1
+            cm_g.box("WhiteMarble", sx * 28.0, -379.16, -1.55, 2.20, 1.10, 1.545)
+            box_cnt += 2
         # Trim outer perimeter moat overlap (|X| > 395.5 or |Y| > 499.5) where 筒子河石砌驳岸 sits at Z in [-1.5, 0]
         if box_cnt > 0:
             gcut = cm_g.finish("_tmp_gcut_boxes", bpy.context.scene.collection)

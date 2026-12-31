@@ -24,7 +24,7 @@ from roofs import (
 
 SIDES = ("南", "东", "北", "西")
 TAIHE = [
-    (33.936, 19.936, 26.36, 12.86, 18.688, 2.01, 0.85),
+    (33.936, 19.936, 27.08, 13.20, 18.688, 2.01, 0.85),
     (30.633, 17.133, 14.54, 0.11, 22.962, 8.688, 1.05),
 ]
 
@@ -302,12 +302,13 @@ def timber(group, name, cy, w, d, base, top, nx, ny, steps):
         span = 2 * a / n
         for j in range(n):
             x = -a + (j + 0.5) * span
+            y_off, y_sc = (-b - 0.74, 0.45) if name == "太和殿下" else ((-b - 0.46, 0.45) if name == "太和殿上" else (-b - 0.3, 1.0))
             frames.append(
                 (
                     f"_{side}_{j:02}",
                     T
-                    @ Matrix.Translation((x, -b - 0.3, base))
-                    @ Matrix.Diagonal((span / 5.45, 1, 1, 1)),
+                    @ Matrix.Translation((x, y_off, base))
+                    @ Matrix.Diagonal((span / 5.45, y_sc, 1, 1)),
                 )
             )
         scale = top - 0.35 - (base + 0.74)

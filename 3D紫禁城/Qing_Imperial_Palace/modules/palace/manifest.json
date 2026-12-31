@@ -87,9 +87,9 @@
       "sha256": "2274e1963573a1bb2f21c53d73fc779efd4d222295bc2c973a9745b2587dfe61"
     },
     "modules/palace/太和殿外檐.blend": {
-      "bytes": 5784565,
-      "input": "61e4fab193412d7e6746159c5e6b1d0340896ccfd1ac564ae347021cbdd6ab9e",
-      "sha256": "2ec6450ea72b2dc9ec56f3ebf5bbbd65cf64045a516195c060358932c7851b5a"
+      "bytes": 5776160,
+      "input": "f47f078f2a321d0b33eff13096a59f2432be9af4496348700e22b5d65b0f25a0",
+      "sha256": "7d21bd7507b771e4480e563a4c85623308ede1cfbe44b9d5edd43ed5c946ea31"
     },
     "modules/palace/宁寿前区.blend": {
       "bytes": 5804532,
@@ -178,7 +178,7 @@
       "/宫城母版/21_钦安殿": "d10692cfb79f8cd0619ba9665238f3e169da6db5d17cb75eaddca13c47769865",
       "/宫城母版/22_养心殿": "b7bf671b081766bb2aad9a8d8c854f229223753dc9a1b9505cfd0f1eedbd59d9",
       "/宫城母版/23_文华殿区": "b7c2089bd05b702a125f4ea36dd633142a8de811f882f6482df19e607df455c8",
-      "/宫城母版/30_太和殿檐脊": "ce830c2b8e77401647c977784159c8a9955eedfc36375ac1a5e94463aa730594",
+      "/宫城母版/30_太和殿檐脊": "2bbd51e3b2d9c069828a5c7932ce3fb99b096931822fb837e68f9355ab9b2ec9",
       "/宫城母版/31_中和殿四面": "e9332f92d546aba6e732552f27803cf69427fd0c6b440b2302cdcdf68673c752",
       "/宫城母版/40_三殿御路": "70723483745d26b98ddc8552b97f6b4704adc8a7dfb2457c992af14cde33d658",
       "/宫城母版/41_三台石作": "bfe198c96febfd8ce00fb87803264c552723baa156f1cafccfed1171fc3fc10a",

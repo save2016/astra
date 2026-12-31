@@ -404,7 +404,7 @@ def add_pavilion_parts(parts, cx, cy, z0, radius=4.5, eave_h=3.6, roof_h=2.8,
     for k in range(sides):
         ang = rot_z + 2.0 * math.pi * k / sides
         add_cylinder(parts["YMY_RedWood"], cx + math.cos(ang) * radius * 0.85,
-                     cy + math.sin(ang) * radius * 0.85, z_floor, 0.18, col_h, segs=8)
+                     cy + math.sin(ang) * radius * 0.85, z_floor, 0.18, col_h, segs=6)
     z_beam = z_floor + col_h + GAP
     add_cylinder(parts["YMY_RedWood"], cx, cy, z_beam, radius * 0.95, BEAM_H, segs=sides)
     z_roof = z_beam + BEAM_H + GAP

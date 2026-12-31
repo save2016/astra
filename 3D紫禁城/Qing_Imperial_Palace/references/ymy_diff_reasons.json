@@ -7200,6 +7200,28 @@
         "YMY_正觉寺_山门": "Y18所称“斗栱带”为verandah双层额枋示意，山门无木构斗栱"
       },
       "geometry_changed": false
+    },
+    {
+      "id": "Y22_STAGEB_CHIWEN_AND_TERRACE_STONES",
+      "batch": "Y22 Stage B",
+      "title": "前朝、福海、长春园中式 41 个对象在既有正脊与既有月台上增设吻兽示意与御路石（+110 件）",
+      "rule": "清式大式殿宇正脊两端设正吻、高等级殿宇吻后设背兽（通制，逐栋原设与尺寸未能核实）；月台中路御路石为台基石作常见做法（逐栋原设与尺寸未能核实）。全部尺寸为【示意尺寸】。只在既有正脊顶面或既有月台台面上加构件，GAP=0.4 mm，不扩大占地，不挪楼。硬山顶与卷棚顶不加吻兽。",
+      "sources": [
+        "清工部《工部工程做法则例》屋脊瓦作通制（转引梁思成《清式营造则例》、刘大可《中国古建筑瓦石营法》，原书页码未核）"
+      ],
+      "code_evidence": [
+        {
+          "file": "scripts/ymy_y22_chiwen.py",
+          "symbol": "PLAN",
+          "pattern": "YMY_正大光明殿"
+        },
+        {
+          "file": "scripts/ymy_y22_terrace_details.py",
+          "symbol": "PLAN",
+          "pattern": "YMY_方壶胜境_临水月台"
+        }
+      ],
+      "geometry_changed": true
     }
   ]
 }

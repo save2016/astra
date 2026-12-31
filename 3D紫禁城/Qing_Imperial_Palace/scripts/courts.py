@@ -158,9 +158,14 @@ def inner(group):
     assert edit("InnerCourt_marble", remove_rail) > 0
     m = Mesh()
     for side in (-1, 1):
-        m.box(RED, -98 + side * 16.95, 166, 0.001, 24.1, 1, 4.999)
-        m.box(STONE, -98 + side * 12.4, 214.28, 1.201, 12.8, 0.24, 0.949)
-    for y, w, d, h in [(166, 12.6, 7.8, 0.4), (215.5, 11.6, 9.6, 1.2), (225.5, 31.6, 13.1, 1.2)]:
+        # Step Y=166 wing wall cleanly over Z=0.80 养心门 terrace (X in [-104.3, -91.7])
+        m.box(RED, -98 + side * 17.651, 166, 0.001, 22.698, 1, 4.999)
+        m.box(RED, -98 + side * 5.60, 166, 0.801, 1.40, 1, 4.199)
+        # Segment Y=214.28 marble railing panels cleanly between InnerCourt_marble balustrade posts
+        for ua, ub in [(6.382, 10.285), (10.549, 14.451), (14.715, 18.618)]:
+            m.box(STONE, -98 + side * (ua + ub) / 2, 214.28, 1.201, ub - ua, 0.24, 0.949)
+    # Start 穿堂 sub-base flush at Y=214.682 north of 养心殿 terrace footing (Y<=214.68) and stop at Y=218.948 south of 后寝 sub-base
+    for y, w, d, h in [(166, 12.6, 7.8, 0.4), (216.815, 11.6, 4.266, 1.2), (225.5, 31.6, 13.1, 1.2)]:
         m.box(STONE, -98, y, 0.001, w, d, h - 0.001)
     # Central section X in [-5.75, 5.75] sits on Z=0.16 central royal road; side wings sit on Z=0.0 courtyard
     m.box(STONE, 0, 332, 0.161, 11.50, 10.6, 0.439)

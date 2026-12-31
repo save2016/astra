@@ -96,7 +96,7 @@ check("畅音阁三井", "寿台下三口实井道与绞盘机关对象存在", 
 if wl:
     wpts = [wl.matrix_world @ Vector(c) for c in wl.bound_box]
     wz0, wz1 = min(p.z for p in wpts), max(p.z for p in wpts)
-    check("畅音阁三井", "地下井室深度覆盖[-2.38, 0.08]m", (round(wz0, 2), round(wz1, 2)), wz0 <= -2.2 and wz1 >= 0.05)
+    check("畅音阁三井", "井道自地下室直通寿台面[-2.38, 1.378]m", (round(wz0, 2), round(wz1, 3)), wz0 <= -2.2 and wz1 >= 1.37)
     inv_w = wl.matrix_world.inverted()
     wells_ok = 0
     for ox in (-2.4, 0.0, 2.4):
@@ -105,6 +105,13 @@ if wl:
         if ok_p and ok_d:
             wells_ok += 1
     check("畅音阁三井", "三口地井升降木台与绞盘滚筒逐口实测完备", wells_ok, wells_ok == 3)
+    # Verify unobstructed vertical passage from Z=1.35 straight down to lift platform (Z=-1.00) in full scene!
+    clear_pass = 0
+    for ox in (-2.4, 0.0, 2.4):
+        hit, pt, _, _, hit_obj, _ = bpy.context.scene.ray_cast(deps, Vector((344.0 + ox, 290.2, 1.35)), Vector((0, 0, -1)), distance=3.0)
+        if hit and hit_obj == wl and pt.z < -0.90:
+            clear_pass += 1
+    check("畅音阁三井", "三口地井自寿台开口直通地下升降木台无实板遮挡", clear_pass, clear_pass == 3)
 
 with (ROOT / "logs/专项34_暗沟与三井.csv").open("w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f)

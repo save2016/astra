@@ -1,3 +1,4 @@
+from mathutils import Vector
 """Batch 24: Taihedian interior gable dougong/tie-beam brackets & ceremonial braziers, Wenhua precinct (Wenyuange black-glazed ridge trim, square pool marble balustrades, imperial stele & Wenhua screen wall), and Ningshougong Changyinge 3-tier grand theatre (under-stage trapdoors, upper windlass hoist frame, stage queti & Yueshilou viewing gallery balustrades)."""
 
 from math import cos, pi, sin
@@ -89,12 +90,12 @@ def _build_wenhua_precinct_details(col):
         m.box(MARBLE, cx + sx * 14.2, py, 0.15, 0.16, 15.8, 0.72)
         # North & South flanking rims (clear of central bridge X ∈ [251, 259])
         for sy in (-1, 1):
-            for ox in (5.2, 8.2, 11.2):
+            for ox in (6.0, 8.8, 11.6):
                 px = cx + sx * ox
                 qy = py + sy * 8.1
                 m.box(MARBLE, px, qy, 0.0, 0.32, 0.32, 1.15)
                 _oct(m, MARBLE, px, qy, 1.15, 1.38, 0.16, 0.05)
-            m.box(MARBLE, cx + sx * 8.2, py + sy * 8.1, 0.15, 6.2, 0.16, 0.72)
+            m.box(MARBLE, cx + sx * 8.8, py + sy * 8.1, 0.15, 5.4, 0.16, 0.72)
 
     # 3. Imperial Stele & Bixi tortoise pedestal inside East Stele Pavilion (文渊阁东·御制碑亭 at 281, -169)
     bx, by = 281.0, -174.85
@@ -130,10 +131,17 @@ def _build_changyinge_yueshilou_details(col):
     # 1. Changyinge 3-tier stage: under-stage trapdoor frames (地井盖板), upper windlass hoist (天井绞盘架) & side queti
     # Strictly clear of check_ningshou sightlines (E+[-3,0,3], Y=292..303, Z=1.84/7.91/13.29)
     m_st = Mesh()
-    # Three-well floor trapdoor brass frames on Shoutai (Z=1.38..1.43, Y=290.2 south of probe line Y=292)
+    # Three-well rebated brass trapdoor frames seated cleanly around the 3 real 1.24x1.24m Shoutai openings (Z=1.3801) + removable wooden covers (Z=1.422)
     for ox in (-2.4, 0.0, 2.4):
-        m_st.box(BRONZE, E + ox, 290.2, 1.38, 1.48, 1.48, 0.05)
-        m_st.box(WOOD, E + ox, 290.2, 1.39, 1.28, 1.28, 0.04)
+        wx = E + ox
+        # 4-sided hollow brass frame strictly outside the 1.24x1.24 opening (+/-0.62..0.78)
+        m_st.box(BRONZE, wx, 290.2 + 0.70, 1.3801, 1.56, 0.16, 0.04)
+        m_st.box(BRONZE, wx, 290.2 - 0.70, 1.3801, 1.56, 0.16, 0.04)
+        m_st.box(BRONZE, wx + 0.70, 290.2, 1.3801, 0.16, 1.24, 0.04)
+        m_st.box(BRONZE, wx - 0.70, 290.2, 1.3801, 0.16, 1.24, 0.04)
+        # Removable wooden trapdoor cover seated on top of the brass rebate (Z=1.422..1.452) with bronze pull-ring
+        m_st.box(WOOD, wx, 290.2, 1.422, 1.34, 1.34, 0.03)
+        m_st.box(BRONZE, wx, 290.2, 1.452, 0.16, 0.16, 0.015)
 
     # Upper ceiling hoist windlass frame above Futai (天井升降绞盘架, Z=15.60..17.15, well above Futai sightline 13.29)
     for sx in (-1, 1):
@@ -170,37 +178,60 @@ def _build_changyinge_yueshilou_details(col):
 
     m_yl.finish("阅是楼·二层看戏廊栏杆与庭院铜炉细部", col)
 
-    # 3. Item 5: Subterranean Three-Well Chamber, 3 Masonry Shafts (地井道) & Hardwood Capstan Winch Frames (绞盘机关)
-    #    Positioned beneath the 3 Shoutai trapdoors (E + [-2.4, 0, 2.4], Y=290.2, Z=-2.20..0.10 m) so Shoutai Z=1.38 checks stay intact.
+    # 3. Items 3 & 6 (Batch 34): Full-height connected 3 well shafts (Z=-2.20..1.375 m) through 宁寿·院地 & 畅音·寿台 + excavated underground chamber (zero ground overlap)
+    import bpy
+    # Excavate subterranean chamber pit (X=344±4.85, Y=290.2±2.45) via exact 4-plane bmesh bisect + face delete (safe for open sheets)
+    import bmesh
+    x0, x1, y0, y1 = E - 4.86, E + 4.86, 290.2 - 2.46, 290.2 + 2.46
+    for gname in ("OuterDefenses_outer_ground", "宫城地坪与金水河岸"):
+        gobj = bpy.data.objects.get(gname)
+        if gobj is None or gobj.library is not None or gobj.type != "MESH":
+            continue
+        bm = bmesh.new()
+        bm.from_mesh(gobj.data)
+        invM = gobj.matrix_world.inverted()
+        M = gobj.matrix_world
+        for pt_w, no_w in [((x0, 290.2, 0), (1, 0, 0)), ((x1, 290.2, 0), (-1, 0, 0)), ((E, y0, 0), (0, 1, 0)), ((E, y1, 0), (0, -1, 0))]:
+            geom = list(bm.verts) + list(bm.edges) + list(bm.faces)
+            p_loc = invM @ Vector(pt_w)
+            n_loc = (invM.to_3x3() @ Vector(no_w)).normalized()
+            bmesh.ops.bisect_plane(bm, geom=geom, plane_co=p_loc, plane_no=n_loc, clear_inner=False, clear_outer=False)
+        bm.faces.ensure_lookup_table()
+        del_f = [f for f in bm.faces if (x0 - 0.01) <= (M @ f.calc_center_median()).x <= (x1 + 0.01) and (y0 - 0.01) <= (M @ f.calc_center_median()).y <= (y1 + 0.01)]
+        if del_f:
+            bmesh.ops.delete(bm, geom=del_f, context="FACES")
+            bm.to_mesh(gobj.data)
+            gobj.data.update()
+        bm.free()
+
     m_well = Mesh()
     z_floor = -2.20
-    z_ceil = 0.08
-    # Subterranean masonry chamber floor & outer perimeter walls (X=E±4.8, Y=290.2±2.4)
+    z_ceil = -0.02  # strictly below 宁寿·院地 Z=0.00
+    z_stage = 1.378  # flush beneath Shoutai top Z=1.380
+    # Subterranean masonry chamber floor & outer perimeter walls (X=E±4.8, Y=290.2±2.4, Z=-2.38..-0.02)
     m_well.box(ASHLAR, E, 290.2, z_floor - 0.18, 9.6, 4.8, 0.18)
     for sy in (-2.3, 2.3):
         m_well.box(ASHLAR, E, 290.2 + sy, z_floor, 9.6, 0.24, z_ceil - z_floor)
     for sx in (-4.7, 4.7):
         m_well.box(ASHLAR, E + sx, 290.2, z_floor, 0.24, 4.6, z_ceil - z_floor)
-    # Three square masonry shafts + twin timber guide rails + horizontal capstan winch drum & spokes
+    # Three full-height masonry shafts (outer +/-0.615 strictly clear of 1.24x1.24 slab cut +/-0.62, inner clear bore 1.06x1.06 m!)
     for ox in (-2.4, 0.0, 2.4):
         wx = E + ox
-        # 4 shaft collar walls leaving 1.24x1.24 m clear vertical opening
-        for dx in (-0.72, 0.72):
-            m_well.box(ASHLAR, wx + dx, 290.2, z_floor, 0.20, 1.64, z_ceil - z_floor)
-        for dy in (-0.72, 0.72):
-            m_well.box(ASHLAR, wx, 290.2 + dy, z_floor, 1.24, 0.20, z_ceil - z_floor)
-        # Twin vertical timber hoist guide rails (木导轨)
-        for dx in (-0.56, 0.56):
-            m_well.box(WOOD, wx + dx, 290.2, z_floor, 0.10, 0.12, z_ceil - z_floor)
-        # Horizontal capstan winch drum (绞盘滚筒) & bronze bearings + spoke bars at Z=-1.55 m
+        for dx in (-0.57, 0.57):
+            m_well.box(ASHLAR, wx + dx, 290.2, z_floor, 0.08, 1.22, z_stage - z_floor)
+        for dy in (-0.57, 0.57):
+            m_well.box(ASHLAR, wx, 290.2 + dy, z_floor, 1.06, 0.08, z_stage - z_floor)
+        # Twin vertical timber hoist guide rails (木导轨) rising full height from pit floor to stage deck
+        for dx in (-0.49, 0.49):
+            m_well.box(WOOD, wx + dx, 290.2, z_floor, 0.07, 0.10, z_stage - z_floor)
+        # Horizontal capstan winch drum (绞盘滚筒) & bronze bearings + spoke bars at Z=-1.65 m
         m_well.box(WOOD, wx, 291.35, -1.65, 1.15, 0.28, 0.28)
         for dx in (-0.62, 0.62):
             m_well.box(BRONZE, wx + dx, 291.35, -1.85, 0.14, 0.36, 0.56)
         m_well.box(WOOD, wx, 291.35, -1.51, 0.12, 1.10, 0.10)
-        # Lift platform (升降木台) suspended inside shaft at Z=-1.10 m
-        m_well.box(WOOD, wx, 290.2, -1.10, 1.06, 1.06, 0.10)
+        # Lift platform (升降木台) suspended inside shaft at Z=-1.10 m (0.90x0.90 m, clear of rails)
+        m_well.box(WOOD, wx, 290.2, -1.10, 0.88, 0.88, 0.10)
     m_well.finish("畅音阁·寿台下三口实井道与绞盘机关", col)
-
 
 
 def apply(master, group):

@@ -206,9 +206,13 @@ def apply(master, group):
     _ensure_materials()
     _strip_legacy_boxes([
         (-306.0, -204.0, -273.0, -150.0),  # 武英殿区
-        (-316.0, -218.0, 36.0, 172.0),     # 慈宁宫正殿院
-        (-316.0, -218.0, 201.0, 327.0),    # 寿康宫
+        (-316.0, -218.0, 34.5, 172.0),     # 慈宁宫正殿院 (含慈宁门南侧旧檐残留面)
+        (-316.0, -218.0, 199.5, 327.0),    # 寿康宫 (含寿康门南侧旧檐残留面)
     ])
+    # Item 7 (Batch 34): relocate vegetation V6_FL_4 (was intersecting D2 south wall at Y=35.68) cleanly south into open garden strip
+    v6 = bpy.data.objects.get("V6_FL_4")
+    if v6 is not None and v6.library is None:
+        v6.location.y -= 5.0
     _build_wuying(group(master, "D1_武英殿区"))
     _build_cining_main(group(master, "D2_慈宁宫正殿院"))
     _build_shoukang(group(master, "D3_寿康宫"))

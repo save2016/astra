@@ -194,7 +194,7 @@ def outer(group):
                     1,
                 )
                 origin = Matrix.Translation((0, -476.5, 0))
-                start, end = 51, (61.60 if side > 0 else 61.5)
+                start, end = 51, 61.5
             elif name == "神武门":
                 origin = Matrix.Translation((0, 476.5, 0))
                 start, end = 21.5, 23.5
@@ -204,15 +204,36 @@ def outer(group):
                 ) @ Matrix.Rotation(pi / 2, 4, "Z")
                 start, end = 19.5, 22 if side < 0 else 21.5
             m = Mesh()
-            m.loft(
-                RED,
-                [
-                    [(side * u, v, z) for u, v in [(start, -r), (end, -r), (end, r), (start, r)]]
-                    for z, r in [(0, 4.2), (10, 3.2)]
-                ],
-            )
-            mid = side * (start + end) / 2
-            m.box("YellowGlazedTile", mid, 0, 10, end - start, 7, 0.7)
-            for v in (-2.9, 2.9):
-                m.box(RED, mid, v, 10.35, end - start, 0.7, 1.1)
+            if name == "午门":
+                # Match 南墙东段/南墙西段 (defenses.py) exact battered wall + sloped brick top + 堞墙/宇墙 at X=±61.50
+                u0, u1 = (start, end) if side > 0 else (-end, -start)
+                ring_s = [(u0, 4.2, 0.0), (u0, -4.2, 0.0), (u0, -3.2, 10.12), (u0, 3.2, 10.0)]
+                ring_e = [(u1, 4.2, 0.0), (u1, -4.2, 0.0), (u1, -3.2, 10.12), (u1, 3.2, 10.0)]
+                ring_s.reverse(); ring_e.reverse()
+                m.loft(RED, [ring_s, ring_e])
+                pave_s = [(u0, 3.2, 10.0), (u0, -3.2, 10.12), (u0, -3.2, 10.20), (u0, 3.2, 10.08)]
+                pave_e = [(u1, 3.2, 10.0), (u1, -3.2, 10.12), (u1, -3.2, 10.20), (u1, 3.2, 10.08)]
+                pave_s.reverse(); pave_e.reverse()
+                m.loft(STONE, [pave_s, pave_e])
+                # Outer parapet (堞墙, Y_local=[-3.20,-2.83], Z=10.20..11.45) & inner parapet (宇墙, Y_local=[2.75,3.20], Z=10.08..10.98)
+                for va, vb, z0, z1 in [(-3.20, -2.83, 10.20, 11.45), (2.75, 3.20, 10.08, 10.98)]:
+                    m.loft(
+                        RED,
+                        [
+                            [(u, v, z) for u, v in [(u0, va), (u1, va), (u1, vb), (u0, vb)]]
+                            for z in (z0, z1)
+                        ],
+                    )
+            else:
+                m.loft(
+                    RED,
+                    [
+                        [(side * u, v, z) for u, v in [(start, -r), (end, -r), (end, r), (start, r)]]
+                        for z, r in [(0, 4.2), (10, 3.2)]
+                    ],
+                )
+                mid = side * (start + end) / 2
+                m.box("YellowGlazedTile", mid, 0, 10, end - start, 7, 0.7)
+                for v in (-2.9, 2.9):
+                    m.box(RED, mid, v, 10.35, end - start, 0.7, 1.1)
             m.finish(name + "接墙" + str(side), group, origin)

@@ -142,7 +142,8 @@ def gates():
                 "午门接墙",
                 (sign * 57, -541, z),
                 (sign * 57, -451, z),
-                offsets=[i / 4 for i in range(-20, 21)],
+                offsets=[round(i * 0.05, 4) for i in range(-100, 101)]
+                + [round(i * 0.05 + 0.017, 4) for i in range(-100, 100)],
                 blocked=True,
             )
             test_passage(

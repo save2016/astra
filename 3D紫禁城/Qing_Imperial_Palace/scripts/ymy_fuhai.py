@@ -119,8 +119,8 @@ def build_fuhai_module():
     p = new_parts()
     # Central core 9x9 + 4 swastika arms strictly non-overlapping (1 cm seam!)
     add_box(p["YMY_Marble"], wfx, wfy, LAKEBED_Z, 9.0, 9.0, 1.3)
-    add_box(p["YMY_RedWall"], wfx, wfy, LAKEBED_Z + 1.31, 8.2, 8.2, 4.0)
-    add_box(p["YMY_YellowTile"], wfx, wfy, LAKEBED_Z + 5.32, 8.9, 8.9, 2.0)
+    add_box(p["YMY_RedWall"], wfx, wfy, LAKEBED_Z + 1.3005, 8.2, 8.2, 4.0)
+    add_box(p["YMY_YellowTile"], wfx, wfy, LAKEBED_Z + 5.3010, 8.9, 8.9, 2.0)
     # 4 L-shaped swastika wings (N->E, E->S, S->W, W->N)
     wings = [
         (0.0, 9.1, 6.0, 9.0), (5.6, 11.6, 5.0, 4.0),   # N arm + E hook
@@ -130,8 +130,8 @@ def build_fuhai_module():
     ]
     for ox, oy, sx, sy in wings:
         add_box(p["YMY_Marble"], wfx + ox, wfy + oy, LAKEBED_Z, sx, sy, 1.3)
-        add_box(p["YMY_RedWall"], wfx + ox, wfy + oy, LAKEBED_Z + 1.31, sx - 0.6, sy - 0.6, 3.6)
-        add_box(p["YMY_YellowTile"], wfx + ox, wfy + oy, LAKEBED_Z + 4.92, sx - 0.1, sy - 0.1, 1.5)
+        add_box(p["YMY_RedWall"], wfx + ox, wfy + oy, LAKEBED_Z + 1.3005, sx - 0.6, sy - 0.6, 3.6)
+        add_box(p["YMY_YellowTile"], wfx + ox, wfy + oy, LAKEBED_Z + 4.9010, sx - 0.1, sy - 0.1, 1.5)
     merge_part_bmeshes("YMY_万方安和_卍字殿", p, col_nw)
 
     # 4.2 澹泊宁静 (OSM: -583.2, 300.4) — 真“田”字形十字合院大殿 (中心殿 + 十字四翼 + 四角围房!)
@@ -139,21 +139,21 @@ def build_fuhai_module():
     p = new_parts()
     # Central square pavilion (center of 田)
     add_box(p["YMY_Marble"], dbx, dby, LAND_Z, 10.0, 10.0, 0.9)
-    add_box(p["YMY_RedWall"], dbx, dby, LAND_Z + 0.91, 8.8, 8.8, 4.2)
-    add_box(p["YMY_GreyTile"], dbx, dby, LAND_Z + 5.12, 9.8, 9.8, 2.6)
+    add_box(p["YMY_RedWall"], dbx, dby, LAND_Z + 0.9005, 8.8, 8.8, 4.2)
+    add_box(p["YMY_GreyTile"], dbx, dby, LAND_Z + 5.1010, 9.8, 9.8, 2.6)
     # 4 axial arms of the inner cross (+)
     for ox, oy, sx, sy in [(0, 9.2, 6.4, 8.2), (0, -9.2, 6.4, 8.2), (9.2, 0, 8.2, 6.4), (-9.2, 0, 8.2, 6.4)]:
         add_box(p["YMY_Marble"], dbx + ox, dby + oy, LAND_Z, sx, sy, 0.85)
-        add_box(p["YMY_RedWall"], dbx + ox, dby + oy, LAND_Z + 0.86, sx - 0.6, sy - 0.6, 3.5)
-        add_box(p["YMY_GreyTile"], dbx + ox, dby + oy, LAND_Z + 4.37, sx - 0.1, sy - 0.1, 1.6)
+        add_box(p["YMY_RedWall"], dbx + ox, dby + oy, LAND_Z + 0.8505, sx - 0.6, sy - 0.6, 3.5)
+        add_box(p["YMY_GreyTile"], dbx + ox, dby + oy, LAND_Z + 4.3510, sx - 0.1, sy - 0.1, 1.6)
     # Outer square frame of 田 (4 sides separated cleanly from axial arms by 0.05m)
     for ox, oy, sx, sy in [
         (0, 16.5, 36.0, 5.6), (0, -16.5, 36.0, 5.6),
         (16.5, 0, 5.6, 27.0), (-16.5, 0, 5.6, 27.0),
     ]:
         add_box(p["YMY_Marble"], dbx + ox, dby + oy, LAND_Z, sx, sy, 0.8)
-        add_box(p["YMY_RedWall"], dbx + ox, dby + oy, LAND_Z + 0.81, sx - 0.6, sy - 0.6, 3.4)
-        add_box(p["YMY_GreyTile"], dbx + ox, dby + oy, LAND_Z + 4.22, sx - 0.1, sy - 0.1, 1.5)
+        add_box(p["YMY_RedWall"], dbx + ox, dby + oy, LAND_Z + 0.8005, sx - 0.6, sy - 0.6, 3.4)
+        add_box(p["YMY_GreyTile"], dbx + ox, dby + oy, LAND_Z + 4.2010, sx - 0.1, sy - 0.1, 1.5)
     merge_part_bmeshes("YMY_淡泊宁静_田字房", p, col_nw)
     build_chinese_hall(col_nw, "YMY_澹泊宁静_后殿", dbx, dby + 30.0, LAND_Z, 18.0, 8.5, 4.0, 2.6, 0.75, "xieshan", "YMY_GreyTile", bays=5, stairs=False)
 

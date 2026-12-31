@@ -1,5 +1,5 @@
 {
-  "schema_version": "Y11-cause-grouped",
+  "schema_version": "Y12-cause-grouped",
   "baseline_commit": "540a100",
   "causes": [
     {
@@ -90,7 +90,8 @@
         "YMY_长春仙馆_主殿",
         "YMY_长春仙馆_后殿",
         "YMY_鸿慈永祜_安佑宫大殿",
-        "YMY_鸿慈永祜_宫墙"
+        "YMY_鸿慈永祜_宫墙",
+        "YMY_澹怀堂_正殿"
       ]
     },
     {
@@ -440,6 +441,29 @@
         "YMY_绮春园_敷春堂西侧轩",
         "YMY_绮春园_敷春堂西配殿",
         "YMY_绮春园_敷春堂院墙"
+      ]
+    },
+    {
+      "id": "C11_Y12_TYPOLOGY_FUHAI_JIUZHOU",
+      "title": "Y12 清代园林形制分化（真歇山/卷棚/须弥座/二层平坐楼阁/抱厦/三档柱径）",
+      "category_keywords": [
+        "*"
+      ],
+      "description": "依据《清工部工程做法则例》与四十景图建筑形制规律，为福海环湖与后湖九洲诸殿宇引入真歇山山花、卷棚无脊屋面、须弥座三层台明、二层楼阁平坐栏杆、出抱厦及按等级分档柱径，消除单一通用盒式模板。",
+      "source": "《清工部工程做法则例》大木作；唐岱、沈源《圆明园四十景图咏》（1744）；大黄 Y11 复核报告（0277484）",
+      "code_evidence": {
+        "file": "scripts/ymy_common.py",
+        "symbol": "add_hall_parts",
+        "pattern": "true_xieshan=False"
+      },
+      "objects": [
+        "YMY_廓然大公_双鹤斋",
+        "YMY_蓬岛瑶台_西小岛轩",
+        "YMY_方壶胜境_西阁",
+        "YMY_涵虚朗鉴_主殿",
+        "YMY_别有洞天_配房",
+        "YMY_夹镜鸣琴_主楼",
+        "YMY_曲院风荷_主殿"
       ]
     }
   ]

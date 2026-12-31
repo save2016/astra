@@ -134,7 +134,7 @@ def main():
     assert newly_floating <= 14, f"newly_floating={newly_floating} > bound"
     assert gap_inc <= 34, f"gap_inc={gap_inc} > bound"
     assert sup_drop <= 35, f"sup_drop={sup_drop} > bound"
-    assert shrunk <= 8, f"shrunk={shrunk} > bound"
+    assert shrunk <= 7, f"shrunk={shrunk} > bound"
 
 
 if __name__ == "__main__":

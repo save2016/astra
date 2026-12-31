@@ -48,9 +48,10 @@ def streets(g, sign):
             a = y + 2
         m.box("PalaceRedWall", sign * x, (a + hi) / 2, 0, w, hi - a, h)
     lo, hi = (157, 357) if sign > 0 else (241, 411)
-    m.box(BRICK, sign * 133, (lo + hi) / 2, 0, 132, hi - lo, Z)
+    z_bot = 0.002 if sign < 0 else 0
+    m.box(BRICK, sign * 133, (lo + hi) / 2, z_bot, 132, hi - lo, Z - z_bot)
     for y in cuts:
-        m.box(BRICK, sign * 55.5, y, 0, 23, 3.61, Z)
+        m.box(BRICK, sign * 55.5, y, z_bot, 23, 3.61, Z - z_bot)
     for x in [70, 131, 135, 196]:
         m.box(STONE, sign * x, (lo + hi) / 2, Z, 0.17, hi - lo, 0.012)
     m.finish(("东" if sign > 0 else "西") + "六宫·街巷与铺地", g)

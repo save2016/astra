@@ -104,8 +104,8 @@ def build_fuhai_module():
     build_pavilion_obj(col_fh, "YMY_澡身浴德_临水亭", zsx - 15.0, zsy + 2.0, LAND_Z, radius=3.8, eave_h=3.2, roof_h=2.3, sides=6, tile_mat="YMY_GreyTile")
 
     syx, syy = lm_xy(osm, "四宜书屋", (-215.0, 130.0))
-    build_chinese_hall(col_fh, "YMY_四宜书屋_主殿", syx, syy, LAND_Z, 17.0, 8.8, 4.1, 2.7, 0.75, "xieshan", "YMY_GreyTile", bays=5)
-    build_chinese_hall(col_fh, "YMY_四宜书屋_后轩", syx, syy + 15.0, LAND_Z, 13.0, 6.5, 3.5, 2.2, 0.65, "yingshan", "YMY_GreyTile", bays=3, stairs=False)
+    build_chinese_hall(col_fh, "YMY_四宜书屋_主殿", syx, syy, LAND_Z, 24.0, 11.5, 4.5, 3.2, 0.9, "xieshan", "YMY_GreyTile", bays=5)
+    build_chinese_hall(col_fh, "YMY_四宜书屋_后轩", syx, syy + 17.0, LAND_Z, 18.0, 9.0, 4.0, 2.7, 0.8, "yingshan", "YMY_GreyTile", bays=5, stairs=False)
 
     qyx, qyy = (-340.0, -30.0)
     build_chinese_hall(col_fh, "YMY_曲院风荷_主殿", qyx, qyy, LAND_Z, 18.0, 9.0, 4.2, 2.8, 0.8, "xieshan", "YMY_GreenTile", bays=5)
@@ -119,8 +119,8 @@ def build_fuhai_module():
     p = new_parts()
     # Central core 9x9 + 4 swastika arms strictly non-overlapping (1 cm seam!)
     add_box(p["YMY_Marble"], wfx, wfy, LAKEBED_Z, 9.0, 9.0, 1.3)
-    add_box(p["YMY_RedWall"], wfx, wfy, LAKEBED_Z + 1.31, 8.2, 8.2, 4.0)
-    add_box(p["YMY_YellowTile"], wfx, wfy, LAKEBED_Z + 5.32, 8.9, 8.9, 2.0)
+    add_box(p["YMY_RedWall"], wfx, wfy, LAKEBED_Z + 1.3005, 8.2, 8.2, 4.0)
+    add_box(p["YMY_YellowTile"], wfx, wfy, LAKEBED_Z + 5.3010, 8.9, 8.9, 2.0)
     # 4 L-shaped swastika wings (N->E, E->S, S->W, W->N)
     wings = [
         (0.0, 9.1, 6.0, 9.0), (5.6, 11.6, 5.0, 4.0),   # N arm + E hook
@@ -130,8 +130,8 @@ def build_fuhai_module():
     ]
     for ox, oy, sx, sy in wings:
         add_box(p["YMY_Marble"], wfx + ox, wfy + oy, LAKEBED_Z, sx, sy, 1.3)
-        add_box(p["YMY_RedWall"], wfx + ox, wfy + oy, LAKEBED_Z + 1.31, sx - 0.6, sy - 0.6, 3.6)
-        add_box(p["YMY_YellowTile"], wfx + ox, wfy + oy, LAKEBED_Z + 4.92, sx - 0.1, sy - 0.1, 1.5)
+        add_box(p["YMY_RedWall"], wfx + ox, wfy + oy, LAKEBED_Z + 1.3005, sx - 0.6, sy - 0.6, 3.6)
+        add_box(p["YMY_YellowTile"], wfx + ox, wfy + oy, LAKEBED_Z + 4.9010, sx - 0.1, sy - 0.1, 1.5)
     merge_part_bmeshes("YMY_万方安和_卍字殿", p, col_nw)
 
     # 4.2 澹泊宁静 (OSM: -583.2, 300.4) — 真“田”字形十字合院大殿 (中心殿 + 十字四翼 + 四角围房!)
@@ -139,21 +139,21 @@ def build_fuhai_module():
     p = new_parts()
     # Central square pavilion (center of 田)
     add_box(p["YMY_Marble"], dbx, dby, LAND_Z, 10.0, 10.0, 0.9)
-    add_box(p["YMY_RedWall"], dbx, dby, LAND_Z + 0.91, 8.8, 8.8, 4.2)
-    add_box(p["YMY_GreyTile"], dbx, dby, LAND_Z + 5.12, 9.8, 9.8, 2.6)
+    add_box(p["YMY_RedWall"], dbx, dby, LAND_Z + 0.9005, 8.8, 8.8, 4.2)
+    add_box(p["YMY_GreyTile"], dbx, dby, LAND_Z + 5.1010, 9.8, 9.8, 2.6)
     # 4 axial arms of the inner cross (+)
     for ox, oy, sx, sy in [(0, 9.2, 6.4, 8.2), (0, -9.2, 6.4, 8.2), (9.2, 0, 8.2, 6.4), (-9.2, 0, 8.2, 6.4)]:
         add_box(p["YMY_Marble"], dbx + ox, dby + oy, LAND_Z, sx, sy, 0.85)
-        add_box(p["YMY_RedWall"], dbx + ox, dby + oy, LAND_Z + 0.86, sx - 0.6, sy - 0.6, 3.5)
-        add_box(p["YMY_GreyTile"], dbx + ox, dby + oy, LAND_Z + 4.37, sx - 0.1, sy - 0.1, 1.6)
+        add_box(p["YMY_RedWall"], dbx + ox, dby + oy, LAND_Z + 0.8505, sx - 0.6, sy - 0.6, 3.5)
+        add_box(p["YMY_GreyTile"], dbx + ox, dby + oy, LAND_Z + 4.3510, sx - 0.1, sy - 0.1, 1.6)
     # Outer square frame of 田 (4 sides separated cleanly from axial arms by 0.05m)
     for ox, oy, sx, sy in [
         (0, 16.5, 36.0, 5.6), (0, -16.5, 36.0, 5.6),
         (16.5, 0, 5.6, 27.0), (-16.5, 0, 5.6, 27.0),
     ]:
         add_box(p["YMY_Marble"], dbx + ox, dby + oy, LAND_Z, sx, sy, 0.8)
-        add_box(p["YMY_RedWall"], dbx + ox, dby + oy, LAND_Z + 0.81, sx - 0.6, sy - 0.6, 3.4)
-        add_box(p["YMY_GreyTile"], dbx + ox, dby + oy, LAND_Z + 4.22, sx - 0.1, sy - 0.1, 1.5)
+        add_box(p["YMY_RedWall"], dbx + ox, dby + oy, LAND_Z + 0.8005, sx - 0.6, sy - 0.6, 3.4)
+        add_box(p["YMY_GreyTile"], dbx + ox, dby + oy, LAND_Z + 4.2010, sx - 0.1, sy - 0.1, 1.5)
     merge_part_bmeshes("YMY_淡泊宁静_田字房", p, col_nw)
     build_chinese_hall(col_nw, "YMY_澹泊宁静_后殿", dbx, dby + 30.0, LAND_Z, 18.0, 8.5, 4.0, 2.6, 0.75, "xieshan", "YMY_GreyTile", bays=5, stairs=False)
 
@@ -248,9 +248,9 @@ def build_fuhai_module():
 
     # 洞天深处 (OSM: -190.6, -256.1)
     dtx, dty = lm_xy(osm, "洞天深处", (-190.6, -256.1))
-    build_courtyard_enclosure(col_nw, "YMY_洞天深处_院墙", dtx, dty, LAND_Z, 44.0, 40.0, wall_h=3.2, thick=0.6, gate_south=7.0)
-    build_chinese_hall(col_nw, "YMY_洞天深处_主殿", dtx, dty + 2.0, LAND_Z, 18.0, 9.0, 4.2, 2.7, 0.8, "xieshan", "YMY_GreyTile", bays=5)
-    build_chinese_hall(col_nw, "YMY_洞天深处_后书房", dtx, dty + 14.0, LAND_Z, 14.0, 6.8, 3.6, 2.2, 0.65, "yingshan", "YMY_GreyTile", bays=3, stairs=False)
+    build_courtyard_enclosure(col_nw, "YMY_洞天深处_院墙", dtx, dty, LAND_Z, 56.0, 48.0, wall_h=3.2, thick=0.6, gate_south=7.0)
+    build_chinese_hall(col_nw, "YMY_洞天深处_主殿", dtx, dty - 5.0, LAND_Z, 24.0, 11.0, 4.4, 3.1, 0.9, "xieshan", "YMY_GreyTile", bays=5)
+    build_chinese_hall(col_nw, "YMY_洞天深处_后书房", dtx, dty + 13.0, LAND_Z, 18.0, 9.0, 4.0, 2.7, 0.8, "yingshan", "YMY_GreyTile", bays=5, stairs=False)
 
     out_path = MOD_DIR / "福海与四十景.blend"
     size = save_module(out_path)

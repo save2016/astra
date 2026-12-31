@@ -13,7 +13,7 @@
       803.61,
       820.01,
       0.4,
-      14.51
+      14.45
     ],
     "collections": [
       "1780后添建"
@@ -37,7 +37,7 @@
       803.61,
       820.01,
       0.4,
-      14.51
+      14.45
     ],
     "collections": [
       "1780后添建"
@@ -48,12 +48,12 @@
     "lc_hide_viewport": false
   },
   "inventory": {
-    "total_mesh": 231,
-    "visible_get_mesh": 230,
+    "total_mesh": 275,
+    "visible_get_mesh": 274,
     "hidden_mesh": [
       "YMY_Park_Footprint_Base"
     ],
-    "clash_checked_count": 226,
+    "clash_checked_count": 270,
     "clash_skipped": [
       "YMY_Outer_Ground",
       "YMY_Park_Footprint_Base",
@@ -61,7 +61,7 @@
       "YMY_Stone_Embankment",
       "YMY_Water_1780_Network"
     ],
-    "bld_count": 194,
+    "bld_count": 238,
     "bridge_count": 16,
     "hill_count": 15
   },
@@ -84,7 +84,7 @@
       "n_faces": 314,
       "zmin": -1.2,
       "zmax": -1.0,
-      "top_area_ha": 354.0888,
+      "top_area_ha": 356.2867,
       "bbox_xy": [
         -1404.9,
         1369.5,
@@ -93,11 +93,11 @@
       ]
     },
     "YMY_Park_Land": {
-      "n_verts": 4780,
-      "n_faces": 2623,
+      "n_verts": 4711,
+      "n_faces": 2598,
       "zmin": -0.5,
       "zmax": 0.4,
-      "top_area_ha": 257.665,
+      "top_area_ha": 263.9766,
       "bbox_xy": [
         -1404.9,
         1369.5,
@@ -110,12 +110,12 @@
       "n_faces": 636,
       "zmin": 0.4,
       "zmax": 4.0,
-      "top_area_ha": 1.1069,
+      "top_area_ha": 1.1181,
       "bbox_xy": [
-        -1404.1,
-        1368.8,
-        -950.2,
-        997.7
+        -1405.4,
+        1370.0,
+        -951.4,
+        999.0
       ]
     },
     "YMY_Stone_Embankment": {
@@ -132,60 +132,60 @@
       ]
     },
     "YMY_Water_1780_Network": {
-      "n_verts": 4744,
-      "n_faces": 5549,
+      "n_verts": 5422,
+      "n_faces": 6227,
       "zmin": -0.5,
       "zmax": 0.0,
-      "top_area_ha": 96.4238,
+      "top_area_ha": 92.3101,
       "bbox_xy": [
-        -1186.8,
+        -1125.5,
         1283.8,
         -875.7,
-        860.2
+        878.0
       ]
     }
   },
   "check1_merged_and_templates": {
-    "bld_obj_count": 194,
-    "obj_level_unique_vf": 34,
-    "obj_level_repeated": 182,
-    "obj_level_repeat_pct": 93.81,
-    "multi_part_objs": 192,
-    "total_loose_parts": 2864,
+    "bld_obj_count": 238,
+    "obj_level_unique_vf": 36,
+    "obj_level_repeated": 227,
+    "obj_level_repeat_pct": 95.38,
+    "multi_part_objs": 236,
+    "total_loose_parts": 3460,
     "part_level_unique_vf": 6,
-    "part_level_vf_repeated": 2863,
+    "part_level_vf_repeated": 3459,
     "part_level_vf_repeat_pct": 99.97,
-    "part_level_unique_vfd": 755,
-    "part_level_vfd_repeated": 2390,
-    "part_level_vfd_repeat_pct": 83.45,
+    "part_level_unique_vfd": 949,
+    "part_level_vfd_repeated": 2814,
+    "part_level_vfd_repeat_pct": 81.33,
     "top_part_vf": [
       {
         "vf": [
           16,
           10
         ],
-        "count": 1691
+        "count": 2043
       },
       {
         "vf": [
           8,
           6
         ],
-        "count": 934
+        "count": 1096
       },
       {
         "vf": [
           6,
           5
         ],
-        "count": 139
+        "count": 174
       },
       {
         "vf": [
           12,
           8
         ],
-        "count": 97
+        "count": 144
       },
       {
         "vf": [
@@ -209,16 +209,6 @@
           10,
           0.4,
           0.4,
-          3.8
-        ],
-        "count": 180
-      },
-      {
-        "vfd": [
-          16,
-          10,
-          0.4,
-          0.4,
           4.2
         ],
         "count": 168
@@ -229,29 +219,9 @@
           10,
           0.4,
           0.4,
-          3.4
+          4.0
         ],
-        "count": 108
-      },
-      {
-        "vfd": [
-          16,
-          10,
-          0.4,
-          0.4,
-          3.6
-        ],
-        "count": 104
-      },
-      {
-        "vfd": [
-          16,
-          10,
-          0.4,
-          0.4,
-          3.2
-        ],
-        "count": 96
+        "count": 168
       },
       {
         "vfd": [
@@ -261,7 +231,47 @@
           0.4,
           4.6
         ],
-        "count": 84
+        "count": 168
+      },
+      {
+        "vfd": [
+          16,
+          10,
+          0.4,
+          0.4,
+          3.6
+        ],
+        "count": 144
+      },
+      {
+        "vfd": [
+          16,
+          10,
+          0.4,
+          0.4,
+          3.4
+        ],
+        "count": 144
+      },
+      {
+        "vfd": [
+          16,
+          10,
+          0.4,
+          0.4,
+          3.8
+        ],
+        "count": 138
+      },
+      {
+        "vfd": [
+          16,
+          10,
+          0.4,
+          0.4,
+          3.5
+        ],
+        "count": 132
       },
       {
         "vfd": [
@@ -271,37 +281,7 @@
           0.4,
           4.4
         ],
-        "count": 80
-      },
-      {
-        "vfd": [
-          16,
-          10,
-          0.4,
-          0.4,
-          4.0
-        ],
-        "count": 76
-      },
-      {
-        "vfd": [
-          16,
-          10,
-          0.4,
-          0.4,
-          3.0
-        ],
-        "count": 72
-      },
-      {
-        "vfd": [
-          16,
-          10,
-          0.4,
-          0.4,
-          3.1
-        ],
-        "count": 64
+        "count": 120
       },
       {
         "vfd": [
@@ -311,7 +291,7 @@
           0.4,
           4.8
         ],
-        "count": 56
+        "count": 92
       },
       {
         "vfd": [
@@ -321,7 +301,27 @@
           0.4,
           5.0
         ],
-        "count": 56
+        "count": 84
+      },
+      {
+        "vfd": [
+          16,
+          10,
+          0.4,
+          0.4,
+          3.3
+        ],
+        "count": 74
+      },
+      {
+        "vfd": [
+          16,
+          10,
+          0.4,
+          0.4,
+          4.3
+        ],
+        "count": 60
       }
     ],
     "internal_clash_total_pairs": 0,
@@ -332,20 +332,18 @@
   },
   "houhu_islands": {
     "step_4m": {
-      "distinct_count": 4,
+      "distinct_count": 3,
       "groups": {
-        "1": [
+        "2": [
           "九洲清晏",
           "镂月开云",
           "碧桐书院",
+          "慈云普护",
+          "上下天光",
           "杏花春馆"
         ],
-        "6": [
+        "9": [
           "天然图画"
-        ],
-        "5": [
-          "慈云普护",
-          "上下天光"
         ],
         "0": [
           "坦坦荡荡",
@@ -355,66 +353,64 @@
       "islands": [
         {
           "name": "九洲清晏",
-          "cid": 1,
-          "area_ha": 13.909
+          "cid": 2,
+          "area_ha": 16.024
         },
         {
           "name": "镂月开云",
-          "cid": 1,
-          "area_ha": 13.909
+          "cid": 2,
+          "area_ha": 16.024
         },
         {
           "name": "天然图画",
-          "cid": 6,
-          "area_ha": 1.574
+          "cid": 9,
+          "area_ha": 1.811
         },
         {
           "name": "碧桐书院",
-          "cid": 1,
-          "area_ha": 13.909
+          "cid": 2,
+          "area_ha": 16.024
         },
         {
           "name": "慈云普护",
-          "cid": 5,
-          "area_ha": 1.803
+          "cid": 2,
+          "area_ha": 16.024
         },
         {
           "name": "上下天光",
-          "cid": 5,
-          "area_ha": 1.803
+          "cid": 2,
+          "area_ha": 16.024
         },
         {
           "name": "杏花春馆",
-          "cid": 1,
-          "area_ha": 13.909
+          "cid": 2,
+          "area_ha": 16.024
         },
         {
           "name": "坦坦荡荡",
           "cid": 0,
-          "area_ha": 3.19
+          "area_ha": 3.123
         },
         {
           "name": "茹古涵今",
           "cid": 0,
-          "area_ha": 3.19
+          "area_ha": 3.123
         }
       ]
     },
     "step_2m": {
-      "distinct_count": 4,
+      "distinct_count": 3,
       "groups": {
-        "1": [
+        "2": [
           "九洲清晏",
           "镂月开云",
           "碧桐书院",
+          "慈云普护",
+          "上下天光",
           "杏花春馆"
         ],
-        "7": [
+        "9": [
           "天然图画"
-        ],
-        "6": [
-          "慈云普护",
-          "上下天光"
         ],
         "0": [
           "坦坦荡荡",
@@ -424,48 +420,48 @@
       "islands": [
         {
           "name": "九洲清晏",
-          "cid": 1,
-          "area_ha": 13.963
+          "cid": 2,
+          "area_ha": 16.07
         },
         {
           "name": "镂月开云",
-          "cid": 1,
-          "area_ha": 13.963
+          "cid": 2,
+          "area_ha": 16.07
         },
         {
           "name": "天然图画",
-          "cid": 7,
-          "area_ha": 1.584
+          "cid": 9,
+          "area_ha": 1.815
         },
         {
           "name": "碧桐书院",
-          "cid": 1,
-          "area_ha": 13.963
+          "cid": 2,
+          "area_ha": 16.07
         },
         {
           "name": "慈云普护",
-          "cid": 6,
-          "area_ha": 1.804
+          "cid": 2,
+          "area_ha": 16.07
         },
         {
           "name": "上下天光",
-          "cid": 6,
-          "area_ha": 1.804
+          "cid": 2,
+          "area_ha": 16.07
         },
         {
           "name": "杏花春馆",
-          "cid": 1,
-          "area_ha": 13.963
+          "cid": 2,
+          "area_ha": 16.07
         },
         {
           "name": "坦坦荡荡",
           "cid": 0,
-          "area_ha": 3.152
+          "area_ha": 3.088
         },
         {
           "name": "茹古涵今",
           "cid": 0,
-          "area_ha": 3.152
+          "area_ha": 3.088
         }
       ]
     }
@@ -473,195 +469,195 @@
   "bridges": [
     {
       "name": "YMY_桥_上下天光桥",
-      "n_verts": 224,
-      "v_over_water": 36,
-      "v_over_water_pct": 16.1,
-      "center_over_water": true,
-      "axis_11pt_over_water": 2,
-      "span_m": 85.33,
+      "n_verts": 188,
+      "v_over_water": 0,
+      "v_over_water_pct": 0.0,
+      "center_over_water": false,
+      "axis_11pt_over_water": 0,
+      "span_m": 85.29,
       "width_m": 19.79,
       "zmin": -0.5,
-      "zmax": 3.003
+      "zmax": 3.02
     },
     {
       "name": "YMY_桥_九洲南主桥",
-      "n_verts": 224,
-      "v_over_water": 176,
-      "v_over_water_pct": 78.6,
+      "n_verts": 188,
+      "v_over_water": 148,
+      "v_over_water_pct": 78.7,
       "center_over_water": true,
       "axis_11pt_over_water": 8,
-      "span_m": 76.24,
+      "span_m": 76.2,
       "width_m": 5.6,
       "zmin": -0.5,
-      "zmax": 3.397
+      "zmax": 3.421
     },
     {
       "name": "YMY_桥_坦坦荡荡桥",
-      "n_verts": 224,
-      "v_over_water": 48,
-      "v_over_water_pct": 21.4,
-      "center_over_water": true,
-      "axis_11pt_over_water": 3,
-      "span_m": 53.96,
+      "n_verts": 188,
+      "v_over_water": 0,
+      "v_over_water_pct": 0.0,
+      "center_over_water": false,
+      "axis_11pt_over_water": 0,
+      "span_m": 53.92,
       "width_m": 13.25,
       "zmin": -0.5,
-      "zmax": 3.003
+      "zmax": 3.02
     },
     {
       "name": "YMY_桥_天然图画桥",
-      "n_verts": 224,
-      "v_over_water": 72,
-      "v_over_water_pct": 32.1,
-      "center_over_water": true,
-      "axis_11pt_over_water": 3,
-      "span_m": 84.22,
+      "n_verts": 188,
+      "v_over_water": 12,
+      "v_over_water_pct": 6.4,
+      "center_over_water": false,
+      "axis_11pt_over_water": 1,
+      "span_m": 84.19,
       "width_m": 17.43,
       "zmin": -0.5,
-      "zmax": 3.003
+      "zmax": 3.02
     },
     {
       "name": "YMY_桥_慈云普护桥",
-      "n_verts": 224,
-      "v_over_water": 68,
-      "v_over_water_pct": 30.4,
-      "center_over_water": true,
-      "axis_11pt_over_water": 3,
-      "span_m": 67.08,
-      "width_m": 17.32,
+      "n_verts": 188,
+      "v_over_water": 0,
+      "v_over_water_pct": 0.0,
+      "center_over_water": false,
+      "axis_11pt_over_water": 0,
+      "span_m": 67.04,
+      "width_m": 17.31,
       "zmin": -0.5,
-      "zmax": 3.003
+      "zmax": 3.02
     },
     {
       "name": "YMY_桥_扇面御河东桥",
-      "n_verts": 224,
-      "v_over_water": 136,
-      "v_over_water_pct": 60.7,
+      "n_verts": 188,
+      "v_over_water": 106,
+      "v_over_water_pct": 56.4,
       "center_over_water": true,
       "axis_11pt_over_water": 7,
-      "span_m": 83.24,
+      "span_m": 83.2,
       "width_m": 5.2,
       "zmin": -0.5,
-      "zmax": 3.2
+      "zmax": 3.22
     },
     {
       "name": "YMY_桥_扇面御河中桥",
-      "n_verts": 224,
-      "v_over_water": 128,
-      "v_over_water_pct": 57.1,
+      "n_verts": 188,
+      "v_over_water": 92,
+      "v_over_water_pct": 48.9,
       "center_over_water": true,
       "axis_11pt_over_water": 5,
-      "span_m": 95.24,
+      "span_m": 95.2,
       "width_m": 6.6,
       "zmin": -0.5,
-      "zmax": 3.496
+      "zmax": 3.52
     },
     {
       "name": "YMY_桥_扇面御河西桥",
-      "n_verts": 224,
-      "v_over_water": 136,
-      "v_over_water_pct": 60.7,
+      "n_verts": 188,
+      "v_over_water": 106,
+      "v_over_water_pct": 56.4,
       "center_over_water": true,
       "axis_11pt_over_water": 7,
-      "span_m": 83.24,
+      "span_m": 83.2,
       "width_m": 5.2,
       "zmin": -0.5,
-      "zmax": 3.2
+      "zmax": 3.22
     },
     {
       "name": "YMY_桥_杏花春馆桥",
-      "n_verts": 224,
-      "v_over_water": 68,
-      "v_over_water_pct": 30.4,
+      "n_verts": 188,
+      "v_over_water": 46,
+      "v_over_water_pct": 24.5,
       "center_over_water": false,
-      "axis_11pt_over_water": 3,
-      "span_m": 57.91,
+      "axis_11pt_over_water": 2,
+      "span_m": 57.87,
       "width_m": 13.22,
       "zmin": -0.5,
-      "zmax": 3.003
+      "zmax": 3.02
     },
     {
       "name": "YMY_桥_清晏西桥",
-      "n_verts": 224,
-      "v_over_water": 44,
-      "v_over_water_pct": 19.6,
+      "n_verts": 188,
+      "v_over_water": 38,
+      "v_over_water_pct": 20.2,
       "center_over_water": false,
       "axis_11pt_over_water": 2,
-      "span_m": 51.24,
+      "span_m": 51.2,
       "width_m": 4.8,
       "zmin": -0.5,
-      "zmax": 3.003
+      "zmax": 3.02
     },
     {
       "name": "YMY_桥_碧桐书院桥",
-      "n_verts": 224,
-      "v_over_water": 48,
-      "v_over_water_pct": 21.4,
-      "center_over_water": true,
-      "axis_11pt_over_water": 3,
-      "span_m": 84.22,
+      "n_verts": 188,
+      "v_over_water": 12,
+      "v_over_water_pct": 6.4,
+      "center_over_water": false,
+      "axis_11pt_over_water": 1,
+      "span_m": 84.19,
       "width_m": 17.43,
       "zmin": -0.5,
-      "zmax": 3.003
+      "zmax": 3.02
     },
     {
       "name": "YMY_桥_茹古涵今桥",
-      "n_verts": 224,
+      "n_verts": 188,
       "v_over_water": 38,
-      "v_over_water_pct": 17.0,
+      "v_over_water_pct": 20.2,
       "center_over_water": false,
       "axis_11pt_over_water": 1,
-      "span_m": 58.47,
-      "width_m": 21.52,
+      "span_m": 58.43,
+      "width_m": 21.51,
       "zmin": -0.5,
-      "zmax": 3.003
+      "zmax": 3.02
     },
     {
       "name": "YMY_桥_镂月开云桥",
-      "n_verts": 224,
-      "v_over_water": 96,
-      "v_over_water_pct": 42.9,
-      "center_over_water": true,
-      "axis_11pt_over_water": 5,
-      "span_m": 47.86,
+      "n_verts": 188,
+      "v_over_water": 0,
+      "v_over_water_pct": 0.0,
+      "center_over_water": false,
+      "axis_11pt_over_water": 0,
+      "span_m": 47.82,
       "width_m": 11.19,
       "zmin": -0.5,
-      "zmax": 3.003
+      "zmax": 3.02
     },
     {
       "name": "YMY_蓬岛瑶台_东岛桥",
-      "n_verts": 224,
-      "v_over_water": 68,
-      "v_over_water_pct": 30.4,
+      "n_verts": 188,
+      "v_over_water": 62,
+      "v_over_water_pct": 33.0,
       "center_over_water": true,
       "axis_11pt_over_water": 3,
-      "span_m": 21.36,
+      "span_m": 21.32,
       "width_m": 4.79,
       "zmin": -0.5,
-      "zmax": 2.807
+      "zmax": 2.82
     },
     {
       "name": "YMY_蓬岛瑶台_西岛桥",
-      "n_verts": 224,
-      "v_over_water": 104,
-      "v_over_water_pct": 46.4,
+      "n_verts": 188,
+      "v_over_water": 80,
+      "v_over_water_pct": 42.6,
       "center_over_water": true,
       "axis_11pt_over_water": 5,
-      "span_m": 27.89,
-      "width_m": 18.25,
+      "span_m": 27.85,
+      "width_m": 18.23,
       "zmin": -0.5,
-      "zmax": 2.905
+      "zmax": 2.921
     },
     {
       "name": "YMY_桥_绮春园残桥",
-      "n_verts": 224,
-      "v_over_water": 102,
-      "v_over_water_pct": 45.5,
+      "n_verts": 188,
+      "v_over_water": 90,
+      "v_over_water_pct": 47.9,
       "center_over_water": false,
       "axis_11pt_over_water": 4,
-      "span_m": 33.54,
-      "width_m": 25.95,
+      "span_m": 33.51,
+      "width_m": 25.93,
       "zmin": -0.5,
-      "zmax": 2.905
+      "zmax": 2.921
     }
   ],
   "check4_geometry_audit": {
@@ -678,86 +674,62 @@
     ],
     "on_water_whitelisted": [
       {
-        "name": "YMY_桥_上下天光桥",
-        "v_hits": 36,
-        "total_v": 224,
-        "pct": 16.1
-      },
-      {
         "name": "YMY_桥_九洲南主桥",
-        "v_hits": 176,
-        "total_v": 224,
-        "pct": 78.6
-      },
-      {
-        "name": "YMY_桥_坦坦荡荡桥",
-        "v_hits": 48,
-        "total_v": 224,
-        "pct": 21.4
+        "v_hits": 148,
+        "total_v": 188,
+        "pct": 78.7
       },
       {
         "name": "YMY_桥_天然图画桥",
-        "v_hits": 72,
-        "total_v": 224,
-        "pct": 32.1
-      },
-      {
-        "name": "YMY_桥_慈云普护桥",
-        "v_hits": 68,
-        "total_v": 224,
-        "pct": 30.4
+        "v_hits": 12,
+        "total_v": 188,
+        "pct": 6.4
       },
       {
         "name": "YMY_桥_扇面御河东桥",
-        "v_hits": 136,
-        "total_v": 224,
-        "pct": 60.7
+        "v_hits": 106,
+        "total_v": 188,
+        "pct": 56.4
       },
       {
         "name": "YMY_桥_扇面御河中桥",
-        "v_hits": 128,
-        "total_v": 224,
-        "pct": 57.1
+        "v_hits": 92,
+        "total_v": 188,
+        "pct": 48.9
       },
       {
         "name": "YMY_桥_扇面御河西桥",
-        "v_hits": 136,
-        "total_v": 224,
-        "pct": 60.7
+        "v_hits": 106,
+        "total_v": 188,
+        "pct": 56.4
       },
       {
         "name": "YMY_桥_杏花春馆桥",
-        "v_hits": 68,
-        "total_v": 224,
-        "pct": 30.4
+        "v_hits": 46,
+        "total_v": 188,
+        "pct": 24.5
       },
       {
         "name": "YMY_桥_清晏西桥",
-        "v_hits": 44,
-        "total_v": 224,
-        "pct": 19.6
+        "v_hits": 38,
+        "total_v": 188,
+        "pct": 20.2
       },
       {
         "name": "YMY_桥_碧桐书院桥",
-        "v_hits": 48,
-        "total_v": 224,
-        "pct": 21.4
+        "v_hits": 12,
+        "total_v": 188,
+        "pct": 6.4
       },
       {
         "name": "YMY_桥_茹古涵今桥",
         "v_hits": 38,
-        "total_v": 224,
-        "pct": 17.0
-      },
-      {
-        "name": "YMY_桥_镂月开云桥",
-        "v_hits": 96,
-        "total_v": 224,
-        "pct": 42.9
+        "total_v": 188,
+        "pct": 20.2
       },
       {
         "name": "YMY_Stone_Embankment",
-        "v_hits": 2122,
+        "v_hits": 2118,
         "total_v": 4240,
         "pct": 50.0
       },
@@ -769,141 +741,143 @@
       },
       {
         "name": "YMY_方壶胜境_临水月台",
-        "v_hits": 6,
+        "v_hits": 8,
         "total_v": 8,
-        "pct": 75.0
+        "pct": 100.0
       },
       {
         "name": "YMY_蓬岛瑶台_东岛桥",
-        "v_hits": 68,
-        "total_v": 224,
-        "pct": 30.4
+        "v_hits": 62,
+        "total_v": 188,
+        "pct": 33.0
       },
       {
         "name": "YMY_蓬岛瑶台_西岛桥",
-        "v_hits": 104,
-        "total_v": 224,
-        "pct": 46.4
+        "v_hits": 80,
+        "total_v": 188,
+        "pct": 42.6
       },
       {
         "name": "YMY_桥_绮春园残桥",
-        "v_hits": 102,
-        "total_v": 224,
-        "pct": 45.5
+        "v_hits": 90,
+        "total_v": 188,
+        "pct": 47.9
       }
     ],
-    "edge_crossing_water_zero_vert_hits": [
+    "edge_crossing_water_zero_vert_hits": [],
+    "out_of_park_all_incl_outer_wall": [
       {
-        "name": "YMY_含经堂_大院墙",
-        "edges_crossing_water": 2
+        "name": "YMY_Outer_Wall",
+        "v_outs": 418,
+        "total_v": 848,
+        "pct": 49.3
       }
     ],
-    "out_of_park_all_incl_outer_wall": [],
     "z_anomalies_nonwl": [
       {
         "name": "YMY_上下天光_主殿",
         "zmin": 0.4,
-        "zmax": 12.13
+        "zmax": 12.693
       },
       {
         "name": "YMY_上下天光_水榭东亭",
         "zmin": -0.5,
-        "zmax": 7.67
+        "zmax": 8.102
       },
       {
         "name": "YMY_上下天光_水榭西亭",
         "zmin": -0.5,
-        "zmax": 7.67
+        "zmax": 8.102
       },
       {
         "name": "YMY_九洲清晏_东路亭",
         "zmin": 0.4,
-        "zmax": 8.27
+        "zmax": 8.702
       },
       {
         "name": "YMY_九洲清晏_东路前殿",
         "zmin": 0.4,
-        "zmax": 8.56
+        "zmax": 8.982
       },
       {
         "name": "YMY_九洲清晏_东路后殿",
         "zmin": 0.4,
-        "zmax": 8.11
+        "zmax": 8.532
       },
       {
         "name": "YMY_九洲清晏_东路正殿",
         "zmin": 0.4,
-        "zmax": 9.36
+        "zmax": 9.782
       },
       {
         "name": "YMY_九洲清晏_中路东配殿",
         "zmin": 0.4,
-        "zmax": 7.66
+        "zmax": 8.082
       },
       {
         "name": "YMY_九洲清晏_中路西配殿",
         "zmin": 0.4,
-        "zmax": 7.66
+        "zmax": 8.082
       },
       {
         "name": "YMY_九洲清晏_乐安和",
         "zmin": 0.4,
-        "zmax": 8.11
+        "zmax": 8.532
       },
       {
         "name": "YMY_九洲清晏_外院墙",
         "zmin": 0.4,
-        "zmax": 4.03
+        "zmax": 4.021
       },
       {
         "name": "YMY_九洲清晏_清晖阁",
         "zmin": 0.4,
-        "zmax": 11.598
+        "zmax": 12.151
       },
       {
         "name": "YMY_九洲清晏殿",
         "zmin": 0.4,
-        "zmax": 13.776
+        "zmax": 14.369
       },
       {
         "name": "YMY_勤政亲贤_东配殿",
         "zmin": 0.4,
-        "zmax": 7.06
+        "zmax": 7.482
       },
       {
         "name": "YMY_勤政亲贤_后殿",
         "zmin": 0.4,
-        "zmax": 7.66
+        "zmax": 8.082
       },
       {
         "name": "YMY_勤政亲贤_正殿",
         "zmin": 0.4,
-        "zmax": 9.36
+        "zmax": 9.782
       },
       {
         "name": "YMY_勤政亲贤_西配殿",
         "zmin": 0.4,
-        "zmax": 7.06
+        "zmax": 7.482
       },
       {
         "name": "YMY_勤政亲贤_院墙",
         "zmin": 0.4,
-        "zmax": 3.83
+        "zmax": 3.82
       },
       {
         "name": "YMY_圆明园殿",
         "zmin": 0.4,
-        "zmax": 12.712
+        "zmax": 13.285
       },
       {
         "name": "YMY_坦坦荡荡_素心堂",
         "zmin": 0.4,
-        "zmax": 7.81
+        "zmax": 8.232
       },
       {
         "name": "YMY_坦坦荡荡_观鱼轩",
         "zmin": 0.4,
-        "zmax": 6.91
+        "zmax": 7.332
       },
       {
         "name": "YMY_坦坦荡荡_金鱼池",
@@ -913,197 +887,197 @@
       {
         "name": "YMY_大宫门_东奏事门房",
         "zmin": 0.4,
-        "zmax": 7.61
+        "zmax": 8.032
       },
       {
         "name": "YMY_大宫门_东朝房",
         "zmin": 0.4,
-        "zmax": 7.96
+        "zmax": 8.382
       },
       {
         "name": "YMY_大宫门_东牌坊",
         "zmin": 0.4,
-        "zmax": 8.01
+        "zmax": 8.0
       },
       {
         "name": "YMY_大宫门_大影壁",
         "zmin": 0.4,
-        "zmax": 7.32
+        "zmax": 7.301
       },
       {
         "name": "YMY_大宫门_正门",
         "zmin": 0.4,
-        "zmax": 13.084
+        "zmax": 13.657
       },
       {
         "name": "YMY_大宫门_西奏事门房",
         "zmin": 0.4,
-        "zmax": 7.61
+        "zmax": 8.032
       },
       {
         "name": "YMY_大宫门_西朝房",
         "zmin": 0.4,
-        "zmax": 7.96
+        "zmax": 8.382
       },
       {
         "name": "YMY_大宫门_西牌坊",
         "zmin": 0.4,
-        "zmax": 8.01
+        "zmax": 8.0
       },
       {
         "name": "YMY_天然图画_主殿",
         "zmin": 0.4,
-        "zmax": 11.271
+        "zmax": 11.819
       },
       {
         "name": "YMY_天然图画_朗吟阁亭",
         "zmin": 0.4,
-        "zmax": 8.17
+        "zmax": 8.602
       },
       {
         "name": "YMY_天然图画_竹薖楼",
         "zmin": 0.4,
-        "zmax": 8.26
+        "zmax": 8.682
       },
       {
         "name": "YMY_奉三无私殿",
         "zmin": 0.4,
-        "zmax": 13.244
+        "zmax": 13.827
       },
       {
         "name": "YMY_慈云普护_东佛堂",
         "zmin": 0.4,
-        "zmax": 7.31
+        "zmax": 7.732
       },
       {
         "name": "YMY_慈云普护_主殿",
         "zmin": 0.4,
-        "zmax": 11.858
+        "zmax": 12.421
       },
       {
         "name": "YMY_慈云普护_钟亭",
         "zmin": 0.4,
-        "zmax": 7.77
+        "zmax": 8.202
       },
       {
         "name": "YMY_杏花春馆_东村舍",
         "zmin": 0.4,
-        "zmax": 6.51
+        "zmax": 6.932
       },
       {
         "name": "YMY_杏花春馆_主殿",
         "zmin": 0.4,
-        "zmax": 7.76
+        "zmax": 8.182
       },
       {
         "name": "YMY_杏花春馆_杏花亭",
         "zmin": 0.4,
-        "zmax": 7.37
+        "zmax": 7.802
       },
       {
         "name": "YMY_正大光明_东茶膳房",
         "zmin": 0.4,
-        "zmax": 7.16
+        "zmax": 7.582
       },
       {
         "name": "YMY_正大光明_东配殿",
         "zmin": 0.4,
-        "zmax": 8.31
+        "zmax": 8.732
       },
       {
         "name": "YMY_正大光明_出入贤良门",
         "zmin": 0.4,
-        "zmax": 9.71
+        "zmax": 10.132
       },
       {
         "name": "YMY_正大光明_西茶膳房",
         "zmin": 0.4,
-        "zmax": 7.16
+        "zmax": 7.582
       },
       {
         "name": "YMY_正大光明_西配殿",
         "zmin": 0.4,
-        "zmax": 8.31
+        "zmax": 8.732
       },
       {
         "name": "YMY_正大光明_院墙",
         "zmin": 0.4,
-        "zmax": 4.23
+        "zmax": 4.22
       },
       {
         "name": "YMY_正大光明殿",
         "zmin": 0.4,
-        "zmax": 15.052
+        "zmax": 15.655
       },
       {
         "name": "YMY_碧桐书院_东书斋",
         "zmin": 0.4,
-        "zmax": 6.96
+        "zmax": 7.382
       },
       {
         "name": "YMY_碧桐书院_主殿",
         "zmin": 0.4,
-        "zmax": 8.56
+        "zmax": 8.982
       },
       {
         "name": "YMY_碧桐书院_桐荫亭",
         "zmin": 0.4,
-        "zmax": 7.67
+        "zmax": 8.102
       },
       {
         "name": "YMY_碧桐书院_西书斋",
         "zmin": 0.4,
-        "zmax": 6.96
+        "zmax": 7.382
       },
       {
         "name": "YMY_茹古涵今_主殿",
         "zmin": 0.4,
-        "zmax": 8.56
+        "zmax": 8.982
       },
       {
         "name": "YMY_茹古涵今_富春楼",
         "zmin": 0.4,
-        "zmax": 10.961
+        "zmax": 11.499
       },
       {
         "name": "YMY_茹古涵今_西配房",
         "zmin": 0.4,
-        "zmax": 6.71
+        "zmax": 7.132
       },
       {
         "name": "YMY_镂月开云_主殿",
         "zmin": 0.4,
-        "zmax": 11.376
+        "zmax": 11.929
       },
       {
         "name": "YMY_镂月开云_牡丹台亭",
         "zmin": 0.4,
-        "zmax": 7.97
+        "zmax": 8.402
       },
       {
         "name": "YMY_镂月开云_西书屋",
         "zmin": 0.4,
-        "zmax": 6.96
+        "zmax": 7.382
       },
       {
         "name": "YMY_长春仙馆_东配殿",
         "zmin": 0.4,
-        "zmax": 6.76
+        "zmax": 7.182
       },
       {
         "name": "YMY_长春仙馆_主殿",
         "zmin": 0.4,
-        "zmax": 8.91
+        "zmax": 9.332
       },
       {
         "name": "YMY_长春仙馆_后殿",
         "zmin": 0.4,
-        "zmax": 7.66
+        "zmax": 8.082
       },
       {
         "name": "YMY_长春仙馆_院墙",
         "zmin": 0.4,
-        "zmax": 3.83
+        "zmax": 3.82
       },
       {
         "name": "YMY_Hill_Beiyuan_North",
@@ -1188,647 +1162,867 @@
       {
         "name": "YMY_别有洞天_主殿",
         "zmin": 0.4,
-        "zmax": 8.11
+        "zmax": 8.532
       },
       {
         "name": "YMY_别有洞天_配房",
         "zmin": 0.4,
-        "zmax": 6.66
+        "zmax": 7.082
       },
       {
         "name": "YMY_北远山村_西村舍",
         "zmin": 0.4,
-        "zmax": 6.61
+        "zmax": 7.032
       },
       {
         "name": "YMY_北远山村_课农轩",
         "zmin": 0.4,
-        "zmax": 7.86
+        "zmax": 8.282
       },
       {
         "name": "YMY_四宜书屋_主殿",
         "zmin": 0.4,
-        "zmax": 8.31
+        "zmax": 9.782
       },
       {
         "name": "YMY_四宜书屋_后轩",
         "zmin": 0.4,
-        "zmax": 7.11
+        "zmax": 8.682
       },
       {
         "name": "YMY_坐石临流_兰亭",
         "zmin": 0.4,
-        "zmax": 7.97
+        "zmax": 8.402
       },
       {
         "name": "YMY_坐石临流_同乐园大戏台",
         "zmin": 0.4,
-        "zmax": 12.984
+        "zmax": 13.557
       },
       {
         "name": "YMY_多稼如云_稻香亭",
         "zmin": 0.4,
-        "zmax": 7.37
+        "zmax": 7.802
       },
       {
         "name": "YMY_多稼如云_观稼轩",
         "zmin": 0.4,
-        "zmax": 8.31
+        "zmax": 8.732
       },
       {
         "name": "YMY_夹镜鸣琴_主楼",
         "zmin": 0.4,
-        "zmax": 10.584
+        "zmax": 11.117
       },
       {
         "name": "YMY_夹镜鸣琴_鸣琴亭",
         "zmin": 0.4,
-        "zmax": 7.57
+        "zmax": 8.002
       },
       {
         "name": "YMY_山高水长_东配房",
         "zmin": 0.4,
-        "zmax": 7.11
+        "zmax": 7.532
       },
       {
         "name": "YMY_山高水长_主楼",
         "zmin": 0.4,
-        "zmax": 13.256
+        "zmax": 13.829
       },
       {
         "name": "YMY_山高水长_西配房",
         "zmin": 0.4,
-        "zmax": 7.11
+        "zmax": 7.532
       },
       {
         "name": "YMY_平湖秋月_主殿",
         "zmin": 0.4,
-        "zmax": 8.91
+        "zmax": 9.332
       },
       {
         "name": "YMY_平湖秋月_秋月亭",
         "zmin": 0.4,
-        "zmax": 7.67
+        "zmax": 8.102
       },
       {
         "name": "YMY_廓然大公_东配殿",
         "zmin": 0.4,
-        "zmax": 7.11
+        "zmax": 7.532
       },
       {
         "name": "YMY_廓然大公_双鹤斋",
         "zmin": 0.4,
-        "zmax": 11.271
+        "zmax": 11.819
       },
       {
         "name": "YMY_廓然大公_西配殿",
         "zmin": 0.4,
-        "zmax": 7.11
+        "zmax": 7.532
       },
       {
         "name": "YMY_接秀山房_主殿",
         "zmin": 0.4,
-        "zmax": 8.46
+        "zmax": 8.882
       },
       {
         "name": "YMY_接秀山房_揽翠亭",
         "zmin": 0.4,
-        "zmax": 7.37
+        "zmax": 7.802
       },
       {
         "name": "YMY_方壶胜境_东阁",
         "zmin": 0.4,
-        "zmax": 8.96
+        "zmax": 9.382
       },
       {
         "name": "YMY_方壶胜境_中阁",
         "zmin": 0.4,
-        "zmax": 13.399
+        "zmax": 13.987
       },
       {
         "name": "YMY_方壶胜境_后殿",
         "zmin": 0.4,
-        "zmax": 9.36
+        "zmax": 9.782
       },
       {
         "name": "YMY_方壶胜境_西阁",
         "zmin": 0.4,
-        "zmax": 8.96
+        "zmax": 9.382
       },
       {
         "name": "YMY_日天琳宇_东佛堂",
         "zmin": 0.4,
-        "zmax": 7.36
+        "zmax": 7.782
       },
       {
         "name": "YMY_日天琳宇_主佛楼",
         "zmin": 0.4,
-        "zmax": 12.557
+        "zmax": 13.125
       },
       {
         "name": "YMY_日天琳宇_西佛堂",
         "zmin": 0.4,
-        "zmax": 7.36
+        "zmax": 7.782
       },
       {
         "name": "YMY_映水兰香_兰香轩",
         "zmin": 0.4,
-        "zmax": 7.66
+        "zmax": 8.082
       },
       {
         "name": "YMY_映水兰香_北画舫斋",
         "zmin": 0.4,
-        "zmax": 6.86
+        "zmax": 7.282
       },
       {
         "name": "YMY_映水兰香_水月亭",
         "zmin": 0.4,
-        "zmax": 7.27
+        "zmax": 7.702
       },
       {
         "name": "YMY_曲院风荷_主殿",
         "zmin": 0.4,
-        "zmax": 8.56
+        "zmax": 8.982
       },
       {
         "name": "YMY_曲院风荷_风荷亭",
         "zmin": 0.4,
-        "zmax": 7.57
+        "zmax": 8.002
       },
       {
         "name": "YMY_月地云居_主佛殿",
         "zmin": 0.4,
-        "zmax": 9.31
+        "zmax": 9.732
       },
       {
         "name": "YMY_月地云居_后藏经楼",
         "zmin": 0.4,
-        "zmax": 11.338
+        "zmax": 11.881
       },
       {
         "name": "YMY_武陵春色_东桃花轩",
         "zmin": 0.4,
-        "zmax": 6.66
+        "zmax": 7.082
       },
       {
         "name": "YMY_武陵春色_北山桃花亭",
         "zmin": 0.4,
-        "zmax": 8.17
+        "zmax": 8.602
       },
       {
         "name": "YMY_武陵春色_壶中天殿",
         "zmin": 0.4,
-        "zmax": 10.98
+        "zmax": 11.523
       },
       {
         "name": "YMY_武陵春色_石洞门",
         "zmin": 0.4,
-        "zmax": 7.21
+        "zmax": 7.632
       },
       {
         "name": "YMY_武陵春色_西桃花轩",
         "zmin": 0.4,
-        "zmax": 6.66
+        "zmax": 7.082
       },
       {
         "name": "YMY_水木明瑟_水法亭",
         "zmin": 0.4,
-        "zmax": 7.37
+        "zmax": 7.802
       },
       {
         "name": "YMY_水木明瑟_风扇殿",
         "zmin": 0.4,
-        "zmax": 8.11
+        "zmax": 8.532
       },
       {
         "name": "YMY_汇芳书院_东月角亭",
         "zmin": 0.4,
-        "zmax": 7.67
+        "zmax": 8.102
       },
       {
         "name": "YMY_汇芳书院_东眉月轩",
         "zmin": 0.4,
-        "zmax": 7.36
+        "zmax": 7.782
       },
       {
         "name": "YMY_汇芳书院_眉月北墙",
         "zmin": 0.4,
-        "zmax": 3.43
+        "zmax": 3.42
       },
       {
         "name": "YMY_汇芳书院_眉月正轩",
         "zmin": 0.4,
-        "zmax": 8.56
+        "zmax": 8.982
       },
       {
         "name": "YMY_汇芳书院_西月角亭",
         "zmin": 0.4,
-        "zmax": 7.67
+        "zmax": 8.102
       },
       {
         "name": "YMY_汇芳书院_西眉月轩",
         "zmin": 0.4,
-        "zmax": 7.36
+        "zmax": 7.782
       },
       {
         "name": "YMY_洞天深处_主殿",
         "zmin": 0.4,
-        "zmax": 8.46
+        "zmax": 9.582
       },
       {
         "name": "YMY_洞天深处_后书房",
         "zmin": 0.4,
-        "zmax": 7.21
+        "zmax": 8.682
       },
       {
         "name": "YMY_洞天深处_院墙",
         "zmin": 0.4,
-        "zmax": 3.83
+        "zmax": 3.82
       },
       {
         "name": "YMY_涵虚朗鉴_主殿",
         "zmin": 0.4,
-        "zmax": 11.271
+        "zmax": 11.819
       },
       {
         "name": "YMY_涵虚朗鉴_北书轩",
         "zmin": 0.4,
-        "zmax": 7.01
+        "zmax": 7.432
       },
       {
         "name": "YMY_涵虚朗鉴_南亭",
         "zmin": 0.4,
-        "zmax": 7.87
+        "zmax": 8.302
       },
       {
         "name": "YMY_淡泊宁静_田字房",
         "zmin": 0.4,
-        "zmax": 8.12
+        "zmax": 8.101
       },
       {
         "name": "YMY_澡身浴德_临水亭",
         "zmin": 0.4,
-        "zmax": 7.37
+        "zmax": 7.802
       },
       {
         "name": "YMY_澡身浴德_澄虚榭",
         "zmin": 0.4,
-        "zmax": 8.56
+        "zmax": 8.982
       },
       {
         "name": "YMY_澹泊宁静_后殿",
         "zmin": 0.4,
-        "zmax": 8.11
+        "zmax": 8.532
       },
       {
         "name": "YMY_濂溪乐处_慎修思永殿",
         "zmin": 0.4,
-        "zmax": 9.36
+        "zmax": 9.782
       },
       {
         "name": "YMY_濂溪乐处_荷风亭",
         "zmin": 0.4,
-        "zmax": 7.67
+        "zmax": 8.102
       },
       {
         "name": "YMY_舍卫城_三世佛殿",
         "zmin": 0.4,
-        "zmax": 12.23
+        "zmax": 12.793
       },
       {
         "name": "YMY_舍卫城_城墙",
         "zmin": 0.4,
-        "zmax": 4.83
+        "zmax": 4.82
       },
       {
         "name": "YMY_舍卫城_天王殿",
         "zmin": 0.4,
-        "zmax": 8.16
+        "zmax": 8.582
       },
       {
         "name": "YMY_蓬岛瑶台_东小岛亭",
         "zmin": 0.4,
-        "zmax": 11.826
+        "zmax": 12.139
       },
       {
         "name": "YMY_蓬岛瑶台_中岛东廊",
         "zmin": 0.4,
-        "zmax": 4.71
+        "zmax": 5.002
       },
       {
         "name": "YMY_蓬岛瑶台_中岛主殿",
         "zmin": 0.4,
-        "zmax": 12.922
+        "zmax": 13.505
       },
       {
         "name": "YMY_蓬岛瑶台_中岛南殿",
         "zmin": 0.4,
-        "zmax": 7.91
+        "zmax": 8.332
       },
       {
         "name": "YMY_蓬岛瑶台_中岛西廊",
         "zmin": 0.4,
-        "zmax": 4.71
+        "zmax": 5.002
       },
       {
         "name": "YMY_蓬岛瑶台_西小岛主亭",
         "zmin": 0.4,
-        "zmax": 8.57
+        "zmax": 9.002
       },
       {
         "name": "YMY_蓬岛瑶台_西小岛轩",
         "zmin": 0.4,
-        "zmax": 6.86
+        "zmax": 7.282
       },
       {
         "name": "YMY_西峰秀色_含韵斋",
         "zmin": 0.4,
-        "zmax": 8.56
+        "zmax": 8.982
       },
       {
         "name": "YMY_西峰秀色_花港亭",
         "zmin": 0.4,
-        "zmax": 7.67
+        "zmax": 8.102
       },
       {
         "name": "YMY_鱼跃鸢飞_东翼轩",
         "zmin": 0.4,
-        "zmax": 6.86
+        "zmax": 7.282
       },
       {
         "name": "YMY_鱼跃鸢飞_主殿",
         "zmin": 0.4,
-        "zmax": 9.66
+        "zmax": 11.152
       },
       {
         "name": "YMY_鸿慈永祜_大宫门",
         "zmin": 0.4,
-        "zmax": 9.26
+        "zmax": 9.682
       },
       {
         "name": "YMY_鸿慈永祜_安佑宫大殿",
         "zmin": 0.4,
-        "zmax": 14.68
+        "zmax": 15.283
       },
       {
         "name": "YMY_鸿慈永祜_宫墙",
         "zmin": 0.4,
-        "zmax": 4.43
+        "zmax": 4.421
       },
       {
         "name": "YMY_鸿慈永祜_琉璃牌坊",
         "zmin": 0.4,
-        "zmax": 8.61
+        "zmax": 8.601
       },
       {
         "name": "YMY_天心水面_临水亭",
         "zmin": 0.4,
-        "zmax": 7.37
+        "zmax": 7.802
       },
       {
         "name": "YMY_天心水面_主殿",
         "zmin": 0.4,
-        "zmax": 8.91
+        "zmax": 9.332
       },
       {
         "name": "YMY_展诗应律_主殿",
         "zmin": 0.4,
-        "zmax": 8.91
+        "zmax": 9.332
       },
       {
         "name": "YMY_展诗应律_配房",
         "zmin": 0.4,
-        "zmax": 6.91
+        "zmax": 7.332
       },
       {
         "name": "YMY_庄严法界_佛殿",
         "zmin": 0.4,
-        "zmax": 11.085
+        "zmax": 11.633
       },
       {
         "name": "YMY_庄严法界_钟楼",
         "zmin": 0.4,
-        "zmax": 7.77
+        "zmax": 8.202
       },
       {
         "name": "YMY_春泽斋_主殿",
         "zmin": 0.4,
-        "zmax": 10.708
+        "zmax": 11.251
       },
       {
         "name": "YMY_春泽斋_荷亭",
         "zmin": 0.4,
-        "zmax": 7.57
+        "zmax": 8.002
       },
       {
         "name": "YMY_正觉寺_三圣殿",
         "zmin": 0.4,
-        "zmax": 10.66
+        "zmax": 11.082
       },
       {
         "name": "YMY_正觉寺_东配廊",
         "zmin": 0.4,
-        "zmax": 4.81
+        "zmax": 5.102
       },
       {
         "name": "YMY_正觉寺_天王殿",
         "zmin": 0.4,
-        "zmax": 9.06
+        "zmax": 9.482
       },
       {
         "name": "YMY_正觉寺_寺墙",
         "zmin": 0.4,
-        "zmax": 3.93
+        "zmax": 3.92
       },
       {
         "name": "YMY_正觉寺_山门",
         "zmin": 0.4,
-        "zmax": 8.56
+        "zmax": 8.982
       },
       {
         "name": "YMY_正觉寺_最上楼",
         "zmin": 0.4,
-        "zmax": 12.588
+        "zmax": 13.181
       },
       {
         "name": "YMY_正觉寺_西配廊",
         "zmin": 0.4,
-        "zmax": 4.81
+        "zmax": 5.102
       },
       {
         "name": "YMY_生冬室_主殿",
         "zmin": 0.4,
-        "zmax": 8.56
+        "zmax": 8.982
       },
       {
         "name": "YMY_绮春园_宫门牌坊",
         "zmin": 0.4,
-        "zmax": 9.01
+        "zmax": 9.0
       },
       {
         "name": "YMY_绮春园_敷春堂前殿",
         "zmin": 0.4,
-        "zmax": 8.51
+        "zmax": 8.932
       },
       {
         "name": "YMY_绮春园_敷春堂正殿",
         "zmin": 0.4,
-        "zmax": 10.41
+        "zmax": 10.832
       },
       {
         "name": "YMY_绮春园_敷春堂院墙",
         "zmin": 0.4,
-        "zmax": 3.43
+        "zmax": 3.42
       },
       {
         "name": "YMY_绮春园_新宫门",
         "zmin": 0.4,
-        "zmax": 9.76
+        "zmax": 10.182
       },
       {
         "name": "YMY_绮春园_迎晖殿",
         "zmin": 0.4,
-        "zmax": 10.06
+        "zmax": 10.482
       },
       {
         "name": "YMY_绮春园_迎晖殿东配殿",
         "zmin": 0.4,
-        "zmax": 7.36
+        "zmax": 7.782
       },
       {
         "name": "YMY_绮春园_迎晖殿西配殿",
         "zmin": 0.4,
-        "zmax": 7.36
+        "zmax": 7.782
       },
       {
         "name": "YMY_绮春园_鉴碧亭",
         "zmin": 0.4,
-        "zmax": 11.24
+        "zmax": 11.553
       },
       {
         "name": "YMY_1783_西洋楼_远瀛观",
         "zmin": 0.4,
-        "zmax": 14.51
+        "zmax": 14.452
       },
       {
         "name": "YMY_含经堂_东配殿",
         "zmin": 0.4,
-        "zmax": 8.56
+        "zmax": 8.982
       },
       {
         "name": "YMY_含经堂_南门殿",
         "zmin": 0.4,
-        "zmax": 9.56
+        "zmax": 9.982
       },
       {
         "name": "YMY_含经堂_大院墙",
         "zmin": 0.4,
-        "zmax": 4.23
+        "zmax": 4.22
       },
       {
         "name": "YMY_含经堂_正殿",
         "zmin": 0.4,
-        "zmax": 14.186
+        "zmax": 14.789
       },
       {
         "name": "YMY_含经堂_淳化轩",
         "zmin": 0.4,
-        "zmax": 10.46
+        "zmax": 10.882
       },
       {
         "name": "YMY_含经堂_蕴真斋",
         "zmin": 0.4,
-        "zmax": 11.636
+        "zmax": 12.199
       },
       {
         "name": "YMY_含经堂_西配殿",
         "zmin": 0.4,
-        "zmax": 8.56
+        "zmax": 8.982
+      },
+      {
+        "name": "YMY_如园_含碧亭",
+        "zmin": 0.4,
+        "zmax": 8.202
+      },
+      {
+        "name": "YMY_如园_如园宫门",
+        "zmin": 0.4,
+        "zmax": 8.382
+      },
+      {
+        "name": "YMY_如园_延清堂",
+        "zmin": 0.4,
+        "zmax": 10.132
+      },
+      {
+        "name": "YMY_如园_披青崦东配殿",
+        "zmin": 0.4,
+        "zmax": 8.102
+      },
+      {
+        "name": "YMY_如园_挹霞轩西书斋",
+        "zmin": 0.4,
+        "zmax": 7.882
+      },
+      {
+        "name": "YMY_如园_明漪楼",
+        "zmin": 0.4,
+        "zmax": 11.221
+      },
+      {
+        "name": "YMY_如园_西曲廊",
+        "zmin": 0.4,
+        "zmax": 4.951
+      },
+      {
+        "name": "YMY_如园_观丰榭",
+        "zmin": 0.4,
+        "zmax": 7.332
+      },
+      {
+        "name": "YMY_思永斋_东游廊",
+        "zmin": 0.4,
+        "zmax": 5.002
+      },
+      {
+        "name": "YMY_思永斋_东配殿",
+        "zmin": 0.4,
+        "zmax": 7.902
+      },
+      {
+        "name": "YMY_思永斋_后照楼",
+        "zmin": 0.4,
+        "zmax": 11.793
+      },
+      {
+        "name": "YMY_思永斋_宫门",
+        "zmin": 0.4,
+        "zmax": 8.632
+      },
+      {
+        "name": "YMY_思永斋_正殿",
+        "zmin": 0.4,
+        "zmax": 12.897
+      },
+      {
+        "name": "YMY_思永斋_西配殿",
+        "zmin": 0.4,
+        "zmax": 7.902
+      },
+      {
+        "name": "YMY_思永斋_镜水亭",
+        "zmin": 0.4,
+        "zmax": 8.202
+      },
+      {
+        "name": "YMY_映清斋_东游廊",
+        "zmin": 0.4,
+        "zmax": 4.951
+      },
+      {
+        "name": "YMY_映清斋_南敞轩",
+        "zmin": 0.4,
+        "zmax": 7.562
+      },
+      {
+        "name": "YMY_映清斋_正斋",
+        "zmin": 0.4,
+        "zmax": 9.332
+      },
+      {
+        "name": "YMY_映清斋_清漪方亭",
+        "zmin": 0.4,
+        "zmax": 8.002
+      },
+      {
+        "name": "YMY_映清斋_西配轩",
+        "zmin": 0.4,
+        "zmax": 7.562
+      },
+      {
+        "name": "YMY_泽兰堂_东水轩",
+        "zmin": 0.4,
+        "zmax": 7.782
+      },
+      {
+        "name": "YMY_泽兰堂_兰香亭",
+        "zmin": 0.4,
+        "zmax": 7.902
+      },
+      {
+        "name": "YMY_泽兰堂_南敞厅",
+        "zmin": 0.4,
+        "zmax": 7.562
+      },
+      {
+        "name": "YMY_泽兰堂_正殿",
+        "zmin": 0.4,
+        "zmax": 9.562
+      },
+      {
+        "name": "YMY_泽兰堂_西书斋",
+        "zmin": 0.4,
+        "zmax": 7.662
+      },
+      {
+        "name": "YMY_泽兰堂_西游廊",
+        "zmin": 0.4,
+        "zmax": 4.902
       },
       {
         "name": "YMY_海岳开襟_主阁",
-        "zmin": 1.37,
-        "zmax": 13.912
+        "zmin": 1.351,
+        "zmax": 14.496
       },
       {
         "name": "YMY_澹怀堂_宫门",
         "zmin": 0.4,
-        "zmax": 9.11
+        "zmax": 9.532
       },
       {
         "name": "YMY_澹怀堂_正殿",
         "zmin": 0.4,
-        "zmax": 10.31
+        "zmax": 10.732
       },
       {
         "name": "YMY_澹怀堂_院墙",
         "zmin": 0.4,
-        "zmax": 4.03
+        "zmax": 4.021
+      },
+      {
+        "name": "YMY_玉玲珑馆_凝辉堂东殿",
+        "zmin": 0.4,
+        "zmax": 8.332
+      },
+      {
+        "name": "YMY_玉玲珑馆_映翠楼南厅",
+        "zmin": 0.4,
+        "zmax": 8.562
+      },
+      {
+        "name": "YMY_玉玲珑馆_正殿",
+        "zmin": 0.4,
+        "zmax": 12.611
+      },
+      {
+        "name": "YMY_玉玲珑馆_烟霞阁西斋",
+        "zmin": 0.4,
+        "zmax": 8.002
+      },
+      {
+        "name": "YMY_玉玲珑馆_翠微亭",
+        "zmin": 0.4,
+        "zmax": 8.602
+      },
+      {
+        "name": "YMY_玉玲珑馆_西游廊",
+        "zmin": 0.4,
+        "zmax": 5.051
+      },
+      {
+        "name": "YMY_玉玲珑馆_赏石台",
+        "zmin": 0.4,
+        "zmax": 5.001
+      },
+      {
+        "name": "YMY_茜园_东游廊",
+        "zmin": 0.4,
+        "zmax": 4.951
+      },
+      {
+        "name": "YMY_茜园_朗吟阁",
+        "zmin": 0.4,
+        "zmax": 10.689
+      },
+      {
+        "name": "YMY_茜园_朗润堂正殿",
+        "zmin": 0.4,
+        "zmax": 9.442
+      },
+      {
+        "name": "YMY_茜园_清音榭",
+        "zmin": 0.4,
+        "zmax": 7.562
+      },
+      {
+        "name": "YMY_茜园_茜园八角亭",
+        "zmin": 0.4,
+        "zmax": 8.402
+      },
+      {
+        "name": "YMY_茜园_西配轩",
+        "zmin": 0.4,
+        "zmax": 7.542
       },
       {
         "name": "YMY_西洋楼_养雀笼",
         "zmin": 0.4,
-        "zmax": 10.71
+        "zmax": 10.652
       },
       {
         "name": "YMY_西洋楼_大水法",
         "zmin": 0.4,
-        "zmax": 9.02
+        "zmax": 9.0
       },
       {
         "name": "YMY_西洋楼_方外观",
         "zmin": 0.4,
-        "zmax": 12.11
+        "zmax": 12.052
       },
       {
         "name": "YMY_西洋楼_海晏堂",
         "zmin": 0.4,
-        "zmax": 14.11
+        "zmax": 14.052
       },
       {
         "name": "YMY_西洋楼_湖东线法画",
         "zmin": 0.4,
-        "zmax": 8.72
+        "zmax": 8.701
       },
       {
         "name": "YMY_西洋楼_线法山顶西洋八角亭",
         "zmin": 7.58,
-        "zmax": 15.75
+        "zmax": 16.182
       },
       {
         "name": "YMY_西洋楼_蓄水楼",
         "zmin": 0.4,
-        "zmax": 12.91
+        "zmax": 12.852
       },
       {
         "name": "YMY_西洋楼_观水法",
         "zmin": 0.4,
-        "zmax": 6.42
+        "zmax": 6.401
       },
       {
         "name": "YMY_西洋楼_谐奇趣",
         "zmin": 0.4,
-        "zmax": 13.31
+        "zmax": 13.252
       },
       {
         "name": "YMY_西洋楼_谐奇趣东翼楼",
         "zmin": 0.4,
-        "zmax": 11.31
+        "zmax": 11.252
       },
       {
         "name": "YMY_西洋楼_谐奇趣西翼楼",
         "zmin": 0.4,
-        "zmax": 11.31
+        "zmax": 11.252
       },
       {
         "name": "YMY_西洋楼_黄花阵中心亭",
         "zmin": 0.4,
-        "zmax": 7.97
+        "zmax": 8.402
       },
       {
         "name": "YMY_西洋楼_黄花阵外墙",
         "zmin": 0.4,
-        "zmax": 2.43
+        "zmax": 2.42
+      },
+      {
+        "name": "YMY_鉴园_东六角亭",
+        "zmin": 0.4,
+        "zmax": 7.702
+      },
+      {
+        "name": "YMY_鉴园_南门厅",
+        "zmin": 0.4,
+        "zmax": 7.562
+      },
+      {
+        "name": "YMY_鉴园_园墙",
+        "zmin": 0.4,
+        "zmax": 3.52
+      },
+      {
+        "name": "YMY_鉴园_正殿",
+        "zmin": 0.4,
+        "zmax": 8.662
+      },
+      {
+        "name": "YMY_鉴园_西书房",
+        "zmin": 0.4,
+        "zmax": 7.332
       }
     ]
   },
@@ -1845,7 +2039,7 @@
           "cy": -390.0,
           "dx": 18.6,
           "dy": 9.8,
-          "dz": 6.8,
+          "dz": 7.2,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -1862,7 +2056,7 @@
           "cy": -374.0,
           "dx": 11.6,
           "dy": 26.6,
-          "dz": 7.9,
+          "dz": 8.3,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -1879,7 +2073,7 @@
           "cy": -411.9,
           "dx": 24.6,
           "dy": 14.9,
-          "dz": 9.3,
+          "dz": 9.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -1896,7 +2090,7 @@
           "cy": -390.0,
           "dx": 18.6,
           "dy": 9.8,
-          "dz": 6.8,
+          "dz": 7.2,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -1913,7 +2107,7 @@
           "cy": -374.0,
           "dx": 11.6,
           "dy": 26.6,
-          "dz": 7.9,
+          "dz": 8.3,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -1945,7 +2139,7 @@
           "cy": -363.7,
           "dx": 36.6,
           "dy": 29.3,
-          "dz": 14.7,
+          "dz": 15.3,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 8,
@@ -1967,7 +2161,7 @@
           "cy": -290.7,
           "dx": 8.6,
           "dy": 14.6,
-          "dz": 6.7,
+          "dz": 7.1,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -1984,7 +2178,7 @@
           "cy": -265.7,
           "dx": 18.6,
           "dy": 10.1,
-          "dz": 7.3,
+          "dz": 7.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -2001,7 +2195,7 @@
           "cy": -279.6,
           "dx": 24.6,
           "dy": 15.4,
-          "dz": 9.0,
+          "dz": 9.4,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -2018,7 +2212,7 @@
           "cy": -290.7,
           "dx": 8.6,
           "dy": 14.6,
-          "dz": 6.7,
+          "dz": 7.1,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -2055,7 +2249,7 @@
           "cy": -190.0,
           "dx": 12.0,
           "dy": 12.0,
-          "dz": 7.9,
+          "dz": 8.3,
           "zmin": 0.4,
           "part_vf_summary": {
             "16v/10f": 12
@@ -2070,7 +2264,7 @@
           "cy": -228.9,
           "dx": 22.6,
           "dy": 13.9,
-          "dz": 8.2,
+          "dz": 8.6,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -2087,7 +2281,7 @@
           "cy": -186.9,
           "dx": 22.6,
           "dy": 13.4,
-          "dz": 7.7,
+          "dz": 8.1,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -2104,7 +2298,7 @@
           "cy": -206.9,
           "dx": 26.6,
           "dy": 15.4,
-          "dz": 9.0,
+          "dz": 9.4,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -2121,7 +2315,7 @@
           "cy": -206.0,
           "dx": 10.1,
           "dy": 20.6,
-          "dz": 7.3,
+          "dz": 7.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -2138,7 +2332,7 @@
           "cy": -206.0,
           "dx": 10.1,
           "dy": 20.6,
-          "dz": 7.3,
+          "dz": 7.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -2155,7 +2349,7 @@
           "cy": -230.9,
           "dx": 18.6,
           "dy": 12.9,
-          "dz": 7.7,
+          "dz": 8.1,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -2187,7 +2381,7 @@
           "cy": -184.9,
           "dx": 16.6,
           "dy": 13.4,
-          "dz": 11.2,
+          "dz": 11.8,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 7,
@@ -2204,7 +2398,7 @@
           "cy": -180.9,
           "dx": 32.6,
           "dy": 18.4,
-          "dz": 13.4,
+          "dz": 14.0,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 7,
@@ -2226,7 +2420,7 @@
           "cy": -145.7,
           "dx": 20.6,
           "dy": 14.4,
-          "dz": 11.0,
+          "dz": 11.5,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 7,
@@ -2243,7 +2437,7 @@
           "cy": -149.8,
           "dx": 9.9,
           "dy": 11.4,
-          "dz": 7.6,
+          "dz": 8.0,
           "zmin": 0.4,
           "part_vf_summary": {
             "12v/8f": 3,
@@ -2259,7 +2453,7 @@
           "cy": -162.8,
           "dx": 13.6,
           "dy": 8.8,
-          "dz": 6.6,
+          "dz": 7.0,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -2281,7 +2475,7 @@
           "cy": -1.7,
           "dx": 22.6,
           "dy": 14.9,
-          "dz": 10.9,
+          "dz": 11.4,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 7,
@@ -2298,7 +2492,7 @@
           "cy": -12.8,
           "dx": 11.6,
           "dy": 11.6,
-          "dz": 7.8,
+          "dz": 8.2,
           "zmin": 0.4,
           "part_vf_summary": {
             "16v/10f": 12
@@ -2313,7 +2507,7 @@
           "cy": 12.3,
           "dx": 15.6,
           "dy": 11.4,
-          "dz": 7.9,
+          "dz": 8.3,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -2335,7 +2529,7 @@
           "cy": 123.9,
           "dx": 8.6,
           "dy": 13.6,
-          "dz": 6.6,
+          "dz": 7.0,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -2352,7 +2546,7 @@
           "cy": 127.0,
           "dx": 21.6,
           "dy": 13.9,
-          "dz": 8.2,
+          "dz": 8.6,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -2369,7 +2563,7 @@
           "cy": 111.9,
           "dx": 9.4,
           "dy": 10.8,
-          "dz": 7.3,
+          "dz": 7.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "12v/8f": 3,
@@ -2385,7 +2579,7 @@
           "cy": 123.9,
           "dx": 8.6,
           "dy": 13.6,
-          "dz": 6.6,
+          "dz": 7.0,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -2407,7 +2601,7 @@
           "cy": 73.2,
           "dx": 12.6,
           "dy": 9.1,
-          "dz": 6.9,
+          "dz": 7.3,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -2424,7 +2618,7 @@
           "cy": 74.3,
           "dx": 19.6,
           "dy": 14.4,
-          "dz": 11.5,
+          "dz": 12.0,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 7,
@@ -2441,7 +2635,7 @@
           "cy": 69.2,
           "dx": 9.6,
           "dy": 9.6,
-          "dz": 7.4,
+          "dz": 7.8,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 3,
@@ -2462,7 +2656,7 @@
           "cy": 48.5,
           "dx": 24.6,
           "dy": 14.4,
-          "dz": 11.7,
+          "dz": 12.3,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 7,
@@ -2479,7 +2673,7 @@
           "cy": 33.4,
           "dx": 9.0,
           "dy": 10.4,
-          "dz": 8.2,
+          "dz": 8.6,
           "zmin": -0.5,
           "part_vf_summary": {
             "12v/8f": 3,
@@ -2495,7 +2689,7 @@
           "cy": 33.4,
           "dx": 14.0,
           "dy": 3.4,
-          "dz": 5.2,
+          "dz": 5.5,
           "zmin": -0.5,
           "part_vf_summary": {
             "8v/6f": 2,
@@ -2512,7 +2706,7 @@
           "cy": 33.4,
           "dx": 9.0,
           "dy": 10.4,
-          "dz": 8.2,
+          "dz": 8.6,
           "zmin": -0.5,
           "part_vf_summary": {
             "12v/8f": 3,
@@ -2533,7 +2727,7 @@
           "cy": -36.0,
           "dx": 14.6,
           "dy": 11.9,
-          "dz": 6.1,
+          "dz": 6.5,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -2550,7 +2744,7 @@
           "cy": -42.9,
           "dx": 18.6,
           "dy": 12.9,
-          "dz": 7.4,
+          "dz": 7.8,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -2567,7 +2761,7 @@
           "cy": -34.0,
           "dx": 8.7,
           "dy": 10.0,
-          "dz": 7.0,
+          "dz": 7.4,
           "zmin": 0.4,
           "part_vf_summary": {
             "12v/8f": 3,
@@ -2588,7 +2782,7 @@
           "cy": -135.6,
           "dx": 18.6,
           "dy": 12.4,
-          "dz": 7.4,
+          "dz": 7.8,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -2605,7 +2799,7 @@
           "cy": -134.7,
           "dx": 8.6,
           "dy": 12.6,
-          "dz": 6.5,
+          "dz": 6.9,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -2642,7 +2836,7 @@
           "cy": -206.6,
           "dx": 20.6,
           "dy": 13.9,
-          "dz": 8.2,
+          "dz": 8.6,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -2655,11 +2849,11 @@
           "n_verts": 246,
           "n_faces": 161,
           "n_parts": 19,
-          "cx": -739.5,
-          "cy": -189.7,
+          "cx": -742.5,
+          "cy": -191.2,
           "dx": 17.6,
           "dy": 10.6,
-          "dz": 10.6,
+          "dz": 11.1,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 6,
@@ -2672,11 +2866,11 @@
           "n_verts": 166,
           "n_faces": 109,
           "n_parts": 13,
-          "cx": -754.5,
-          "cy": -199.7,
+          "cx": -757.0,
+          "cy": -203.2,
           "dx": 8.4,
           "dy": 13.6,
-          "dz": 6.3,
+          "dz": 6.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -2698,7 +2892,7 @@
           "cy": -359.4,
           "dx": 8.4,
           "dy": 13.6,
-          "dz": 6.4,
+          "dz": 6.8,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -2715,7 +2909,7 @@
           "cy": -350.3,
           "dx": 22.6,
           "dy": 14.4,
-          "dz": 8.5,
+          "dz": 8.9,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -2732,7 +2926,7 @@
           "cy": -335.4,
           "dx": 18.6,
           "dy": 10.1,
-          "dz": 7.3,
+          "dz": 7.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -2789,7 +2983,7 @@
           "cy": 133.4,
           "dx": 8.4,
           "dy": 13.1,
-          "dz": 6.3,
+          "dz": 6.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -2806,7 +3000,7 @@
           "cy": 156.4,
           "dx": 11.0,
           "dy": 11.0,
-          "dz": 7.8,
+          "dz": 8.2,
           "zmin": 0.4,
           "part_vf_summary": {
             "16v/10f": 12
@@ -2821,7 +3015,7 @@
           "cy": 138.5,
           "dx": 20.1,
           "dy": 14.2,
-          "dz": 10.6,
+          "dz": 11.1,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 7,
@@ -2838,7 +3032,7 @@
           "cy": 120.5,
           "dx": 13.6,
           "dy": 10.4,
-          "dz": 6.8,
+          "dz": 7.2,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -2855,7 +3049,7 @@
           "cy": 133.4,
           "dx": 8.4,
           "dy": 13.1,
-          "dz": 6.3,
+          "dz": 6.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -2877,7 +3071,7 @@
           "cy": -204.4,
           "dx": 9.1,
           "dy": 16.6,
-          "dz": 6.7,
+          "dz": 7.1,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -2894,7 +3088,7 @@
           "cy": -197.3,
           "dx": 32.6,
           "dy": 16.9,
-          "dz": 12.9,
+          "dz": 13.4,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 7,
@@ -2911,7 +3105,7 @@
           "cy": -204.4,
           "dx": 9.1,
           "dy": 16.6,
-          "dz": 6.7,
+          "dz": 7.1,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -2933,7 +3127,7 @@
           "cy": 107.2,
           "dx": 21.6,
           "dy": 14.4,
-          "dz": 8.9,
+          "dz": 9.3,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -2950,7 +3144,7 @@
           "cy": 125.1,
           "dx": 18.6,
           "dy": 10.6,
-          "dz": 10.9,
+          "dz": 11.5,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 6,
@@ -2972,7 +3166,7 @@
           "cy": 558.0,
           "dx": 22.6,
           "dy": 13.9,
-          "dz": 8.9,
+          "dz": 9.3,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -2989,7 +3183,7 @@
           "cy": 590.3,
           "dx": 32.6,
           "dy": 26.8,
-          "dz": 14.3,
+          "dz": 14.9,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 8,
@@ -3014,18 +3208,18 @@
         },
         {
           "obj": "YMY_鸿慈永祜_琉璃牌坊",
-          "n_verts": 106,
-          "n_faces": 73,
-          "n_parts": 10,
+          "n_verts": 154,
+          "n_faces": 101,
+          "n_parts": 12,
           "cx": -1135.0,
           "cy": 540.9,
-          "dx": 12.0,
+          "dx": 12.7,
           "dy": 1.8,
           "dz": 8.2,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 3,
-            "16v/10f": 4,
+            "8v/6f": 1,
+            "16v/10f": 8,
             "6v/5f": 3
           }
         }
@@ -3043,7 +3237,7 @@
           "cy": 563.7,
           "dx": 9.0,
           "dy": 10.4,
-          "dz": 7.3,
+          "dz": 7.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "12v/8f": 3,
@@ -3059,7 +3253,7 @@
           "cy": 573.7,
           "dx": 17.0,
           "dy": 14.5,
-          "dz": 7.0,
+          "dz": 7.4,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -3074,7 +3268,7 @@
           "n_parts": 12,
           "cx": -982.9,
           "cy": 582.3,
-          "dx": 69.8,
+          "dx": 69.9,
           "dy": 25.4,
           "dz": 3.0,
           "zmin": 0.4,
@@ -3091,7 +3285,7 @@
           "cy": 579.8,
           "dx": 20.6,
           "dy": 12.9,
-          "dz": 8.2,
+          "dz": 8.6,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -3108,7 +3302,7 @@
           "cy": 563.7,
           "dx": 9.0,
           "dy": 10.4,
-          "dz": 7.3,
+          "dz": 7.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "12v/8f": 3,
@@ -3124,7 +3318,7 @@
           "cy": 573.7,
           "dx": 17.0,
           "dy": 14.5,
-          "dz": 7.0,
+          "dz": 7.4,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -3146,7 +3340,7 @@
           "cy": 376.7,
           "dx": 8.8,
           "dy": 13.6,
-          "dz": 7.0,
+          "dz": 7.4,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -3163,7 +3357,7 @@
           "cy": 379.8,
           "dx": 22.6,
           "dy": 14.9,
-          "dz": 12.2,
+          "dz": 12.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 7,
@@ -3180,7 +3374,7 @@
           "cy": 376.7,
           "dx": 8.8,
           "dy": 13.6,
-          "dz": 7.0,
+          "dz": 7.4,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -3202,7 +3396,7 @@
           "cy": 330.4,
           "dx": 20.6,
           "dy": 11.1,
-          "dz": 7.7,
+          "dz": 8.1,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -3224,7 +3418,7 @@
           "cy": 223.7,
           "dx": 17.6,
           "dy": 12.0,
-          "dz": 7.3,
+          "dz": 7.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -3241,7 +3435,7 @@
           "cy": 238.6,
           "dx": 16.3,
           "dy": 11.9,
-          "dz": 6.5,
+          "dz": 6.9,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -3258,7 +3452,7 @@
           "cy": 220.6,
           "dx": 8.7,
           "dy": 10.0,
-          "dz": 6.9,
+          "dz": 7.3,
           "zmin": 0.4,
           "part_vf_summary": {
             "12v/8f": 3,
@@ -3279,7 +3473,7 @@
           "cy": 290.0,
           "dx": 8.7,
           "dy": 10.0,
-          "dz": 7.0,
+          "dz": 7.4,
           "zmin": 0.4,
           "part_vf_summary": {
             "12v/8f": 3,
@@ -3295,7 +3489,7 @@
           "cy": 289.1,
           "dx": 18.6,
           "dy": 12.9,
-          "dz": 7.7,
+          "dz": 8.1,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -3317,7 +3511,7 @@
           "cy": 615.1,
           "dx": 24.6,
           "dy": 14.9,
-          "dz": 9.0,
+          "dz": 9.4,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -3334,7 +3528,7 @@
           "cy": 619.0,
           "dx": 9.0,
           "dy": 10.4,
-          "dz": 7.3,
+          "dz": 7.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "12v/8f": 3,
@@ -3355,7 +3549,7 @@
           "cy": 643.0,
           "dx": 8.7,
           "dy": 10.0,
-          "dz": 7.0,
+          "dz": 7.4,
           "zmin": 0.4,
           "part_vf_summary": {
             "12v/8f": 3,
@@ -3371,7 +3565,7 @@
           "cy": 654.1,
           "dx": 20.6,
           "dy": 13.4,
-          "dz": 7.9,
+          "dz": 8.3,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -3393,7 +3587,7 @@
           "cy": 730.0,
           "dx": 8.4,
           "dy": 12.6,
-          "dz": 6.5,
+          "dz": 6.9,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -3403,18 +3597,18 @@
         },
         {
           "obj": "YMY_鱼跃鸢飞_主殿",
-          "n_verts": 165,
-          "n_faces": 109,
-          "n_parts": 13,
+          "n_verts": 181,
+          "n_faces": 119,
+          "n_parts": 14,
           "cx": -435.0,
           "cy": 729.1,
           "dx": 17.6,
           "dy": 19.4,
-          "dz": 9.3,
+          "dz": 10.8,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
-            "16v/10f": 8,
+            "16v/10f": 9,
             "5v/5f": 1
           }
         }
@@ -3432,7 +3626,7 @@
           "cy": 683.0,
           "dx": 13.6,
           "dy": 8.6,
-          "dz": 6.2,
+          "dz": 6.6,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -3449,7 +3643,7 @@
           "cy": 685.1,
           "dx": 19.6,
           "dy": 12.9,
-          "dz": 7.5,
+          "dz": 7.9,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -3471,7 +3665,7 @@
           "cy": 635.9,
           "dx": 21.6,
           "dy": 13.9,
-          "dz": 8.2,
+          "dz": 8.6,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -3488,7 +3682,7 @@
           "cy": 631.8,
           "dx": 9.0,
           "dy": 10.4,
-          "dz": 7.3,
+          "dz": 7.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "12v/8f": 3,
@@ -3507,9 +3701,9 @@
           "n_parts": 18,
           "cx": -49.7,
           "cy": 776.1,
-          "dx": 19.6,
-          "dy": 13.2,
-          "dz": 7.9,
+          "dx": 26.6,
+          "dy": 15.9,
+          "dz": 9.4,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -3519,18 +3713,18 @@
         },
         {
           "obj": "YMY_四宜书屋_后轩",
-          "n_verts": 166,
-          "n_faces": 109,
-          "n_parts": 13,
+          "n_verts": 230,
+          "n_faces": 149,
+          "n_parts": 17,
           "cx": -49.7,
-          "cy": 792.0,
-          "dx": 15.6,
-          "dy": 9.1,
-          "dz": 6.7,
+          "cy": 794.0,
+          "dx": 20.6,
+          "dy": 11.6,
+          "dz": 8.3,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
-            "16v/10f": 8,
+            "16v/10f": 12,
             "6v/5f": 1
           }
         }
@@ -3548,7 +3742,7 @@
           "cy": 753.1,
           "dx": 15.6,
           "dy": 12.4,
-          "dz": 8.6,
+          "dz": 9.0,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -3565,7 +3759,7 @@
           "cy": 747.1,
           "dx": 26.6,
           "dy": 15.9,
-          "dz": 13.0,
+          "dz": 13.6,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 7,
@@ -3597,7 +3791,7 @@
           "cy": 768.0,
           "dx": 24.6,
           "dy": 12.6,
-          "dz": 9.0,
+          "dz": 9.4,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -3614,7 +3808,7 @@
           "cy": 741.1,
           "dx": 15.6,
           "dy": 12.4,
-          "dz": 8.6,
+          "dz": 9.0,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -3636,7 +3830,7 @@
           "cy": 441.9,
           "dx": 8.7,
           "dy": 10.0,
-          "dz": 7.0,
+          "dz": 7.4,
           "zmin": 0.4,
           "part_vf_summary": {
             "12v/8f": 3,
@@ -3652,7 +3846,7 @@
           "cy": 439.9,
           "dx": 13.4,
           "dy": 20.6,
-          "dz": 8.2,
+          "dz": 8.6,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -3674,7 +3868,7 @@
           "cy": 594.4,
           "dx": 21.6,
           "dy": 13.9,
-          "dz": 8.5,
+          "dz": 8.9,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -3691,7 +3885,7 @@
           "cy": 591.3,
           "dx": 9.0,
           "dy": 10.4,
-          "dz": 7.3,
+          "dz": 7.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "12v/8f": 3,
@@ -3710,9 +3904,9 @@
           "n_parts": 14,
           "cx": 143.0,
           "cy": 338.0,
-          "dx": 15.0,
-          "dy": 15.0,
-          "dz": 11.4,
+          "dx": 14.8,
+          "dy": 14.8,
+          "dz": 11.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "16v/10f": 14
@@ -3727,7 +3921,7 @@
           "cy": 328.5,
           "dx": 3.2,
           "dy": 9.4,
-          "dz": 4.3,
+          "dz": 4.6,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 2,
@@ -3744,7 +3938,7 @@
           "cy": 340.1,
           "dx": 24.6,
           "dy": 15.4,
-          "dz": 12.5,
+          "dz": 13.1,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 7,
@@ -3761,7 +3955,7 @@
           "cy": 323.0,
           "dx": 17.6,
           "dy": 10.1,
-          "dz": 7.5,
+          "dz": 7.9,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -3778,7 +3972,7 @@
           "cy": 328.5,
           "dx": 3.2,
           "dy": 9.4,
-          "dz": 4.3,
+          "dz": 4.6,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 2,
@@ -3795,7 +3989,7 @@
           "cy": 372.0,
           "dx": 11.1,
           "dy": 12.8,
-          "dz": 8.2,
+          "dz": 8.6,
           "zmin": 0.4,
           "part_vf_summary": {
             "12v/8f": 3,
@@ -3811,7 +4005,7 @@
           "cy": 384.0,
           "dx": 12.6,
           "dy": 8.1,
-          "dz": 6.5,
+          "dz": 6.9,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -3833,7 +4027,7 @@
           "cy": 226.2,
           "dx": 20.6,
           "dy": 13.4,
-          "dz": 8.1,
+          "dz": 8.5,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -3850,7 +4044,7 @@
           "cy": 231.1,
           "dx": 8.7,
           "dy": 10.0,
-          "dz": 7.0,
+          "dz": 7.4,
           "zmin": 0.4,
           "part_vf_summary": {
             "12v/8f": 3,
@@ -3871,7 +4065,7 @@
           "cy": 65.2,
           "dx": 18.6,
           "dy": 12.9,
-          "dz": 7.7,
+          "dz": 8.1,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -3888,7 +4082,7 @@
           "cy": 72.1,
           "dx": 12.6,
           "dy": 8.4,
-          "dz": 6.3,
+          "dz": 6.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -3910,7 +4104,7 @@
           "cy": 32.7,
           "dx": 19.6,
           "dy": 12.9,
-          "dz": 10.2,
+          "dz": 10.7,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 7,
@@ -3927,7 +4121,7 @@
           "cy": 35.6,
           "dx": 10.4,
           "dy": 10.4,
-          "dz": 7.2,
+          "dz": 7.6,
           "zmin": 0.4,
           "part_vf_summary": {
             "16v/10f": 12
@@ -3947,7 +4141,7 @@
           "cy": 539.2,
           "dx": 14.4,
           "dy": 23.6,
-          "dz": 10.9,
+          "dz": 11.4,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 7,
@@ -3964,7 +4158,7 @@
           "cy": 558.2,
           "dx": 13.6,
           "dy": 8.6,
-          "dz": 6.6,
+          "dz": 7.0,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -3981,7 +4175,7 @@
           "cy": 520.2,
           "dx": 9.4,
           "dy": 10.8,
-          "dz": 7.5,
+          "dz": 7.9,
           "zmin": 0.4,
           "part_vf_summary": {
             "12v/8f": 3,
@@ -4002,7 +4196,7 @@
           "cy": 561.8,
           "dx": 8.8,
           "dy": 14.6,
-          "dz": 6.7,
+          "dz": 7.1,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -4019,7 +4213,7 @@
           "cy": 565.9,
           "dx": 24.6,
           "dy": 14.9,
-          "dz": 10.9,
+          "dz": 11.4,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 7,
@@ -4036,7 +4230,7 @@
           "cy": 546.8,
           "dx": 8.8,
           "dy": 14.6,
-          "dz": 6.7,
+          "dz": 7.1,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
@@ -4058,7 +4252,7 @@
           "cy": 352.1,
           "dx": 11.2,
           "dy": 11.2,
-          "dz": 7.6,
+          "dz": 8.0,
           "zmin": 0.4,
           "part_vf_summary": {
             "16v/10f": 12
@@ -4073,7 +4267,7 @@
           "cy": 345.2,
           "dx": 22.6,
           "dy": 16.4,
-          "dz": 12.6,
+          "dz": 13.2,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 7,
@@ -4095,7 +4289,7 @@
           "cy": -30.9,
           "dx": 20.6,
           "dy": 13.4,
-          "dz": 8.2,
+          "dz": 8.6,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -4112,7 +4306,7 @@
           "cy": -30.0,
           "dx": 9.0,
           "dy": 10.4,
-          "dz": 7.2,
+          "dz": 7.6,
           "zmin": 0.4,
           "part_vf_summary": {
             "12v/8f": 3,
@@ -4130,10 +4324,10 @@
           "n_faces": 155,
           "n_parts": 18,
           "cx": -190.6,
-          "cy": -255.0,
-          "dx": 20.6,
-          "dy": 13.4,
-          "dz": 8.1,
+          "cy": -262.0,
+          "dx": 26.6,
+          "dy": 15.4,
+          "dz": 9.2,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 5,
@@ -4143,18 +4337,18 @@
         },
         {
           "obj": "YMY_洞天深处_后书房",
-          "n_verts": 166,
-          "n_faces": 109,
-          "n_parts": 13,
+          "n_verts": 230,
+          "n_faces": 149,
+          "n_parts": 17,
           "cx": -190.6,
-          "cy": -242.1,
-          "dx": 16.6,
-          "dy": 9.4,
-          "dz": 6.8,
+          "cy": -243.1,
+          "dx": 20.6,
+          "dy": 11.6,
+          "dz": 8.3,
           "zmin": 0.4,
           "part_vf_summary": {
             "8v/6f": 4,
-            "16v/10f": 8,
+            "16v/10f": 12,
             "6v/5f": 1
           }
         },
@@ -4165,8 +4359,8 @@
           "n_parts": 10,
           "cx": -190.6,
           "cy": -256.1,
-          "dx": 44.8,
-          "dy": 40.8,
+          "dx": 56.8,
+          "dy": 48.8,
           "dz": 3.4,
           "zmin": 0.4,
           "part_vf_summary": {

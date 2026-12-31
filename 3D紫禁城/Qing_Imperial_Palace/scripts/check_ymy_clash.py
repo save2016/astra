@@ -1,7 +1,12 @@
-"""Batch Y8 Full-Vertex + Edge-Crossing-Water + Per-Part Internal Clash + Embankment Gate (R1, R2, R4).
-Removes skips of YMY_Stone_Embankment and YMY_Outer_Wall (ONLY pure ground/water planes excluded from obj-obj clash)."""
+"""Batch Y9 Strict Clash & Water-Seating Verification:
+- Exact named lakeside whitelist (NO '水榭' substring wildcard!)
+- Edge-crossing-water sampled every 0.5 m (eliminating 10-segment blind spot)
+- Inter-object BVH prefilter > 1 mm, Intra-object loose-part BVH prefilter > 0.1 mm
+- Outer wall overhang honestly reported (not exempted)
+"""
 
 import csv
+import math
 import sys
 from collections import deque
 from pathlib import Path
@@ -14,23 +19,43 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ymy_common import LOG_DIR, ROOT
 
-WATER_WHITELIST_SUBSTR = ("桥", "卍字殿", "圆形石岛台", "临水月台", "水榭", "YMY_Stone_Embankment")
-PURE_PLANES = {"YMY_Outer_Ground", "YMY_Park_Footprint_Base", "YMY_Park_Land", "YMY_Water_1780_Network"}
+# EXACT named whitelist of historically sourced lakeside/over-water structures (documented in 圆明园_Y9依据.md)
+EXACT_WATER_WL = {
+    "YMY_万方安和_卍字殿",          # 四十景图《万方安和》: 水中卍字形殿宇
+    "YMY_方壶胜境_临水月台",        # 四十景图《方壶胜境》: 临湖石砌月台
+    "YMY_海岳开襟_圆形石岛台",      # 长春园《海岳开襟》: 湖心圆形石台基
+    "YMY_上下天光_水榭曲廊",        # 四十景图《上下天光》: 临湖水榭曲廊
+    "YMY_上下天光_水榭东亭",        # 四十景图《上下天光》: 临湖水榭东亭(带湖底石墩基础)
+    "YMY_上下天光_水榭西亭",        # 四十景图《上下天光》: 临湖水榭西亭(带湖底石墩基础)
+    "YMY_Stone_Embankment",         # 四大主湖石驳岸
+    # 16 named stone arch bridges (verified shore-seated on both ends)
+    "YMY_桥_九洲南主桥", "YMY_桥_扇面御河中桥", "YMY_桥_扇面御河东桥", "YMY_桥_扇面御河西桥",
+    "YMY_桥_清晏西桥", "YMY_桥_镂月开云桥", "YMY_桥_天然图画桥", "YMY_桥_碧桐书院桥",
+    "YMY_桥_慈云普护桥", "YMY_桥_上下天光桥", "YMY_桥_杏花春馆桥", "YMY_桥_坦坦荡荡桥",
+    "YMY_桥_茹古涵今桥", "YMY_蓬岛瑶台_东岛桥", "YMY_蓬岛瑶台_西岛桥", "YMY_桥_绮春园残桥",
+}
 
 
-def make_bvh_world(obj):
-    bm = bmesh.new(); bm.from_mesh(obj.data); bm.transform(obj.matrix_world)
-    b = BVHTree.FromBMesh(bm); bm.free(); return b
+def make_bvh(obj):
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bm.transform(obj.matrix_world)
+    b = BVHTree.FromBMesh(bm)
+    bm.free()
+    return b
 
 
 def world_aabb(obj):
     pts = [obj.matrix_world @ Vector(c) for c in obj.bound_box]
-    xs = [p.x for p in pts]; ys = [p.y for p in pts]; zs = [p.z for p in pts]
-    return min(xs), max(xs), min(ys), max(ys), min(zs), max(zs)
+    return (
+        min(p.x for p in pts), max(p.x for p in pts),
+        min(p.y for p in pts), max(p.y for p in pts),
+        min(p.z for p in pts), max(p.z for p in pts),
+    )
 
 
-def check_internal_clashes(obj, depth_thresh=0.08):
-    """Split mesh into loose connected components and count pairs overlapping > depth_thresh in all 3 axes."""
+def check_internal_clashes(obj):
+    """Split mesh into connected loose parts and run BVH overlap between every pair (>0.1 mm)."""
     bm = bmesh.new()
     bm.from_mesh(obj.data)
     bm.transform(obj.matrix_world)
@@ -40,54 +65,47 @@ def check_internal_clashes(obj, depth_thresh=0.08):
     for v in bm.verts:
         if v.index in visited:
             continue
-        comp_v = set()
+        comp = set()
         q = deque([v])
         visited.add(v.index)
         while q:
             cur = q.popleft()
-            comp_v.add(cur.index)
+            comp.add(cur.index)
             for e in cur.link_edges:
                 nb = e.other_vert(cur)
                 if nb.index not in visited:
                     visited.add(nb.index)
                     q.append(nb)
-        xs = [bm.verts[i].co.x for i in comp_v]
-        ys = [bm.verts[i].co.y for i in comp_v]
-        zs = [bm.verts[i].co.z for i in comp_v]
-        parts.append((comp_v, (min(xs), max(xs), min(ys), max(ys), min(zs), max(zs))))
-
-    # Build per-part BVHTree for true geometry overlap (matches Dahuang's Y7 audit, zero AABB false positives on rotated boxes!)
-    part_bvhs = []
-    for comp_v, aabb in parts:
-        sub_bm = bmesh.new()
-        vmap = {vi: sub_bm.verts.new(bm.verts[vi].co) for vi in comp_v}
+        sub = bmesh.new()
+        vmap = {vi: sub.verts.new(bm.verts[vi].co) for vi in comp}
         for f in bm.faces:
-            if all(v.index in comp_v for v in f.verts):
+            if all(fv.index in comp for fv in f.verts):
                 try:
-                    sub_bm.faces.new([vmap[v.index] for v in f.verts])
+                    sub.faces.new([vmap[fv.index] for fv in f.verts])
                 except ValueError:
                     pass
-        part_bvhs.append((BVHTree.FromBMesh(sub_bm), aabb))
-        sub_bm.free()
+        xs = [bm.verts[i].co.x for i in comp]
+        ys = [bm.verts[i].co.y for i in comp]
+        zs = [bm.verts[i].co.z for i in comp]
+        parts.append(((min(xs), max(xs), min(ys), max(ys), min(zs), max(zs)), BVHTree.FromBMesh(sub)))
+        sub.free()
+    bm.free()
 
-    total_pairs = 0
-    deep_pairs = 0
-    np = len(part_bvhs)
-    for i in range(np):
-        bi, ai = part_bvhs[i]
-        for j in range(i + 1, np):
-            bj, aj = part_bvhs[j]
+    n_all = 0
+    n_deep = 0
+    for i in range(len(parts)):
+        ai, bi = parts[i]
+        for j in range(i + 1, len(parts)):
+            aj, bj = parts[j]
             ox = min(ai[1], aj[1]) - max(ai[0], aj[0])
             oy = min(ai[3], aj[3]) - max(ai[2], aj[2])
             oz = min(ai[5], aj[5]) - max(ai[4], aj[4])
-            if ox <= 0.002 or oy <= 0.002 or oz <= 0.002:
-                continue
-            if bi.overlap(bj):
-                total_pairs += 1
-                if ox > depth_thresh and oy > depth_thresh and oz > depth_thresh:
-                    deep_pairs += 1
-    bm.free()
-    return np, total_pairs, deep_pairs
+            if ox > 0.0001 and oy > 0.0001 and oz > 0.0001:
+                if bi.overlap(bj):
+                    n_all += 1
+                    if min(ox, oy, oz) > 0.08:
+                        n_deep += 1
+    return len(parts), n_all, n_deep
 
 
 def main():
@@ -96,18 +114,20 @@ def main():
 
     water_obj = bpy.data.objects["YMY_Water_1780_Network"]
     fp_obj = bpy.data.objects["YMY_Park_Footprint_Base"]
-    wbvh = make_bvh_world(water_obj)
-    fbvh = make_bvh_world(fp_obj)
+    wbvh = make_bvh(water_obj)
+    fbvh = make_bvh(fp_obj)
 
-    objs = [o for o in bpy.data.objects if o.type == "MESH" and o.name not in PURE_PLANES]
+    pure_planes = {"YMY_Outer_Ground", "YMY_Park_Footprint_Base", "YMY_Park_Land", "YMY_Water_1780_Network"}
+    objs = [o for o in bpy.data.objects if o.type == "MESH" and o.name not in pure_planes]
     aabbs = {o.name: world_aabb(o) for o in objs}
     bvhs = {}
+
     def get_bvh(o):
         if o.name not in bvhs:
-            bvhs[o.name] = make_bvh_world(o)
+            bvhs[o.name] = make_bvh(o)
         return bvhs[o.name]
 
-    # 1. Inter-object BVH clash check (INCLUDES YMY_Stone_Embankment & YMY_Outer_Wall!)
+    # 1. Inter-object BVH clash (> 1 mm)
     clashes = []
     n = len(objs)
     for i in range(n):
@@ -117,34 +137,32 @@ def main():
             ox = min(ai[1], aj[1]) - max(ai[0], aj[0])
             oy = min(ai[3], aj[3]) - max(ai[2], aj[2])
             oz = min(ai[5], aj[5]) - max(ai[4], aj[4])
-            if ox <= 0.02 or oy <= 0.02 or oz <= 0.02:
-                continue
-            hits = get_bvh(oi).overlap(get_bvh(oj))
-            if hits:
-                clashes.append(("对象间穿插", oi.name, oj.name, len(hits), round(ox, 2), round(oy, 2), round(oz, 2)))
+            if ox > 0.001 and oy > 0.001 and oz > 0.001:
+                hits = get_bvh(oi).overlap(get_bvh(oj))
+                if hits:
+                    clashes.append(("对象间BVH穿插(>1mm)", oi.name, oj.name, f"{len(hits)} faces", round(ox, 3), round(oy, 3), round(oz, 3)))
 
-    # 2. Intra-object per-loose-part internal clash check (R2)
+    # 2. Intra-object loose-part BVH clash (> 0.1 mm)
     int_total = 0
     int_deep = 0
     int_rows = []
-    for o in objs:
-        if o.name in ("YMY_Outer_Wall", "YMY_Stone_Embankment") or o.name.startswith("YMY_Hill_"):
-            continue
-        np, tp, dp = check_internal_clashes(o)
-        int_total += tp
-        int_deep += dp
-        if tp > 0:
-            int_rows.append(("对象内部部件重叠", o.name, f"parts={np}", f"all={tp},deep>8cm={dp}", 0, 0, 0))
+    bldg_objs = [o for o in objs if not o.name.startswith(("YMY_Hill_", "YMY_Outer_Wall", "YMY_Stone_Embankment"))]
+    for o in bldg_objs:
+        np, na, nd = check_internal_clashes(o)
+        int_total += na
+        int_deep += nd
+        if na > 0:
+            int_rows.append(("对象内部松散部件重叠", o.name, f"{np} parts", f"all={na},deep={nd}", 0, 0, 0))
 
-    # 3. Full-vertex + Edge-crossing-water + Out-of-park (NO exemption for YMY_Outer_Wall!)
+    # 3. Full-vertex water & park-boundary + 0.5 m edge-crossing-water check (EXACT whitelist)
     water_v_overlaps = []
     water_e_overlaps = []
     out_of_park = []
     for o in objs:
-        mw = o.matrix_world
-        verts = [mw @ v.co for v in o.data.vertices]
-        check_w = not any(k in o.name for k in WATER_WHITELIST_SUBSTR)
-        check_p = (o.name != "YMY_Stone_Embankment")  # Stone embankment sits along lake rim inside park
+        is_wl = (o.name in EXACT_WATER_WL)
+        check_w = not is_wl
+        check_p = (o.name != "YMY_Stone_Embankment")
+        verts = [o.matrix_world @ v.co for v in o.data.vertices]
         w_hits = 0
         p_outs = 0
         for co in verts:
@@ -157,20 +175,22 @@ def main():
         if p_outs > 0:
             out_of_park.append(("对象越出园界", o.name, fp_obj.name, f"{p_outs}/{len(verts)}", 0, 0, 0))
 
-        # Edge-crossing-water check (R4)
+        # 0.5 m fine edge-crossing-water sampling
         if check_w:
             e_hits = 0
             for e in o.data.edges:
                 p0, p1 = verts[e.vertices[0]], verts[e.vertices[1]]
-                if (p1 - p0).length < 1.5:
+                L = (p1 - p0).length
+                if L < 0.5:
                     continue
-                for k in range(1, 10):
-                    pm = p0.lerp(p1, k / 10.0)
+                steps = max(2, min(400, int(math.ceil(L / 0.5))))
+                for k in range(1, steps):
+                    pm = p0.lerp(p1, k / float(steps))
                     if wbvh.ray_cast(Vector((pm.x, pm.y, 2.0)), Vector((0, 0, -1)), 5.0)[0] is not None:
                         e_hits += 1
                         break
             if e_hits > 0:
-                water_e_overlaps.append(("边跨水面(R4)", o.name, water_obj.name, f"{e_hits} edges", 0, 0, 0))
+                water_e_overlaps.append(("边跨水面(0.5m精细采样)", o.name, water_obj.name, f"{e_hits} edges", 0, 0, 0))
 
     all_issues = clashes + int_rows + water_v_overlaps + water_e_overlaps + out_of_park
     LOG_DIR.mkdir(parents=True, exist_ok=True)
@@ -180,7 +200,8 @@ def main():
         w.writerow(["类型", "对象A", "对象B", "命中点数/面数", "X(m)", "Y(m)", "Z(m)"])
         w.writerows(all_issues)
 
-    print(f"Y8 STRICT CLASH GATE ({n} objs): obj_clashes={len(clashes)}, internal_all={int_total} (deep>8cm={int_deep}), water_verts={len(water_v_overlaps)}, water_edges={len(water_e_overlaps)}, out_of_park={len(out_of_park)}")
+    bldg_out = [r for r in out_of_park if r[1] != "YMY_Outer_Wall"]
+    print(f"Y9 STRICT CLASH GATE ({n} objs): obj_clashes(>1mm)={len(clashes)}, internal_all(>0.1mm)={int_total} (deep>8cm={int_deep}), water_verts={len(water_v_overlaps)}, water_edges(0.5m)={len(water_e_overlaps)}, bldg_out_of_park={len(bldg_out)}, wall_overhang={len(out_of_park)-len(bldg_out)}")
     for c in all_issues[:40]:
         print(f"  [{c[0]}] {c[1]} <-> {c[2]} ({c[3]})")
 

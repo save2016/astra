@@ -48,8 +48,8 @@ def build_jiuzhou_module():
     # =========================================================================
     p = new_parts()
     add_box(p["YMY_Marble"], -566.7, -666.0, LAND_Z, 42.6, 2.2, 0.9)
-    add_box(p["YMY_RedWall"], -566.7, -666.0, LAND_Z + 0.91, 41.2, 1.4, 5.2)
-    add_box(p["YMY_YellowTile"], -566.7, -666.0, LAND_Z + 6.12, 42.4, 2.0, 0.8)
+    add_box(p["YMY_RedWall"], -566.7, -666.0, LAND_Z + 0.9005, 41.2, 1.4, 5.2)
+    add_box(p["YMY_YellowTile"], -566.7, -666.0, LAND_Z + 6.1010, 42.4, 2.0, 0.8)
     merge_part_bmeshes("YMY_大宫门_大影壁", p, col_court)
 
     build_chinese_hall(col_court, "YMY_大宫门_正门", -566.7, -532.0, LAND_Z, 26.0, 12.0, 5.4, 3.6, 1.1, "xieshan", "YMY_YellowTile", double_eave=True, bays=5)
@@ -176,8 +176,8 @@ def build_jiuzhou_module():
     # 5.8 茹古涵今 (OSM: -739.5, -205.7) — 韶景轩 + 富春楼
     rx, ry = lm_xy(osm, "茹古涵今", (-739.5, -205.7))
     build_chinese_hall(col_jz, "YMY_茹古涵今_主殿", rx, ry, LAND_Z, 18.0, 9.5, 4.2, 2.8, 0.8, "xieshan", "YMY_GreyTile", bays=5)
-    build_chinese_hall(col_jz, "YMY_茹古涵今_富春楼", rx, ry + 16.0, LAND_Z, 15.0, 8.0, 4.6, 2.9, 0.8, "xieshan", "YMY_GreyTile", double_eave=True, bays=5, stairs=False)
-    build_chinese_hall(col_jz, "YMY_茹古涵今_西配房", rx - 15.0, ry + 6.0, LAND_Z, 11.0, 5.8, 3.3, 2.1, 0.55, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, stairs=False)
+    build_chinese_hall(col_jz, "YMY_茹古涵今_富春楼", rx - 3.0, ry + 14.5, LAND_Z, 15.0, 8.0, 4.6, 2.9, 0.8, "xieshan", "YMY_GreyTile", double_eave=True, bays=5, stairs=False)
+    build_chinese_hall(col_jz, "YMY_茹古涵今_西配房", rx - 17.5, ry + 2.5, LAND_Z, 11.0, 5.8, 3.3, 2.1, 0.55, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, stairs=False)
 
     # =========================================================================
     # 6. 长春仙馆 (OSM: -725.0, -349.4)

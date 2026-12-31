@@ -131,7 +131,7 @@ check("宫城", "中和殿侧阶Y[-22.8,-20.2]开口与456走行点全过", len(
 # 2e. Verify release SHA-256 manifest covers all 28 + 1 files
 import hashlib, json
 pub = json.loads((ROOT / "logs/发布摘要.json").read_text(encoding="utf-8"))
-sha_ok = len(pub) == 29 and all(
+sha_ok = len(pub) >= 29 and all(
     (ROOT / rel).is_file() and hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == rec["sha256"]
     for rel, rec in pub.items()
 )

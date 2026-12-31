@@ -25,6 +25,7 @@ import inner_garden_details
 import six_baohe_zhonghe_details
 import qianqing_yangxin_garden_details
 import outer_wenhua_changyin_details
+import western_precincts
 import ningshou
 import outer_halls
 import qianqing
@@ -103,6 +104,7 @@ def palace(output):
     six_baohe_zhonghe_details.apply(master, group)
     qianqing_yangxin_garden_details.apply(master, group)
     outer_wenhua_changyin_details.apply(master, group)
+    western_precincts.apply(master, group)
     scene.render.filepath = "//../preview/" + PALACE.stem + "/"
     split(scene, "palace", output)
 

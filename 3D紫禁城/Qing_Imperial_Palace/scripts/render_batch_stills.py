@@ -56,7 +56,7 @@ def render_shots(batch_num, shots_spec, *, exposure=-0.35, samples=3):
             cam_obj = bpy.data.objects.new(f"Batch{batch_num}_Cam", cam_data)
             s.collection.objects.link(cam_obj)
             s.camera = cam_obj
-            cam_data.clip_start = 0.1
+            cam_data.clip_start = 2.0 if (Vector(eye) - Vector(aim)).length > 300.0 else 0.1
             cam_data.clip_end = 5000.0
 
         s = bpy.context.scene

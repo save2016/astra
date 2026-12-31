@@ -288,10 +288,12 @@ def apply(master, group):
     _strip_bvh_overlaps(
         "03_InnerCourt_Palaces",
         [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("乾清") or o.name.startswith("养心") or o.name.startswith("养寝"))],
+        legacy_obj_filter={"InnerCourt_caihua", "InnerCourt_yellow_tile", "InnerCourt_red_wood", "InnerCourt_red_wall"},
     )
     _strip_bvh_overlaps(
         "04_ImperialGarden",
         [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("天一·") or o.name.startswith("堆秀·") or o.name.startswith("御园·") or o.name.startswith("御花园·") or o.name.startswith("柏·"))],
+        legacy_obj_filter={"ImperialGarden_red_wall", "ImperialGarden_marble"},
     )
     _strip_bvh_overlaps(
         "01_OuterDefenses_Moat_Walls",
@@ -327,16 +329,18 @@ def apply(master, group):
     )
     _strip_bvh_overlaps(
         "03_InnerCourt_Palaces",
-        ["交泰·四角攒尖与金顶", "坤宁·重檐庑殿与正脊", "后三宫·连台收口与栏端"],
-        legacy_obj_filter={"InnerCourt_red_wood", "InnerCourt_marble"},
+        ["交泰·四角攒尖与金顶", "坤宁·重檐庑殿与正脊"],
+        legacy_obj_filter={"InnerCourt_red_wood"},
     )
     # Nudge V6 flowerbeds that overlap V4 trees or ImperialGarden_royal_walkway
-    for fl_name, dx, dy in [("V6_FL_0", 2.2, 0.0), ("V6_FL_4", -1.6, -1.6), ("V6_FL_18", 2.2, 0.0)]:
+    for fl_name, dx, dy in [("V6_FL_0", 2.2, 0.0), ("V6_FL_3", 2.4, 0.0), ("V6_FL_4", -3.2, -2.5), ("V6_FL_18", 4.5, 0.0)]:
         flo = bpy.data.objects.get(fl_name)
         if flo is not None and flo.library is None:
             flo.location.x += dx
             flo.location.y += dy
+    # Keep 13_内廷与门厅 floor slab intact for check_yangxin.py furniture support
     _strip_bvh_overlaps(
-        "13_内廷与门厅",
-        [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("养寝") or o.name.startswith("养心殿") or o.name == "ImperialGarden_royal_walkway")],
+        "02_OuterCourt_ThreeGreatHalls",
+        [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("中和") or o.name.startswith("保和"))],
+        legacy_obj_filter={"OuterCourt_red_wood", "OuterCourt_yellow_tile", "OuterCourt_caihua"},
     )

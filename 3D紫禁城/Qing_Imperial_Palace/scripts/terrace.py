@@ -104,7 +104,7 @@ def flight(group, label, at, y, angle, level, run, half, steps, ramp=None):
         thickness = 1.70 if side == "保和" and level == 0 else 0.34
         # The structural core follows the underside, including the buried toe.
         pad = thickness * length / run
-        slope(m, MARBLE, 0, width, 0, run, max(low + 0.002, low - pad), max(low + 0.02, high - pad), low + 0.002)
+        slope(m, MARBLE, 0, width, 0, run, low - pad, high - pad, low - pad - 0.16)
         carving = Carving(width, length, 0.011 if length > 9 else 0.014).draw(side, n)
         carving.install(
             label + "·御路石", group, (at, y, low), atan2(RISE, run), side == "保和", thickness

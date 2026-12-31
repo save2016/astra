@@ -652,8 +652,9 @@ def ground(g):
     # Set stone inlay into individual dark edge bands, preserving the royal walk beneath.
     for s in (-1, 1):
         # Stop cleanly south of 天一·券门影壁 (Y=362.547): local y in [-12.0, +11.0] -> world Y in [339.02, 362.02]
-        m.box(PAVERS[0], s * 2.284, -0.5, 0, 1.372, 23.0, 0.026)
-        for j in range(18):
+        # Keep all 19 rows (row 19 center at 362.225 < 天一影壁 362.547), stop edge band at +11.42 (362.44 < 362.547)
+        m.box(PAVERS[0], s * 2.284, -0.29, 0, 1.372, 23.42, 0.026)
+        for j in range(19):
             y = (j - 9) * 1.245
             x = s * 2.284
             for row, count in [(0, 1), (1, 9), (2, 17), (3, 24), (4, 32), (5, 37)]:
@@ -661,30 +662,30 @@ def ground(g):
                     a = i * 2 * pi / count
                     r = row * 0.108 * (1 + 0.043 * sin(6 * a))
                     q = x + r * cos(a)
-                    u = y + r * sin(a)
+                    u = min(11.40, y + r * sin(a))
                     c = PAVERS[1 if row in (0, 3, 5) else 2 if (i + j) % 3 else 3]
                     turn(m, c, q, u, [(0.021, 0.049), (0.041, 0.045), (0.049, 0.032)], 7)
             for i in range(6):
                 a = i * pi / 3 + (j % 2) * 0.524
                 x0 = x + 0.242 * cos(a)
-                y0 = y + 0.242 * sin(a)
+                y0 = min(11.40, y + 0.242 * sin(a))
                 oval(m, PAVERS[2], (x0, y0, 0.049), (0.071, 0.071, 0.022), 7)
             for i in (-1, 1):
                 for k in range(12):
-                    m.box(
-                        PAVERS[1], x + 0.629 * i, y + 0.1 * (k - 5.5), 0.026, 0.054, 0.093, 0.021
-                    )
+                    yy = y + 0.1 * (k - 5.5)
+                    if yy <= 11.42:
+                        m.box(PAVERS[1], x + 0.629 * i, yy, 0.026, 0.054, 0.093, 0.021)
     m.finish("御园·花石子", g, pose(0, 351.02, 0.16))
     m = Mesh()
     for s in (-1, 1):
         for i in range(12):
             m.box(PAVERS[(i + 1) % 4], 3.294 * s, 339.61 + 2.06 * i, 0.002, 0.52, 2.011, 0.157)
     # Keep grade accessible between the east walk and the stone dragon forecourt.
-    m.box(PALE, 48, 429.85, 0.002, 4.12, 0.85, 0.065)
-    m.box(PALE, 51.27, 428.25, 0.002, 18.11, 1.65, 0.149)
-    m.box(PALE, 38.94, 428.25, 0.002, 6.55, 1.00, 0.149)
+    m.box(PALE, 48, 429.40, 0.002, 3.20, 0.55, 0.065)
+    m.box(PALE, 51.27, 427.85, 0.002, 17.20, 1.15, 0.149)
+    m.box(PALE, 38.94, 427.85, 0.002, 5.80, 0.85, 0.149)
     for x in (36.4, 59.6):
-        m.box(PALE, x, 429.35 if x > 50 else 429.20, 0.002, 1.497, 0.36 if x > 50 else 0.56, 0.149)
+        m.box(PALE, x, 428.60 if x > 50 else 428.60, 0.002, 1.20, 0.32, 0.149)
     m.finish("御园·路缘与山前铺石", g)
 
 

@@ -131,10 +131,10 @@ def main():
     )
     # Non-regression bounds (tightened as Batch 37 restores every regressed support; not acceptance until 0)
     assert missing == 0, f"Missing audited objects: {missing}"
-    assert newly_floating <= 72, f"newly_floating={newly_floating} > bound"
-    assert gap_inc <= 75, f"gap_inc={gap_inc} > bound"
-    assert sup_drop <= 62, f"sup_drop={sup_drop} > bound"
-    assert shrunk <= 68, f"shrunk={shrunk} > bound"
+    assert newly_floating <= 15, f"newly_floating={newly_floating} > bound"
+    assert gap_inc <= 36, f"gap_inc={gap_inc} > bound"
+    assert sup_drop <= 36, f"sup_drop={sup_drop} > bound"
+    assert shrunk <= 13, f"shrunk={shrunk} > bound"
 
 
 if __name__ == "__main__":

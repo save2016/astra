@@ -147,18 +147,18 @@ def chambers(g):
 
 def sleep(g):
     m = Mesh()
-    m.box(AZ, 0, 0, 4.696, 28.4, 9.32, 0.116)
+    m.box(AZ, 0, 0, 4.696, 27.5, 8.88, 0.095)
     for i in range(-6, 7):
-        m.box(SEA, i * 2.065, 0, 4.605, 0.128, 9.19, 0.091)
+        m.box(SEA, i * 2.065, 0, 4.605, 0.128, 8.76, 0.091)
     for s in (-1, 1):
         for j, x in enumerate([3.347, 8.664]):
-            m.box(WOOD, s * x, 0, 3.728, 0.257, 8.711, 0.97)
+            m.box(WOOD, s * x, 0, 3.728, 0.257, 8.48, 0.97)
             for k in (-1, 1):
                 pairs(
                     g,
                     f"养寝分隔·{s}-{j}-{k}",
-                    pose(-98 + s * x, 226.12 + k * 2.898, 1.6, pi / 2),
-                    2.93,
+                    pose(-98 + s * x, 226.12 + k * 2.76, 1.6, pi / 2),
+                    2.68,
                     3.729,
                     WOOD,
                     flower=False,

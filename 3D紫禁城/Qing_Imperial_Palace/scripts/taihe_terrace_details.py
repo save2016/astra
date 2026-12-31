@@ -43,40 +43,46 @@ def _build_taihe_ridge_and_chiwen(col):
     # Host 太和殿·正脊 top Z=32.560, X in [-14.560, 14.560]; 东/西正吻 X in +/-[13.207, 15.894], Y in [-75.470, -74.530], Z in [31.650, 35.050]
     z_top = 32.562
 
-    # 1. Glazed ridge tile joint ribs seated cleanly ON TOP of 正脊 (|X| <= 12.6, clear of chiwen |X|>=13.207)
-    for i in range(-8, 9):
-        rx = i * 1.48
-        m.box(GLAZE, rx, cy, z_top, 0.14, 0.70, 0.16)
-        if i % 2 == 0 and i != 0:
-            m.box(GOLD, rx, cy - 0.39, z_top + 0.02, 0.36, 0.05, 0.14)
-            m.box(GOLD, rx, cy + 0.39, z_top + 0.02, 0.36, 0.05, 0.14)
+    # 1. Glazed ridge tile joint ribs & dragon-scroll plaques seated cleanly ON TOP of 正脊 (|X| <= 12.4, clear of chiwen |X|>=13.207)
+    for i in range(-9, 10):
+        rx = i * 1.36
+        m.box(GLAZE, rx, cy, z_top, 0.22, 0.72, 0.24)
+        m.box(GOLD, rx, cy, z_top + 0.24, 0.18, 0.66, 0.08)
+        if i != 0:
+            for sy in (-1, 1):
+                m.box(GOLD, rx, cy + sy * 0.40, z_top + 0.02, 0.46, 0.06, 0.22)
 
     # 2. Central gilded ridge lotus-pearl medallion (top EXACTLY 33.130 m for check_taihe_terrace_details)
-    m.box(GLAZE, 0.0, cy, z_top, 0.92, 0.80, 0.16)
+    m.box(GLAZE, 0.0, cy, z_top, 1.12, 0.84, 0.18)
+    m.box(GOLD, 0.0, cy, z_top + 0.18, 0.86, 0.70, 0.08)
     m.loft(
         GOLD,
         [
             [(r * cos(a * pi / 6), cy + r * sin(a * pi / 6), z) for a in range(12)]
-            for z, r in [(z_top + 0.16, 0.28), (z_top + 0.32, 0.34), (z_top + 0.46, 0.18), (33.130, 0.04)]
+            for z, r in [(z_top + 0.26, 0.30), (z_top + 0.38, 0.36), (z_top + 0.48, 0.20), (33.130, 0.04)]
         ],
     )
 
     # 3. East & West Chiwen exterior joint seams (outside Y in [-75.470, -74.530]), outer sword hilts (|X|=16.08 > 15.894) & dorsal beasts
     for sx in (-1, 1):
         cx = sx * 14.54
-        # Horizontal glazed assembly trim ribs flush outside south & north faces of chiwen
-        for k, dz in enumerate((0.02, 0.58, 1.14, 1.70)):
-            w_rib = 1.60 - k * 0.16
+        # Full sculpted horizontal glazed assembly ribs & vertical seam moldings outside south & north faces of chiwen
+        for k, dz in enumerate((0.02, 0.56, 1.10, 1.64, 2.12)):
+            w_rib = 1.72 - k * 0.14
             for sy in (-1, 1):
-                m.box(GLAZE, cx + sx * 0.05, cy + sy * 0.51, z_top + dz, w_rib, 0.06, 0.11)
+                m.box(GLAZE, cx + sx * 0.05, cy + sy * 0.52, z_top + dz, w_rib, 0.08, 0.16)
+                m.box(GOLD, cx + sx * 0.05, cy + sy * 0.57, z_top + dz + 0.03, w_rib * 0.85, 0.04, 0.08)
+        for sy in (-1, 1):
+            m.box(GLAZE, cx - sx * 0.55, cy + sy * 0.52, z_top + 0.02, 0.14, 0.08, 2.24)
+            m.box(GLAZE, cx + sx * 0.55, cy + sy * 0.52, z_top + 0.02, 0.14, 0.08, 2.24)
         # Sword hilt (剑把) rising vertically cleanly outside chiwen outer back (|X|=16.08 > 15.894, Z<=35.18)
         hx = sx * 16.08
-        m.box(GLAZE, hx, cy, 33.50, 0.24, 0.32, 1.35)
-        m.box(GOLD, hx, cy, 34.35, 0.30, 0.38, 0.16)
-        m.box(GOLD, hx, cy, 34.96, 0.26, 0.36, 0.20)
+        m.box(GLAZE, hx, cy, 33.42, 0.28, 0.36, 1.48)
+        m.box(GOLD, hx, cy, 34.32, 0.34, 0.44, 0.18)
+        m.box(GOLD, hx, cy, 34.92, 0.30, 0.40, 0.24)
         # Dorsal beast (背兽) seated on 正脊 cleanly inside chiwen (|X|=12.70 < 13.207)
-        m.box(GLAZE, sx * 12.70, cy, z_top, 0.50, 0.42, 0.56)
-        m.box(GOLD, sx * 12.70, cy, z_top + 0.56, 0.24, 0.24, 0.20)
+        m.box(GLAZE, sx * 12.70, cy, z_top, 0.62, 0.52, 0.64)
+        m.box(GOLD, sx * 12.70, cy, z_top + 0.64, 0.32, 0.32, 0.24)
 
     return m.finish("太和殿·正吻拼缝与剑把脊饰", col)
 

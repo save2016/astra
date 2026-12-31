@@ -141,7 +141,7 @@ def floor(group):
         m.finish("太和" + side + "门槛", group, pose())
         m = Mesh()
         for j in range(3):
-            m.box(STONE, 0, sign * (16.8 + 0.35 * (2.5 - j)), 8, 7.36, 0.35, 0.55 * (j + 1) / 3)
+            m.box(STONE, 0, sign * (16.8 + 0.35 * (2.5 - j)), 8.002, 7.36, 0.35, 0.55 * (j + 1) / 3 - 0.002)
         m.finish("太和" + side + "门外接阶", group, pose())
 
 

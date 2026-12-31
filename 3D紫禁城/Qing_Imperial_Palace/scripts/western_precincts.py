@@ -335,7 +335,7 @@ def apply(master, group):
     # Batch 37: kept OuterDefenses_dark_stone & OuterDefenses_outer_ground intact (restores support for 12 moat/bridge/ground objects)
     _strip_bvh_overlaps(
         "02_OuterCourt_ThreeGreatHalls",
-        ["保和·山墙与檐枋", "保和殿·下檐与五进深", "太和殿下和玺_南_05"],
+        ["保和·山墙与檐枋", "保和殿·下檐与五进深", "太和殿下和玺_南_05", "太和殿下斗栱_南_22"],
         legacy_obj_filter={"OuterCourt_red_wood", "OuterCourt_gold", "OuterCourt_plaque_blue"},
     )
     _strip_bvh_overlaps(
@@ -459,7 +459,7 @@ def apply(master, group):
                     continue
                 x0, x1 = min(p.x for p in pts) - 0.02, max(p.x for p in pts) + 0.02
                 y0, y1 = min(p.y for p in pts) - 0.02, max(p.y for p in pts) + 0.02
-                z0 = min(-1.65, min(p.z for p in pts) - 0.02)
+                z0 = max(-1.48, min(p.z for p in pts) - 0.02)
                 z1 = -0.003
                 if z1 > z0 + 0.01:
                     cm_b.box("WhiteMarble", (x0 + x1) * 0.5, (y0 + y1) * 0.5, z0, x1 - x0, y1 - y0, z1 - z0)
@@ -469,14 +469,14 @@ def apply(master, group):
         # Batch C: 2 longitudinal underground drain mains (disjoint at X=+/-28.0)
         cm_c = Mesh()
         for sx in (-1, 1):
-            cm_c.box("WhiteMarble", sx * 28.0, (-379.05 + 86.0) * 0.5, -1.65, 1.10, 86.0 - (-379.05), 1.645)
+            cm_c.box("WhiteMarble", sx * 28.0, (-379.05 + 86.0) * 0.5, -1.48, 1.10, 86.0 - (-379.05), 1.475)
             box_cnt += 1
         _apply_gcut(cm_c, "drain_mains")
 
         # Batch D: Outfall headwalls (disjoint at X=+/-28.0, Y=-378.65)
         cm_d = Mesh()
         for sx in (-1, 1):
-            cm_d.box("WhiteMarble", sx * 28.0, -378.65, -1.65, 2.20, 1.10, 1.645)
+            cm_d.box("WhiteMarble", sx * 28.0, -378.65, -1.48, 2.20, 1.10, 1.475)
             box_cnt += 1
         _apply_gcut(cm_d, "drain_outfalls")
 
@@ -486,15 +486,15 @@ def apply(master, group):
             cm_e = Mesh()
             for _px, _py in _tprof(_lv, -0.72):
                 _mx = 28.0 if _px >= 0.0 else -28.0
-                cm_e.box("WhiteMarble", (_px + _mx) * 0.5, _py, -1.65, abs(_px - _mx) + 0.60, 0.60, 1.645)
+                cm_e.box("WhiteMarble", (_px + _mx) * 0.5, _py, -1.48, abs(_px - _mx) + 0.60, 0.60, 1.475)
                 box_cnt += 1
             _apply_gcut(cm_e, f"feeders_{_lv}")
 
-        # Batch F: 36 drain riser shafts strictly inside the solid Three Terraces footprint (Z in [-1.65, +0.02])
+        # Batch F: 36 drain riser shafts strictly inside the solid Three Terraces footprint (Z in [-1.48, +0.02])
         for _lv in range(3):
             cm_f = Mesh()
             for _px, _py in _tprof(_lv, -0.72):
-                cm_f.box("WhiteMarble", _px, _py, -1.65, 0.46, 0.46, 1.67)
+                cm_f.box("WhiteMarble", _px, _py, -1.48, 0.46, 0.46, 1.50)
                 box_cnt += 1
             _apply_gcut(cm_f, f"risers_{_lv}")
 

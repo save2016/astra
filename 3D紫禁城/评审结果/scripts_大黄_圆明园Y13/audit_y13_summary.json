@@ -1,0 +1,665 @@
+{
+  "counts": {
+    "all_mesh": 313,
+    "bldg_objs": 292,
+    "loose_parts": 5003,
+    "delta_parts_vs_y12": 551,
+    "fp_ha": 356.2867,
+    "water_ha": 92.5133,
+    "land_ha": 263.7734,
+    "inter_gt0mm": 0,
+    "internal_gt0mm": 5,
+    "max_gap_mm": 0.5016,
+    "bad_gt1mm": 0,
+    "no_support": 0,
+    "islands_4m": 3,
+    "pav_col_vf": {
+      "12v_8f": 264
+    }
+  },
+  "focus2_new_parts": {
+    "changed_objs_count": 66,
+    "total_delta": 551,
+    "tiny_parts_in_changed_objs": 0,
+    "coincident_pairs_in_changed_objs": 0,
+    "part_deltas": [
+      {
+        "obj": "YMY_西洋楼_谐奇趣",
+        "y12": 5,
+        "y13": 40,
+        "delta": 35,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_1783_西洋楼_远瀛观",
+        "y12": 5,
+        "y13": 38,
+        "delta": 33,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_西洋楼_方外观",
+        "y12": 5,
+        "y13": 38,
+        "delta": 33,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_西洋楼_海晏堂",
+        "y12": 5,
+        "y13": 38,
+        "delta": 33,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_西洋楼_养雀笼",
+        "y12": 5,
+        "y13": 36,
+        "delta": 31,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_西洋楼_蓄水楼",
+        "y12": 5,
+        "y13": 33,
+        "delta": 28,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_西洋楼_谐奇趣东翼楼",
+        "y12": 5,
+        "y13": 33,
+        "delta": 28,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_西洋楼_谐奇趣西翼楼",
+        "y12": 5,
+        "y13": 33,
+        "delta": 28,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_九洲清晏殿",
+        "y12": 24,
+        "y13": 40,
+        "delta": 16,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_西洋楼_大水法",
+        "y12": 2,
+        "y13": 15,
+        "delta": 13,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_山高水长_主楼",
+        "y12": 28,
+        "y13": 40,
+        "delta": 12,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_九洲清晏_清晖阁",
+        "y12": 16,
+        "y13": 26,
+        "delta": 10,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_西洋楼_观水法",
+        "y12": 2,
+        "y13": 12,
+        "delta": 10,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_天然图画_竹薖楼",
+        "y12": 14,
+        "y13": 23,
+        "delta": 9,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_坐石临流_同乐园大戏台",
+        "y12": 20,
+        "y13": 29,
+        "delta": 9,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_玉玲珑馆_映翠楼南厅",
+        "y12": 14,
+        "y13": 23,
+        "delta": 9,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_奉三无私殿",
+        "y12": 25,
+        "y13": 33,
+        "delta": 8,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_正大光明殿",
+        "y12": 25,
+        "y13": 33,
+        "delta": 8,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_濂溪乐处_慎修思永殿",
+        "y12": 18,
+        "y13": 26,
+        "delta": 8,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_含经堂_正殿",
+        "y12": 25,
+        "y13": 33,
+        "delta": 8,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_思永斋_正殿",
+        "y12": 21,
+        "y13": 29,
+        "delta": 8,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_澹怀堂_正殿",
+        "y12": 22,
+        "y13": 30,
+        "delta": 8,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_玉玲珑馆_正殿",
+        "y12": 21,
+        "y13": 29,
+        "delta": 8,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_玉玲珑馆_翠微亭",
+        "y12": 12,
+        "y13": 20,
+        "delta": 8,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_九洲清晏_东路正殿",
+        "y12": 18,
+        "y13": 25,
+        "delta": 7,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_圆明园殿",
+        "y12": 24,
+        "y13": 31,
+        "delta": 7,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_大宫门_正门",
+        "y12": 20,
+        "y13": 27,
+        "delta": 7,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_慈云普护_主殿",
+        "y12": 20,
+        "y13": 27,
+        "delta": 7,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_鸿慈永祜_安佑宫大殿",
+        "y12": 29,
+        "y13": 36,
+        "delta": 7,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_思永斋_后照楼",
+        "y12": 19,
+        "y13": 26,
+        "delta": 7,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_茜园_朗吟阁",
+        "y12": 15,
+        "y13": 22,
+        "delta": 7,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_茜园_茜园八角亭",
+        "y12": 12,
+        "y13": 19,
+        "delta": 7,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_舍卫城_三世佛殿",
+        "y12": 20,
+        "y13": 26,
+        "delta": 6,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_茜园_朗润堂正殿",
+        "y12": 18,
+        "y13": 24,
+        "delta": 6,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_西洋楼_湖东线法画",
+        "y12": 2,
+        "y13": 8,
+        "delta": 6,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_含经堂_淳化轩",
+        "y12": 22,
+        "y13": 27,
+        "delta": 5,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_思永斋_镜水亭",
+        "y12": 10,
+        "y13": 15,
+        "delta": 5,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_泽兰堂_正殿",
+        "y12": 18,
+        "y13": 23,
+        "delta": 5,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_鉴园_东六角亭",
+        "y12": 10,
+        "y13": 15,
+        "delta": 5,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_勤政亲贤_正殿",
+        "y12": 18,
+        "y13": 22,
+        "delta": 4,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_西峰秀色_含韵斋",
+        "y12": 18,
+        "y13": 22,
+        "delta": 4,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_映清斋_正斋",
+        "y12": 18,
+        "y13": 22,
+        "delta": 4,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_鉴园_正殿",
+        "y12": 14,
+        "y13": 18,
+        "delta": 4,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_九洲清晏_中路东配殿",
+        "y12": 17,
+        "y13": 20,
+        "delta": 3,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_九洲清晏_中路西配殿",
+        "y12": 17,
+        "y13": 20,
+        "delta": 3,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_九洲清晏_乐安和",
+        "y12": 18,
+        "y13": 21,
+        "delta": 3,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_思永斋_东配殿",
+        "y12": 13,
+        "y13": 16,
+        "delta": 3,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_映清斋_清漪方亭",
+        "y12": 8,
+        "y13": 11,
+        "delta": 3,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_泽兰堂_兰香亭",
+        "y12": 8,
+        "y13": 11,
+        "delta": 3,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_九洲清晏_东路前殿",
+        "y12": 18,
+        "y13": 20,
+        "delta": 2,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_正大光明_出入贤良门",
+        "y12": 18,
+        "y13": 20,
+        "delta": 2,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_北远山村_课农轩",
+        "y12": 18,
+        "y13": 20,
+        "delta": 2,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_思永斋_宫门",
+        "y12": 14,
+        "y13": 16,
+        "delta": 2,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_映清斋_南敞轩",
+        "y12": 13,
+        "y13": 15,
+        "delta": 2,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_泽兰堂_东水轩",
+        "y12": 13,
+        "y13": 15,
+        "delta": 2,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_泽兰堂_南敞厅",
+        "y12": 13,
+        "y13": 15,
+        "delta": 2,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_玉玲珑馆_凝辉堂东殿",
+        "y12": 17,
+        "y13": 19,
+        "delta": 2,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_茜园_清音榭",
+        "y12": 13,
+        "y13": 15,
+        "delta": 2,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_九洲清晏_东路后殿",
+        "y12": 18,
+        "y13": 19,
+        "delta": 1,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_思永斋_东游廊",
+        "y12": 9,
+        "y13": 10,
+        "delta": 1,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_映清斋_东游廊",
+        "y12": 11,
+        "y13": 12,
+        "delta": 1,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_泽兰堂_西游廊",
+        "y12": 9,
+        "y13": 10,
+        "delta": 1,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_玉玲珑馆_西游廊",
+        "y12": 9,
+        "y13": 10,
+        "delta": 1,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_茜园_东游廊",
+        "y12": 9,
+        "y13": 10,
+        "delta": 1,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_玉玲珑馆_烟霞阁西斋",
+        "y12": 13,
+        "y13": 12,
+        "delta": -1,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      },
+      {
+        "obj": "YMY_鉴园_西书房",
+        "y12": 13,
+        "y13": 12,
+        "delta": -1,
+        "tiny_in_obj": 0,
+        "coinc_pairs": 0
+      }
+    ]
+  },
+  "repetition": {
+    "all_292_y13": {
+      "parts": 5003,
+      "uniq": 1741,
+      "excess_pct": 65.2,
+      "non_singleton_pct": 76.29
+    },
+    "bldg_276_y13": {
+      "parts": 4891,
+      "uniq": 1690,
+      "excess_pct": 65.45,
+      "non_singleton_pct": 76.0
+    },
+    "without_y13_new_parts_baseline": {
+      "parts": 4452,
+      "uniq": 1475,
+      "excess_pct": 66.87,
+      "non_singleton_pct": 76.73
+    },
+    "changed_objs_in_y12": {
+      "parts": 963,
+      "uniq": 363,
+      "excess_pct": 62.31,
+      "non_singleton_pct": 67.39
+    },
+    "changed_objs_in_y13": {
+      "parts": 1514,
+      "uniq": 648,
+      "excess_pct": 57.2,
+      "non_singleton_pct": 69.82
+    },
+    "by_scene": {
+      "九洲清晏": {
+        "parts": 233,
+        "uniq": 108,
+        "excess_pct": 53.65,
+        "non_singleton_pct": 66.95
+      },
+      "如园": {
+        "parts": 137,
+        "uniq": 67,
+        "excess_pct": 51.09,
+        "non_singleton_pct": 59.85
+      },
+      "展诗应律": {
+        "parts": 65,
+        "uniq": 32,
+        "excess_pct": 50.77,
+        "non_singleton_pct": 60.0
+      },
+      "敷春堂": {
+        "parts": 102,
+        "uniq": 46,
+        "excess_pct": 54.9,
+        "non_singleton_pct": 66.67
+      },
+      "正觉寺": {
+        "parts": 183,
+        "uniq": 74,
+        "excess_pct": 59.56,
+        "non_singleton_pct": 75.41
+      },
+      "汇芳书院": {
+        "parts": 121,
+        "uniq": 59,
+        "excess_pct": 51.24,
+        "non_singleton_pct": 67.77
+      },
+      "洞天深处": {
+        "parts": 87,
+        "uniq": 40,
+        "excess_pct": 54.02,
+        "non_singleton_pct": 66.67
+      },
+      "西洋楼全组": {
+        "parts": 360,
+        "uniq": 167,
+        "excess_pct": 53.61,
+        "non_singleton_pct": 78.06
+      }
+    }
+  },
+  "diff_audit": {
+    "pos_objs": 192,
+    "name_objs": 17,
+    "union_objs": 192,
+    "registered_objs": 259,
+    "missing_union": []
+  },
+  "ruyuan_check": [
+    {
+      "name": "YMY_如园_敦素堂",
+      "cx": 1203.5,
+      "cy": 81.4,
+      "sx": 28.6,
+      "sy": 22.5,
+      "sz": 10.28,
+      "parts": 27
+    },
+    {
+      "name": "YMY_如园_深宁堂",
+      "cx": 1236.0,
+      "cy": 83.3,
+      "sx": 23.3,
+      "sy": 25.2,
+      "sz": 9.4,
+      "parts": 23
+    }
+  ]
+}

@@ -178,32 +178,34 @@ def build_haiyantang(col, cx, cy, xushui_x, xushui_y):
     merge_part_bmeshes("YMY_西洋楼_海晏堂与蓄水楼", parts, col)
 
 
-def build_dashuifa_triad(col, yyg_xy, dsf_xy, gsf_xy):
-    """远瀛观 (高台凹字形17间, 明殿12.42m x 8.35m) + 大水法 (巴洛克石龛+椭圆形喷泉+十三级水塔) + 观水法 (宝座+半圆形西洋石屏风)."""
-    parts = {
+def build_dashuifa_triad(col, col_post1780, yyg_xy, dsf_xy, gsf_xy):
+    """大水法 + 观水法 (1759年建成, 归入1780基线) 与 远瀛观 (1783年添建, 独立归入 1780后添建 集合)."""
+    # 1. 远瀛观 (1783年添建 -> 独立对象存入 1780后添建 集合, 1780基线视图默认隐藏!)
+    p_yyg = {
         "YMY_Marble": bmesh.new(),
         "YMY_WesternPlaster": bmesh.new(),
         "YMY_BlueTile": bmesh.new(),
         "YMY_YellowTile": bmesh.new(),
+    }
+    yx, yy = yyg_xy
+    add_box(p_yyg["YMY_Marble"], yx, yy, LAND_Z, 38.0, 20.0, 3.2)
+    z_t = LAND_Z + 3.2
+    add_box(p_yyg["YMY_WesternPlaster"], yx, yy + 2.0, z_t, 14.4, 10.4, 8.8)
+    for side in (-1, 1):
+        add_box(p_yyg["YMY_WesternPlaster"], yx + side * 12.2, yy - 1.5, z_t, 9.6, 13.0, 7.6)
+        add_pitched_roof(p_yyg["YMY_YellowTile"], yx + side * 12.2, yy - 1.5, z_t + 7.6, 11.2, 14.6, 2.8, "xieshan")
+    add_pitched_roof(p_yyg["YMY_BlueTile"], yx, yy + 2.0, z_t + 8.8, 16.5, 12.5, 3.8, "xieshan")
+    for ix in (-4.8, -1.6, 1.6, 4.8):
+        add_cylinder(p_yyg["YMY_Marble"], yx + ix, yy - 4.0, z_t, 0.55, 8.6, segs=12)
+    merge_part_bmeshes("YMY_1783_西洋楼_远瀛观", p_yyg, col_post1780)
+
+    parts = {
+        "YMY_Marble": bmesh.new(),
+        "YMY_WesternPlaster": bmesh.new(),
         "YMY_Water": bmesh.new(),
         "YMY_Bronze": bmesh.new(),
     }
-    # 1. 远瀛观 (North, raised 3.2m marble terrace, U-shaped concave plan [文献值])
-    yx, yy = yyg_xy
-    add_box(parts["YMY_Marble"], yx, yy, LAND_Z, 38.0, 20.0, 3.2)
-    z_t = LAND_Z + 3.2
-    # Central 3-bay hall (12.42m x 8.35m interior -> ~14.4m x 10.4m exterior)
-    add_box(parts["YMY_WesternPlaster"], yx, yy + 2.0, z_t, 14.4, 10.4, 8.8)
-    # Recessed side wings forming concave '凹' plan
-    for side in (-1, 1):
-        add_box(parts["YMY_WesternPlaster"], yx + side * 12.2, yy - 1.5, z_t, 9.6, 13.0, 7.6)
-        add_pitched_roof(parts["YMY_YellowTile"], yx + side * 12.2, yy - 1.5, z_t + 7.6, 11.2, 14.6, 2.8, "xieshan")
-    add_pitched_roof(parts["YMY_BlueTile"], yx, yy + 2.0, z_t + 8.8, 16.5, 12.5, 3.8, "xieshan")
-    # Grand carved marble front columns (iconic ruins!)
-    for ix in (-4.8, -1.6, 1.6, 4.8):
-        add_cylinder(parts["YMY_Marble"], yx + ix, yy - 4.0, z_t, 0.55, 8.6, segs=12)
-
-    # 2. 大水法 (Center: Baroque arch grotto + oval fountain basin + twin 13-tier water pagodas)
+    # 2. 大水法 (1759: Baroque arch grotto + oval fountain basin + twin 13-tier water pagodas)
     dx, dy = dsf_xy
     # Iconic arched stone backdrop grotto (north side of basin)
     add_box(parts["YMY_Marble"], dx, dy + 9.5, LAND_Z, 22.0, 4.2, 10.5)
@@ -232,7 +234,7 @@ def build_dashuifa_triad(col, yyg_xy, dsf_xy, gsf_xy):
     # Imperial marble throne
     add_box(parts["YMY_Marble"], gx, gy + 1.2, LAND_Z + 1.2, 3.2, 2.4, 1.4)
 
-    merge_part_bmeshes("YMY_西洋楼_远瀛观大水法观水法", parts, col)
+    merge_part_bmeshes("YMY_西洋楼_大水法与观水法", parts, col)
 
 
 def build_changchun_module():
@@ -241,6 +243,9 @@ def build_changchun_module():
     col_root = get_or_create_collection("YMY_04_Changchun_Xiyanglou")
     col_xyl = get_or_create_collection("YMY_西洋楼", col_root)
     col_cc = get_or_create_collection("YMY_长春园中式主体", col_root)
+    col_post1780 = get_or_create_collection("1780后添建", col_root)
+    col_post1780.hide_viewport = True
+    col_post1780.hide_render = True
 
     # =========================================================================
     # 1. 西洋楼全组 (765 m 东西轴线, 全部按 OSM 实测点位归位)
@@ -279,7 +284,7 @@ def build_changchun_module():
     yyg_xy = lm_xy(osm, "远瀛观", (804.88, 811.81))
     dsf_xy = lm_xy(osm, "大水法", (809.63, 781.05))
     gsf_xy = lm_xy(osm, "观水法", (813.35, 750.01))
-    build_dashuifa_triad(col_xyl, yyg_xy, dsf_xy, gsf_xy)
+    build_dashuifa_triad(col_xyl, col_post1780, yyg_xy, dsf_xy, gsf_xy)
 
     # 线法山顶八角亭 + 线法画平行透视墙
     xfs_x, xfs_y = lm_xy(osm, "线法山", (946.68, 780.92))

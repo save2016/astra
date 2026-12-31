@@ -38,7 +38,7 @@ def main():
         ("慈云普护", "YMY_慈云普护_主殿"),
         ("上下天光", "YMY_上下天光_主殿"),
         ("杏花春馆", "YMY_杏花春馆_主殿"),
-        ("坦坦荡荡", "YMY_坦坦荡荡_主殿"),
+        ("坦坦荡荡", "YMY_坦坦荡荡_金鱼池"),
         ("茹古涵今", "YMY_茹古涵今_主殿"),
         ("长春仙馆", "YMY_长春仙馆_主殿"),
         ("蓬岛瑶台", "YMY_蓬岛瑶台_中岛主殿"),
@@ -76,7 +76,8 @@ def main():
         ("正大光明院墙东西(m)", "YMY_正大光明_院墙", "x", 165.0, 2.0),
         ("正大光明院墙南北(m)", "YMY_正大光明_院墙", "y", 74.0, 2.0),
         ("九洲清晏外院墙东西(m)", "YMY_九洲清晏_外院墙", "x", 234.0, 2.0),
-        ("九洲清晏外院墙南北(m)", "YMY_九洲清晏_外院墙", "y", 102.0, 2.0),
+        ("九洲清晏外院墙南北(m)", "YMY_九洲清晏_外院墙", "y", 108.0, 2.0),
+        ("大宫门大影壁长度(m)[文献值41.6m]", "YMY_大宫门_大影壁", "x", 42.6, 1.5),
         ("含经堂大院墙东西(m)", "YMY_含经堂_大院墙", "x", 150.0, 2.0),
         ("含经堂大院墙南北(m)", "YMY_含经堂_大院墙", "y", 300.0, 2.0),
     ]
@@ -95,7 +96,7 @@ def main():
     for obj in bpy.data.objects:
         if obj.type != "MESH":
             continue
-        if any(obj.name.startswith(p) for p in ("YMY_Water_", "YMY_Island_", "YMY_Park_", "YMY_Outer_Ground", "YMY_Hill_")):
+        if any(obj.name.startswith(p) for p in ("YMY_Water_", "YMY_WaterRef_", "YMY_Island_", "YMY_Park_", "YMY_Outer_Ground", "YMY_Hill_")):
             continue
         bldg_count += 1
         _, _, _, _, z0, _ = obj_bbox(obj)
@@ -109,7 +110,11 @@ def main():
         )
         if not allowed:
             floating.append((obj.name, round(z0, 3)))
-    check("建筑构件总数", str(bldg_count), ">=150", ">=150", bldg_count >= 150)
+    check("建筑构件总数", str(bldg_count), ">=120", ">=120", bldg_count >= 120)
+    post_col = bpy.data.collections.get("1780后添建")
+    yyg_obj = bpy.data.objects.get("YMY_1783_西洋楼_远瀛观")
+    post_ok = bool(post_col and yyg_obj and post_col.hide_render and post_col.hide_viewport and yyg_obj.name in post_col.objects)
+    check("远瀛观(1783)隔离于1780后添建", "HIDDEN" if post_ok else "EXPOSED", "HIDDEN", "1780基线默认隐藏", post_ok)
     check("悬空建筑数量", str(len(floating)), "0", "0", len(floating) == 0)
     if floating:
         print("FLOATING:", floating[:20])

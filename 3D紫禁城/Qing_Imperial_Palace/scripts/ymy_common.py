@@ -365,7 +365,8 @@ def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
                    platform_h=0.9, roof_type="xieshan", tile_mat="YMY_GreyTile",
                    wall_mat="YMY_RedWall", rot_z=0.0, double_eave=False, bays=5,
                    front_terrace=None, stairs=True, xumi=False, true_xieshan=False,
-                   verandah=None, two_story=False, baosha=None, col_r=None):
+                   verandah=None, two_story=False, baosha=None, col_r=None,
+                   dashi_doukou=None, dashi_cai=None):
     """Append a multi-material Chinese hall with 0.5 mm contact joints (0-1 mm support, ZERO overlap).
     Y12 adds documented Qing typological options: xumi (须弥座), true_xieshan (真歇山山花),
     juanpeng (卷棚顶), verandah (双层额枋+散水), two_story (二层平坐楼阁), baosha (出抱厦),
@@ -374,11 +375,18 @@ def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
         col_r = col_r_from_zeli(eave_h)
     GAP = 0.0004
     BEAM_H = 0.40
-    # Y19 Stage A: 清式无斗栱大式/小式上出与台明下出统一法则
+    # Y19/Y20 Stage A: 清式上出与台明下出统一法则
     # 依据：清工部《工部工程做法则例》（雍正十二年），转引自梁思成《清式营造则例》（1934）、
-    # 马炳坚《中国古建筑木作营造技术》、刘大可《中国古建筑瓦石营法》（原书页码未核）：
-    #   上出（檐柱中线至挑檐口）= 檐柱高 × 3/10；下出（檐柱中线至台明外缘）= 上出 × 4/5；回水 = 上出 × 1/5
-    shangchu = 0.30 * eave_h
+    # 马炳坚《中国古建筑木作营造技术》、刘大可《中国古建筑瓦石营法》（二手转引，原书页码未核）：
+    #   - 大式带斗栱（指定 dashi_doukou / dashi_cai）：上出 = (21 + 出踩) × 斗口（三踩+3、五踩+6、七踩+9）
+    #   - 无斗栱大式/小式（默认）：上出 = 檐柱高 × 3/10
+    #   - 台明下出统一为 上出 × 4/5，回水 = 上出 × 1/5
+    if dashi_doukou is not None:
+        cai = 6 if dashi_cai is None else dashi_cai
+        shangchu = (21.0 + cai) * dashi_doukou
+    else:
+        cai = None
+        shangchu = 0.30 * eave_h
     xiachu = 0.80 * shangchu
     roof_sx = 2.0 * (0.48 * length + shangchu)
     roof_sy = 2.0 * (0.48 * depth + shangchu)
@@ -522,7 +530,8 @@ def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
         z_up_beam = z_up + up_h + GAP
         add_box(parts["YMY_RedWood"], cx, cy, z_up_beam, up_sx + 0.15, up_sy + 0.15, 0.34, rot_z=rot_z)
         z_top_eave = z_up_beam + 0.34 + GAP
-        _add_single_roof(parts, cx, cy, z_top_eave, up_sx + 1.8, up_sy + 1.8, roof_h * 0.68, roof_type, tile_mat, rot_z, true_xieshan=true_xieshan)
+        up_shangchu = (21.0 + cai) * dashi_doukou if dashi_doukou is not None else 0.30 * up_h
+        _add_single_roof(parts, cx, cy, z_top_eave, up_sx + 2.0 * up_shangchu, up_sy + 2.0 * up_shangchu, roof_h * 0.68, roof_type, tile_mat, rot_z, true_xieshan=true_xieshan)
     elif double_eave:
         skirt_h = roof_h * 0.42
         up_sx, up_sy = length * 0.78, depth * 0.72
@@ -531,7 +540,8 @@ def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
         up_h = eave_h * 0.36
         add_box(parts["YMY_RedWood"], cx, cy, z_up, up_sx, up_sy, up_h, rot_z=rot_z)
         z_top_eave = z_up + up_h + GAP
-        _add_single_roof(parts, cx, cy, z_top_eave, length * 0.92 + 1.6, depth * 0.86 + 1.6, roof_h * 0.68, roof_type, tile_mat, rot_z, true_xieshan=true_xieshan)
+        up_shangchu = (21.0 + cai) * dashi_doukou if dashi_doukou is not None else 0.30 * up_h
+        _add_single_roof(parts, cx, cy, z_top_eave, up_sx + 2.0 * up_shangchu, up_sy + 2.0 * up_shangchu, roof_h * 0.68, roof_type, tile_mat, rot_z, true_xieshan=true_xieshan)
     else:
         _add_single_roof(parts, cx, cy, z_roof, roof_sx, roof_sy, roof_h, roof_type, tile_mat, rot_z, true_xieshan=true_xieshan)
 
@@ -541,7 +551,7 @@ def build_chinese_hall(col, name, cx, cy, z0, length, depth, eave_h=4.6, roof_h=
                        wall_mat="YMY_RedWall", rot_z=0.0, front_terrace=None,
                        double_eave=False, bays=5, stairs=True, xumi=False,
                        true_xieshan=False, verandah=None, two_story=False,
-                       baosha=None, col_r=None):
+                       baosha=None, col_r=None, dashi_doukou=None, dashi_cai=None):
     """Build a standalone multi-material Chinese hall object with 0.5 mm contact joints and zero overlaps."""
     p = new_parts()
     add_hall_parts(p, cx, cy, z0, length, depth, eave_h=eave_h, roof_h=roof_h,
@@ -549,7 +559,8 @@ def build_chinese_hall(col, name, cx, cy, z0, length, depth, eave_h=4.6, roof_h=
                    wall_mat=wall_mat, rot_z=rot_z, double_eave=double_eave, bays=bays,
                    front_terrace=front_terrace, stairs=stairs, xumi=xumi,
                    true_xieshan=true_xieshan, verandah=verandah, two_story=two_story,
-                   baosha=baosha, col_r=col_r)
+                   baosha=baosha, col_r=col_r, dashi_doukou=dashi_doukou,
+                   dashi_cai=dashi_cai)
     return merge_part_bmeshes(name, p, col)
 
 
@@ -875,11 +886,15 @@ def build_arch_bridge(col, name, p0, p1, width=4.5, arch_h=1.8, z0=LAND_Z):
 def add_terrace_balustrade_parts(parts, cx, cy, z0, length, depth, eave_h, platform_h,
                                  ft_w, ft_d, rot_z=0.0, baosha=None,
                                  rail_h=0.88, rail_t=0.30, south_segments=True,
-                                 side_pedestals=None):
+                                 side_pedestals=None, dashi_doukou=None, dashi_cai=None):
     """Add Qing marble terrace balustrades (汉白玉月台石栏板) & optional bronze-vessel/lion pedestals
     seated exactly GAP=0.4mm above the hall's front_terrace top (zero overlap, zero micro-parts)."""
     GAP = 0.0004
-    shangchu = 0.30 * eave_h
+    if dashi_doukou is not None:
+        cai = 6 if dashi_cai is None else dashi_cai
+        shangchu = (21.0 + cai) * dashi_doukou
+    else:
+        shangchu = 0.30 * eave_h
     xiachu = 0.80 * shangchu
     plat_outer_y = 0.48 * depth + xiachu
     front_baosha_ext = (min(max(2.4, depth * 0.30), 3.4) + 0.04) if baosha in ("front", "front_back", "four") else 0.0

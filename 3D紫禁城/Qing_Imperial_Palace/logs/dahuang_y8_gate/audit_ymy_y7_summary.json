@@ -147,24 +147,24 @@
   },
   "check1_merged_and_templates": {
     "bld_obj_count": 276,
-    "obj_level_unique_vf": 91,
-    "obj_level_repeated": 229,
-    "obj_level_repeat_pct": 82.97,
+    "obj_level_unique_vf": 90,
+    "obj_level_repeated": 232,
+    "obj_level_repeat_pct": 84.06,
     "multi_part_objs": 275,
-    "total_loose_parts": 5395,
+    "total_loose_parts": 5440,
     "part_level_unique_vf": 7,
-    "part_level_vf_repeated": 5394,
+    "part_level_vf_repeated": 5439,
     "part_level_vf_repeat_pct": 99.98,
-    "part_level_unique_vfd": 1930,
-    "part_level_vfd_repeated": 4084,
-    "part_level_vfd_repeat_pct": 75.7,
+    "part_level_unique_vfd": 1953,
+    "part_level_vfd_repeated": 4121,
+    "part_level_vfd_repeat_pct": 75.75,
     "top_part_vf": [
       {
         "vf": [
           8,
           6
         ],
-        "count": 2696
+        "count": 2741
       },
       {
         "vf": [
@@ -1854,7 +1854,7 @@
       {
         "name": "YMY_绮春园_新宫门",
         "zmin": 0.4,
-        "zmax": 10.182
+        "zmax": 10.202
       },
       {
         "name": "YMY_绮春园_迎晖殿",
@@ -2139,7 +2139,7 @@
       {
         "name": "YMY_西洋楼_大水法",
         "zmin": 0.4,
-        "zmax": 10.901
+        "zmax": 12.402
       },
       {
         "name": "YMY_西洋楼_方外观",
@@ -2154,7 +2154,7 @@
       {
         "name": "YMY_西洋楼_湖东线法画",
         "zmin": 0.4,
-        "zmax": 9.051
+        "zmax": 10.301
       },
       {
         "name": "YMY_西洋楼_线法山顶西洋八角亭",

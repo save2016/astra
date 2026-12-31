@@ -1,4 +1,4 @@
-"""Shared library for Yuanmingyuan (圆明三园) high-fidelity modular reconstruction (Batch Y8:
+"""Shared library for Yuanmingyuan (圆明三园) high-fidelity modular reconstruction (Batch Y9:
 One Building = One Object, Zero Internal Self-Overlaps, Signature Architectural Plan Builders)."""
 
 import json
@@ -318,32 +318,33 @@ def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
                    platform_h=0.9, roof_type="xieshan", tile_mat="YMY_GreyTile",
                    wall_mat="YMY_RedWall", rot_z=0.0, double_eave=False, bays=5,
                    front_terrace=None, stairs=True):
-    """Append a multi-material Chinese hall with ZERO internal self-overlaps (clean 5-20 mm joints)."""
-    GAP = 0.01
-    BEAM_H = 0.40
-    plat_sx = length + 2.6
-    plat_sy = depth + 2.6
+    """Append a multi-material Chinese hall with 0.5 mm contact joints (0–1 mm support, ZERO overlap, Y7 real dims)."""
+    GAP = 0.0005
+    BEAM_H = 0.45
+    plat_sx = length + 3.2
+    plat_sy = depth + 3.2
     add_box(parts["YMY_Marble"], cx, cy, z0, plat_sx, plat_sy, platform_h, rot_z=rot_z)
     tf = Matrix.Translation((cx, cy, 0.0)) @ Matrix.Rotation(rot_z, 4, "Z")
 
     if front_terrace:
         ft_w, ft_d = front_terrace
-        fc = tf @ Vector((0.0, -(plat_sy * 0.5 + ft_d * 0.5 + 0.02), 0.0))
+        fc = tf @ Vector((0.0, -(plat_sy * 0.5 + ft_d * 0.5 + GAP), 0.0))
         add_box(parts["YMY_Marble"], fc.x, fc.y, z0, ft_w, ft_d, platform_h, rot_z=rot_z)
         if stairs:
-            st_d = 2.2
-            sc = tf @ Vector((0.0, -(plat_sy * 0.5 + ft_d + st_d * 0.5 + 0.04), 0.0))
-            add_box(parts["YMY_Marble"], sc.x, sc.y, z0, min(ft_w * 0.35, 5.5), st_d, platform_h * 0.55, rot_z=rot_z)
+            st_d = 2.6
+            sc = tf @ Vector((0.0, -(plat_sy * 0.5 + ft_d + st_d * 0.5 + 2.0 * GAP), 0.0))
+            add_box(parts["YMY_Marble"], sc.x, sc.y, z0, min(ft_w * 0.35, 6.0), st_d, platform_h * 0.55, rot_z=rot_z)
     elif stairs:
-        st_d = 1.8
-        sc = tf @ Vector((0.0, -(plat_sy * 0.5 + st_d * 0.5 + 0.02), 0.0))
-        add_box(parts["YMY_Marble"], sc.x, sc.y, z0, min(length * 0.28, 4.0), st_d, platform_h * 0.5, rot_z=rot_z)
+        st_d = 2.0
+        sc = tf @ Vector((0.0, -(plat_sy * 0.5 + st_d * 0.5 + GAP), 0.0))
+        add_box(parts["YMY_Marble"], sc.x, sc.y, z0, min(length * 0.28, 4.5), st_d, platform_h * 0.5, rot_z=rot_z)
 
     z_floor = z0 + platform_h + GAP
-    col_h = max(0.5, eave_h - BEAM_H - 2 * GAP)
-    # Core wall inset cleanly inside colonnade (columns at +/-0.48*depth, radius 0.20 -> inner face at 0.48*depth-0.20)
-    core_w = max(0.8, length - 1.6)
-    core_d = max(0.8, depth - 1.6)
+    col_h = eave_h
+    col_r = 0.22
+    # Core wall inset cleanly inside colonnade while matching Y7 real dimensions
+    core_w = max(0.8, min(length - 1.4, length * 0.96 - 2.0 * col_r - 0.02))
+    core_d = max(0.8, min(depth - 1.4, depth * 0.96 - 2.0 * col_r - 0.02))
     add_box(parts[wall_mat], cx, cy, z_floor, core_w, core_d, col_h, rot_z=rot_z)
 
     n_x = max(3, bays + 1)
@@ -351,36 +352,38 @@ def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
         lx = -length * 0.48 + (length * 0.96) * ix / (n_x - 1)
         for ly in (-depth * 0.48, depth * 0.48):
             p = tf @ Vector((lx, ly, 0.0))
-            add_cylinder(parts["YMY_RedWood"], p.x, p.y, z_floor, 0.19, col_h, segs=8)
+            add_cylinder(parts["YMY_RedWood"], p.x, p.y, z_floor, col_r, col_h, segs=8)
 
     z_beam = z_floor + col_h + GAP
     add_box(parts["YMY_RedWood"], cx, cy, z_beam, length + 0.4, depth + 0.4, BEAM_H, rot_z=rot_z)
 
     z_roof = z_beam + BEAM_H + GAP
     if double_eave:
-        skirt_h = roof_h * 0.40
+        skirt_h = roof_h * 0.42
         up_sx, up_sy = length * 0.78, depth * 0.72
-        add_truncated_hip_skirt(parts[tile_mat], cx, cy, z_roof, length + 2.4, depth + 2.4, up_sx + 0.2, up_sy + 0.2, skirt_h, rot_z=rot_z)
+        add_truncated_hip_skirt(parts[tile_mat], cx, cy, z_roof, length + 2.8, depth + 2.8, up_sx + 0.2, up_sy + 0.2, skirt_h, rot_z=rot_z)
         z_up = z_roof + skirt_h + GAP
         up_h = eave_h * 0.36
         add_box(parts["YMY_RedWood"], cx, cy, z_up, up_sx, up_sy, up_h, rot_z=rot_z)
         z_top_eave = z_up + up_h + GAP
-        add_pitched_roof(parts[tile_mat], cx, cy, z_top_eave, length * 0.90 + 1.6, depth * 0.84 + 1.6, roof_h * 0.65, roof_type=roof_type, rot_z=rot_z)
-        ridge_len = max(0.8, (length * 0.90 + 1.6) - (depth * 0.84 + 1.6) * (0.45 if roof_type == "xieshan" else 0.85))
-        add_box(parts["YMY_Gold"], cx, cy, z_top_eave + roof_h * 0.65 + GAP, ridge_len, 0.38, 0.42, rot_z=rot_z)
+        add_pitched_roof(parts[tile_mat], cx, cy, z_top_eave, length * 0.92 + 1.8, depth * 0.86 + 1.8, roof_h * 0.68, roof_type=roof_type, rot_z=rot_z)
+        ridge_len = max(1.0, (length * 0.92 + 1.8) - (depth * 0.86 + 1.8) * (0.45 if roof_type == "xieshan" else 0.85))
+        add_box(parts["YMY_Gold"], cx, cy, z_top_eave + roof_h * 0.68 + GAP, ridge_len, 0.42, 0.45, rot_z=rot_z)
     else:
-        add_pitched_roof(parts[tile_mat], cx, cy, z_roof, length + 2.2, depth + 2.2, roof_h, roof_type=roof_type, rot_z=rot_z)
-        if roof_type != "cuanjian":
+        add_pitched_roof(parts[tile_mat], cx, cy, z_roof, length + 2.4, depth + 2.4, roof_h, roof_type=roof_type, rot_z=rot_z)
+        if roof_type == "cuanjian":
+            add_cylinder(parts["YMY_Gold"], cx, cy, z_roof + roof_h + GAP, 0.35, 1.1, segs=8)
+        else:
             factor = 0.0 if roof_type == "yingshan" else (0.45 if roof_type == "xieshan" else 0.85)
-            ridge_len = max(0.6, (length + 2.2) - (depth + 2.2) * factor)
-            add_box(parts["YMY_Gold"], cx, cy, z_roof + roof_h + GAP, ridge_len, 0.32, 0.34, rot_z=rot_z)
+            ridge_len = max(0.8, (length + 2.4) - (depth + 2.4) * factor)
+            add_box(parts["YMY_Gold"], cx, cy, z_roof + roof_h + GAP, ridge_len, 0.35, 0.38, rot_z=rot_z)
 
 
 def build_chinese_hall(col, name, cx, cy, z0, length, depth, eave_h=4.6, roof_h=3.2,
                        platform_h=1.0, roof_type="xieshan", tile_mat="YMY_GreyTile",
                        wall_mat="YMY_RedWall", rot_z=0.0, front_terrace=None,
                        double_eave=False, bays=5, stairs=True):
-    """Build a standalone multi-material Chinese hall object with zero internal overlaps."""
+    """Build a standalone multi-material Chinese hall object with 0.5 mm contact joints and zero overlaps."""
     p = new_parts()
     add_hall_parts(p, cx, cy, z0, length, depth, eave_h=eave_h, roof_h=roof_h,
                    platform_h=platform_h, roof_type=roof_type, tile_mat=tile_mat,
@@ -392,16 +395,16 @@ def build_chinese_hall(col, name, cx, cy, z0, length, depth, eave_h=4.6, roof_h=
 def add_pavilion_parts(parts, cx, cy, z0, radius=4.5, eave_h=3.6, roof_h=2.8,
                        platform_h=0.7, sides=6, tile_mat="YMY_GreyTile",
                        double_eave=False, rot_z=0.0):
-    """Append a polygonal garden pavilion with ZERO internal self-overlaps."""
-    GAP = 0.01
-    BEAM_H = 0.32
+    """Append a polygonal garden pavilion with 0.5 mm contact joints and zero overlaps."""
+    GAP = 0.0005
+    BEAM_H = 0.35
     add_cylinder(parts["YMY_Marble"], cx, cy, z0, radius + 1.1, platform_h, segs=sides)
     z_floor = z0 + platform_h + GAP
-    col_h = max(0.5, eave_h - BEAM_H - 2 * GAP)
+    col_h = eave_h
     for k in range(sides):
         ang = rot_z + 2.0 * math.pi * k / sides
         add_cylinder(parts["YMY_RedWood"], cx + math.cos(ang) * radius * 0.85,
-                     cy + math.sin(ang) * radius * 0.85, z_floor, 0.17, col_h, segs=8)
+                     cy + math.sin(ang) * radius * 0.85, z_floor, 0.18, col_h, segs=8)
     z_beam = z_floor + col_h + GAP
     add_cylinder(parts["YMY_RedWood"], cx, cy, z_beam, radius + 0.2, BEAM_H, segs=sides)
     z_roof = z_beam + BEAM_H + GAP
@@ -435,9 +438,9 @@ def build_pavilion_obj(col, name, cx, cy, z0, radius=4.5, eave_h=3.6, roof_h=2.8
 
 
 def add_corridor_parts(parts, p0, p1, z0, width=2.4, h=3.0, tile_mat="YMY_GreyTile", platform_h=0.45):
-    """Append a covered garden veranda corridor with ZERO internal self-overlaps."""
-    GAP = 0.01
-    BEAM_H = 0.28
+    """Append a covered garden veranda corridor with 0.5 mm contact joints and zero overlaps."""
+    GAP = 0.0005
+    BEAM_H = 0.30
     dx, dy = p1[0] - p0[0], p1[1] - p0[1]
     L = math.hypot(dx, dy)
     if L < 1.0:
@@ -446,14 +449,14 @@ def add_corridor_parts(parts, p0, p1, z0, width=2.4, h=3.0, tile_mat="YMY_GreyTi
     mx, my = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
     add_box(parts["YMY_Marble"], mx, my, z0, L, width + 0.5, platform_h, rot_z=ang)
     z_floor = z0 + platform_h + GAP
-    col_h = max(0.5, h - BEAM_H - 2 * GAP)
+    col_h = h
     n_bays = max(2, int(L / 3.5))
     nx, ny = -math.sin(ang) * (width * 0.42), math.cos(ang) * (width * 0.42)
     for k in range(n_bays + 1):
         t = 0.03 + 0.94 * (k / n_bays)
         px, py = p0[0] + dx * t, p0[1] + dy * t
-        add_cylinder(parts["YMY_RedWood"], px + nx, py + ny, z_floor, 0.13, col_h, segs=6)
-        add_cylinder(parts["YMY_RedWood"], px - nx, py - ny, z_floor, 0.13, col_h, segs=6)
+        add_cylinder(parts["YMY_RedWood"], px + nx, py + ny, z_floor, 0.14, col_h, segs=6)
+        add_cylinder(parts["YMY_RedWood"], px - nx, py - ny, z_floor, 0.14, col_h, segs=6)
     z_beam = z_floor + col_h + GAP
     add_box(parts["YMY_RedWood"], mx, my, z_beam, L, width + 0.1, BEAM_H, rot_z=ang)
     add_pitched_roof(parts[tile_mat], mx, my, z_beam + BEAM_H + GAP, L + 0.4, width + 1.0, 0.95, roof_type="yingshan", rot_z=ang)
@@ -467,12 +470,13 @@ def build_corridor_obj(col, name, p0, p1, z0, width=2.4, h=3.0, tile_mat="YMY_Gr
 
 def add_wall_loop_parts(parts, pts, z0, wall_h=3.0, thick=0.6, wall_mat="YMY_RedWall",
                         cap_mat="YMY_GreyTile", closed=True, gaps=None):
-    """Append a polygonal wall with corner setbacks so adjacent segments NEVER self-overlap."""
-    GAP = 0.01
+    """Append a polygonal wall with exact corner clearance (0.5 mm) and 0.5 mm cap contact."""
+    GAP = 0.0005
     n = len(pts)
     m = n if closed else n - 1
     gaps = gaps or {}
-    setback = thick * 0.55
+    setback = thick * 0.5 + GAP
+    cap_sb = 0.12 + GAP
     for i in range(m):
         p0, p1 = pts[i], pts[(i + 1) % n]
         dx, dy = p1[0] - p0[0], p1[1] - p0[1]
@@ -480,7 +484,6 @@ def add_wall_loop_parts(parts, pts, z0, wall_h=3.0, thick=0.6, wall_mat="YMY_Red
         if L < 2.0 * setback + 0.2:
             continue
         ux, uy = dx / L, dy / L
-        # Inset endpoints from corners to prevent corner overlaps
         a = (p0[0] + ux * setback, p0[1] + uy * setback)
         b = (p1[0] - ux * setback, p1[1] - uy * setback)
         g = gaps.get(i, 0.0)
@@ -488,7 +491,6 @@ def add_wall_loop_parts(parts, pts, z0, wall_h=3.0, thick=0.6, wall_mat="YMY_Red
             mx, my = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
             q0 = (mx - ux * g * 0.5, my - uy * g * 0.5)
             q1 = (mx + ux * g * 0.5, my + uy * g * 0.5)
-            cap_sb = 0.16
             for s0, s1 in ((a, q0), (q1, b)):
                 add_wall_strip(parts[wall_mat], s0, s1, z0, wall_h, thick)
                 sl = math.hypot(s1[0] - s0[0], s1[1] - s0[1])
@@ -498,7 +500,6 @@ def add_wall_loop_parts(parts, pts, z0, wall_h=3.0, thick=0.6, wall_mat="YMY_Red
                     add_wall_strip(parts[cap_mat], c0, c1, z0 + wall_h + GAP, 0.22, thick + 0.24)
         else:
             add_wall_strip(parts[wall_mat], a, b, z0, wall_h, thick)
-            cap_sb = 0.16
             sl = math.hypot(b[0] - a[0], b[1] - a[1])
             if sl > 2.0 * cap_sb + 0.2:
                 c0 = (a[0] + ux * cap_sb, a[1] + uy * cap_sb)
@@ -532,26 +533,41 @@ def build_courtyard_enclosure(col, name, cx, cy, z0, sx, sy, wall_h=3.2, thick=0
 
 
 def add_paifang_parts(parts, cx, cy, z0, width=10.0, h=6.5, rot_z=0.0, tile_mat="YMY_YellowTile"):
-    """Append a 4-pillar ceremonial archway (牌坊) with ZERO internal self-overlaps."""
-    GAP = 0.01
+    """Append a 4-pillar ceremonial archway (牌坊) where EVERY part rests on its support within 0.5 mm and ZERO overlaps:
+    lower pillars -> continuous lintel beam -> upper pillars -> stepped main & side roofs."""
+    GAP = 0.0005
     tf = Matrix.Translation((cx, cy, 0.0)) @ Matrix.Rotation(rot_z, 4, "Z")
     xs = [-width * 0.48, -width * 0.16, width * 0.16, width * 0.48]
     r_pil = 0.24
+    h_low = h * 0.62
+    beam_h = 0.42
+    # 1. Lower pillar shafts seated at z0
     for lx in xs:
         p = tf @ Vector((lx, 0.0, 0.0))
-        add_cylinder(parts["YMY_RedWood"], p.x, p.y, z0, r_pil, h, segs=8)
-    # Lintel beams strictly BETWEEN pillars (never penetrating pillars!)
-    for i in range(3):
-        span = (xs[i + 1] - xs[i]) - 2.0 * (r_pil + 0.02)
-        mid_x = 0.5 * (xs[i] + xs[i + 1])
-        pm = tf @ Vector((mid_x, 0.0, 0.0))
-        beam_z = z0 + (h * 0.72 if i == 1 else h * 0.62)
-        add_box(parts["YMY_RedWood"], pm.x, pm.y, beam_z, span, 0.44, 0.42, rot_z=rot_z)
-    # Roofs seated strictly above pillars
-    add_pitched_roof(parts[tile_mat], cx, cy, z0 + h + GAP, width * 0.34, 1.8, 1.4, roof_type="xieshan", rot_z=rot_z)
-    for sx_off in (-width * 0.32, width * 0.32):
-        p = tf @ Vector((sx_off, 0.0, 0.0))
-        add_pitched_roof(parts[tile_mat], p.x, p.y, z0 + h + GAP, width * 0.26, 1.5, 1.0, roof_type="xieshan", rot_z=rot_z)
+        add_cylinder(parts["YMY_RedWood"], p.x, p.y, z0, r_pil, h_low, segs=8)
+    # 2. Continuous lintel beam resting directly on all 4 lower pillar tops
+    z_beam = z0 + h_low + GAP
+    add_box(parts["YMY_RedWood"], cx, cy, z_beam, width * 0.96 + 2.0 * r_pil, 0.44, beam_h, rot_z=rot_z)
+    # 3. Upper pillar shafts resting directly on top of lintel beam (inner taller for 主楼, outer for 次楼)
+    z_up = z_beam + beam_h + GAP
+    h_up_inner = max(0.5, (z0 + h) - z_up)
+    h_up_outer = max(0.4, (z0 + h * 0.85) - z_up)
+    for idx, lx in enumerate(xs):
+        p = tf @ Vector((lx, 0.0, 0.0))
+        uh = h_up_inner if idx in (1, 2) else h_up_outer
+        add_cylinder(parts["YMY_RedWood"], p.x, p.y, z_up, r_pil, uh, segs=8)
+    # 4. Main center roof resting directly on inner pillars
+    z_main_roof = z_up + h_up_inner + GAP
+    add_pitched_roof(parts[tile_mat], cx, cy, z_main_roof, width * 0.36, 1.8, 1.4, roof_type="xieshan", rot_z=rot_z)
+    # 5. Side roofs (次楼檐顶) resting directly on outer pillars and clearing inner pillars cleanly
+    z_side_roof = z_up + h_up_outer + GAP
+    s_in = width * 0.16 + r_pil + 0.06
+    s_out = width * 0.48 + r_pil + 0.35
+    s_mid = 0.5 * (s_in + s_out)
+    s_w = s_out - s_in
+    for sgn in (-1.0, 1.0):
+        p = tf @ Vector((sgn * s_mid, 0.0, 0.0))
+        add_pitched_roof(parts[tile_mat], p.x, p.y, z_side_roof, s_w, 1.5, 1.0, roof_type="xieshan", rot_z=rot_z)
 
 
 def build_paifang_obj(col, name, cx, cy, z0, width=10.0, h=6.5, rot_z=0.0, tile_mat="YMY_YellowTile"):
@@ -560,9 +576,39 @@ def build_paifang_obj(col, name, cx, cy, z0, width=10.0, h=6.5, rot_z=0.0, tile_
     return merge_part_bmeshes(name, p, col)
 
 
+def _add_curved_arch_strip(bm, p0, p1, half_w, z_bot_fn, z_top_fn, segs=12, y_offset=0.0):
+    """Build ONE connected manifold arched prism from p0 to p1 along the bridge centerline."""
+    dx = p1[0] - p0[0]
+    dy = p1[1] - p0[1]
+    length = math.hypot(dx, dy)
+    ux, uy = dx / length, dy / length
+    nx, ny = -uy, ux
+    rings = []
+    for k in range(segs + 1):
+        t = k / float(segs)
+        bx = p0[0] + dx * t + nx * y_offset
+        by = p0[1] + dy * t + ny * y_offset
+        zb = z_bot_fn(t)
+        zt = z_top_fn(t)
+        v0 = bm.verts.new((bx - nx * half_w, by - ny * half_w, zb))
+        v1 = bm.verts.new((bx + nx * half_w, by + ny * half_w, zb))
+        v2 = bm.verts.new((bx + nx * half_w, by + ny * half_w, zt))
+        v3 = bm.verts.new((bx - nx * half_w, by - ny * half_w, zt))
+        rings.append((v0, v1, v2, v3))
+    # End caps
+    bm.faces.new((rings[0][0], rings[0][3], rings[0][2], rings[0][1]))
+    bm.faces.new((rings[-1][0], rings[-1][1], rings[-1][2], rings[-1][3]))
+    for k in range(segs):
+        r0, r1 = rings[k], rings[k + 1]
+        bm.faces.new((r0[0], r0[1], r1[1], r1[0]))  # bottom
+        bm.faces.new((r0[1], r0[2], r1[2], r1[1]))  # right
+        bm.faces.new((r0[2], r0[3], r1[3], r1[2]))  # top
+        bm.faces.new((r0[3], r0[0], r1[0], r1[3]))  # left
+
+
 def build_arch_bridge(col, name, p0, p1, width=4.5, arch_h=1.8, z0=LAND_Z):
-    """Build a stone arched garden bridge with ZERO internal self-overlaps, seated on dry banks at both ends."""
-    GAP = 0.02
+    """Build a continuous stone arched garden bridge with 0.5 mm pier-to-deck contact, ZERO voids, ZERO overlaps."""
+    GAP = 0.0005
     parts = {"YMY_Marble": bmesh.new()}
     dx = p1[0] - p0[0]
     dy = p1[1] - p0[1]
@@ -571,34 +617,53 @@ def build_arch_bridge(col, name, p0, p1, width=4.5, arch_h=1.8, z0=LAND_Z):
         return None
     ang = math.atan2(dy, dx)
     ux, uy = dx / length, dy / length
-    segs = 8
-    seg_step = length / segs
-    seg_len = max(0.2, seg_step - GAP)
-    nx = -math.sin(ang) * (width * 0.44)
-    ny = math.cos(ang) * (width * 0.44)
-    for i in range(segs):
-        tm = (i + 0.5) / segs
-        z_arch = z0 + arch_h * (1.0 - (2.0 * tm - 1.0) ** 2)
-        cx = p0[0] + dx * tm
-        cy = p0[1] + dy * tm
-        # Deck
-        add_box(parts["YMY_Marble"], cx, cy, z_arch - 0.35, seg_len, width, 0.45, rot_z=ang)
-        # Parapets strictly above deck top (z_arch + 0.10 + GAP)
-        add_box(parts["YMY_Marble"], cx + nx, cy + ny, z_arch + 0.11, seg_len, 0.28, 0.82, rot_z=ang)
-        add_box(parts["YMY_Marble"], cx - nx, cy - ny, z_arch + 0.11, seg_len, 0.28, 0.82, rot_z=ang)
-    # Land-side abutment blocks positioned cleanly outside the deck ends (no overlap with deck!)
+    segs = 12
+
+    def z_arch(t):
+        return z0 + arch_h * (1.0 - (2.0 * t - 1.0) ** 2)
+
+    # 1. Single continuous arched deck mesh (rests on both water piers & meets abutments)
+    _add_curved_arch_strip(
+        parts["YMY_Marble"], p0, p1, width * 0.5,
+        lambda t: z_arch(t) - 0.35,
+        lambda t: z_arch(t) + 0.10,
+        segs=segs, y_offset=0.0,
+    )
+    # 2. Two continuous arched parapets seated 0.5 mm directly above the deck top
+    for side in (-1.0, 1.0):
+        _add_curved_arch_strip(
+            parts["YMY_Marble"], p0, p1, 0.14,
+            lambda t: z_arch(t) + 0.10 + GAP,
+            lambda t: z_arch(t) + 0.92 + GAP,
+            segs=segs, y_offset=side * (width * 0.44),
+        )
+    # 3. Land-side abutment blocks with stone foundation footings down to LAKEBED_Z (seated flush outside deck ends)
     abut_d = 1.6
     for sgn, pt in ((-1.0, p0), (1.0, p1)):
         ax = pt[0] + sgn * ux * (abut_d * 0.5 + GAP)
         ay = pt[1] + sgn * uy * (abut_d * 0.5 + GAP)
-        add_box(parts["YMY_Marble"], ax, ay, z0, abut_d, width + 0.4, 0.55, rot_z=ang)
-    # Water-span piers from LAKEBED_Z up to strictly below deck bottom (z_arch - 0.35 - GAP)
+        add_box(parts["YMY_Marble"], ax, ay, LAKEBED_Z, abut_d, width + 0.4, (z0 + 0.55) - LAKEBED_Z, rot_z=ang)
+    def z_chord(t):
+        t = max(0.0, min(1.0, t))
+        u = t * segs
+        k = min(segs - 1, int(math.floor(u)))
+        f = u - k
+        return z_arch(k / float(segs)) * (1.0 - f) + z_arch((k + 1) / float(segs)) * f
+
+    # 4. Water-span piers from LAKEBED_Z directly up to exact chord intrados - GAP (0.5 mm contact, ZERO overlap!)
+    pier_len = 0.8
+    half_dt = (pier_len * 0.5) / length
     for t_pier in (0.28, 0.72):
         px = p0[0] + dx * t_pier
         py = p0[1] + dy * t_pier
-        z_arch = z0 + arch_h * (1.0 - (2.0 * t_pier - 1.0) ** 2)
-        pier_h = max(0.15, (z_arch - 0.58) - LAKEBED_Z)
-        add_box(parts["YMY_Marble"], px, py, LAKEBED_Z, 0.8, width - 0.2, pier_h, rot_z=ang)
+        samples = [t_pier - half_dt, t_pier, t_pier + half_dt]
+        for k in range(1, segs):
+            tk = k / float(segs)
+            if t_pier - half_dt < tk < t_pier + half_dt:
+                samples.append(tk)
+        z_bot_deck = min(z_chord(ts) for ts in samples) - 0.35
+        pier_h = max(0.15, (z_bot_deck - GAP) - LAKEBED_Z)
+        add_box(parts["YMY_Marble"], px, py, LAKEBED_Z, pier_len, width - 0.2, pier_h, rot_z=ang)
     return merge_part_bmeshes(name, parts, col)
 
 

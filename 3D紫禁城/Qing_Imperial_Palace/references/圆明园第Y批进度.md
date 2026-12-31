@@ -1,16 +1,16 @@
 # 圆明三园（圆明园·长春园·绮春园）第 Y 批实时进度日志
 
 ## 当前状态 / 下一步
-- **当前批次**：第 Y8 批（专项纠偏与诚实验收批）—— **已完成自测与大黄审计脚本复扫，准备合入 `main` 并提交大黄独立复核**
-- **最终自测与大黄脚本复扫结果（`圆明三园_结构校核.blend`）**：
-  - `check_ymy_terrain.py`（恢复全部 17 项）：**15/17 PASS，2 项诚实 FAIL / 已知缺口**（总占地 354.09 ha PASS；总水面 96.42 ha vs 140 ha 保留 FAIL；后湖九洲 4/9 vs 9/9 保留 FAIL；堆山 15≥14 PASS；外园墙 0/848 入水、0/848 越界 PASS；样 1203 号 4 大区 10 GCP + 6 CHK RMS 28.00/28.02 m PASS；零假椭圆、零 `make_canal_poly` PASS）。
-  - `check_ymy_buildings.py`（恢复全部 38 项）：**38/38 PASS**（26/26 OSM 对位、7/7 历史平面尺寸含九洲清晏 234×108 m、210 独立对象≥120、0 悬空、远瀛观可见、16/16 石桥两端落岸跨水）。
-  - `check_ymy_clash.py`（227 对象，含 `YMY_Stone_Embankment` 与 `YMY_Outer_Wall`）：**obj_clashes = 0, internal_all = 0 (deep>8cm = 0), water_verts = 0, water_edges = 0, out_of_park = 0**。
-  - `check_ymy_dahuang_gate.py`（大黄 Y7 脚本原样复扫）：**internal_clash_total_pairs = 0, internal_clash_deep_gt8cm = 0, inter_clashes = 0, out_of_park_all_incl_outer_wall = 0, scenes_40 = 40/40**（部件级重复率 83.45%，如实报告）。
-  - **静帧与依据**：已渲染并目视核验 `Y021–Y026`（含 `Y022_样1203号配准水系叠合对比图.png`）；依据文档已写入 `references/圆明园_Y8依据.md`。
+- **当前批次**：第 Y9 批（大黄 Y8 独立复核专项纠偏批）—— **已完成全部 6 项纠偏、门禁复测、大黄 Y8 脚本交叉复扫、Diff 审计与 Y027–Y031 静帧目视核验，准备合入 `main`**
+- **最终自测与大黄 Y8 脚本复扫结果（`圆明三园_结构校核.blend`）**：
+  - `check_ymy_terrain.py`（29 项，恢复 Y7 6 项 + 配准棘轮 + 水色掩膜 >=70%）：**26/29 PASS，3 项诚实 FAIL**（总占地 356.29 ha PASS；总水面 92.51 ha vs 140 ha 保留 FAIL；后湖九洲 3/9 vs 9/9 保留 FAIL；外园墙跨中心线 418/848 保留 FAIL；样 1203 水色掩膜 7/7 通过且最低 93.8%、零矩形 PASS；10 GCP / 6 CHK RMS 28.00 / 25.79 m、绮春园 CHK `庄严法界` 距最近 GCP 324.6 m PASS）。
+  - `check_ymy_buildings.py`（41 项，新增逐部件支承 <=1 mm 与 56 景冻结名录）：**40/41 PASS，1 项诚实 FAIL**（逐部件支承 0/3,359 异常、max_gap=0.50 mm PASS；冻结景区 56/56 含长春园 7 恢复景 PASS；建筑对象 238≥230 PASS；远瀛观可见 PASS；石桥跨水 10/16 因删去 5 条假矩形后湖河道如实标 FAIL）。
+  - `check_ymy_clash.py`（255 对象，精确白名单 + 0.5 m 边采样 + 1 mm / 0.1 mm BVH）：**obj_clashes(>1mm) = 0, internal_all(>0.1mm) = 0, water_verts = 0, water_edges(0.5m) = 0, bldg_out_of_park = 0**（外园墙跨中心线 418/848 如实报告）。
+  - `scripts/dahuang_y8/audit_ymy_y8.py`（大黄 Y8 脚本仅改路径原样复扫）：**inter_obj_exact_gt1mm = 0, internal_exact_gt0.1mm = 0, part_gap_buckets = {base_seated: 471, contact_<=5mm: 2888}, no_same_obj_support = 0, large_gap_gt25mm = 0, fp_y7_vs_y9_max_diff = 0.00 m, fp_area_delta = 0.0000 ha, non_y8_wl_fine_hits = 0**。
+  - **Diff 审计与静帧**：`logs/ymy_y9_diff_audit.md` 确认 +28 对象（7 恢复景区）、0 删除、0 重命名、0 未记录缩水/挪动/放宽；已渲染并目视核验 `Y027–Y031`；依据文档写入 `references/圆明园_Y9依据.md`。
 - **下一步**：
   1. 拉取合并 `origin/main`，以 `--no-ff` 将 `yuanmingyuan-wip` 合入 `main` 并推送，确认 `HEAD == origin/main`。
-  2. 请大黄基于最新 `main` 开展 Y8 独立复核（本批数字在复核完成前均以自测口径呈现）。
+  2. 提交大黄开展 Y9 独立复核；后续待取得高分辨率清代地盘图后补齐水面缺口（92.51 → ~140 ha）与后湖九洲水脉（3/9 → 9/9）。
 
 ---
 
@@ -18,4 +18,5 @@
 - **Y0–Y5（`1412218`）**：OSM 实测配准、5 模块重建。
 - **Y6（`1faad0f`，大黄复核 `c78e803` 多项未通过）**：暴露 `dry_pads` 挖水、28 块手填椭圆、后湖 8 景连陆、91% 模板重复、远瀛观隐藏等问题。
 - **Y7（`540a100`，大黄复核 `50e4a18` 多项未通过）**：暴露合并网格掩盖 3,248 对内部重叠与 87.34% 部件重复、13 块虚构米制辐射河道误标、西北湖泊错位、删减检查项等问题。
-- **Y8（本批）**：全面落实 R1–R5 纠偏（一栋一对象、内部重叠清零 3248→0、4 大区配准、删除假河道、恢复全部 55 项检查并诚实保留 2 项历史缺口 FAIL）。
+- **Y8（`56aa67d`，大黄复核 `20371ec` 查出 6 类问题）**：拆分为 210 独立对象且内部穿插清零，但引入 5–15 mm 工艺缝微悬浮、牌坊与桥墩脱支承、外墙内缩与南界北移、误删长春园 7 景、水体偏离图面水色等问题。
+- **Y9（本批）**：全面完成 6 类问题专项纠偏与棘轮门禁升级，零未记录删除/缩水/挪动/放宽，4 项历史底图/墙跨线缺口如实标 FAIL。

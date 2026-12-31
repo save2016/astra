@@ -270,7 +270,8 @@ def yangxin(group):
     xieshan(roof, 20.25, 8.25, 8.45, 4.9, 3.85)
     roof.finish("养心殿·歇山顶", group, place)
     m = Mesh()
-    m.box(STONE, -6, -8.82, 0, 25.5, 4.22, 1.75)
+    m.box(STONE, -6, -10.31, 0, 25.5, 1.24, 1.75)
+    m.box(STONE, -5.90, -8.20, 1.201, 25.30, 2.98, 0.549)
     # Exposed podium shoulder and stairs aligned to the open central bay.
     for j in range(10):
         m.box(STONE, 0, -11.12 - 0.38 * j, 0, 5.7, 0.38, 1.75 * (10 - j) / 11)

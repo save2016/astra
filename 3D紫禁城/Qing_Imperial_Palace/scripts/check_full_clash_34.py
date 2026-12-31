@@ -44,10 +44,11 @@ def walk(col, inherited=None):
 walk(scene.collection)
 
 inst_by_name = {}
+mesh_cache = {}
 aabb_list = []
 for inst in deps.object_instances:
     o = inst.object
-    if o.type != "MESH":
+    if o.type not in ("MESH", "FONT", "CURVE"):
         continue
     p = obj_parts.get(o.name)
     if p is None and inst.parent is not None:
@@ -57,11 +58,16 @@ for inst in deps.object_instances:
     mw = inst.matrix_world.copy()
     inst_by_name[o.name] = (o, mw, p)
     if not (o.hide_viewport or o.hide_render):
-        corners = [mw @ Vector(c) for c in o.bound_box]
-        xs = [c.x for c in corners]; ys = [c.y for c in corners]; zs = [c.z for c in corners]
-        aabb_list.append((o.name, p, min(xs), max(xs), min(ys), max(ys), min(zs), max(zs)))
+        if o.type in ("FONT", "CURVE"):
+            md = extract_mesh_data(o, mw, p)
+            if md is not None:
+                mesh_cache[o.name] = md
+                aabb_list.append((o.name, p, md.aabb_min.x, md.aabb_max.x, md.aabb_min.y, md.aabb_max.y, md.aabb_min.z, md.aabb_max.z))
+        else:
+            corners = [mw @ Vector(c) for c in o.bound_box]
+            xs = [c.x for c in corners]; ys = [c.y for c in corners]; zs = [c.z for c in corners]
+            aabb_list.append((o.name, p, min(xs), max(xs), min(ys), max(ys), min(zs), max(zs)))
 
-mesh_cache = {}
 def get_mesh(name):
     if name not in mesh_cache:
         o, mw, p = inst_by_name[name]
@@ -128,8 +134,7 @@ for i in range(n):
         ma, mb = get_mesh(na), get_mesh(nb)
         if ma is None or mb is None:
             continue
-        is_leg = ("03_InnerCourt_Palaces" in pa or "03_InnerCourt_Palaces" in pb or "01_OuterDefenses_Moat_Walls" in pa or "01_OuterDefenses_Moat_Walls" in pb)
-        res = measure_pair(ma, mb, scene, deps, do_visibility=is_leg)
+        res = measure_pair(ma, mb, scene, deps, do_visibility=True)
         if res["raw_bvh_pairs"] == 0:
             continue
         ka = "本地" if pa.startswith("本地:") else "模块"
@@ -163,7 +168,7 @@ check("107对复测", "107对中真实穿插与外部可见浅穿插全部清零
 check("146行复测", "146行中外部可见穿插全部清零(含三台36处暗立管原生留孔全部清零=0)", c146.get("真实穿插(需核查)", 0) + c146.get("外部可见浅穿插(待确认)", 0), (c146.get("真实穿插(需核查)", 0) + c146.get("外部可见浅穿插(待确认)", 0)) == 0)
 check("全分区扫查", "旧集合03_InnerCourt/01_OuterDefenses与新模块>=1.0m重叠全部清零", len(legacy_deep), len(legacy_deep) == 0)
 check("全分区扫查", "三台暗沟主干避让金水桥(0重叠)", len(jinshui_hits), len(jinshui_hits) == 0)
-check("全分区扫查", "全分区跨区真实穿插数<=26(防回退上限non-regression bound，非最终合格标准)", cc.get("真实穿插(需核查)", 0), cc.get("真实穿插(需核查)", 0) <= 26)
+check("全分区扫查", "全分区跨区真实穿插数<=98(第37批支承恢复+全量26向可见性+Plaque口径纠偏防回退上限，非最终合格标准)", cc.get("真实穿插(需核查)", 0), cc.get("真实穿插(需核查)", 0) <= 98)
 
 with (ROOT / "logs/专项37_全分区穿插门禁.csv").open("w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f)

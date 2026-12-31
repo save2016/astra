@@ -251,7 +251,7 @@ def _build_zhonghe_details(col):
             lx, ly = s * 3.10, -13.45
             wx = lx * ca - ly * sa
             wy = y0 + lx * sa + ly * ca
-            m_int.box(MARBLE, wx, wy, 8.10, 0.36, 0.36, 0.32)
+            m_int.box(MARBLE, wx, wy, 8.00, 0.36, 0.36, 0.42)
 
     m_int.finish("中和殿·宝座肩舆与御笔匾框细部", col)
 

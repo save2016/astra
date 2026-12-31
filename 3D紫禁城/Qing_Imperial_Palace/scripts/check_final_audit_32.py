@@ -234,7 +234,7 @@ for mname, cols in mod_map.items():
                 if cnt > 0:
                     new_hits.append([mname, co.name, oo.name, cnt, "同区新增细部与主体设计嵌接/共面(新增命中单列)"])
 
-with (ROOT / "logs/同区新增命中32.csv").open("w", encoding="utf-8-sig", newline="") as f:
+with (ROOT / "logs/同区新增命中32_最新复测.csv").open("w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f)
     w.writerow(["分区", "新增细部对象", "同区主体对象", "第32批实测BVH报告数", "说明"])
     w.writerows(new_hits)

@@ -351,7 +351,7 @@ def jianfu(g, kit):
         ("静怡轩", 409, 22.6, 7.59, 5),
     ]:
         stacks(g, label, pose(x, y, Z), w, d, b, green=False)
-    sign(g, "静怡轩", x, 404.666, 4.572)
+    sign(g, "静怡轩", x, 404.366, 4.572)
     stacks(g, "慧曜楼", pose(x, 436, Z), 19, 7, 5, 2)
     sign(g, "慧曜楼", x, 431.979, 8.793)
     tower(g, "惠风亭", x, 387, 4.092, True)

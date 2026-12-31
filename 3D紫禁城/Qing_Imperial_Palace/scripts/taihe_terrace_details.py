@@ -65,10 +65,10 @@ def _build_taihe_ridge_and_chiwen(col):
     for sx in (-1, 1):
         cx = sx * 14.54
         # Horizontal glazed assembly trim ribs flush outside south & north faces of chiwen
-        for k, dz in enumerate((0.30, 0.90, 1.50, 2.10)):
+        for k, dz in enumerate((0.02, 0.58, 1.14, 1.70)):
             w_rib = 1.60 - k * 0.16
             for sy in (-1, 1):
-                m.box(GLAZE, cx + sx * 0.05, cy + sy * 0.51, 32.10 + dz, w_rib, 0.06, 0.11)
+                m.box(GLAZE, cx + sx * 0.05, cy + sy * 0.51, z_top + dz, w_rib, 0.06, 0.11)
         # Sword hilt (剑把) rising vertically cleanly outside chiwen outer back (|X|=16.08 > 15.894, Z<=35.18)
         hx = sx * 16.08
         m.box(GLAZE, hx, cy, 33.50, 0.24, 0.32, 1.35)
@@ -86,7 +86,7 @@ def _build_taihe_hexi_trim(col):
     m = Mesh()
     cy = -75.0
     # Lower architrave outer extent: X=+/-31.481, Y=-75+/-17.481; Upper architrave: X=+/-27.981, Y=-75+/-14.481
-    for hw, hd, z_band, nx, ny in [(30.97, 16.97, 17.02, 11, 5), (27.31, 13.81, 21.32, 9, 5)]:
+    for hw, hd, z_band, nx, ny in [(31.42, 17.42, 17.02, 11, 5), (27.87, 14.37, 21.32, 9, 5)]:
         for sy in (-1, 1):
             py = cy + sy * hd
             for i in range(nx + 1):

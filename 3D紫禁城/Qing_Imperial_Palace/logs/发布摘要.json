@@ -4,8 +4,8 @@
     "sha256": "afea83cb88c595c6bae7ba4f1cdab16a3cd08d9655b55a6c6ef438a99c978bdd"
   },
   "modules/palace/三台与礼器.blend": {
-    "bytes": 1367776,
-    "sha256": "f1304db15f7535b2f2381cad06a60eec68c3ea5f2be2ee9b3e9d093f74ed22b5"
+    "bytes": 1372793,
+    "sha256": "53370f84bd6f3fc6a4d67ac548712f012a58856c97c2389d35c12c5470674621"
   },
   "modules/palace/三殿御路.blend": {
     "bytes": 24154643,
@@ -104,15 +104,15 @@
     "sha256": "7fcca511614d4a6a45ad3bfda45aafe4d92e4ac9ad7e32aeacfd8595843ce4b6"
   },
   "modules/palace/畅音阁与阅是楼.blend": {
-    "bytes": 2977138,
-    "sha256": "c81ebd75e52a5f0e0fb626ce44810eab87f27bc94e8da686a50bc7841107686f"
+    "bytes": 2979353,
+    "sha256": "590a9e7163f17bb83a151672d42b746f3d16920993e89d5005f2759ab61fcd0c"
   },
   "modules/palace/西六宫.blend": {
     "bytes": 282623,
     "sha256": "3200385a40dc6efa9416086e9035b2db8b2750e2271da7e893930d49d025caa8"
   },
   "scenes/北京城_对位.blend": {
-    "bytes": 8537592,
-    "sha256": "dad0e758ee4012a14d3d0eb58757f404ab316891ed725cf63e8745f77205a44d"
+    "bytes": 8537885,
+    "sha256": "097de04ef0e636c8fa387e866acb824f0d5586b9d30f6815d3af73a36904e57e"
   }
 }

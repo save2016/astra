@@ -190,6 +190,56 @@ def _build_ritual_pedestal_details(col):
     return m.finish("月台·礼器承座与铜缸炭坑石墩", col)
 
 
+
+
+def _build_hidden_drains_to_river(col):
+    """Item 4: Connect all 36 Three-Terraces catch-basins via vertical risers & subterranean stone box-culverts (暗沟) to Inner Golden Water River (Y=-379.16, Z=-0.95 m)."""
+    m = Mesh()
+    # Exact 36 outlets matching logs/三台分层排水25.csv (12 per tier)
+    tier_specs = [
+        (34.0,  [-110.5, -90.0, -70.0, -45.0, -14.0, 20.0], 3.56),
+        (31.36, [-107.0, -88.0, -68.0, -42.0, -14.0, 22.0], 5.76),
+        (28.72, [-104,-85,-65,-38,-14,24], 7.96),
+    ]
+    y_north = 24.0
+    y_outfall = -379.16  # north bank of 内金水河水体 at X=±35.0 (Z_water=-0.83, Z_bed=-1.49)
+    z_main_n = -0.60
+    z_main_s = -0.95
+
+    def z_main(y):
+        t = (y_north - y) / (y_north - y_outfall)
+        return z_main_n + t * (z_main_s - z_main_n)
+
+    for sx in (-1, 1):
+        mx = sx * 35.0
+        # 1. All 36 vertical risers + lateral feeder culverts into East/West collector main at X=±35.0
+        for x_abs, ys, z_top in tier_specs:
+            ox = sx * x_abs
+            for oy in ys:
+                zm = z_main(oy)
+                # Vertical stone riser inside terrace body
+                m.box(ASHLAR, ox, oy, zm, 0.36, 0.36, z_top - zm)
+                # Horizontal lateral stone feeder to main collector X=±35.0
+                lx0, lx1 = min(ox, mx), max(ox, mx)
+                m.box(ASHLAR, (lx0 + lx1) / 2.0, oy, zm, (lx1 - lx0) + 0.36, 0.42, 0.42)
+
+        # 2. Continuous subterranean longitudinal box-culvert main (12 sloped segments from Y=+24 to Y=-379.16)
+        n_seg = 12
+        for k in range(n_seg):
+            y0 = y_north - (y_north - y_outfall) * (k / n_seg)
+            y1 = y_north - (y_north - y_outfall) * ((k + 1) / n_seg)
+            ym = (y0 + y1) / 2.0
+            zm = (z_main(y0) + z_main(y1)) / 2.0
+            m.box(ASHLAR, mx, ym, zm - 0.25, 0.90, abs(y0 - y1) + 0.15, 0.65)
+
+        # 3. Arched masonry outfall headwall & bronze grate at north bank of 内金水河 (Y=-379.16)
+        m.box(MARBLE, mx, y_outfall, -1.25, 1.80, 0.60, 0.85)
+        for gx in (-0.30, 0.0, 0.30):
+            m.box(BRONZE, mx + gx, y_outfall - 0.32, -1.15, 0.06, 0.06, 0.52)
+
+    return m.finish("三台·暗沟排水主干与金水河出口", col)
+
+
 def apply(master, group):
     _ensure_materials()
     col_eave = group(master, "C2a_太和殿外檐细部")
@@ -198,3 +248,4 @@ def apply(master, group):
     _build_taihe_hexi_trim(col_eave)
     _build_terrace_drainage(col)
     _build_ritual_pedestal_details(col)
+    _build_hidden_drains_to_river(col)

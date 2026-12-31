@@ -351,15 +351,25 @@ def _add_single_roof(parts, cx, cy, z_roof, sx, sy, roof_h, roof_type, tile_mat,
         add_box(parts["YMY_Gold"], cx, cy, z_roof + roof_h + GAP, ridge_len, 0.35, 0.38, rot_z=rot_z)
 
 
+def col_r_from_zeli(eave_h):
+    """Derive eave column radius by Qing 《工程做法则例》 rule (H/D ≈ 10–12, target 11.0),
+    snapped to 0.02 m timber grades (0.16, 0.18, 0.20, 0.22, 0.24, 0.26, 0.28 m).
+    Pure deterministic function of eave_h (no random/hash/seed/index rotation)."""
+    r = round((eave_h / 22.0) / 0.02) * 0.02
+    return round(max(0.16, min(0.30, r)), 2)
+
+
 def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
                    platform_h=0.9, roof_type="xieshan", tile_mat="YMY_GreyTile",
                    wall_mat="YMY_RedWall", rot_z=0.0, double_eave=False, bays=5,
                    front_terrace=None, stairs=True, xumi=False, true_xieshan=False,
-                   verandah=None, two_story=False, baosha=None, col_r=0.20):
+                   verandah=None, two_story=False, baosha=None, col_r=None):
     """Append a multi-material Chinese hall with 0.5 mm contact joints (0-1 mm support, ZERO overlap).
     Y12 adds documented Qing typological options: xumi (须弥座), true_xieshan (真歇山山花),
     juanpeng (卷棚顶), verandah (双层额枋+散水), two_story (二层平坐楼阁), baosha (出抱厦),
     stairs ('single'/'front_back'/'triple'), and col_r by 《工程做法则例》 grade."""
+    if col_r is None:
+        col_r = col_r_from_zeli(eave_h)
     GAP = 0.0005
     BEAM_H = 0.40
     plat_sx = length + 2.6
@@ -519,7 +529,7 @@ def build_chinese_hall(col, name, cx, cy, z0, length, depth, eave_h=4.6, roof_h=
                        wall_mat="YMY_RedWall", rot_z=0.0, front_terrace=None,
                        double_eave=False, bays=5, stairs=True, xumi=False,
                        true_xieshan=False, verandah=None, two_story=False,
-                       baosha=None, col_r=0.20):
+                       baosha=None, col_r=None):
     """Build a standalone multi-material Chinese hall object with 0.5 mm contact joints and zero overlaps."""
     p = new_parts()
     add_hall_parts(p, cx, cy, z0, length, depth, eave_h=eave_h, roof_h=roof_h,

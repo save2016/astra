@@ -155,9 +155,9 @@
     "part_level_unique_vf": 6,
     "part_level_vf_repeated": 4339,
     "part_level_vf_repeat_pct": 99.98,
-    "part_level_unique_vfd": 1423,
-    "part_level_vfd_repeated": 3318,
-    "part_level_vfd_repeat_pct": 76.45,
+    "part_level_unique_vfd": 1419,
+    "part_level_vfd_repeated": 3316,
+    "part_level_vfd_repeat_pct": 76.41,
     "top_part_vf": [
       {
         "vf": [
@@ -217,11 +217,31 @@
         "vfd": [
           16,
           10,
+          0.3,
+          0.3,
+          3.5
+        ],
+        "count": 176
+      },
+      {
+        "vfd": [
+          16,
+          10,
           0.4,
           0.4,
           4.6
         ],
         "count": 168
+      },
+      {
+        "vfd": [
+          16,
+          10,
+          0.4,
+          0.4,
+          4.4
+        ],
+        "count": 136
       },
       {
         "vfd": [
@@ -237,11 +257,21 @@
         "vfd": [
           16,
           10,
-          0.4,
-          0.4,
-          4.4
+          0.3,
+          0.3,
+          3.4
         ],
-        "count": 124
+        "count": 112
+      },
+      {
+        "vfd": [
+          16,
+          10,
+          0.3,
+          0.3,
+          3.6
+        ],
+        "count": 108
       },
       {
         "vfd": [
@@ -252,26 +282,6 @@
           3.8
         ],
         "count": 96
-      },
-      {
-        "vfd": [
-          16,
-          10,
-          0.4,
-          0.4,
-          3.5
-        ],
-        "count": 88
-      },
-      {
-        "vfd": [
-          16,
-          10,
-          0.3,
-          0.3,
-          3.5
-        ],
-        "count": 88
       },
       {
         "vfd": [
@@ -307,21 +317,11 @@
         "vfd": [
           16,
           10,
-          0.4,
-          0.4,
-          3.6
+          0.5,
+          0.5,
+          5.6
         ],
-        "count": 72
-      },
-      {
-        "vfd": [
-          16,
-          10,
-          0.3,
-          0.3,
-          3.4
-        ],
-        "count": 64
+        "count": 68
       }
     ],
     "internal_clash_total_pairs": 0,
@@ -1942,7 +1942,7 @@
       {
         "name": "YMY_如园_深宁堂",
         "zmin": 0.4,
-        "zmax": 9.622
+        "zmax": 9.802
       },
       {
         "name": "YMY_如园_西院曲廊",

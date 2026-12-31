@@ -153,13 +153,15 @@ def build_changchun_module():
     #    彻底废除通用 4 栋院落模板，每景独立平面、独特建筑尺度与真实构筑物，零穿插零压水
     # =========================================================================
 
-    # 5.1 如园 (1767建成, 1780乾隆盛期状态; Y12据周秋彤《如园延清堂建筑复原研究》2024、
-    # 国图样式雷《如园[地盘全样]》续编第八函页25、北京市文物研究所2016-2017如园遗址考古发掘报告校正:
-    # 乾隆时期西院主殿敦素堂主体地位高于东院深宁堂; 宫门位于西墙最西部、坐东朝西(考古实测6.7x5.25m);
-    # 深宁堂五间19.4m(考古实测); 明漪楼二层七间坐南朝北隔池对望; 新赏室10.7x6.55m位于宫门东北, 8对象)
+    # 5.1 如园 (1767建成, 1780乾隆盛期状态; Y13据周秋彤《如园延清堂建筑复原研究》2024、
+    # 《国家图书馆藏样式雷图档·圆明园卷续编》第八函页25/26/35(据凡例细目转载，未核原书)、
+    # 北京市文物研究所2016-2017如园遗址考古发掘报告校正:
+    # - 敦素堂主体地位高于深宁堂属文献定性解读，其24.2x12.6m尺度无直接考古实测、标为[推算](约305m²)；
+    # - 深宁堂(嘉庆后易名延清堂)按考古实测五间19.4x16.6m、台基高1.10m(约322m²，大于敦素堂推算面积，不人为放大敦素堂)；
+    # - 宫门位于西墙最西部、坐东朝西(考古实测6.7x5.25m)；明漪楼二层七间；新赏室10.7x6.55m, 8对象)
     rx, ry = 1223.0, 77.8
     build_chinese_hall(col_cc, "YMY_如园_敦素堂", rx - 19.5, ry + 7.0, LAND_Z, 24.2, 12.6, 4.95, 3.45, 1.08, "xieshan", "YMY_GreyTile", bays=5, front_terrace=(15.4, 4.6), xumi=True, true_xieshan=True, verandah="front_back", stairs="triple", col_r=0.22)
-    build_chinese_hall(col_cc, "YMY_如园_深宁堂", rx + 13.0, ry + 8.5, LAND_Z, 19.4, 11.0, 4.45, 3.05, 0.92, "xieshan", "YMY_GreyTile", bays=5, front_terrace=(12.2, 3.8), true_xieshan=True, verandah="front", col_r=0.20)
+    build_chinese_hall(col_cc, "YMY_如园_深宁堂", rx + 13.0, ry + 8.5, LAND_Z, 19.4, 16.6, 4.45, 3.05, 1.10, "xieshan", "YMY_GreyTile", bays=5, front_terrace=(12.2, 3.8), true_xieshan=True, verandah="front", col_r=0.20)
     build_chinese_hall(col_cc, "YMY_如园_如园宫门", rx - 33.5, ry - 11.5, LAND_Z, 6.7, 5.25, 3.65, 2.35, 0.76, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, stairs="front_back", col_r=0.18)
     build_chinese_hall(col_cc, "YMY_如园_明漪楼", rx + 11.5, ry - 26.5, LAND_Z, 18.2, 8.6, 4.35, 3.05, 0.86, "xieshan", "YMY_GreyTile", two_story=True, true_xieshan=True, bays=7, stairs=False, col_r=0.20)
     build_chinese_hall(col_cc, "YMY_如园_新赏室", rx - 15.0, ry - 16.0, LAND_Z, 10.7, 6.55, 3.55, 2.25, 0.68, "juanpeng", "YMY_GreyTile", bays=3, stairs=False, col_r=0.16)

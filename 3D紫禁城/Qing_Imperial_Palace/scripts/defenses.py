@@ -34,8 +34,8 @@ MOAT_BED_Z = -1.50
 # axis 'Y' -> runs along Y at X=coord; out_sign = +1 (East) or -1 (West)
 # axis 'X' -> runs along X at Y=coord; out_sign = +1 (North) or -1 (South)
 WALL_RUNS = [
-    ("东墙北段", "Y",  WX, -198.5,  466.5,  1),
-    ("西墙北段", "Y", -WX, -198.5,  466.5, -1),
+    ("东墙北段", "Y",  WX, -198.498,  466.5,  1),
+    ("西墙北段", "Y", -WX, -198.498,  466.5, -1),
     ("东墙南段", "Y",  WX, -466.5, -242.0,  1),
     ("西墙南段", "Y", -WX, -466.5, -242.0, -1),
     ("北墙西段", "X",  WY, -366.5,  -23.5,  1),

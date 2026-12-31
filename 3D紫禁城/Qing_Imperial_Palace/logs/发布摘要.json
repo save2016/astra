@@ -56,12 +56,12 @@
     "sha256": "b809f2f3ec39b1578391893d816722da6ede52a046cd05e3ebd7bed5dc921cf9"
   },
   "modules/palace/城垣与马道.blend": {
-    "bytes": 307937,
-    "sha256": "c2fbebdd349c3c50d08b30db3d4a5523bf5c54c63564f6cc3dd3e52a12a3252a"
+    "bytes": 302918,
+    "sha256": "39fb8e05a90289d6fc21dc51d385fcbfea980f2ef24c0c6cc7577ac434188907"
   },
   "modules/palace/城门角楼与金水河.blend": {
-    "bytes": 1083788,
-    "sha256": "02cef54dba6a05df8d665dbcad84bb5e9dae1ea02f79d18162c35b78d8c6cabb"
+    "bytes": 1085842,
+    "sha256": "709cea95ac3c26de5fab14a9552d115df1b2c6c42d5b29bd2ea8ec177fbcee0f"
   },
   "modules/palace/太和殿内景.blend": {
     "bytes": 3326256,
@@ -72,8 +72,8 @@
     "sha256": "e7f511a62b808d672a76b95656f0927bfa45d1061e9804050139f7955b0c5cba"
   },
   "modules/palace/宁寿前区.blend": {
-    "bytes": 5804150,
-    "sha256": "a02ce355d8250fe7e19563cb3143030e31ec7669792ae244fe4c0979b6dcaed0"
+    "bytes": 5804550,
+    "sha256": "7fcd2d36bcb5cd87901cb64984c3f7768c94be771d5a0f40b8c8b8f8af4d272d"
   },
   "modules/palace/宁寿后寝.blend": {
     "bytes": 6117461,
@@ -88,12 +88,12 @@
     "sha256": "d05f155bca45cbd958c9744a8da119a6b8f0c0e6ca3e77926233f04bc12bd5d1"
   },
   "modules/palace/御花园建筑.blend": {
-    "bytes": 4331300,
-    "sha256": "19a05c55bc73f66af286a1e14ca19d90771d2abff80996e0f557cbecc9b9ec81"
+    "bytes": 4331708,
+    "sha256": "148f30b19582e0cdbfa609ce3a6cf19800303659520bc38f043d17c88c266d70"
   },
   "modules/palace/御花园植物铺地.blend": {
-    "bytes": 16813020,
-    "sha256": "f89f1c920e7376ff2a8e267cc17d87375ebe622b03271c6ec6c6c2e63f7ac10a"
+    "bytes": 16814051,
+    "sha256": "a5249c2377c5c9ef39009e999aa8227fb7c7aa58fd4578156d2c3a6a3125be65"
   },
   "modules/palace/慈宁宫正殿院.blend": {
     "bytes": 106701,

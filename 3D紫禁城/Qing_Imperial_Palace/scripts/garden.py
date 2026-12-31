@@ -401,7 +401,7 @@ def hill(g):
             32,
         )
         turn(m, WATER, 0, -0.917, [(0.124, 0.754), (0.297, 0.764)], 32)
-        m.finish("堆秀·石龙水法" + str(s), g, pose(48 + 4.06 * s, 428.609, 0))
+        m.finish("堆秀·石龙水法" + str(s), g, pose(48 + 3.45 * s, 428.609, 0))
 
 
 def pavilion(g):
@@ -691,14 +691,15 @@ def ground(g):
     m = Mesh()
     for s in (-1, 1):
         for i in range(12):
-            m.box(PAVERS[(i + 1) % 4], 3.484 * s, 339.61 + 2.06 * i, 0.101, 0.90, 2.011, 0.300)
+            cx, cw = (3.28 * s, 0.60) if i >= 10 else (3.484 * s, 0.90)
+            m.box(PAVERS[(i + 1) % 4], cx, 339.61 + 2.06 * i, 0.101, cw, 2.011, 0.300)
     # Keep grade accessible between the east walk and the stone dragon forecourt without intersecting 堆秀·石龙水法±1 or stone lanterns (Z=0.100).
     m.box(PALE, 48.0, 429.40, 0.002, 3.20, 0.55, 0.065)
-    m.box(PALE, 48.0, 427.85, 0.002, 5.90, 1.15, 0.096)
+    m.box(PALE, 48.0, 427.85, 0.002, 5.00, 1.15, 0.096)
     m.box(PALE, 57.11, 427.85, 0.002, 5.52, 1.15, 0.096)
     m.box(PALE, 38.845, 427.85, 0.002, 5.61, 0.85, 0.096)
     for x in (36.4, 59.6):
-        m.box(PALE, x, 428.60, 0.002, 1.20, 0.32, 0.096)
+        m.box(PALE, x, 428.68, 0.002, 1.20, 0.32, 0.096)
     m.finish("御园·路缘与山前铺石", g)
 
 

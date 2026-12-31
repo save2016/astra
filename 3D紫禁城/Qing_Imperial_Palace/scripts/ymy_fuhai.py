@@ -97,7 +97,7 @@ def build_fuhai_module():
     krx, kry = lm_xy(osm, "廓然大公", (15.0, 745.0))
     build_chinese_hall(col_fh, "YMY_廓然大公_双鹤斋", krx, kry, LAND_Z, 22.0, 10.5, 4.6, 3.1, 0.9, "xieshan", "YMY_GreyTile", double_eave=True, bays=5)
     build_chinese_hall(col_fh, "YMY_廓然大公_东配殿", krx + 19.0, kry - 5.0, LAND_Z, 12.0, 6.2, 3.5, 2.2, 0.65, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, stairs=False)
-    build_chinese_hall(col_fh, "YMY_廓然大公_西配殿", krx, kry + 19.0, LAND_Z, 12.0, 6.2, 3.5, 2.2, 0.65, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, stairs=False)
+    build_chinese_hall(col_fh, "YMY_廓然大公_西配殿", krx - 2.0, kry - 20.0, LAND_Z, 12.0, 6.2, 3.5, 2.2, 0.65, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, stairs=False)
 
     zsx, zsy = lm_xy(osm, "澡身浴德", (-215.0, 360.0))
     build_chinese_hall(col_fh, "YMY_澡身浴德_澄虚榭", zsx, zsy, LAND_Z, 18.0, 9.0, 4.2, 2.8, 0.8, "xieshan", "YMY_GreyTile", bays=5, rot_z=math.pi * 0.5)
@@ -109,7 +109,7 @@ def build_fuhai_module():
 
     qyx, qyy = (-340.0, -30.0)
     build_chinese_hall(col_fh, "YMY_曲院风荷_主殿", qyx, qyy, LAND_Z, 18.0, 9.0, 4.2, 2.8, 0.8, "xieshan", "YMY_GreenTile", bays=5)
-    build_pavilion_obj(col_fh, "YMY_曲院风荷_风荷亭", qyx + 16.0, qyy + 2.0, LAND_Z, radius=4.0, eave_h=3.3, roof_h=2.4, sides=6, tile_mat="YMY_GreenTile")
+    build_pavilion_obj(col_fh, "YMY_曲院风荷_风荷亭", qyx - 16.0, qyy, LAND_Z, radius=4.0, eave_h=3.3, roof_h=2.4, sides=6, tile_mat="YMY_GreenTile")
 
     # =========================================================================
     # 4. 西北特征诸景 (R4 重点: 万方安和卍字殿、澹泊宁静真田字房、汇芳书院真眉月形、映水兰香≠武陵春色!)
@@ -155,7 +155,7 @@ def build_fuhai_module():
         add_box(p["YMY_RedWall"], dbx + ox, dby + oy, LAND_Z + 0.81, sx - 0.6, sy - 0.6, 3.4)
         add_box(p["YMY_GreyTile"], dbx + ox, dby + oy, LAND_Z + 4.22, sx - 0.1, sy - 0.1, 1.5)
     merge_part_bmeshes("YMY_淡泊宁静_田字房", p, col_nw)
-    build_chinese_hall(col_nw, "YMY_淡泊宁静_后殿", dbx, dby + 30.0, LAND_Z, 18.0, 8.5, 4.0, 2.6, 0.75, "xieshan", "YMY_GreyTile", bays=5, stairs=False)
+    build_chinese_hall(col_nw, "YMY_澹泊宁静_后殿", dbx, dby + 30.0, LAND_Z, 18.0, 8.5, 4.0, 2.6, 0.75, "xieshan", "YMY_GreyTile", bays=5, stairs=False)
 
     # 4.3 汇芳书院 (OSM: -982.9, 574.7) — 真“眉月形”弧形建筑群 (沿南池北岸呈弯月展开!)
     hfx, hfy = lm_xy(osm, "汇芳书院", (-982.9, 574.7))

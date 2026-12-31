@@ -89,15 +89,15 @@ def build_jiuzhou_module():
     jz_x, jz_y = lm_xy(osm, "九洲清晏", (-565.1, -244.9))
     jz_wall_pts = [
         (-633.0, -258.0),  # SW
-        (-578.0, -258.0),  # S before south bridge
-        (-578.0, -250.0),
-        (-552.0, -250.0),
-        (-552.0, -232.0),  # step north around 前湖 cove
+        (-544.0, -258.0),  # S before 前湖 cove (clear of 圆明园殿)
+        (-544.0, -232.0),  # step north around 前湖 cove
         (-494.0, -232.0),  # across north of cove
         (-494.0, -258.0),  # step back south
         (-399.0, -258.0),  # SE (dx = 234.0m exact!)
-        (-399.0, -236.0),  # E wing south of east canal
-        (-518.0, -236.0),  # step west around east canal
+        (-399.0, -248.0),  # E south garden wall
+        (-490.0, -248.0),  # step west cleanly south of cove
+        (-490.0, -230.0),  # north past cove (west of east canal)
+        (-518.0, -230.0),  # west of east canal
         (-518.0, -150.0),  # N (dy = 108.0m exact!)
         (-606.0, -150.0),  # N before 后湖 SW corner
         (-606.0, -162.0),  # chamfer around 后湖 SW corner
@@ -115,7 +115,7 @@ def build_jiuzhou_module():
     build_chinese_hall(col_jz, "YMY_九洲清晏_乐安和", -618.0, -230.0, LAND_Z, 16.0, 8.5, 4.0, 2.6, 0.75, "xieshan", "YMY_GreyTile", bays=5)
     build_chinese_hall(col_jz, "YMY_九洲清晏_清晖阁", -618.0, -184.0, LAND_Z, 14.0, 9.0, 4.8, 3.2, 0.85, "xieshan", "YMY_YellowTile", double_eave=True, bays=3)
     # 东路: 慎德堂/寝宫群 (位于东半岛 x=-485..-415)
-    build_chinese_hall(col_jz, "YMY_九洲清晏_东路前殿", -455.0, -236.0, LAND_Z, 20.0, 9.5, 4.2, 2.8, 0.8, "xieshan", "YMY_GreyTile", bays=5)
+    build_chinese_hall(col_jz, "YMY_九洲清晏_东路前殿", -442.0, -228.0, LAND_Z, 20.0, 9.5, 4.2, 2.8, 0.8, "xieshan", "YMY_GreyTile", bays=5)
     build_chinese_hall(col_jz, "YMY_九洲清晏_东路正殿", -442.0, -206.0, LAND_Z, 24.0, 11.0, 4.6, 3.1, 0.9, "xieshan", "YMY_YellowTile", bays=5)
     build_chinese_hall(col_jz, "YMY_九洲清晏_东路后殿", -442.0, -186.0, LAND_Z, 20.0, 9.0, 4.0, 2.6, 0.75, "yingshan", "YMY_GreyTile", bays=5)
     build_pavilion_obj(col_jz, "YMY_九洲清晏_东路亭", -422.0, -190.0, LAND_Z, radius=4.8, eave_h=3.6, roof_h=2.8, sides=8, tile_mat="YMY_YellowTile")
@@ -165,13 +165,13 @@ def build_jiuzhou_module():
     dx, dy = lm_xy(osm, "坦坦荡荡", (-758.0, -103.7))
     p = new_parts()
     # Marble rim around golden-fish pond (centered at OSM landmark 坦坦荡荡)
-    add_box(p["YMY_Marble"], dx, dy + 1.0, LAND_Z, 15.0, 1.2, 0.65)
-    add_box(p["YMY_Marble"], dx, dy + 11.0, LAND_Z, 15.0, 1.2, 0.65)
-    add_box(p["YMY_Marble"], dx - 6.9, dy + 6.0, LAND_Z, 1.2, 8.6, 0.65)
-    add_box(p["YMY_Marble"], dx + 6.9, dy + 6.0, LAND_Z, 1.2, 8.6, 0.65)
+    add_box(p["YMY_Marble"], dx - 2.0, dy + 1.5, LAND_Z, 8.0, 0.9, 0.65)
+    add_box(p["YMY_Marble"], dx - 2.0, dy + 6.5, LAND_Z, 8.0, 0.9, 0.65)
+    add_box(p["YMY_Marble"], dx - 5.5, dy + 4.0, LAND_Z, 0.9, 3.8, 0.65)
+    add_box(p["YMY_Marble"], dx + 1.5, dy + 4.0, LAND_Z, 0.9, 3.8, 0.65)
     merge_part_bmeshes("YMY_坦坦荡荡_金鱼池", p, col_jz)
-    build_chinese_hall(col_jz, "YMY_坦坦荡荡_素心堂", dx, dy + 21.0, LAND_Z, 16.0, 8.0, 3.8, 2.5, 0.75, "xieshan", "YMY_GreyTile", bays=5)
-    build_chinese_hall(col_jz, "YMY_坦坦荡荡_观鱼轩", dx + 17.0, dy + 10.0, LAND_Z, 10.0, 6.0, 3.4, 2.1, 0.65, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, stairs=False)
+    build_chinese_hall(col_jz, "YMY_坦坦荡荡_素心堂", dx + 4.0, dy - 31.0, LAND_Z, 16.0, 8.0, 3.8, 2.5, 0.75, "xieshan", "YMY_GreyTile", bays=5)
+    build_chinese_hall(col_jz, "YMY_坦坦荡荡_观鱼轩", dx - 16.0, dy - 31.0, LAND_Z, 10.0, 6.0, 3.4, 2.1, 0.65, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, stairs=False)
 
     # 5.8 茹古涵今 (OSM: -739.5, -205.7) — 韶景轩 + 富春楼
     rx, ry = lm_xy(osm, "茹古涵今", (-739.5, -205.7))

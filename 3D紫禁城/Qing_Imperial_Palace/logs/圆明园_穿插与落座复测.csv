@@ -1,14 +1,1 @@
 类型,对象A,对象B,命中点数/面数,X(m),Y(m),Z(m)
-对象间穿插,YMY_九洲清晏_东路前殿,YMY_九洲清晏_外院墙,24,22.6,13.92,3.63
-对象间穿插,YMY_九洲清晏_外院墙,YMY_圆明园殿,22,28.6,13.92,3.63
-对象内部部件重叠,YMY_九洲清晏_外院墙,parts=30,"all=4,deep>8cm=4",0,0,0
-陆地建筑全顶点压水,YMY_坦坦荡荡_素心堂,YMY_Water_1780_Network,129/238,0,0,0
-陆地建筑全顶点压水,YMY_坦坦荡荡_观鱼轩,YMY_Water_1780_Network,74/166,0,0,0
-陆地建筑全顶点压水,YMY_坦坦荡荡_金鱼池,YMY_Water_1780_Network,10/32,0,0,0
-陆地建筑全顶点压水,YMY_廓然大公_西配殿,YMY_Water_1780_Network,166/166,0,0,0
-陆地建筑全顶点压水,YMY_曲院风荷_风荷亭,YMY_Water_1780_Network,58/148,0,0,0
-边跨水面(R4),YMY_坦坦荡荡_素心堂,YMY_Water_1780_Network,87 edges,0,0,0
-边跨水面(R4),YMY_坦坦荡荡_观鱼轩,YMY_Water_1780_Network,63 edges,0,0,0
-边跨水面(R4),YMY_坦坦荡荡_金鱼池,YMY_Water_1780_Network,4 edges,0,0,0
-边跨水面(R4),YMY_廓然大公_西配殿,YMY_Water_1780_Network,105 edges,0,0,0
-边跨水面(R4),YMY_曲院风荷_风荷亭,YMY_Water_1780_Network,41 edges,0,0,0

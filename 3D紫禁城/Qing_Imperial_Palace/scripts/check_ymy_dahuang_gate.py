@@ -11,10 +11,10 @@ import bpy
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-ROOT = Path("/workspace/review-dahuang/3D紫禁城/Qing_Imperial_Palace")
+ROOT = Path(__file__).resolve().parents[1]
 ENTRY = ROOT / "blender" / "圆明三园_结构校核.blend"
 CC_MOD = ROOT / "modules" / "yuanmingyuan" / "长春园与西洋楼.blend"
-OUT_DIR = Path("/workspace/review-dahuang/3D紫禁城/评审结果/scripts_大黄_圆明园Y7")
+OUT_DIR = ROOT / "logs" / "dahuang_y8_gate"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 FORTY_VIEWS_TOKENS = [

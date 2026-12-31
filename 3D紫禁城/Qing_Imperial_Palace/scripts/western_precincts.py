@@ -375,6 +375,51 @@ def apply(master, group):
     if ig_rw is not None and ig_rw.library is None:
         bpy.data.objects.remove(ig_rw, do_unlink=True)
     # Batch 37: keep ImperialGarden_red_wall seated on Z=0.0 (reverted +0.101m lift that left it floating)
+    # Batch 46: step ImperialGarden_red_wall north wall (Y=420.55..421.45) cleanly over Z=0.16 central royal road (X in [-5.75, 5.75])
+    ig_rw_obj = bpy.data.objects.get("ImperialGarden_red_wall")
+    if ig_rw_obj is not None and ig_rw_obj.type == "MESH" and ig_rw_obj.library is None:
+        bm_rw = bmesh.new()
+        bm_rw.from_mesh(ig_rw_obj.data)
+        # Find the single Y=420.55..421.45 north wall box crossing X in [-22.5, 22.5] and split into 3 seated segments
+        del_faces = []
+        for f in bm_rw.faces:
+            ys = [v.co.y for v in f.verts]
+            xs = [v.co.x for v in f.verts]
+            if min(ys) >= 420.50 and max(ys) <= 421.50 and min(xs) >= -22.55 and max(xs) <= 22.55:
+                del_faces.append(f)
+        if del_faces:
+            mat_idx = del_faces[0].material_index
+            bmesh.ops.delete(bm_rw, geom=del_faces, context="FACES")
+            for x0, x1, z0, z1 in [
+                (-21.548, -5.752, 0.0001, 4.2),
+                (-5.750, 5.750, 0.161, 4.2),
+                (5.752, 21.548, 0.0001, 4.2),
+            ]:
+                ret = bmesh.ops.create_cube(bm_rw, size=1.0)
+                for v in ret["verts"]:
+                    v.co.x = x0 if v.co.x < 0 else x1
+                    v.co.y = 420.55 if v.co.y < 0 else 421.45
+                    v.co.z = z0 if v.co.z < 0 else z1
+                for f in set(f for v in ret["verts"] for f in v.link_faces):
+                    f.material_index = mat_idx
+            bm_rw.normal_update()
+            bm_rw.to_mesh(ig_rw_obj.data)
+            ig_rw_obj.data.update()
+        bm_rw.free()
+    # Batch 46: seat underground tail vertices of OuterCourt_carved_marble (Z=-0.173) onto Z=0.161 central royal road
+    oc_cm = bpy.data.objects.get("OuterCourt_carved_marble")
+    if oc_cm is not None and oc_cm.type == "MESH" and oc_cm.library is None:
+        for v in oc_cm.data.vertices:
+            if v.co.z < 0.161 and abs(v.co.x) <= 2.0 and -350.0 < v.co.y < -344.0:
+                v.co.z = 0.161
+        oc_cm.data.update()
+    # Batch 46: seat underground bottom vertices of ImperialGarden_marble (Z=-0.10) onto Z=0.001 courtyard ground
+    ig_mb = bpy.data.objects.get("ImperialGarden_marble")
+    if ig_mb is not None and ig_mb.type == "MESH" and ig_mb.library is None:
+        for v in ig_mb.data.vertices:
+            if v.co.z < 0.001:
+                v.co.z = 0.001
+        ig_mb.data.update()
     # Strip legacy InnerCourt_yellow_ridge (overlaps 养心殿 roof/facade) & InnerCourt_gold (overlaps 乾清宫月台礼器)
     _strip_bvh_overlaps(
         "03_InnerCourt_Palaces",

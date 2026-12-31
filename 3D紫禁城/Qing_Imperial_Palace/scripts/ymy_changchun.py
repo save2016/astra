@@ -35,7 +35,7 @@ def lm_xy(osm, name, fallback):
     return (lm["x"], lm["y"]) if lm else fallback
 
 
-GAP = 0.0005
+GAP = 0.0004
 
 
 def _add_step_flight(parts, mat, tf, x0, y0, z0, step_w, step_d, total_h, n_steps, dir_y=-1.0, rot_z=0.0):
@@ -185,9 +185,11 @@ def build_xieqiqu_wing(col, name, cx, cy, z0):
     return merge_part_bmeshes(name, p, col)
 
 
-def build_huanghuazhen_maze(col, name, cx, cy, z0, sx=44.0, sy=44.0):
-    """黄花阵外墙与内部曲折迷宫矮墙 (伊兰泰铜版画第4-5幅《花园门北面》《花园正面》):
-    外围花墙 + 南侧西式牌坊花园门 + 内部三环矩形曲折砖雕迷宫矮墙(墙高1.25m, 避让中心亭)."""
+def build_huanghuazhen_maze(col, name, cx, cy, z0, sx=59.0, sy=89.0):
+    """黄花阵(万花阵)外墙与内部曲折迷宫矮墙 (伊兰泰铜版画第4-5幅《花园门北面》《花园正面》;
+    1873年奥尔末(Ernst Ohlmer)玻璃干版; 1877年托马斯·查尔德(Thomas Child)历史照片):
+    按考古实测与铜版画目录重建东西宽59m×南北长89m历史矩形外围花墙与南侧西式花园门;
+    内部四环曲折迷宫矮墙路网属【简化示意】(无完整原始路径实测图, 墙高1.25m, 避让中心八方亭)."""
     p = new_parts()
     wall_h, thick = 1.80, 0.45
     cap_h = 0.16
@@ -197,32 +199,29 @@ def build_huanghuazhen_maze(col, name, cx, cy, z0, sx=44.0, sy=44.0):
         add_box(p[wmat], x, y, z0, wx, wy, h)
         add_box(p[cmat], x, y, z0 + h + GAP, wx + 0.08, wy + 0.08, cap_h)
 
-    # Outer perimeter walls (44x44m, south gate opening)
-    # North wall
+    # Outer perimeter walls (历史尺度 59m EW x 89m NS, 南侧开花园门)
     _add_wall_seg(cx, cy + sy * 0.5, sx, thick, wall_h)
-    # East & West walls (trimmed by thick + 0.14m so caps never overlap N/S wall caps)
     ew_len = sy - thick - 0.22
     _add_wall_seg(cx - sx * 0.5, cy, thick, ew_len, wall_h)
     _add_wall_seg(cx + sx * 0.5, cy, thick, ew_len, wall_h)
-    # South wall split by gate_w (trimmed away from gate piers and E/W corners)
     s_seg = (sx - gate_w) * 0.5 - thick * 0.5 - 0.30
     _add_wall_seg(cx - (gate_w * 0.5 + s_seg * 0.5 + 0.12), cy - sy * 0.5, s_seg, thick, wall_h)
     _add_wall_seg(cx + (gate_w * 0.5 + s_seg * 0.5 + 0.12), cy - sy * 0.5, s_seg, thick, wall_h)
-    # Baroque marble south gate piers & lintel (花园门, 铜版画第4幅)
+    # Baroque marble south gate piers & lintel (花园门, 铜版画第4幅 + 1873年奥尔末玻璃干版)
     for sx_s in (-1.0, 1.0):
         add_box(p["YMY_Marble"], cx + sx_s * (gate_w * 0.5 - 0.35), cy - sy * 0.5, z0, 0.65, 0.85, 3.6)
     add_box(p["YMY_Marble"], cx, cy - sy * 0.5, z0 + 3.6 + GAP, gate_w + 0.4, 0.90, 0.70)
 
-    # Interior 3-ring concentric labyrinth walls (wall_h=1.25m, thick=0.38m, 避让中心亭 r>7.6m)
+    # Interior 4-ring rectangular labyrinth walls (【简化示意】路网, wall_h=1.25m, thick=0.38m, 避让中心亭 r>7.6m)
     mz_h, mz_t = 1.25, 0.38
     rings = [
-        (34.0, 34.0, "N"),   # Ring 1: opening on North
-        (25.0, 25.0, "E"),   # Ring 2: opening on East
-        (16.8, 16.8, "S"),   # Ring 3: opening on South (leading to central pavilion)
+        (47.0, 73.0, "N"),   # Ring 1: opening on North
+        (35.0, 55.0, "E"),   # Ring 2: opening on East
+        (23.0, 37.0, "W"),   # Ring 3: opening on West
+        (16.0, 22.0, "S"),   # Ring 4: opening on South (leading to central pavilion)
     ]
     for rx, ry, open_side in rings:
         gap_w = 3.2
-        # North & South segments
         for side, sy_pos in (("N", cy + ry * 0.5), ("S", cy - ry * 0.5)):
             if side == open_side:
                 seg_l = (rx - gap_w) * 0.5 - mz_t * 0.5 - 0.10
@@ -230,7 +229,6 @@ def build_huanghuazhen_maze(col, name, cx, cy, z0, sx=44.0, sy=44.0):
                 _add_wall_seg(cx + (gap_w * 0.5 + seg_l * 0.5 + 0.06), sy_pos, seg_l, mz_t, mz_h)
             else:
                 _add_wall_seg(cx, sy_pos, rx, mz_t, mz_h)
-        # East & West segments
         ew_l = ry - mz_t - 0.30
         for side, sx_pos in (("E", cx + rx * 0.5), ("W", cx - rx * 0.5)):
             if side == open_side:
@@ -240,20 +238,21 @@ def build_huanghuazhen_maze(col, name, cx, cy, z0, sx=44.0, sy=44.0):
             else:
                 _add_wall_seg(sx_pos, cy, mz_t, ew_l, mz_h)
 
-    # Radial baffle walls between rings to create true meandering maze corridors
+    # Radial baffle walls between rings (【简化示意】, 均留>=0.6m净距避免帽石接触)
     baffles = [
-        (cx - 19.5, cy + 5.0, 3.8, mz_t),
-        (cx + 19.5, cy - 5.0, 3.8, mz_t),
-        (cx - 6.0, cy - 14.7, mz_t, 3.6),
-        (cx + 6.0, cy + 14.7, mz_t, 3.6),
-        (cx - 10.4, cy - 3.5, 3.2, mz_t),
-        (cx + 10.4, cy + 3.5, 3.2, mz_t),
+        (cx - 26.5, cy + 14.0, 4.6, mz_t),
+        (cx + 26.5, cy - 14.0, 4.6, mz_t),
+        (cx - 9.0, cy - 32.0, mz_t, 7.2),
+        (cx + 9.0, cy + 32.0, mz_t, 7.2),
+        (cx - 14.5, cy - 8.0, 4.6, mz_t),
+        (cx + 14.5, cy + 8.0, 4.6, mz_t),
+        (cx + 4.5, cy - 14.75, mz_t, 5.8),
+        (cx - 4.5, cy + 14.75, mz_t, 5.8),
     ]
     for bx, by, bw, bd in baffles:
         _add_wall_seg(bx, by, bw, bd, mz_h)
 
     return merge_part_bmeshes(name, p, col)
-
 
 def build_yangquelong(col, name, cx, cy, z0):
     """养雀笼 (伊兰泰铜版画第6-7幅《养雀笼西面》《养雀笼东面》, 1759年竣工):
@@ -479,7 +478,7 @@ def build_xushuilou(col, name, cx, cy, z0):
     for xs in (-1.0, 1.0):
         wx = cx + xs * (6.0 + 2.8 + GAP)
         add_box(p["YMY_Marble"], wx, cy, z0, 5.6, 19.6, pod_h)
-        add_box(p["YMY_BaroqueStone"], wx, cy, z1, 5.0, 18.4, h1 + 0.42 + h2 + GAP)
+        add_box(p["YMY_BaroqueStone"], wx, cy, z1, 5.0, 18.4, zt - z1 - GAP)
         add_box(p["YMY_GreenTile"], wx, cy, zt, 5.6, 19.0, 1.15)
         add_box(p["YMY_GreenTile"], wx, cy, zt + 1.15 + GAP, 3.6, 16.4, 0.85)
     return merge_part_bmeshes(name, p, col)
@@ -562,9 +561,9 @@ def build_changchun_module():
     build_xieqiqu_wing(col_xyl, "YMY_西洋楼_谐奇趣东翼楼", xq_x + 24.5, xq_y - 8.0, LAND_Z)
     build_xieqiqu_wing(col_xyl, "YMY_西洋楼_谐奇趣西翼楼", xq_x - 24.5, xq_y - 8.0, LAND_Z)
 
-    # 黄花阵 (万花阵三环曲折砖雕迷宫 + 中心高台圆基八方西式琉璃顶亭, 铜版画第4-5幅)
+    # 黄花阵 (万花阵 59x89m 历史矩形外墙 + 内部四环【简化示意】迷宫 + 中心高台圆基八方西式琉璃顶亭, 铜版画第4-5幅 + 1873年奥尔末玻璃干版 + 1877年查尔德照片)
     hh_x, hh_y = lm_xy(osm, "花园门", (482.2, 728.6))
-    build_huanghuazhen_maze(col_xyl, "YMY_西洋楼_黄花阵外墙", hh_x + 28.0, hh_y + 28.0, LAND_Z, 44.0, 44.0)
+    build_huanghuazhen_maze(col_xyl, "YMY_西洋楼_黄花阵外墙", hh_x + 28.0, hh_y + 28.0, LAND_Z, 59.0, 89.0)
     build_pavilion_obj(col_xyl, "YMY_西洋楼_黄花阵中心亭", hh_x + 28.0, hh_y + 28.0, LAND_Z, radius=4.2, eave_h=3.6, roof_h=2.5, platform_h=1.15, sides=8, tile_mat="YMY_YellowTile", railing=True)
 
     # 养雀笼 (单层三间东西向穿堂拱门鸟笼, 铜版画第6-7幅) + 方外观 (二层三间配弧形双跑楼梯, 铜版画第8幅)
@@ -588,16 +587,16 @@ def build_changchun_module():
     # 大水法 (伊兰泰铜版画第15景: 汉白玉水池台基 + 三间巴洛克凯旋门石龛立面 + 雕花壁柱与山花 + 喷泉底座)
     p = new_parts()
     add_box(p["YMY_Marble"], dsf_x, dsf_y, LAND_Z, 22.0, 10.0, 1.1)
-    z_d = LAND_Z + 1.1005
+    z_d = LAND_Z + 1.1004
     add_box(p["YMY_BaroqueStone"], dsf_x, dsf_y + 3.0, z_d, 7.2, 2.2, 7.6)
     add_box(p["YMY_BaroqueStone"], dsf_x - 6.2, dsf_y + 2.8, z_d, 4.4, 1.8, 5.8)
     add_box(p["YMY_BaroqueStone"], dsf_x + 6.2, dsf_y + 2.8, z_d, 4.4, 1.8, 5.8)
     for ox in (-3.2, -1.6, 1.6, 3.2):
         add_box(p["YMY_Marble"], dsf_x + ox, dsf_y + 1.72, z_d, 0.45, 0.34, 7.6)
-    add_box(p["YMY_Marble"], dsf_x, dsf_y + 3.0, z_d + 7.6005, 8.0, 2.6, 0.55)
-    add_box(p["YMY_Marble"], dsf_x, dsf_y + 3.0, z_d + 8.1510, 5.0, 2.2, 1.25)
-    add_box(p["YMY_Marble"], dsf_x - 6.2, dsf_y + 2.8, z_d + 5.8005, 4.9, 2.1, 0.45)
-    add_box(p["YMY_Marble"], dsf_x + 6.2, dsf_y + 2.8, z_d + 5.8005, 4.9, 2.1, 0.45)
+    add_box(p["YMY_Marble"], dsf_x, dsf_y + 3.0, z_d + 7.6004, 8.0, 2.6, 0.55)
+    add_box(p["YMY_Marble"], dsf_x, dsf_y + 3.0, z_d + 8.1508, 5.0, 2.2, 1.25)
+    add_box(p["YMY_Marble"], dsf_x - 6.2, dsf_y + 2.8, z_d + 5.8004, 4.9, 2.1, 0.45)
+    add_box(p["YMY_Marble"], dsf_x + 6.2, dsf_y + 2.8, z_d + 5.8004, 4.9, 2.1, 0.45)
     add_box(p["YMY_Marble"], dsf_x, dsf_y - 1.5, z_d, 5.4, 3.6, 0.85)
     add_box(p["YMY_Marble"], dsf_x - 6.0, dsf_y - 1.5, z_d, 2.2, 2.2, 0.65)
     add_box(p["YMY_Marble"], dsf_x + 6.0, dsf_y - 1.5, z_d, 2.2, 2.2, 0.65)
@@ -606,32 +605,32 @@ def build_changchun_module():
     # 观水法 (伊兰泰铜版画第16景: 须弥座御榻台 + 五扇巴洛克石屏风 + 左右雕花石柱)
     p = new_parts()
     add_box(p["YMY_Marble"], gsf_x, gsf_y, LAND_Z, 18.0, 9.0, 1.0)
-    z_g = LAND_Z + 1.0005
+    z_g = LAND_Z + 1.0004
     add_box(p["YMY_Marble"], gsf_x, gsf_y + 1.0, z_g, 5.6, 3.8, 0.65)
     add_box(p["YMY_BaroqueStone"], gsf_x, gsf_y - 2.6, z_g, 4.2, 1.6, 5.4)
     add_box(p["YMY_BaroqueStone"], gsf_x - 3.6, gsf_y - 2.3, z_g, 2.6, 1.3, 4.5)
     add_box(p["YMY_BaroqueStone"], gsf_x + 3.6, gsf_y - 2.3, z_g, 2.6, 1.3, 4.5)
     add_box(p["YMY_BaroqueStone"], gsf_x - 6.4, gsf_y - 1.9, z_g, 2.4, 1.1, 3.6)
     add_box(p["YMY_BaroqueStone"], gsf_x + 6.4, gsf_y - 1.9, z_g, 2.4, 1.1, 3.6)
-    add_box(p["YMY_Marble"], gsf_x, gsf_y - 2.6, z_g + 5.4005, 4.6, 1.9, 0.50)
-    add_box(p["YMY_Marble"], gsf_x - 3.6, gsf_y - 2.3, z_g + 4.5005, 2.9, 1.5, 0.40)
-    add_box(p["YMY_Marble"], gsf_x + 3.6, gsf_y - 2.3, z_g + 4.5005, 2.9, 1.5, 0.40)
-    add_box(p["YMY_Marble"], gsf_x - 6.4, gsf_y - 1.9, z_g + 3.6005, 2.7, 1.3, 0.35)
-    add_box(p["YMY_Marble"], gsf_x + 6.4, gsf_y - 1.9, z_g + 3.6005, 2.7, 1.3, 0.35)
+    add_box(p["YMY_Marble"], gsf_x, gsf_y - 2.6, z_g + 5.4004, 4.6, 1.9, 0.50)
+    add_box(p["YMY_Marble"], gsf_x - 3.6, gsf_y - 2.3, z_g + 4.5004, 2.9, 1.5, 0.40)
+    add_box(p["YMY_Marble"], gsf_x + 3.6, gsf_y - 2.3, z_g + 4.5004, 2.9, 1.5, 0.40)
+    add_box(p["YMY_Marble"], gsf_x - 6.4, gsf_y - 1.9, z_g + 3.6004, 2.7, 1.3, 0.35)
+    add_box(p["YMY_Marble"], gsf_x + 6.4, gsf_y - 1.9, z_g + 3.6004, 2.7, 1.3, 0.35)
     merge_part_bmeshes("YMY_西洋楼_观水法", p, col_xyl)
 
     # 线法山顶西洋八角亭 + 湖东线法画
     xfs_x, xfs_y = lm_xy(osm, "线法山", (946.68, 780.92))
     build_pavilion_obj(col_xyl, "YMY_西洋楼_线法山顶西洋八角亭", xfs_x, xfs_y, LAND_Z + 7.18, radius=4.8, eave_h=4.0, roof_h=2.8, platform_h=0.6, sides=8, tile_mat="YMY_BlueTile")
     xfh_x, xfh_y = lm_xy(osm, "线法画", (1020.7, 788.5))
-    # 湖东线法画 (伊兰泰铜版画第19景: 五段透视画壁 + 汉白玉壁柱与压顶)
+    # 湖东线法画 (伊兰泰铜版画第20幅《湖东线法画》: 五段透视画壁 + 汉白玉壁柱与压顶)
     p = new_parts()
     add_box(p["YMY_Marble"], xfh_x, xfh_y, LAND_Z, 2.4, 24.0, 0.8)
-    z_x = LAND_Z + 0.8005
+    z_x = LAND_Z + 0.8004
     add_box(p["YMY_BaroqueStone"], xfh_x, xfh_y, z_x, 1.4, 22.0, 7.4)
     for oy in (-10.0, -5.0, 0.0, 5.0, 10.0):
         add_box(p["YMY_Marble"], xfh_x - 0.88, xfh_y + oy, z_x, 0.35, 0.55, 7.4)
-    add_box(p["YMY_Marble"], xfh_x, xfh_y, z_x + 7.4005, 1.9, 22.8, 0.45)
+    add_box(p["YMY_Marble"], xfh_x, xfh_y, z_x + 7.4004, 1.9, 22.8, 0.45)
     merge_part_bmeshes("YMY_西洋楼_湖东线法画", p, col_xyl)
 
     # =========================================================================
@@ -660,7 +659,7 @@ def build_changchun_module():
     p = new_parts()
     add_cylinder(p["YMY_Marble"], hyk_x, hyk_y, LAKEBED_Z, 26.0, 1.85, segs=32)
     merge_part_bmeshes("YMY_海岳开襟_圆形石岛台", p, col_cc)
-    build_chinese_hall(col_cc, "YMY_海岳开襟_主阁", hyk_x, hyk_y, LAKEBED_Z + 1.8505, 18.0, 18.0, 5.2, 4.2, 0.6, "cuanjian", "YMY_YellowTile", double_eave=True, bays=5, stairs=False)
+    build_chinese_hall(col_cc, "YMY_海岳开襟_主阁", hyk_x, hyk_y, LAKEBED_Z + 1.8504, 18.0, 18.0, 5.2, 4.2, 0.6, "cuanjian", "YMY_YellowTile", double_eave=True, bays=5, stairs=False)
 
     # =========================================================================
     # 4. 澹怀堂 (长春园正门宫区)
@@ -692,8 +691,8 @@ def build_changchun_module():
     build_corridor_obj(col_cc, "YMY_如园_西院曲廊", (rx - 25.5, ry - 22.0), (rx - 25.5, ry - 9.0), LAND_Z, width=2.2, h=2.85, tile_mat="YMY_GreyTile", roof_type="juanpeng", bench=True)
     p_ru = new_parts()
     add_box(p_ru["YMY_Marble"], rx - 2.2, ry + 6.5, LAND_Z, 3.4, 8.4, 0.65)
-    add_box(p_ru["YMY_BaroqueStone"], rx - 2.2, ry + 4.8, LAND_Z + 0.6505, 2.4, 3.4, 2.8)
-    add_box(p_ru["YMY_BaroqueStone"], rx - 2.2, ry + 8.6, LAND_Z + 0.6505, 2.2, 2.4, 3.6)
+    add_box(p_ru["YMY_BaroqueStone"], rx - 2.2, ry + 4.8, LAND_Z + 0.6504, 2.4, 3.4, 2.8)
+    add_box(p_ru["YMY_BaroqueStone"], rx - 2.2, ry + 8.6, LAND_Z + 0.6504, 2.2, 2.4, 3.6)
     merge_part_bmeshes("YMY_如园_叠山石景", p_ru, col_cc)
 
     # 5.2 玉玲珑馆 (1754, 仿江南名石园 + 遗址考古: 正殿/映翠楼南厅/凝辉堂东殿/烟霞阁西斋/翠微亭/赏石台/西游廊, 7对象)
@@ -705,8 +704,8 @@ def build_changchun_module():
     build_pavilion_obj(col_cc, "YMY_玉玲珑馆_翠微亭", yx + 20.5, yy - 21.5, LAND_Z, radius=3.8, eave_h=3.6, roof_h=2.7, sides=8, tile_mat="YMY_GreenTile", xumi=True, railing=True)
     p = new_parts()
     add_box(p["YMY_Marble"], yx, yy - 6.0, LAND_Z, 6.2, 4.6, 0.65)
-    add_box(p["YMY_Marble"], yx, yy - 6.0, LAND_Z + 0.6505, 4.2, 3.0, 0.55)
-    add_box(p["YMY_BaroqueStone"], yx, yy - 6.0, LAND_Z + 1.2010, 2.2, 1.5, 3.4)
+    add_box(p["YMY_Marble"], yx, yy - 6.0, LAND_Z + 0.6504, 4.2, 3.0, 0.55)
+    add_box(p["YMY_BaroqueStone"], yx, yy - 6.0, LAND_Z + 1.2008, 2.2, 1.5, 3.4)
     merge_part_bmeshes("YMY_玉玲珑馆_赏石台", p, col_cc)
     build_corridor_obj(col_cc, "YMY_玉玲珑馆_西游廊", (yx - 21.5, yy + 7.5), (yx - 21.5, yy + 16.0), LAND_Z, width=2.4, h=2.95, tile_mat="YMY_GreyTile", roof_type="juanpeng", bench=True)
 

@@ -43,7 +43,7 @@ if dr and rv:
     pts = [dr.matrix_world @ Vector(c) for c in dr.bound_box]
     d_ymin, d_ymax = min(p.y for p in pts), max(p.y for p in pts)
     d_zmin, d_zmax = min(p.z for p in pts), max(p.z for p in pts)
-    rpts = [rv.matrix_world @ v.co for v in rv.data.vertices if 30 < abs((rv.matrix_world @ v.co).x) < 40]
+    rpts = [rv.matrix_world @ v.co for v in rv.data.vertices if 24 < abs((rv.matrix_world @ v.co).x) < 32]
     r_ymax = max(p.y for p in rpts)
     r_zmin, r_zmax = min(p.z for p in rpts), max(p.z for p in rpts)
     check("三台暗沟", "暗沟覆盖保和殿北端至内金水河北岸(Y>=70.0且Y<=-379)", (round(d_ymax, 2), round(d_ymin, 2)), d_ymax >= 70.0 and d_ymin <= r_ymax + 0.5)
@@ -84,7 +84,7 @@ if dr and rv:
     sample_ys = [68.0, 20.0, -40.0, -100.0, -200.0, -300.0, -378.0]
     inverts = []
     for sy in sample_ys:
-        hit, loc, _, _ = dr.ray_cast(inv @ Vector((35.0, sy, -3.0)), Vector((0, 0, 1)), distance=4.0)
+        hit, loc, _, _ = dr.ray_cast(inv @ Vector((28.0, sy, -3.0)), Vector((0, 0, 1)), distance=4.0)
         if hit:
             inverts.append(round((dr.matrix_world @ loc).z, 4))
     mono = len(inverts) == len(sample_ys) and all(inverts[i] > inverts[i + 1] for i in range(len(inverts) - 1))

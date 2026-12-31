@@ -219,7 +219,7 @@ def _build_hidden_drains_to_river(col):
         z_deck = (level + 1) * RISE
         for px, py in profile(level, -0.72):
             sx = 1.0 if px >= 0.0 else -1.0
-            mx = sx * 35.0
+            mx = sx * 28.0
             zm = z_main_inv(py)
             z_riser_bot = zm + 0.06
             # Vertical masonry riser strictly inside solid terrace (0.36x0.36 m, flush under catch-basin at z_deck - 0.002)
@@ -232,7 +232,7 @@ def _build_hidden_drains_to_river(col):
 
     # 2. East & West continuous sloped longitudinal box-culvert mains (12 lofted segments, exact linear invert z_inv_n -> z_inv_s)
     for sx in (-1, 1):
-        mx = sx * 35.0
+        mx = sx * 28.0
         n_seg = 12
         for k in range(n_seg):
             y0 = y_north - (y_north - y_outfall) * (k / n_seg)

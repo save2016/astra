@@ -82,20 +82,20 @@ def _build_wenhua_precinct_details(col):
     py = -183.0
     for sx in (-1, 1):
         for k in range(-4, 5):
-            # East & West rims (X = 255 ± 14.2)
-            px = cx + sx * 14.2
+            # East & West rims (X = 255 ± 15.45)
+            px = cx + sx * 15.45
             qy = py + k * 1.95
-            m.box(MARBLE, px, qy, 0.0, 0.32, 0.32, 1.15)
-            _oct(m, MARBLE, px, qy, 1.15, 1.38, 0.16, 0.05)
-        m.box(MARBLE, cx + sx * 14.2, py, 0.15, 0.16, 15.8, 0.72)
+            m.box(MARBLE, px, qy, 0.088, 0.32, 0.32, 1.08)
+            _oct(m, MARBLE, px, qy, 1.168, 1.38, 0.16, 0.05)
+        m.box(MARBLE, cx + sx * 15.45, py, 0.22, 0.16, 15.8, 0.68)
         # North & South flanking rims (clear of central bridge X ∈ [251, 259])
         for sy in (-1, 1):
             for ox in (6.0, 8.8, 11.6):
                 px = cx + sx * ox
                 qy = py + sy * 8.1
-                m.box(MARBLE, px, qy, 0.0, 0.32, 0.32, 1.15)
-                _oct(m, MARBLE, px, qy, 1.15, 1.38, 0.16, 0.05)
-            m.box(MARBLE, cx + sx * 8.8, py + sy * 8.1, 0.15, 5.4, 0.16, 0.72)
+                m.box(MARBLE, px, qy, 0.088, 0.32, 0.32, 1.08)
+                _oct(m, MARBLE, px, qy, 1.168, 1.38, 0.16, 0.05)
+            m.box(MARBLE, cx + sx * 8.8, py + sy * 8.1, 0.22, 5.4, 0.16, 0.68)
 
     # 3. Imperial Stele & Bixi tortoise pedestal inside East Stele Pavilion (文渊阁东·御制碑亭 at 281, -169)
     bx, by = 281.0, -174.85

@@ -77,9 +77,9 @@
       "sha256": "c2fbebdd349c3c50d08b30db3d4a5523bf5c54c63564f6cc3dd3e52a12a3252a"
     },
     "modules/palace/城门角楼与金水河.blend": {
-      "bytes": 1091295,
-      "input": "be36c21268d084599221b64542b1a98ec6d0c5d52d29ee2d3245cb8bb6b17964",
-      "sha256": "3c8fc8174592e399a52f3dbbdffefe31401723906cd6988873fdf1292b332cb9"
+      "bytes": 1097001,
+      "input": "c0ae7a117415f36a44c5db87a10fc0bcfe790c16fb2a6a98dce5f2e0fac63ce9",
+      "sha256": "0425f6b3cd1a2f60d137e1d8dc7eae1deec673095fe59001466f5921e78c683f"
     },
     "modules/palace/太和殿内景.blend": {
       "bytes": 3331883,
@@ -171,7 +171,7 @@
       "/宫城母版/05_Interiors": "fcd4746d35ff49230d9f33595053bc8b8078a396134f9a5c23f15283df167fbd",
       "/宫城母版/09_InnerGardens": "3aba967322c5070394ddaee64419e1f654fe7109246eb641a6c181c6715381c6",
       "/宫城母版/10_城门与接墙": "4d8274986f136b20071acb7b18a34c69f7f228b4ca7ad88e345193623987d5a0",
-      "/宫城母版/11_金水河与石桥": "4fce63735f3d3088b86ebe96eae76098b2ef5414584a2cf2246d9939eec6adcd",
+      "/宫城母版/11_金水河与石桥": "71c044496d361d2f4b658c7ef7e15c845b465c25438e0f50352ae168c6af9099",
       "/宫城母版/12_三台": "36f7ac51c68cd129cf991e7e9dc00bffe68a7a261b79fa9ab8a349d3263e4b4d",
       "/宫城母版/13_内廷与门厅": "567c1acc2a4df85bae74d138815f7199ee426854ce0e5ca663fc1395f426ebcd",
       "/宫城母版/20_保和殿": "8f022637b6d624cece4841510fe51003cc4e16c289095fe825c6a13bd9a06694",
@@ -256,10 +256,10 @@
     },
     "distinct_meshes": 633,
     "instances": {
-      "edges": 26656663,
-      "loops": 53243215,
-      "polygons": 12951544,
-      "vertices": 14526189
+      "edges": 26657010,
+      "loops": 53244144,
+      "polygons": 12951686,
+      "vertices": 14526373
     },
     "material_count": 113,
     "materials": "326db21ec3e542d5dee912bfdedb7c0d3a9a4e8b6927fb825b721a10c5e964f5",
@@ -271,7 +271,7 @@
       "resolution_x": 1920,
       "resolution_y": 1080
     },
-    "unique_faces": 4520188,
+    "unique_faces": 4520330,
     "unique_meshes": 633,
     "world": "a6b642a4d52a2ece4bf4810346aa64fd590088d65808a4a5f40533b1dcc3ec6c"
   }

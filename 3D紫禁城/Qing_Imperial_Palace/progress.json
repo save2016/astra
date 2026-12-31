@@ -1,8 +1,8 @@
 {
   "stage": "整体模型",
-  "completed_batch": 35,
-  "next_batch": 36,
-  "next_task": "清理剩余87对跨区真实穿插（三台台芯流形化与地坪地下开槽）及小黑独立复核跟进",
+  "completed_batch": 36,
+  "next_batch": 37,
+  "next_task": "清理剩余26对跨区真实穿插（三台×三殿御路17对、InnerCourt_marble承托迁移6对、地坪地下残留3对）与可见接缝，并交小黑独立重扫",
   "next_prompt": "../评审结果/下一步制作提示词.md",
   "input_revision": "4b0a6beae2ecfce3f4e42dea0662a28fb7955071",
   "assets": [
@@ -10,8 +10,8 @@
     "scenes/北京城_对位.blend"
   ],
   "preview_range": [
-    439,
-    443
+    444,
+    448
   ],
   "checks": [
     [
@@ -92,7 +92,7 @@
     [
       "scripts/check_alignment.py",
       "logs/专项16.csv",
-      97
+      103
     ],
     [
       "scripts/check_imperial_axis.py",
@@ -102,7 +102,7 @@
     [
       "scripts/check_final_delivery.py",
       "logs/专项18.csv",
-      41
+      44
     ],
     [
       "scripts/check_defense_details.py",
@@ -200,7 +200,7 @@
       5
     ]
   ],
-  "evidence": "references/第35批依据.md",
+  "evidence": "references/第36批依据.md",
   "pending": [
     "高清 1080p 检查图重出与 Cycles/EEVEE 渲染对比评测已按用户指示顺延留档（当前阶段仅做模型与静态检查）。",
     "宫城外围、城墙与护城河",

@@ -126,22 +126,22 @@ def _build_taihe_hexi_trim(col):
     m = Mesh()
     cy = -75.0
     # Lower architrave outer extent: X=+/-31.481, Y=-75+/-17.481; Upper architrave: X=+/-27.981, Y=-75+/-14.481
-    for hw, hd, z_band, nx, ny in [(31.42, 17.42, 17.02, 11, 5), (27.87, 13.99, 21.32, 9, 5)]:
+    for hw, hd, z_band, nx, ny in [(31.42, 17.42, 17.02, 11, 5), (27.87, 14.32, 21.32, 9, 5)]:
         for sy in (-1, 1):
             py = cy + sy * hd
             for i in range(nx + 1):
                 px = -hw + (2.0 * hw) * (i / nx)
-                m.box(GOLD, px, py, z_band, 0.18, 0.12, 0.38)
-                m.box(BLUE, px, py + sy * 0.07, z_band + 0.06, 0.12, 0.05, 0.26)
+                m.box(GOLD, px, py, z_band, 0.20, 0.16, 0.64)
+                m.box(BLUE, px, py + sy * 0.09, z_band + 0.06, 0.14, 0.08, 0.42)
         for sx in (-1, 1):
             px = sx * hw
             for j in range(ny + 1):
                 py = cy - hd + (2.0 * hd) * (j / ny)
-                m.box(GOLD, px, py, z_band, 0.12, 0.18, 0.38)
-                m.box(BLUE, px + sx * 0.07, py, z_band + 0.06, 0.05, 0.12, 0.26)
+                m.box(GOLD, px, py, z_band, 0.16, 0.20, 0.64)
+                m.box(BLUE, px + sx * 0.09, py, z_band + 0.06, 0.08, 0.14, 0.42)
         for sx in (-1, 1):
             for sy in (-1, 1):
-                m.box(GOLD, sx * (hw + 0.35), cy + sy * (hd + 0.35), z_band, 0.24, 0.24, 0.38)
+                m.box(GOLD, sx * (hw + 0.35), cy + sy * (hd + 0.35), z_band, 0.26, 0.26, 0.46)
 
     return m.finish("太和殿·重檐和玺箍头金带", col)
 
@@ -220,8 +220,8 @@ def _build_ritual_pedestal_details(col):
     z0 = 0.0001
 
     # 1. Sundial (东: X[13.405,14.895], Y[-96.915,-94.675]) & Grain Measure (西: X[-15.176,-13.124], Y[-96.985,-94.500])
-    _hollow_rect(m, MARBLE, 14.15, -95.795, z8, 0.14, 0.78, 1.15, 0.22)
-    _hollow_rect(m, MARBLE, -14.15, -95.742, z8, 0.14, 1.05, 1.26, 0.22)
+    _hollow_rect(m, MARBLE, 14.15, -95.795, z8, 0.20, 0.78, 1.15, 0.28)
+    _hollow_rect(m, MARBLE, -14.15, -95.742, z8, 0.20, 1.05, 1.26, 0.28)
     for cx, cy, rx, ry in [(14.15, -95.795, 0.90, 1.27), (-14.15, -95.742, 1.17, 1.38)]:
         for dx in (-rx, rx):
             for dy in (-ry, ry):
@@ -229,14 +229,14 @@ def _build_ritual_pedestal_details(col):
 
     # 2. Bronze Tortoises (|X| in [2.797,5.118], Y in [-98.133,-95.481]) & Cranes (|X| in [5.986,7.862], Y in [-95.351,-93.404])
     for sx in (-1, 1):
-        _hollow_rect(m, MARBLE, sx * 3.958, -96.807, z8, 0.12, 1.18, 1.35, 0.18)
-        _hollow_rect(m, MARBLE, sx * 6.924, -94.378, z8, 0.12, 0.96, 1.00, 0.18)
+        _hollow_rect(m, MARBLE, sx * 3.958, -96.807, z8, 0.18, 1.18, 1.35, 0.24)
+        _hollow_rect(m, MARBLE, sx * 6.924, -94.378, z8, 0.18, 0.96, 1.00, 0.24)
 
     # 3. Four ground-level Bronze Fire Vats (radius 1.02 at (+/-19.81, -115.47) & (+/-32.10, -115.47)): hollow stone fire-pit collars
     for sx in (-1, 1):
         for vx in (19.81, 32.10):
             cx, cy = sx * vx, -115.47
-            _hollow_rect(m, ASHLAR, cx, cy, z0, 0.34, 1.05, 1.05, 0.26)
+            _hollow_rect(m, ASHLAR, cx, cy, z0, 0.40, 1.05, 1.05, 0.34)
             m.box(BRONZE, cx, cy - 1.36, 0.04, 0.36, 0.08, 0.26)
 
     return m.finish("月台·礼器承座与铜缸炭坑石墩", col)
@@ -290,7 +290,7 @@ def _build_hidden_drains_to_river(col):
         for k in range(n_seg):
             y0 = y_north - (y_north - y_outfall) * (k / n_seg)
             y1 = y_north - (y_north - y_outfall) * ((k + 1) / n_seg)
-            _sloped_culvert(m, ASHLAR, mx, y0, z_main_inv(y0), mx, y1, z_main_inv(y1), 0.90, 0.65)
+            _sloped_culvert(m, ASHLAR, mx, y0, z_main_inv(y0), mx, y1, z_main_inv(y1), 0.90, 0.56)
 
         # 3. Arched masonry outfall headwall & bronze grate at north bank of 内金水河 (Y=-379.16, Z_inv=-1.20 m)
         m.box(MARBLE, mx, y_outfall, -1.25, 1.80, 0.60, 0.85)

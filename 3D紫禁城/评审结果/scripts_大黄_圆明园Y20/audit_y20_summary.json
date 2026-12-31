@@ -1,0 +1,231 @@
+{
+  "counts": {
+    "all_mesh": 313,
+    "bldg_objs": 292,
+    "loose_parts": 5639,
+    "delta_vs_y19": 0,
+    "fp_ha": 356.2867,
+    "water_ha": 92.5133,
+    "land_ha": 263.7734,
+    "inter_gt0mm": 1,
+    "inter_list": [
+      {
+        "a": "YMY_舍卫城_三世佛殿",
+        "b": "YMY_舍卫城_天王殿",
+        "depth_mm": 118.01,
+        "detail": [
+          3200.01,
+          118.01,
+          400.0,
+          [
+            3.2,
+            2.2,
+            0.58
+          ],
+          [
+            3.4,
+            1.8,
+            0.4
+          ]
+        ]
+      }
+    ],
+    "internal_gt0mm": 0,
+    "max_gap_mm": 0.4005,
+    "bad_gt05mm": 0,
+    "no_support": 0,
+    "islands_4m": 3,
+    "pav_col_vf": {
+      "12v_8f": 264
+    }
+  },
+  "integrity": {
+    "hall_pav_measured": 212,
+    "neg_huishui_count": 0,
+    "cols_outside_platform": 0,
+    "min_eave_overhang_5": [
+      {
+        "obj": "YMY_西洋楼_湖东线法画",
+        "min_eave_overhang_m": -7.165
+      },
+      {
+        "obj": "YMY_西洋楼_大水法",
+        "min_eave_overhang_m": -0.15
+      },
+      {
+        "obj": "YMY_蓬岛瑶台_西小岛主亭",
+        "min_eave_overhang_m": 0.239
+      },
+      {
+        "obj": "YMY_镂月开云_牡丹台亭",
+        "min_eave_overhang_m": 0.241
+      },
+      {
+        "obj": "YMY_杏花春馆_杏花亭",
+        "min_eave_overhang_m": 0.243
+      }
+    ]
+  },
+  "repetition": {
+    "all_292": {
+      "parts": 5639,
+      "uniq": 2069,
+      "excess_pct": 63.31,
+      "non_singleton_pct": 75.83
+    },
+    "bldg_276": {
+      "parts": 5527,
+      "uniq": 2018,
+      "excess_pct": 63.49,
+      "non_singleton_pct": 75.56
+    },
+    "by_scene": {
+      "1780后添建": {
+        "y19": {
+          "parts": 42,
+          "uniq": 18,
+          "excess_pct": 57.14,
+          "non_singleton_pct": 76.19
+        },
+        "y20": {
+          "parts": 42,
+          "uniq": 18,
+          "excess_pct": 57.14,
+          "non_singleton_pct": 76.19
+        }
+      },
+      "YMY_九洲石桥": {
+        "y19": {
+          "parts": 91,
+          "uniq": 39,
+          "excess_pct": 57.14,
+          "non_singleton_pct": 90.11
+        },
+        "y20": {
+          "parts": 91,
+          "uniq": 39,
+          "excess_pct": 57.14,
+          "non_singleton_pct": 90.11
+        }
+      },
+      "YMY_前朝宫廷区": {
+        "y19": {
+          "parts": 427,
+          "uniq": 151,
+          "excess_pct": 64.64,
+          "non_singleton_pct": 84.07
+        },
+        "y20": {
+          "parts": 427,
+          "uniq": 151,
+          "excess_pct": 64.64,
+          "non_singleton_pct": 84.31
+        }
+      },
+      "YMY_后湖九洲诸景": {
+        "y19": {
+          "parts": 875,
+          "uniq": 371,
+          "excess_pct": 57.6,
+          "non_singleton_pct": 69.71
+        },
+        "y20": {
+          "parts": 875,
+          "uniq": 371,
+          "excess_pct": 57.6,
+          "non_singleton_pct": 69.71
+        }
+      },
+      "YMY_正觉寺": {
+        "y19": {
+          "parts": 204,
+          "uniq": 91,
+          "excess_pct": 55.39,
+          "non_singleton_pct": 71.57
+        },
+        "y20": {
+          "parts": 204,
+          "uniq": 91,
+          "excess_pct": 55.39,
+          "non_singleton_pct": 71.57
+        }
+      },
+      "YMY_福海诸景": {
+        "y19": {
+          "parts": 708,
+          "uniq": 297,
+          "excess_pct": 58.05,
+          "non_singleton_pct": 72.88
+        },
+        "y20": {
+          "parts": 708,
+          "uniq": 298,
+          "excess_pct": 57.91,
+          "non_singleton_pct": 72.88
+        }
+      },
+      "YMY_绮春园": {
+        "y19": {
+          "parts": 496,
+          "uniq": 217,
+          "excess_pct": 56.25,
+          "non_singleton_pct": 67.74
+        },
+        "y20": {
+          "parts": 496,
+          "uniq": 216,
+          "excess_pct": 56.45,
+          "non_singleton_pct": 68.15
+        }
+      },
+      "YMY_西北诸景": {
+        "y19": {
+          "parts": 1440,
+          "uniq": 593,
+          "excess_pct": 58.82,
+          "non_singleton_pct": 70.56
+        },
+        "y20": {
+          "parts": 1440,
+          "uniq": 594,
+          "excess_pct": 58.75,
+          "non_singleton_pct": 70.42
+        }
+      },
+      "YMY_西洋楼": {
+        "y19": {
+          "parts": 406,
+          "uniq": 216,
+          "excess_pct": 46.8,
+          "non_singleton_pct": 76.35
+        },
+        "y20": {
+          "parts": 406,
+          "uniq": 216,
+          "excess_pct": 46.8,
+          "non_singleton_pct": 76.35
+        }
+      },
+      "YMY_长春园中式诸景": {
+        "y19": {
+          "parts": 950,
+          "uniq": 406,
+          "excess_pct": 57.26,
+          "non_singleton_pct": 66.84
+        },
+        "y20": {
+          "parts": 950,
+          "uniq": 406,
+          "excess_pct": 57.26,
+          "non_singleton_pct": 66.84
+        }
+      }
+    }
+  },
+  "focus3_sig_merges": [],
+  "diff_audit": {
+    "union_objs": 194,
+    "registered_objs": 261,
+    "missing_union": []
+  }
+}

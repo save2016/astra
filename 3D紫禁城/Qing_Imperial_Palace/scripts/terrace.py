@@ -130,17 +130,19 @@ def flight(group, label, at, y, angle, level, run, half, steps, ramp=None):
         offset = sign * (half + inner - 0.40) / 2
         for j in range(steps):
             h = RISE * (j + 1) / steps
+            step_d = (run / steps - 0.002) if (j == steps - 1 and (not ramp or level == 0)) else (run / steps)
+            step_y = (run * (j + 0.5) / steps - 0.001) if (j == steps - 1 and (not ramp or level == 0)) else (run * (j + 0.5) / steps)
             m.box(
                 MARBLE,
                 offset,
-                run * (j + 0.5) / steps,
+                step_y,
                 low + 0.001,
                 half - inner - 0.4,
-                run / steps,
+                step_d,
                 h - 0.001,
             )
         x = sign * (half - 0.2)
-        r_end = run if ramp else (run - 0.028)
+        r_end = (run - 0.002) if (ramp and level == 0) else (run if ramp else (run - 0.028))
         z_end = high if ramp else (low + r_end / run * RISE)
         slope(m, MARBLE, x, 0.4, 0, r_end, low + 0.16, z_end + 0.16, low + 0.001)
         # Continuous sloping stone parapet and coping.

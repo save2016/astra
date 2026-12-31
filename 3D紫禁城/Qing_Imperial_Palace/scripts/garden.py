@@ -376,7 +376,11 @@ def hill(g):
             if j % 4 == 2:
                 spray(m, Vector((s * x, y - 0.412, z + 0.91)), 0.306, MOSS)
                 spray(m, Vector((s * x + 0.23, y - 0.442, z + 0.802)), 0.218, LEAF)
-    m.finish("堆秀·叠石", g, pose(48, 431, 0))
+    o_rk = m.finish("堆秀·叠石", g, pose(48, 431, 0))
+    for v in o_rk.data.vertices:
+        if v.co.z < 0.002:
+            v.co.z = 0.002
+    o_rk.data.update()
     from dragonwork import mask
 
     for s in (-1, 1):
@@ -594,7 +598,8 @@ def cypress(g, index, x, y, h, s=0):
             [0.253, 0.195, 0.14],
             10,
         )
-    o = m.finish(f"柏·{index:02}", g, pose(x, y, 0))
+    z_floor = 0.101 if index in (0, 1) else 0.0
+    o = m.finish(f"柏·{index:02}", g, pose(x, y, z_floor))
     for v in o.data.vertices:
         if v.co.z < 0.0:
             v.co.z = 0.0
@@ -624,17 +629,17 @@ def garden_plants(g):
         cypress(g, i, x, y, h, -1 if i == 0 else 1 if i == 1 else 0)
     m = Mesh()
     for x, y in [
-        (6, 348),
-        (-6, 348),
-        (-6, 358),
-        (6, 358),
+        (7.1, 348),
+        (-7.1, 348),
+        (-7.1, 358),
+        (7.1, 358),
         (8, 375),
         (-7, 375),
         (-13, 379),
         (15, 379),
         (28, 413),
         (57.51, 425),
-        (33.50, 425.2),
+        (33.50, 420.5),
         (25.76, 426),
         (-36, 408),
     ]:

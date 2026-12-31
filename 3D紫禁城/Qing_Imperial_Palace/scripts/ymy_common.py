@@ -373,24 +373,33 @@ def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
         col_r = col_r_from_zeli(eave_h)
     GAP = 0.0004
     BEAM_H = 0.40
-    plat_sx = length + 2.6
-    plat_sy = depth + 2.6
+    # Y18 Stage A: 清式台明"下出 = 上出 × 4/5"法则（留正向回水 = 上出 × 1/5）
+    # 依据：清工部《工部工程做法则例》（雍正十二年）、梁思成《清式营造则例》（1934）、马炳坚《中国古建筑木作营造技术》
+    eave_ext = 1.20 if (double_eave and not two_story) else 1.10
+    shangchu_x = 0.02 * length + eave_ext
+    shangchu_y = 0.02 * depth + eave_ext
+    xiachu_x = 0.80 * shangchu_x
+    xiachu_y = 0.80 * shangchu_y
+    outer_sx = 2.0 * (0.48 * length + xiachu_x)
+    outer_sy = 2.0 * (0.48 * depth + xiachu_y)
+    plat_sx = outer_sx - 0.50 if xumi else outer_sx
+    plat_sy = outer_sy - 0.50 if xumi else outer_sy
     tf = Matrix.Translation((cx, cy, 0.0)) @ Matrix.Rotation(rot_z, 4, "Z")
 
     if xumi:
         h1 = platform_h * 0.34
         h2 = platform_h * 0.30
         h3 = max(0.12, platform_h - h1 - h2 - 2.0 * GAP)
-        add_box(parts["YMY_Marble"], cx, cy, z0, plat_sx + 0.5, plat_sy + 0.5, h1, rot_z=rot_z)
+        add_box(parts["YMY_Marble"], cx, cy, z0, outer_sx, outer_sy, h1, rot_z=rot_z)
         add_box(parts["YMY_Marble"], cx, cy, z0 + h1 + GAP, plat_sx - 0.36, plat_sy - 0.36, h2, rot_z=rot_z)
         add_box(parts["YMY_Marble"], cx, cy, z0 + h1 + h2 + 2.0 * GAP, plat_sx, plat_sy, h3, rot_z=rot_z)
-        plat_outer_x = (plat_sx + 0.5) * 0.5
-        plat_outer_y = (plat_sy + 0.5) * 0.5
+        plat_outer_x = outer_sx * 0.5
+        plat_outer_y = outer_sy * 0.5
         z_floor = z0 + h1 + h2 + h3 + 3.0 * GAP
     else:
-        add_box(parts["YMY_Marble"], cx, cy, z0, plat_sx, plat_sy, platform_h, rot_z=rot_z)
-        plat_outer_x = plat_sx * 0.5
-        plat_outer_y = plat_sy * 0.5
+        add_box(parts["YMY_Marble"], cx, cy, z0, outer_sx, outer_sy, platform_h, rot_z=rot_z)
+        plat_outer_x = outer_sx * 0.5
+        plat_outer_y = outer_sy * 0.5
         z_floor = z0 + platform_h + GAP
 
     # Optional baosha (出抱厦 projecting porch wings)
@@ -549,14 +558,20 @@ def add_pavilion_parts(parts, cx, cy, z0, radius=4.5, eave_h=3.6, roof_h=2.8,
     Pavilion columns strictly keep segs=6 (Y11 gate)."""
     GAP = 0.0004
     BEAM_H = 0.35
+    # Y18 Stage A: 亭阁台明同步执行清式"下出 = 上出 × 4/5"法则（消除原xumi=True时radius+1.35>radius+1.2的负回水）
+    col_ring_r = radius * 0.85
+    eave_r = radius + 1.2
+    shangchu_r = eave_r - col_ring_r
+    xiachu_r = 0.80 * shangchu_r
+    plat_outer_r = col_ring_r + xiachu_r
     if xumi:
         h1 = platform_h * 0.45
         h2 = max(0.15, platform_h - h1 - GAP)
-        add_cylinder(parts["YMY_Marble"], cx, cy, z0, radius + 1.35, h1, segs=sides)
-        add_cylinder(parts["YMY_Marble"], cx, cy, z0 + h1 + GAP, radius + 1.0, h2, segs=sides)
+        add_cylinder(parts["YMY_Marble"], cx, cy, z0, plat_outer_r, h1, segs=sides)
+        add_cylinder(parts["YMY_Marble"], cx, cy, z0 + h1 + GAP, plat_outer_r - 0.35, h2, segs=sides)
         z_floor = z0 + h1 + h2 + 2.0 * GAP
     else:
-        add_cylinder(parts["YMY_Marble"], cx, cy, z0, radius + 1.0, platform_h, segs=sides)
+        add_cylinder(parts["YMY_Marble"], cx, cy, z0, plat_outer_r, platform_h, segs=sides)
         z_floor = z0 + platform_h + GAP
 
     col_h = eave_h

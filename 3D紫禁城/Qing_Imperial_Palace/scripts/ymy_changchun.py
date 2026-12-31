@@ -584,29 +584,58 @@ def build_changchun_module():
     # 大水法 + 观水法
     dsf_x, dsf_y = lm_xy(osm, "大水法", (809.63, 781.05))
     gsf_x, gsf_y = lm_xy(osm, "观水法", (813.35, 750.01))
-    # 大水法 (伊兰泰铜版画第15景: 汉白玉水池台基 + 三间巴洛克凯旋门石龛立面 + 雕花壁柱与山花 + 喷泉底座)
+    # 大水法 (Y18 Stage B, 伊兰泰铜版画第15幅《大水法正面》: 汉白玉喷水池台基与围栏 + 三间巴洛克凯旋门石龛立面 + 冠顶山花 + 左右十三层收分方形喷水塔 + 狮子林喷水池座)
     p = new_parts()
     add_box(p["YMY_Marble"], dsf_x, dsf_y, LAND_Z, 22.0, 10.0, 1.1)
     z_d = LAND_Z + 1.1004
+    # 三间凯旋门石龛主体
     add_box(p["YMY_BaroqueStone"], dsf_x, dsf_y + 3.0, z_d, 7.2, 2.2, 7.6)
     add_box(p["YMY_BaroqueStone"], dsf_x - 6.2, dsf_y + 2.8, z_d, 4.4, 1.8, 5.8)
     add_box(p["YMY_BaroqueStone"], dsf_x + 6.2, dsf_y + 2.8, z_d, 4.4, 1.8, 5.8)
-    for ox in (-3.2, -1.6, 1.6, 3.2):
-        add_box(p["YMY_Marble"], dsf_x + ox, dsf_y + 1.72, z_d, 0.45, 0.34, 7.6)
+    # 凯旋门雕花壁柱(明间较粗、次间较细, 避免4根同尺寸)
+    for ox, pw in ((-3.2, 0.52), (-1.5, 0.44), (1.5, 0.44), (3.2, 0.52)):
+        add_box(p["YMY_Marble"], dsf_x + ox, dsf_y + 1.72, z_d, pw, 0.34, 7.6)
+    # 中央巴洛克檐口、山花与冠顶
     add_box(p["YMY_Marble"], dsf_x, dsf_y + 3.0, z_d + 7.6004, 8.0, 2.6, 0.55)
-    add_box(p["YMY_Marble"], dsf_x, dsf_y + 3.0, z_d + 8.1508, 5.0, 2.2, 1.25)
+    add_box(p["YMY_Marble"], dsf_x, dsf_y + 3.0, z_d + 8.1508, 5.4, 2.2, 1.25)
+    add_box(p["YMY_Marble"], dsf_x, dsf_y + 3.0, z_d + 9.4012, 3.0, 1.6, 0.85)
+    add_box(p["YMY_Gold"], dsf_x, dsf_y + 3.0, z_d + 10.2516, 1.1, 1.1, 0.65)
     add_box(p["YMY_Marble"], dsf_x - 6.2, dsf_y + 2.8, z_d + 5.8004, 4.9, 2.1, 0.45)
     add_box(p["YMY_Marble"], dsf_x + 6.2, dsf_y + 2.8, z_d + 5.8004, 4.9, 2.1, 0.45)
-    add_box(p["YMY_Marble"], dsf_x, dsf_y - 1.5, z_d, 5.4, 3.6, 0.85)
-    add_box(p["YMY_Marble"], dsf_x - 6.0, dsf_y - 1.5, z_d, 2.2, 2.2, 0.65)
-    add_box(p["YMY_Marble"], dsf_x + 6.0, dsf_y - 1.5, z_d, 2.2, 2.2, 0.65)
+    # 中央猎狗逐鹿椭圆/阶梯喷水池座
+    add_box(p["YMY_Marble"], dsf_x, dsf_y - 1.5, z_d, 5.6, 3.8, 0.55)
+    add_box(p["YMY_Marble"], dsf_x, dsf_y - 1.5, z_d + 0.5504, 3.8, 2.4, 0.45)
+    # 东西两座方形阶梯收分喷水塔 (铜版画第15幅左右喷水方塔, 4级收分+顶饰)
+    for sx_s in (-1.0, 1.0):
+        tx = dsf_x + sx_s * 6.8
+        ty = dsf_y - 1.5
+        add_box(p["YMY_Marble"], tx, ty, z_d, 2.6, 2.6, 0.90)
+        add_box(p["YMY_BaroqueStone"], tx, ty, z_d + 0.9004, 2.0, 2.0, 1.25)
+        add_box(p["YMY_Marble"], tx, ty, z_d + 2.1508, 1.45, 1.45, 1.15)
+        add_box(p["YMY_BaroqueStone"], tx, ty, z_d + 3.3012, 0.95, 0.95, 0.95)
+        add_box(p["YMY_Gold"], tx, ty, z_d + 4.2516, 0.50, 0.50, 0.55)
+    # 喷水池南缘及东西侧围池石栏板 (严格非重叠)
+    add_box(p["YMY_Marble"], dsf_x, dsf_y - 4.75, z_d, 21.2, 0.45, 0.75)
+    add_box(p["YMY_Marble"], dsf_x - 10.75, dsf_y - 0.8, z_d, 0.45, 7.2, 0.75)
+    add_box(p["YMY_Marble"], dsf_x + 10.75, dsf_y - 0.8, z_d, 0.45, 7.2, 0.75)
     merge_part_bmeshes("YMY_西洋楼_大水法", p, col_xyl)
 
-    # 观水法 (伊兰泰铜版画第16景: 须弥座御榻台 + 五扇巴洛克石屏风 + 左右雕花石柱)
+    # 观水法 (Y18 Stage B, 伊兰泰铜版画第16幅《观水法正面》: 须弥座御榻台 + 宝座靠背石屏 + 东西巴洛克水盆座 + 五扇巴洛克石屏风)
     p = new_parts()
     add_box(p["YMY_Marble"], gsf_x, gsf_y, LAND_Z, 18.0, 9.0, 1.0)
     z_g = LAND_Z + 1.0004
+    # 御榻高台与三级收分宝座靠背石屏 (坐南朝北观水)
     add_box(p["YMY_Marble"], gsf_x, gsf_y + 1.0, z_g, 5.6, 3.8, 0.65)
+    add_box(p["YMY_Marble"], gsf_x, gsf_y + 0.4, z_g + 0.6504, 3.4, 1.6, 0.48)
+    add_box(p["YMY_BaroqueStone"], gsf_x, gsf_y - 0.25, z_g + 1.1308, 2.8, 0.50, 1.55)
+    add_box(p["YMY_Gold"], gsf_x, gsf_y - 0.25, z_g + 2.6812, 1.5, 0.42, 0.55)
+    # 东西两侧巴洛克雕花石水盆座 (铜版画第16幅左右石柱/水盆)
+    for sx_s in (-1.0, 1.0):
+        bx = gsf_x + sx_s * 6.2
+        add_box(p["YMY_Marble"], bx, gsf_y + 1.6, z_g, 2.1, 2.1, 0.72)
+        add_box(p["YMY_BaroqueStone"], bx, gsf_y + 1.6, z_g + 0.7204, 1.35, 1.35, 1.10)
+        add_box(p["YMY_Marble"], bx, gsf_y + 1.6, z_g + 1.8208, 1.85, 1.85, 0.42)
+    # 五扇弧列巴洛克石屏风
     add_box(p["YMY_BaroqueStone"], gsf_x, gsf_y - 2.6, z_g, 4.2, 1.6, 5.4)
     add_box(p["YMY_BaroqueStone"], gsf_x - 3.6, gsf_y - 2.3, z_g, 2.6, 1.3, 4.5)
     add_box(p["YMY_BaroqueStone"], gsf_x + 3.6, gsf_y - 2.3, z_g, 2.6, 1.3, 4.5)
@@ -623,14 +652,23 @@ def build_changchun_module():
     xfs_x, xfs_y = lm_xy(osm, "线法山", (946.68, 780.92))
     build_pavilion_obj(col_xyl, "YMY_西洋楼_线法山顶西洋八角亭", xfs_x, xfs_y, LAND_Z + 7.18, radius=4.8, eave_h=4.0, roof_h=2.8, platform_h=0.6, sides=8, tile_mat="YMY_BlueTile", double_eave=True, xumi=True, railing=True)
     xfh_x, xfh_y = lm_xy(osm, "线法画", (1020.7, 788.5))
-    # 湖东线法画 (伊兰泰铜版画第20幅《湖东线法画》: 五段透视画壁 + 汉白玉壁柱与压顶)
+    # 湖东线法画 (Y18 Stage B, 伊兰泰铜版画第20幅《湖东线法画》: 五段高低错落欧洲市镇透视画壁 + 分段压顶与壁柱)
     p = new_parts()
-    add_box(p["YMY_Marble"], xfh_x, xfh_y, LAND_Z, 2.4, 24.0, 0.8)
+    add_box(p["YMY_Marble"], xfh_x, xfh_y, LAND_Z, 2.6, 24.4, 0.8)
     z_x = LAND_Z + 0.8004
-    add_box(p["YMY_BaroqueStone"], xfh_x, xfh_y, z_x, 1.4, 22.0, 7.4)
-    for oy in (-10.0, -5.0, 0.0, 5.0, 10.0):
-        add_box(p["YMY_Marble"], xfh_x - 0.88, xfh_y + oy, z_x, 0.35, 0.55, 7.4)
-    add_box(p["YMY_Marble"], xfh_x, xfh_y, z_x + 7.4004, 1.9, 22.8, 0.45)
+    # 五段错落画壁: (偏移Y, 段长, 段高, 压顶高) — 严格留0.15m垂直缝避免相邻段自交
+    seg_specs = [
+        (0.0, 5.2, 7.8, 0.60),
+        (-5.1, 4.6, 6.4, 0.50),
+        (5.1, 4.6, 6.4, 0.50),
+        (-9.6, 4.0, 5.0, 0.42),
+        (9.6, 4.0, 5.0, 0.42),
+    ]
+    for oy, slen, sh, ch in seg_specs:
+        add_box(p["YMY_BaroqueStone"], xfh_x, xfh_y + oy, z_x, 1.4, slen, sh)
+        add_box(p["YMY_Marble"], xfh_x - 0.88, xfh_y + oy, z_x, 0.34, 0.58, sh)
+        add_box(p["YMY_Marble"], xfh_x, xfh_y + oy, z_x + sh + GAP, 1.85, slen + 0.25, ch)
+    add_box(p["YMY_Gold"], xfh_x, xfh_y, z_x + 7.8 + 0.60 + 2.0 * GAP, 0.9, 2.2, 0.70)
     merge_part_bmeshes("YMY_西洋楼_湖东线法画", p, col_xyl)
 
     # =========================================================================

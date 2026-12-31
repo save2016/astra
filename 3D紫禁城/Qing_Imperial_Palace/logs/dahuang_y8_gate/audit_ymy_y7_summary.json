@@ -5,15 +5,15 @@
     "obj_hide_viewport": false,
     "obj_hide_render": false,
     "obj_visible_get": true,
-    "n_verts": 40,
-    "n_faces": 30,
+    "n_verts": 304,
+    "n_faces": 228,
     "bbox": [
       789.68,
       820.08,
-      803.61,
+      798.81,
       820.01,
       0.4,
-      14.45
+      15.77
     ],
     "collections": [
       "1780后添建"
@@ -29,15 +29,15 @@
     "obj_hide_viewport": false,
     "obj_hide_render": false,
     "obj_visible_get": true,
-    "n_verts": 40,
-    "n_faces": 30,
+    "n_verts": 304,
+    "n_faces": 228,
     "bbox": [
       789.68,
       820.08,
-      803.61,
+      798.81,
       820.01,
       0.4,
-      14.45
+      15.77
     ],
     "collections": [
       "1780后添建"
@@ -147,31 +147,31 @@
   },
   "check1_merged_and_templates": {
     "bld_obj_count": 276,
-    "obj_level_unique_vf": 69,
-    "obj_level_repeated": 249,
-    "obj_level_repeat_pct": 90.22,
+    "obj_level_unique_vf": 73,
+    "obj_level_repeated": 245,
+    "obj_level_repeat_pct": 88.77,
     "multi_part_objs": 274,
-    "total_loose_parts": 4614,
+    "total_loose_parts": 4891,
     "part_level_unique_vf": 6,
-    "part_level_vf_repeated": 4613,
+    "part_level_vf_repeated": 4890,
     "part_level_vf_repeat_pct": 99.98,
-    "part_level_unique_vfd": 1581,
-    "part_level_vfd_repeated": 3473,
-    "part_level_vfd_repeat_pct": 75.27,
+    "part_level_unique_vfd": 1690,
+    "part_level_vfd_repeated": 3717,
+    "part_level_vfd_repeat_pct": 76.0,
     "top_part_vf": [
+      {
+        "vf": [
+          8,
+          6
+        ],
+        "count": 2231
+      },
       {
         "vf": [
           16,
           10
         ],
         "count": 2015
-      },
-      {
-        "vf": [
-          8,
-          6
-        ],
-        "count": 1954
       },
       {
         "vf": [
@@ -661,16 +661,7 @@
     }
   ],
   "check4_geometry_audit": {
-    "inter_clashes_gt8cm": [
-      {
-        "a": "YMY_勤政亲贤_后殿",
-        "b": "YMY_勤政亲贤_正殿",
-        "hits": 6,
-        "ox": 18.6,
-        "oy": 0.65,
-        "oz": 7.682
-      }
-    ],
+    "inter_clashes_gt8cm": [],
     "inter_clashes_le8cm_count": 0,
     "inter_clashes_le8cm_sample": [],
     "on_water_non_whitelisted": [
@@ -1881,7 +1872,7 @@
       {
         "name": "YMY_1783_西洋楼_远瀛观",
         "zmin": 0.4,
-        "zmax": 14.452
+        "zmax": 15.773
       },
       {
         "name": "YMY_含经堂_东配殿",
@@ -2136,27 +2127,27 @@
       {
         "name": "YMY_西洋楼_养雀笼",
         "zmin": 0.4,
-        "zmax": 10.652
+        "zmax": 11.973
       },
       {
         "name": "YMY_西洋楼_大水法",
         "zmin": 0.4,
-        "zmax": 9.0
+        "zmax": 10.901
       },
       {
         "name": "YMY_西洋楼_方外观",
         "zmin": 0.4,
-        "zmax": 12.052
+        "zmax": 13.373
       },
       {
         "name": "YMY_西洋楼_海晏堂",
         "zmin": 0.4,
-        "zmax": 14.052
+        "zmax": 15.373
       },
       {
         "name": "YMY_西洋楼_湖东线法画",
         "zmin": 0.4,
-        "zmax": 8.701
+        "zmax": 9.051
       },
       {
         "name": "YMY_西洋楼_线法山顶西洋八角亭",
@@ -2166,27 +2157,27 @@
       {
         "name": "YMY_西洋楼_蓄水楼",
         "zmin": 0.4,
-        "zmax": 12.852
+        "zmax": 13.523
       },
       {
         "name": "YMY_西洋楼_观水法",
         "zmin": 0.4,
-        "zmax": 6.401
+        "zmax": 7.301
       },
       {
         "name": "YMY_西洋楼_谐奇趣",
         "zmin": 0.4,
-        "zmax": 13.252
+        "zmax": 14.573
       },
       {
         "name": "YMY_西洋楼_谐奇趣东翼楼",
         "zmin": 0.4,
-        "zmax": 11.252
+        "zmax": 11.923
       },
       {
         "name": "YMY_西洋楼_谐奇趣西翼楼",
         "zmin": 0.4,
-        "zmax": 11.252
+        "zmax": 11.923
       },
       {
         "name": "YMY_西洋楼_黄花阵中心亭",
@@ -2387,17 +2378,17 @@
         },
         {
           "obj": "YMY_勤政亲贤_正殿",
-          "n_verts": 278,
-          "n_faces": 185,
-          "n_parts": 23,
+          "n_verts": 270,
+          "n_faces": 179,
+          "n_parts": 22,
           "cx": -404.0,
-          "cy": -278.7,
+          "cy": -279.6,
           "dx": 25.9,
-          "dy": 17.2,
+          "dy": 15.4,
           "dz": 9.4,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 10,
+            "8v/6f": 9,
             "16v/10f": 12,
             "6v/5f": 1
           }

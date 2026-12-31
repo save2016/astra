@@ -323,6 +323,7 @@ def new_parts():
         "YMY_Gold": bmesh.new(),
         "YMY_BaroqueStone": bmesh.new(),
         "YMY_WesternPlaster": bmesh.new(),
+        "YMY_Window": bmesh.new(),
         "YMY_Road": bmesh.new(),
     }
 

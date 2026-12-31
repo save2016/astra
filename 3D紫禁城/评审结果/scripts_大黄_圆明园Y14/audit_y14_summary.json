@@ -1,0 +1,471 @@
+{
+  "counts": {
+    "all_mesh": 313,
+    "bldg_objs": 292,
+    "loose_parts": 5136,
+    "delta_vs_y13": 133,
+    "fp_ha": 356.2867,
+    "water_ha": 92.5133,
+    "land_ha": 263.7734,
+    "inter_gt0mm": 0,
+    "internal_gt0mm": 0,
+    "max_gap_mm": 1.0004,
+    "bad_gt1mm": 0,
+    "no_support": 0,
+    "islands_4m": 3,
+    "pav_col_vf": {
+      "12v_8f": 264
+    }
+  },
+  "repetition": {
+    "all_292": {
+      "parts": 5136,
+      "uniq": 1834,
+      "excess_pct": 64.29,
+      "non_singleton_pct": 75.76
+    },
+    "bldg_276": {
+      "parts": 5024,
+      "uniq": 1783,
+      "excess_pct": 64.51,
+      "non_singleton_pct": 75.46
+    },
+    "by_scene": {
+      "九洲清晏": {
+        "parts": 233,
+        "uniq": 108,
+        "excess_pct": 53.65,
+        "non_singleton_pct": 66.95
+      },
+      "如园": {
+        "parts": 137,
+        "uniq": 67,
+        "excess_pct": 51.09,
+        "non_singleton_pct": 59.85
+      },
+      "正觉寺": {
+        "parts": 200,
+        "uniq": 89,
+        "excess_pct": 55.5,
+        "non_singleton_pct": 71.0
+      },
+      "福海环湖": {
+        "parts": 666,
+        "uniq": 263,
+        "excess_pct": 60.51,
+        "non_singleton_pct": 74.77
+      },
+      "西洋楼全组": {
+        "parts": 392,
+        "uniq": 201,
+        "excess_pct": 48.72,
+        "non_singleton_pct": 76.53
+      }
+    }
+  },
+  "new_parts_audit": {
+    "changed_objs": 33,
+    "total_delta": 133,
+    "tiny_total": 0,
+    "coinc_total": 0,
+    "part_deltas": [
+      {
+        "obj": "YMY_西洋楼_黄花阵外墙",
+        "y13": 10,
+        "y14": 55,
+        "delta": 45,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_西洋楼_谐奇趣",
+        "y13": 40,
+        "y14": 73,
+        "delta": 33,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_西洋楼_海晏堂",
+        "y13": 38,
+        "y14": 63,
+        "delta": 25,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_夹镜鸣琴_鸣琴亭",
+        "y13": 12,
+        "y14": 21,
+        "delta": 9,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_方壶胜境_临水月台",
+        "y13": 1,
+        "y14": 9,
+        "delta": 8,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_接秀山房_揽翠亭",
+        "y13": 10,
+        "y14": 17,
+        "delta": 7,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_正觉寺_最上楼",
+        "y13": 31,
+        "y14": 38,
+        "delta": 7,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_西洋楼_黄花阵中心亭",
+        "y13": 12,
+        "y14": 19,
+        "delta": 7,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_四宜书屋_主殿",
+        "y13": 22,
+        "y14": 28,
+        "delta": 6,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_夹镜鸣琴_主楼",
+        "y13": 27,
+        "y14": 33,
+        "delta": 6,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_涵虚朗鉴_主殿",
+        "y13": 29,
+        "y14": 35,
+        "delta": 6,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_蓬岛瑶台_西小岛主亭",
+        "y13": 10,
+        "y14": 16,
+        "delta": 6,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_平湖秋月_秋月亭",
+        "y13": 10,
+        "y14": 15,
+        "delta": 5,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_曲院风荷_风荷亭",
+        "y13": 10,
+        "y14": 15,
+        "delta": 5,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_涵虚朗鉴_南亭",
+        "y13": 10,
+        "y14": 15,
+        "delta": 5,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_澡身浴德_临水亭",
+        "y13": 10,
+        "y14": 15,
+        "delta": 5,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_廓然大公_双鹤斋",
+        "y13": 30,
+        "y14": 34,
+        "delta": 4,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_方壶胜境_中阁",
+        "y13": 35,
+        "y14": 39,
+        "delta": 4,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_正觉寺_天王殿",
+        "y13": 22,
+        "y14": 26,
+        "delta": 4,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_1783_西洋楼_远瀛观",
+        "y13": 38,
+        "y14": 42,
+        "delta": 4,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_正觉寺_三圣殿",
+        "y13": 26,
+        "y14": 29,
+        "delta": 3,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_正觉寺_山门",
+        "y13": 16,
+        "y14": 19,
+        "delta": 3,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_平湖秋月_主殿",
+        "y13": 22,
+        "y14": 23,
+        "delta": 1,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_接秀山房_主殿",
+        "y13": 22,
+        "y14": 23,
+        "delta": 1,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_曲院风荷_主殿",
+        "y13": 22,
+        "y14": 23,
+        "delta": 1,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_澡身浴德_澄虚榭",
+        "y13": 20,
+        "y14": 21,
+        "delta": 1,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_蓬岛瑶台_中岛东廊",
+        "y13": 9,
+        "y14": 10,
+        "delta": 1,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_蓬岛瑶台_中岛西廊",
+        "y13": 9,
+        "y14": 10,
+        "delta": 1,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_西洋楼_方外观",
+        "y13": 38,
+        "y14": 39,
+        "delta": 1,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_西洋楼_养雀笼",
+        "y13": 36,
+        "y14": 22,
+        "delta": -14,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_西洋楼_蓄水楼",
+        "y13": 33,
+        "y14": 14,
+        "delta": -19,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_西洋楼_谐奇趣东翼楼",
+        "y13": 33,
+        "y14": 9,
+        "delta": -24,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_西洋楼_谐奇趣西翼楼",
+        "y13": 33,
+        "y14": 9,
+        "delta": -24,
+        "tiny": 0,
+        "coinc": 0
+      }
+    ]
+  },
+  "diff_audit": {
+    "union_objs": 191,
+    "registered_objs": 260,
+    "missing_union": []
+  },
+  "xiyanglou_meas": [
+    {
+      "name": "YMY_1783_西洋楼_远瀛观",
+      "cx": 804.88,
+      "cy": 808.71,
+      "sx": 29.6,
+      "sy": 26.2,
+      "sz": 14.6,
+      "parts": 42
+    },
+    {
+      "name": "YMY_西洋楼_养雀笼",
+      "cx": 550.34,
+      "cy": 730.84,
+      "sx": 7.4,
+      "sy": 15.0,
+      "sz": 8.43,
+      "parts": 22
+    },
+    {
+      "name": "YMY_西洋楼_大水法",
+      "cx": 809.63,
+      "cy": 781.05,
+      "sx": 22.0,
+      "sy": 10.0,
+      "sz": 10.5,
+      "parts": 15
+    },
+    {
+      "name": "YMY_西洋楼_方外观",
+      "cx": 562.34,
+      "cy": 753.14,
+      "sx": 17.2,
+      "sy": 20.2,
+      "sz": 12.53,
+      "parts": 39
+    },
+    {
+      "name": "YMY_西洋楼_海晏堂",
+      "cx": 653.63,
+      "cy": 749.57,
+      "sx": 37.2,
+      "sy": 36.4,
+      "sz": 15.11,
+      "parts": 63
+    },
+    {
+      "name": "YMY_西洋楼_湖东线法画",
+      "cx": 1020.7,
+      "cy": 788.47,
+      "sx": 2.4,
+      "sy": 24.0,
+      "sz": 8.65,
+      "parts": 8
+    },
+    {
+      "name": "YMY_西洋楼_线法山顶西洋八角亭",
+      "cx": 946.68,
+      "cy": 780.92,
+      "sx": 12.0,
+      "sy": 12.0,
+      "sz": 8.6,
+      "parts": 12
+    },
+    {
+      "name": "YMY_西洋楼_蓄水楼",
+      "cx": 713.45,
+      "cy": 756.75,
+      "sx": 23.2,
+      "sy": 19.6,
+      "sz": 12.12,
+      "parts": 14
+    },
+    {
+      "name": "YMY_西洋楼_观水法",
+      "cx": 813.35,
+      "cy": 750.01,
+      "sx": 18.0,
+      "sy": 9.0,
+      "sz": 6.9,
+      "parts": 12
+    },
+    {
+      "name": "YMY_西洋楼_谐奇趣",
+      "cx": 445.42,
+      "cy": 723.27,
+      "sx": 40.22,
+      "sy": 42.2,
+      "sz": 17.74,
+      "parts": 73
+    },
+    {
+      "name": "YMY_西洋楼_谐奇趣东翼楼",
+      "cx": 469.92,
+      "cy": 715.77,
+      "sx": 12.4,
+      "sy": 12.4,
+      "sz": 13.04,
+      "parts": 9
+    },
+    {
+      "name": "YMY_西洋楼_谐奇趣西翼楼",
+      "cx": 420.92,
+      "cy": 715.77,
+      "sx": 12.4,
+      "sy": 12.4,
+      "sz": 13.04,
+      "parts": 9
+    },
+    {
+      "name": "YMY_西洋楼_黄花阵中心亭",
+      "cx": 510.17,
+      "cy": 756.49,
+      "sx": 10.8,
+      "sy": 10.8,
+      "sz": 8.45,
+      "parts": 19
+    },
+    {
+      "name": "YMY_西洋楼_黄花阵外墙",
+      "cx": 510.17,
+      "cy": 756.4,
+      "sx": 44.53,
+      "sy": 44.72,
+      "sz": 4.3,
+      "parts": 55
+    }
+  ]
+}

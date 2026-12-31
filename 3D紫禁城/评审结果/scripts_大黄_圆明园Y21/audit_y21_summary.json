@@ -1,0 +1,246 @@
+{
+  "counts": {
+    "all_mesh": 313,
+    "bldg_objs": 292,
+    "loose_parts": 5681,
+    "delta_vs_y20": 42,
+    "fp_ha": 356.2867,
+    "water_ha": 92.5133,
+    "land_ha": 263.7734,
+    "inter_gt0mm": 0,
+    "internal_gt0mm": 0,
+    "max_gap_mm": 0.4005,
+    "bad_gt05mm": 0,
+    "no_support": 0,
+    "islands_4m": 3,
+    "pav_col_vf": {
+      "12v_8f": 264
+    }
+  },
+  "focus3_shewei": {
+    "gap_m": 4.0824,
+    "spatial_match": {
+      "YMY_舍卫城_仁慈殿": 19,
+      "YMY_舍卫城_寿国寿民殿": 6,
+      "in_causes_renci": true,
+      "in_causes_shouguo": true,
+      "old_sanshifo_still_in_causes": false,
+      "old_tianwang_still_in_causes": false
+    }
+  },
+  "integrity": {
+    "hall_pav_measured": 212,
+    "neg_huishui_count": 0,
+    "cols_outside_platform": 0,
+    "min_eave_overhang_5": [
+      {
+        "obj": "YMY_西洋楼_湖东线法画",
+        "min_eave_overhang_m": -7.165
+      },
+      {
+        "obj": "YMY_西洋楼_大水法",
+        "min_eave_overhang_m": -0.15
+      },
+      {
+        "obj": "YMY_蓬岛瑶台_西小岛主亭",
+        "min_eave_overhang_m": 0.239
+      },
+      {
+        "obj": "YMY_镂月开云_牡丹台亭",
+        "min_eave_overhang_m": 0.241
+      },
+      {
+        "obj": "YMY_杏花春馆_杏花亭",
+        "min_eave_overhang_m": 0.243
+      }
+    ]
+  },
+  "repetition": {
+    "all_292": {
+      "parts": 5681,
+      "uniq": 2093,
+      "excess_pct": 63.16,
+      "non_singleton_pct": 75.74
+    },
+    "bldg_276": {
+      "parts": 5569,
+      "uniq": 2042,
+      "excess_pct": 63.33,
+      "non_singleton_pct": 75.47
+    },
+    "by_10_collections": {
+      "1780后添建": {
+        "parts": 42,
+        "uniq": 18,
+        "excess_pct": 57.14,
+        "non_singleton_pct": 76.19
+      },
+      "YMY_九洲石桥": {
+        "parts": 91,
+        "uniq": 39,
+        "excess_pct": 57.14,
+        "non_singleton_pct": 90.11
+      },
+      "YMY_前朝宫廷区": {
+        "parts": 437,
+        "uniq": 161,
+        "excess_pct": 63.16,
+        "non_singleton_pct": 82.38
+      },
+      "YMY_后湖九洲诸景": {
+        "parts": 893,
+        "uniq": 383,
+        "excess_pct": 57.11,
+        "non_singleton_pct": 69.88
+      },
+      "YMY_正觉寺": {
+        "parts": 204,
+        "uniq": 91,
+        "excess_pct": 55.39,
+        "non_singleton_pct": 71.57
+      },
+      "YMY_福海诸景": {
+        "parts": 708,
+        "uniq": 298,
+        "excess_pct": 57.91,
+        "non_singleton_pct": 72.88
+      },
+      "YMY_绮春园": {
+        "parts": 496,
+        "uniq": 216,
+        "excess_pct": 56.45,
+        "non_singleton_pct": 68.15
+      },
+      "YMY_西北诸景": {
+        "parts": 1454,
+        "uniq": 604,
+        "excess_pct": 58.46,
+        "non_singleton_pct": 70.36
+      },
+      "YMY_西洋楼": {
+        "parts": 406,
+        "uniq": 216,
+        "excess_pct": 46.8,
+        "non_singleton_pct": 76.35
+      },
+      "YMY_长春园中式诸景": {
+        "parts": 950,
+        "uniq": 406,
+        "excess_pct": 57.26,
+        "non_singleton_pct": 66.84
+      }
+    }
+  },
+  "new_parts_audit": {
+    "changed_objs": 11,
+    "total_delta": 42,
+    "tiny_total": 0,
+    "coinc_total": 0,
+    "part_deltas": [
+      {
+        "obj": "YMY_月地云居_主佛殿",
+        "prev": "YMY_月地云居_主佛殿",
+        "y20": 27,
+        "y21": 37,
+        "delta": 10,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_圆明园殿",
+        "prev": "YMY_圆明园殿",
+        "y20": 31,
+        "y21": 40,
+        "delta": 9,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_奉三无私殿",
+        "prev": "YMY_奉三无私殿",
+        "y20": 33,
+        "y21": 42,
+        "delta": 9,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_山高水长_主楼",
+        "prev": "YMY_山高水长_主楼",
+        "y20": 43,
+        "y21": 52,
+        "delta": 9,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_正大光明殿",
+        "prev": "YMY_正大光明殿",
+        "y20": 41,
+        "y21": 47,
+        "delta": 6,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_坐石临流_同乐园大戏台",
+        "prev": "YMY_坐石临流_同乐园大戏台",
+        "y20": 29,
+        "y21": 33,
+        "delta": 4,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_大宫门_大影壁",
+        "prev": "YMY_大宫门_大影壁",
+        "y20": 9,
+        "y21": 11,
+        "delta": 2,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_大宫门_正门",
+        "prev": "YMY_大宫门_正门",
+        "y20": 36,
+        "y21": 37,
+        "delta": 1,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_正大光明_出入贤良门",
+        "prev": "YMY_正大光明_出入贤良门",
+        "y20": 31,
+        "y21": 32,
+        "delta": 1,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_舍卫城_寿国寿民殿",
+        "prev": "YMY_舍卫城_天王殿",
+        "y20": 25,
+        "y21": 25,
+        "delta": 0,
+        "tiny": 0,
+        "coinc": 0
+      },
+      {
+        "obj": "YMY_舍卫城_仁慈殿",
+        "prev": "YMY_舍卫城_三世佛殿",
+        "y20": 37,
+        "y21": 28,
+        "delta": -9,
+        "tiny": 0,
+        "coinc": 0
+      }
+    ]
+  },
+  "diff_audit": {
+    "union_objs": 195,
+    "registered_objs": 262,
+    "missing_union": []
+  }
+}

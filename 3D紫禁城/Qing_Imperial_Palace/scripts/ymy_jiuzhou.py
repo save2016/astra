@@ -170,14 +170,14 @@ def build_jiuzhou_module():
     add_box(p["YMY_Marble"], dx - 5.5, dy + 4.0, LAND_Z, 0.9, 3.8, 0.65)
     add_box(p["YMY_Marble"], dx + 1.5, dy + 4.0, LAND_Z, 0.9, 3.8, 0.65)
     merge_part_bmeshes("YMY_坦坦荡荡_金鱼池", p, col_jz)
-    build_chinese_hall(col_jz, "YMY_坦坦荡荡_素心堂", dx + 4.0, dy - 31.0, LAND_Z, 16.0, 8.0, 3.8, 2.5, 0.75, "xieshan", "YMY_GreyTile", bays=5)
-    build_chinese_hall(col_jz, "YMY_坦坦荡荡_观鱼轩", dx - 16.0, dy - 31.0, LAND_Z, 10.0, 6.0, 3.4, 2.1, 0.65, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, stairs=False)
+    build_chinese_hall(col_jz, "YMY_坦坦荡荡_素心堂", dx + 4.0, dy - 31.0, LAND_Z, 16.0, 8.0, 3.8, 2.5, 0.75, "xieshan", "YMY_GreyTile", bays=5, true_xieshan=True, verandah="front", col_r=0.18)
+    build_chinese_hall(col_jz, "YMY_坦坦荡荡_观鱼轩", dx - 16.0, dy - 31.0, LAND_Z, 10.0, 6.0, 3.4, 2.1, 0.65, "juanpeng", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, stairs=False, col_r=0.16)
 
     # 5.8 茹古涵今 (OSM: -739.5, -205.7) — 韶景轩 + 富春楼
     rx, ry = lm_xy(osm, "茹古涵今", (-739.5, -205.7))
-    build_chinese_hall(col_jz, "YMY_茹古涵今_主殿", rx, ry, LAND_Z, 18.0, 9.5, 4.2, 2.8, 0.8, "xieshan", "YMY_GreyTile", bays=5)
-    build_chinese_hall(col_jz, "YMY_茹古涵今_富春楼", rx - 3.0, ry + 14.5, LAND_Z, 15.0, 8.0, 4.6, 2.9, 0.8, "xieshan", "YMY_GreyTile", double_eave=True, bays=5, stairs=False)
-    build_chinese_hall(col_jz, "YMY_茹古涵今_西配房", rx - 17.5, ry + 2.5, LAND_Z, 11.0, 5.8, 3.3, 2.1, 0.55, "yingshan", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, stairs=False)
+    build_chinese_hall(col_jz, "YMY_茹古涵今_主殿", rx, ry, LAND_Z, 18.0, 9.5, 4.2, 2.8, 0.8, "xieshan", "YMY_GreyTile", bays=5, true_xieshan=True, verandah="front", col_r=0.20)
+    build_chinese_hall(col_jz, "YMY_茹古涵今_富春楼", rx - 3.0, ry + 14.5, LAND_Z, 15.0, 8.0, 4.6, 2.9, 0.8, "xieshan", "YMY_GreyTile", two_story=True, true_xieshan=True, bays=5, stairs=False, col_r=0.20)
+    build_chinese_hall(col_jz, "YMY_茹古涵今_西配房", rx - 17.5, ry + 2.5, LAND_Z, 11.0, 5.8, 3.3, 2.1, 0.55, "juanpeng", "YMY_GreyTile", rot_z=math.pi * 0.5, bays=3, stairs=False, col_r=0.16)
 
     # =========================================================================
     # 6. 长春仙馆 (OSM: -725.0, -349.4)

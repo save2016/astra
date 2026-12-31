@@ -321,6 +321,7 @@ def new_parts():
         "YMY_GreenTile": bmesh.new(),
         "YMY_BlueTile": bmesh.new(),
         "YMY_Gold": bmesh.new(),
+        "YMY_Bronze": bmesh.new(),
         "YMY_BaroqueStone": bmesh.new(),
         "YMY_WesternPlaster": bmesh.new(),
         "YMY_Window": bmesh.new(),
@@ -868,6 +869,59 @@ def build_arch_bridge(col, name, p0, p1, width=4.5, arch_h=1.8, z0=LAND_Z):
         add_box(parts["YMY_Marble"], px, py, LAKEBED_Z, pier_len, width - 0.2, pier_h, rot_z=ang)
     return merge_part_bmeshes(name, parts, col)
 
+
+
+
+def add_terrace_balustrade_parts(parts, cx, cy, z0, length, depth, eave_h, platform_h,
+                                 ft_w, ft_d, rot_z=0.0, baosha=None,
+                                 rail_h=0.88, rail_t=0.30, south_segments=True,
+                                 side_pedestals=None):
+    """Add Qing marble terrace balustrades (汉白玉月台石栏板) & optional bronze-vessel/lion pedestals
+    seated exactly GAP=0.4mm above the hall's front_terrace top (zero overlap, zero micro-parts)."""
+    GAP = 0.0004
+    shangchu = 0.30 * eave_h
+    xiachu = 0.80 * shangchu
+    plat_outer_y = 0.48 * depth + xiachu
+    front_baosha_ext = (min(max(2.4, depth * 0.30), 3.4) + 0.04) if baosha in ("front", "front_back", "four") else 0.0
+    front_edge_y = plat_outer_y + front_baosha_ext
+    ft_cy = -(front_edge_y + ft_d * 0.5 + GAP)
+    z_top = z0 + platform_h + GAP
+    tf = Matrix.Translation((cx, cy, 0.0)) @ Matrix.Rotation(rot_z, 4, "Z")
+
+    # East & West marble balustrade panels along terrace flanks
+    ew_len = max(0.8, ft_d - 2.0 * rail_t - 0.16)
+    for sx_s in (-1.0, 1.0):
+        p = tf @ Vector((sx_s * (ft_w * 0.5 - rail_t * 0.5 - 0.06), ft_cy, 0.0))
+        add_box(parts["YMY_Marble"], p.x, p.y, z_top, rail_t, ew_len, rail_h, rot_z=rot_z)
+
+    # South marble balustrade panels leaving clear opening for central/triple stairs
+    if south_segments:
+        st_w_max = min(ft_w * 0.35, 5.5)
+        cw = min(st_w_max * 0.72, 3.2)
+        sw = min(st_w_max * 0.48, 2.0)
+        off = min(ft_w * 0.32, cw * 0.5 + sw * 0.5 + 1.4)
+        outer_stair_edge = off + sw * 0.5 + 0.25
+        seg_len = (ft_w * 0.5 - rail_t - 0.12) - outer_stair_edge
+        sy = ft_cy - ft_d * 0.5 + rail_t * 0.5 + 0.06
+        if seg_len >= 0.70:
+            for sx_s in (-1.0, 1.0):
+                px = sx_s * (outer_stair_edge + seg_len * 0.5)
+                p = tf @ Vector((px, sy, 0.0))
+                add_box(parts["YMY_Marble"], p.x, p.y, z_top, seg_len, rail_t, rail_h, rot_z=rot_z)
+        elif ft_w * 0.5 - st_w_max * 0.5 - 0.65 >= 0.75:
+            s_len = (ft_w * 0.5 - rail_t - 0.12) - (st_w_max * 0.5 + 0.25)
+            for sx_s in (-1.0, 1.0):
+                px = sx_s * (st_w_max * 0.5 + 0.25 + s_len * 0.5)
+                p = tf @ Vector((px, sy, 0.0))
+                add_box(parts["YMY_Marble"], p.x, p.y, z_top, s_len, rail_t, rail_h, rot_z=rot_z)
+
+    # Optional flanking bronze crane/censer/lion marble xumi pedestals on the terrace
+    if side_pedestals:
+        pw, pd, ph, x_off = side_pedestals
+        for sx_s in (-1.0, 1.0):
+            p = tf @ Vector((sx_s * x_off, ft_cy, 0.0))
+            add_box(parts["YMY_Marble"], p.x, p.y, z_top, pw, pd, ph * 0.45, rot_z=rot_z)
+            add_box(parts["YMY_Bronze"], p.x, p.y, z_top + ph * 0.45 + GAP, pw * 0.68, pd * 0.68, ph * 0.55, rot_z=rot_z)
 
 def save_module(filepath):
     filepath = Path(filepath)

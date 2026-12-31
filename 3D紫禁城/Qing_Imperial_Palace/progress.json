@@ -1,8 +1,8 @@
 {
   "stage": "整体模型",
-  "completed_batch": 37,
-  "next_batch": 38,
-  "next_task": "清零剩余15项支承悬空与13项几何缩减，压降剩余98对跨区真实穿插与28对外部可见浅穿插",
+  "completed_batch": 38,
+  "next_batch": 39,
+  "next_task": "继续压降剩余14项支承悬空与12项几何缩减，清零剩余55对跨区真实穿插与28对外部可见浅穿插",
   "next_prompt": "../评审结果/下一步制作提示词.md",
   "input_revision": "4b0a6beae2ecfce3f4e42dea0662a28fb7955071",
   "assets": [
@@ -10,8 +10,8 @@
     "scenes/北京城_对位.blend"
   ],
   "preview_range": [
-    449,
-    452
+    453,
+    456
   ],
   "checks": [
     [
@@ -197,10 +197,10 @@
     [
       "scripts/check_full_clash_34.py",
       "logs/专项37_全分区穿插门禁.csv",
-      5
+      6
     ]
   ],
-  "evidence": "references/第37批依据.md",
+  "evidence": "references/第38批依据.md",
   "pending": [
     "高清 1080p 检查图重出与 Cycles/EEVEE 渲染对比评测已按用户指示顺延留档（当前阶段仅做模型与静态检查）。",
     "宫城外围、城墙与护城河",

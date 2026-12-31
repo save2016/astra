@@ -313,3 +313,30 @@ def apply(master, group):
                 vo.location.z += (0.002 - mz)
                 lifted += 1
     print(f"VEG_LIFT: lifted {lifted} dipping V4/V6 vegetation objects to Z>=0.002m", flush=True)
+
+    # Round 3A (Batch 35): clear remaining 01/02/03 legacy overlaps (incl. all 3 visible shallow) & separate V6_FL_0/4/18 from V4 trees
+    _strip_bvh_overlaps(
+        "01_OuterDefenses_Moat_Walls",
+        [o.name for o in bpy.data.objects if o.type == "MESH" and ("城台与券洞" in o.name or "护城河桥" in o.name or o.name == "筒子河石砌驳岸" or o.name.startswith("保和殿北·下层"))],
+        legacy_obj_filter={"OuterDefenses_dark_stone", "OuterDefenses_outer_ground"},
+    )
+    _strip_bvh_overlaps(
+        "02_OuterCourt_ThreeGreatHalls",
+        ["保和·山墙与檐枋", "保和殿·下檐与五进深", "太和殿下和玺_南_05"],
+        legacy_obj_filter={"OuterCourt_red_wood", "OuterCourt_gold", "OuterCourt_plaque_blue"},
+    )
+    _strip_bvh_overlaps(
+        "03_InnerCourt_Palaces",
+        ["交泰·四角攒尖与金顶", "坤宁·重檐庑殿与正脊", "后三宫·连台收口与栏端"],
+        legacy_obj_filter={"InnerCourt_red_wood", "InnerCourt_marble"},
+    )
+    # Nudge V6 flowerbeds that overlap V4 trees or ImperialGarden_royal_walkway
+    for fl_name, dx, dy in [("V6_FL_0", 2.2, 0.0), ("V6_FL_4", -1.6, -1.6), ("V6_FL_18", 2.2, 0.0)]:
+        flo = bpy.data.objects.get(fl_name)
+        if flo is not None and flo.library is None:
+            flo.location.x += dx
+            flo.location.y += dy
+    _strip_bvh_overlaps(
+        "13_内廷与门厅",
+        [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("养寝") or o.name.startswith("养心殿") or o.name == "ImperialGarden_royal_walkway")],
+    )

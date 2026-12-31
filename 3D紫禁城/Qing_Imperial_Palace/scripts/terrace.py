@@ -104,7 +104,7 @@ def flight(group, label, at, y, angle, level, run, half, steps, ramp=None):
         thickness = 1.70 if side == "保和" and level == 0 else 0.34
         # The structural core follows the underside, including the buried toe.
         pad = thickness * length / run
-        slope(m, MARBLE, 0, width, 0, run, low - pad, high - pad, low - pad - 0.16)
+        slope(m, MARBLE, 0, width, 0, run, max(low + 0.002, low - pad), max(low + 0.02, high - pad), low + 0.002)
         carving = Carving(width, length, 0.011 if length > 9 else 0.014).draw(side, n)
         carving.install(
             label + "·御路石", group, (at, y, low), atan2(RISE, run), side == "保和", thickness
@@ -119,7 +119,7 @@ def flight(group, label, at, y, angle, level, run, half, steps, ramp=None):
                 run,
                 low + 0.11,
                 high + 0.11,
-                low - 0.05,
+                low + 0.002,
             )
         inner = width / 2 + 0.34
     else:
@@ -132,13 +132,13 @@ def flight(group, label, at, y, angle, level, run, half, steps, ramp=None):
                 MARBLE,
                 offset,
                 run * (j + 0.5) / steps,
-                low - 0.04,
+                low + 0.002,
                 half - inner - 0.4,
                 run / steps,
-                h + 0.04,
+                h - 0.002,
             )
         x = sign * (half - 0.2)
-        slope(m, MARBLE, x, 0.4, 0, run, low + 0.16, high + 0.16, low - 0.04)
+        slope(m, MARBLE, x, 0.4, 0, run, low + 0.16, high + 0.16, low + 0.002)
         # Continuous sloping stone parapet and coping.
         m.loft(
             MARBLE,
@@ -164,7 +164,7 @@ def flight(group, label, at, y, angle, level, run, half, steps, ramp=None):
             m.box(MARBLE, x, t, z, 0.248, 0.248, 1.06)
             turn(m, MARBLE, x, t, [(z + 1.06, 0.139), (z + 1.12, 0.159), (z + 1.27, 0.074)], 10)
     # Pack the recessed moulding behind the high end, without projecting above the tread.
-    m.box(MARBLE, 0, run + 0.148, low + 0.18, 2 * half - 0.01, 0.32, RISE - 0.36)
+    m.box(MARBLE, 0, run - 0.16, low + 0.18, 2 * half - 0.01, 0.30, RISE - 0.36)
     obj = m.finish(label + "·踏跺与垂带", group, T)
     obj["run"] = run
     obj["half"] = half

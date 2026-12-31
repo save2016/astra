@@ -678,13 +678,13 @@ def ground(g):
     m = Mesh()
     for s in (-1, 1):
         for i in range(12):
-            m.box(PAVERS[(i + 1) % 4], 3.294 * s, 339.61 + 2.06 * i, -0.031, 0.52, 2.011, 0.19)
+            m.box(PAVERS[(i + 1) % 4], 3.294 * s, 339.61 + 2.06 * i, 0.002, 0.52, 2.011, 0.157)
     # Keep grade accessible between the east walk and the stone dragon forecourt.
-    m.box(PALE, 48, 430.215, 0, 4.12, 1.570, 0.067)
-    m.box(PALE, 51.27, 428.43, 0, 18.11, 2.0, 0.151)
-    m.box(PALE, 38.94, 428.411, 0, 6.55, 1.302, 0.151)
+    m.box(PALE, 48, 429.85, 0.002, 4.12, 0.85, 0.065)
+    m.box(PALE, 51.27, 428.25, 0.002, 18.11, 1.65, 0.149)
+    m.box(PALE, 38.94, 428.25, 0.002, 6.55, 1.00, 0.149)
     for x in (36.4, 59.6):
-        m.box(PALE, x, 429.67 if x > 50 else 429.48, 0, 1.497, 0.46 if x > 50 else 0.836, 0.151)
+        m.box(PALE, x, 429.35 if x > 50 else 429.20, 0.002, 1.497, 0.36 if x > 50 else 0.56, 0.149)
     m.finish("御园·路缘与山前铺石", g)
 
 

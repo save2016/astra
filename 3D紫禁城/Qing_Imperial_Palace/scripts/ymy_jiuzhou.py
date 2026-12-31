@@ -48,8 +48,8 @@ def build_jiuzhou_module():
     # =========================================================================
     p = new_parts()
     add_box(p["YMY_Marble"], -566.7, -666.0, LAND_Z, 42.6, 2.2, 0.9)
-    add_box(p["YMY_RedWall"], -566.7, -666.0, LAND_Z + 0.9005, 41.2, 1.4, 5.2)
-    add_box(p["YMY_YellowTile"], -566.7, -666.0, LAND_Z + 6.1010, 42.4, 2.0, 0.8)
+    add_box(p["YMY_RedWall"], -566.7, -666.0, LAND_Z + 0.9004, 41.2, 1.4, 5.2)
+    add_box(p["YMY_YellowTile"], -566.7, -666.0, LAND_Z + 6.1008, 42.4, 2.0, 0.8)
     merge_part_bmeshes("YMY_大宫门_大影壁", p, col_court)
 
     build_chinese_hall(col_court, "YMY_大宫门_正门", -566.7, -532.0, LAND_Z, 26.0, 12.0, 5.4, 3.6, 1.1, "xieshan", "YMY_YellowTile", double_eave=True, bays=5, xumi=True, true_xieshan=True, verandah="front_back", stairs="front_back")

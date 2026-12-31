@@ -1,0 +1,182 @@
+{
+  "counts": {
+    "all_mesh": 313,
+    "bldg_objs": 292,
+    "loose_parts": 5791,
+    "delta_vs_y21": 110,
+    "fp_ha": 356.2867,
+    "water_ha": 92.5133,
+    "land_ha": 263.7734,
+    "inter_gt0mm": 0,
+    "internal_gt0mm": 0,
+    "max_gap_mm": 0.4005,
+    "bad_gt05mm": 0,
+    "no_support": 0,
+    "islands_4m": 3,
+    "pav_col_vf": {
+      "12v_8f": 264
+    }
+  },
+  "integrity": {
+    "hall_pav_measured": 212,
+    "neg_huishui_count": 0,
+    "cols_outside_platform": 0,
+    "min_eave_overhang_5": [
+      {
+        "obj": "YMY_西洋楼_湖东线法画",
+        "min_eave_overhang_m": -7.165
+      },
+      {
+        "obj": "YMY_西洋楼_大水法",
+        "min_eave_overhang_m": -0.15
+      },
+      {
+        "obj": "YMY_蓬岛瑶台_西小岛主亭",
+        "min_eave_overhang_m": 0.239
+      },
+      {
+        "obj": "YMY_镂月开云_牡丹台亭",
+        "min_eave_overhang_m": 0.241
+      },
+      {
+        "obj": "YMY_杏花春馆_杏花亭",
+        "min_eave_overhang_m": 0.243
+      }
+    ]
+  },
+  "focus4_rep_attribution": {
+    "y21_base": {
+      "parts": 5681,
+      "uniq": 2093,
+      "excess_pct": 63.16,
+      "non_singleton_pct": 75.74
+    },
+    "y21_plus_ridge_only": {
+      "parts": 5779,
+      "uniq": 2114,
+      "excess_pct": 63.42,
+      "non_singleton_pct": 76.16
+    },
+    "y21_plus_yulu_only": {
+      "parts": 5693,
+      "uniq": 2105,
+      "excess_pct": 63.02,
+      "non_singleton_pct": 75.58
+    },
+    "y22_full": {
+      "parts": 5791,
+      "uniq": 2126,
+      "excess_pct": 63.29,
+      "non_singleton_pct": 76.0
+    },
+    "ridge_count": 98,
+    "ridge_uniq_sigs": 21,
+    "ridge_dim_range_m": [
+      0.38,
+      1.9
+    ],
+    "yulu_count": 12,
+    "yulu_uniq_sigs": 12,
+    "yulu_objs": [
+      "YMY_勤政亲贤_正殿",
+      "YMY_含经堂_正殿",
+      "YMY_如园_敦素堂",
+      "YMY_如园_深宁堂",
+      "YMY_平湖秋月_主殿",
+      "YMY_思永斋_正殿",
+      "YMY_接秀山房_主殿",
+      "YMY_方壶胜境_临水月台",
+      "YMY_曲院风荷_主殿",
+      "YMY_涵虚朗鉴_主殿",
+      "YMY_玉玲珑馆_正殿",
+      "YMY_蓬岛瑶台_中岛主殿"
+    ]
+  },
+  "repetition": {
+    "all_292": {
+      "parts": 5791,
+      "uniq": 2126,
+      "excess_pct": 63.29,
+      "non_singleton_pct": 76.0
+    },
+    "bldg_276": {
+      "parts": 5679,
+      "uniq": 2075,
+      "excess_pct": 63.46,
+      "non_singleton_pct": 75.74
+    },
+    "by_10_collections": {
+      "1780后添建": {
+        "parts": 42,
+        "uniq": 18,
+        "excess_pct": 57.14,
+        "non_singleton_pct": 76.19
+      },
+      "YMY_九洲石桥": {
+        "parts": 91,
+        "uniq": 39,
+        "excess_pct": 57.14,
+        "non_singleton_pct": 90.11
+      },
+      "YMY_前朝宫廷区": {
+        "parts": 460,
+        "uniq": 171,
+        "excess_pct": 62.83,
+        "non_singleton_pct": 83.04
+      },
+      "YMY_后湖九洲诸景": {
+        "parts": 893,
+        "uniq": 383,
+        "excess_pct": 57.11,
+        "non_singleton_pct": 69.88
+      },
+      "YMY_正觉寺": {
+        "parts": 204,
+        "uniq": 91,
+        "excess_pct": 55.39,
+        "non_singleton_pct": 71.57
+      },
+      "YMY_福海诸景": {
+        "parts": 744,
+        "uniq": 315,
+        "excess_pct": 57.66,
+        "non_singleton_pct": 73.39
+      },
+      "YMY_绮春园": {
+        "parts": 496,
+        "uniq": 216,
+        "excess_pct": 56.45,
+        "non_singleton_pct": 68.15
+      },
+      "YMY_西北诸景": {
+        "parts": 1454,
+        "uniq": 604,
+        "excess_pct": 58.46,
+        "non_singleton_pct": 70.36
+      },
+      "YMY_西洋楼": {
+        "parts": 406,
+        "uniq": 216,
+        "excess_pct": 46.8,
+        "non_singleton_pct": 76.35
+      },
+      "YMY_长春园中式诸景": {
+        "parts": 1001,
+        "uniq": 428,
+        "excess_pct": 57.24,
+        "non_singleton_pct": 68.03
+      }
+    }
+  },
+  "new_parts_audit": {
+    "changed_objs": 41,
+    "total_delta": 110,
+    "tiny_total": 0,
+    "coinc_total": 0
+  },
+  "diff_audit": {
+    "union_objs": 195,
+    "registered_objs": 262,
+    "missing_union": []
+  }
+}

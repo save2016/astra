@@ -72,3 +72,43 @@ def fix_city_seams(scene):
                 wp.y = -555.5
                 v.co = inv @ wp
         mesh.update()
+
+# 3. Item 3 (Batch 15-32 fix): Eliminate Western Three Seas (西苑三海) water vs lakebed
+    #    intersection & depth-buffer Z-fighting:
+    #    (a) Lower Huangcheng_dark_stone lakebed vertices under the lakes by 1.20 m.
+    #    (b) Remove redundant bottom/side faces of Huangcheng_water and set clean upward surface at Z=0.65 m
+    #        (clear of OuterDefenses_outer_ground Z=-0.05 by 0.70 m, eliminating aerial Z-fighting even at z=1580 m).
+    ds = bpy.data.objects.get("Huangcheng_dark_stone")
+    if ds and ds.library is None and ds.type == "MESH":
+        mesh = ds.data
+        inv = ds.matrix_world.inverted()
+        moved = 0
+        for v in mesh.vertices:
+            wp = ds.matrix_world @ v.co
+            if -1450.0 <= wp.x <= -510.0 and -830.0 <= wp.y <= 1510.0 and -0.05 <= wp.z <= 0.23:
+                wp.z -= 1.20
+                v.co = inv @ wp
+                moved += 1
+        if moved:
+            mesh.update()
+            print(f"ALIGNMENT lowered {moved} Western Three Seas lakebed vertices by 1.20 m", flush=True)
+
+    hw = bpy.data.objects.get("Huangcheng_water")
+    if hw and hw.library is None and hw.type == "MESH":
+        import bmesh
+        bm = bmesh.new()
+        bm.from_mesh(hw.data)
+        bm.faces.ensure_lookup_table()
+        # Keep only upward-facing top surface faces; remove bottom/side fan faces that Z-fight
+        del_faces = [f for f in bm.faces if f.normal.z < 0.5]
+        if del_faces:
+            bmesh.ops.delete(bm, geom=del_faces, context="FACES")
+        inv = hw.matrix_world.inverted()
+        for v in bm.verts:
+            wp = hw.matrix_world @ v.co
+            wp.z = 0.65
+            v.co = inv @ wp
+        bm.to_mesh(hw.data)
+        bm.free()
+        hw.data.update()
+        print("ALIGNMENT cleaned Huangcheng_water to single upward surface at Z=0.65 m", flush=True)

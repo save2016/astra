@@ -147,24 +147,24 @@
   },
   "check1_merged_and_templates": {
     "bld_obj_count": 276,
-    "obj_level_unique_vf": 93,
+    "obj_level_unique_vf": 94,
     "obj_level_repeated": 229,
     "obj_level_repeat_pct": 82.97,
     "multi_part_objs": 275,
-    "total_loose_parts": 5518,
+    "total_loose_parts": 5569,
     "part_level_unique_vf": 7,
-    "part_level_vf_repeated": 5517,
+    "part_level_vf_repeated": 5568,
     "part_level_vf_repeat_pct": 99.98,
-    "part_level_unique_vfd": 2015,
-    "part_level_vfd_repeated": 4169,
-    "part_level_vfd_repeat_pct": 75.55,
+    "part_level_unique_vfd": 2042,
+    "part_level_vfd_repeated": 4203,
+    "part_level_vfd_repeat_pct": 75.47,
     "top_part_vf": [
       {
         "vf": [
           8,
           6
         ],
-        "count": 2807
+        "count": 2858
       },
       {
         "vf": [
@@ -909,7 +909,7 @@
       {
         "name": "YMY_大宫门_大影壁",
         "zmin": 0.4,
-        "zmax": 7.802
+        "zmax": 8.383
       },
       {
         "name": "YMY_大宫门_正门",
@@ -2262,9 +2262,9 @@
         },
         {
           "obj": "YMY_正大光明_出入贤良门",
-          "n_verts": 342,
-          "n_faces": 233,
-          "n_parts": 31,
+          "n_verts": 350,
+          "n_faces": 239,
+          "n_parts": 32,
           "cx": -566.7,
           "cy": -413.7,
           "dx": 25.5,
@@ -2272,7 +2272,7 @@
           "dz": 9.8,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 18,
+            "8v/6f": 19,
             "16v/10f": 12,
             "6v/5f": 1
           }
@@ -2327,9 +2327,9 @@
         },
         {
           "obj": "YMY_正大光明殿",
-          "n_verts": 454,
-          "n_faces": 309,
-          "n_parts": 41,
+          "n_verts": 502,
+          "n_faces": 345,
+          "n_parts": 47,
           "cx": -566.7,
           "cy": -363.4,
           "dx": 38.1,
@@ -2337,7 +2337,7 @@
           "dz": 15.2,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 24,
+            "8v/6f": 30,
             "16v/10f": 16,
             "6v/5f": 1
           }
@@ -3288,9 +3288,9 @@
         },
         {
           "obj": "YMY_山高水长_主楼",
-          "n_verts": 502,
-          "n_faces": 337,
-          "n_parts": 43,
+          "n_verts": 574,
+          "n_faces": 391,
+          "n_parts": 52,
           "cx": -918.4,
           "cy": -200.0,
           "dx": 33.2,
@@ -3298,7 +3298,7 @@
           "dz": 15.0,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 22,
+            "8v/6f": 31,
             "16v/10f": 20,
             "6v/5f": 1
           }
@@ -3361,9 +3361,9 @@
         },
         {
           "obj": "YMY_月地云居_主佛殿",
-          "n_verts": 310,
-          "n_faces": 209,
-          "n_parts": 27,
+          "n_verts": 390,
+          "n_faces": 269,
+          "n_parts": 37,
           "cx": -1114.5,
           "cy": 105.3,
           "dx": 23.2,
@@ -3371,7 +3371,7 @@
           "dz": 9.5,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 14,
+            "8v/6f": 24,
             "16v/10f": 12,
             "6v/5f": 1
           }
@@ -4832,17 +4832,17 @@
         },
         {
           "obj": "YMY_坐石临流_同乐园大戏台",
-          "n_verts": 326,
-          "n_faces": 221,
-          "n_parts": 29,
+          "n_verts": 358,
+          "n_faces": 245,
+          "n_parts": 33,
           "cx": -428.4,
-          "cy": 345.4,
+          "cy": 344.6,
           "dx": 23.0,
-          "dy": 16.8,
+          "dy": 18.4,
           "dz": 14.7,
           "zmin": 0.4,
           "part_vf_summary": {
-            "8v/6f": 16,
+            "8v/6f": 20,
             "16v/10f": 12,
             "6v/5f": 1
           }

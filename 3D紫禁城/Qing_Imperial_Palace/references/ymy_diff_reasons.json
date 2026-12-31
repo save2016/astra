@@ -505,6 +505,23 @@
         "YMY_舍卫城_仁慈殿",
         "YMY_舍卫城_寿国寿民殿"
       ]
+    },
+    {
+      "id": "C14_Y21_STAGEB_YMY_HALL_TERRACE",
+      "title": "Y21 Stage B 九洲清晏圆明园殿增设前月台与汉白玉栏板石狮座",
+      "description": "依《圆明园四十景图咏》第3景《九洲清晏》中路三进正殿礼制，为第一进正殿圆明园殿增设前出月台(15.5x3.6m)、三面汉白玉栏板与东西石狮须弥座基，零挪位、0.4mm实支承无穿插。",
+      "source": "清《圆明园四十景图咏》第3景《九洲清晏》；样式雷《九洲清晏地盘图》",
+      "code_evidence": {
+        "file": "scripts/ymy_jiuzhou.py",
+        "symbol": "YMY_圆明园殿",
+        "pattern": "front_terrace=(15.5, 3.6)"
+      },
+      "category_keywords": [
+        "圆明园殿"
+      ],
+      "objects": [
+        "YMY_圆明园殿"
+      ]
     }
   ],
   "rule_changes": [

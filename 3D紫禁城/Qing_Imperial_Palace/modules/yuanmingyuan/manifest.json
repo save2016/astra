@@ -1,0 +1,31 @@
+{
+  "name": "圆明三园",
+  "baseline_year": 1780,
+  "entry": "blender/圆明三园_结构校核.blend",
+  "files": {
+    "blender/圆明三园_结构校核.blend": {
+      "bytes": 91951,
+      "sha256": "84c8e565460ab37ac665d6f1c533eb3c2cda14a0ec4cc2bdeb606e430cd8c7be"
+    },
+    "modules/yuanmingyuan/地形与水系.blend": {
+      "bytes": 324642,
+      "sha256": "69de233bca59cfdafe8bb8fb5bda126cd76471ad6aa34479ac968f96887ab780"
+    },
+    "modules/yuanmingyuan/九州与正大光明.blend": {
+      "bytes": 159359,
+      "sha256": "123d697fdec75cbe49d4eeadbc3468a6dbef1aa036344158cfa59f1d77a994ea"
+    },
+    "modules/yuanmingyuan/福海与四十景.blend": {
+      "bytes": 152631,
+      "sha256": "2e33850030ce6fa27d51286d571361df1f47447d0e2358b314b3dbb457ecb6ba"
+    },
+    "modules/yuanmingyuan/长春园与西洋楼.blend": {
+      "bytes": 159886,
+      "sha256": "ee17023f087673dcfe93a572deeb35814b2880c1ea9256bd7ccfe859f6f082db"
+    },
+    "modules/yuanmingyuan/绮春园与正觉寺.blend": {
+      "bytes": 119765,
+      "sha256": "899d9eac5d7fb22502e07d64425c4ec3ad048d1ec66f2be87be26c00a75af966"
+    }
+  }
+}

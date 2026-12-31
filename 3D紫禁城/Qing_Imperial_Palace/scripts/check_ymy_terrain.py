@@ -75,6 +75,14 @@ def main():
         ep = abs(act_a - target_a) / target_a * 100.0
         check(f"{label}净水面(m2)", f"{act_a:.1f}", f"{target_a:.1f}", f"err={ep:.3f}% (<2%)", ep < 2.0)
 
+    # 3b. Park land net area check (ensures water basins were cleanly recessed without inverting land)
+    land_obj = bpy.data.objects.get("YMY_Park_Land")
+    land_a = top_area(land_obj) if land_obj else 0.0
+    isl_a = sum(top_area(o) for o in bpy.data.objects if o.name.startswith("YMY_Island_"))
+    exp_land = osm_area - osm_water
+    land_err = abs((land_a + isl_a) - exp_land) / exp_land * 100.0
+    check("陆地与岛屿总净面积(m2)", f"{land_a + isl_a:.1f}", f"{exp_land:.1f}", f"err={land_err:.2f}% (<5%)", land_err < 5.0)
+
     # 4. Water surface Z alignment
     w_z_err = max(abs(z_bounds(o)[1] - WATER_Z) for o in water_objs) if water_objs else 999.0
     check("水面顶标高误差(m)", f"{w_z_err:.4f}", f"{WATER_Z:.2f}", "<0.01m", w_z_err < 0.01)

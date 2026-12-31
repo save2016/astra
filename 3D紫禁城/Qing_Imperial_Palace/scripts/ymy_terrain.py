@@ -141,27 +141,53 @@ def build_terrain_module():
                         cir, [], LAKEBED_Z, LAND_Z, "YMY_Grass", col_islands,
                     )
 
-            # Test if this water outer ring is strictly inside park_pts and disjoint from previous holes
-            all_in = all(pt_in_poly_2d(p[0], p[1], park_pts) for p in cor)
-            if all_in and not any(rings_intersect_or_contain(cor, h) for h in safe_holes):
-                safe_holes.append(cor)
-            else:
-                extra_cutters.append(cor)
+            # Collect every water outer ring to cut cleanly from 0-hole YMY_Park_Land
+            extra_cutters.append(cor)
 
-    # 3. Park land slab (exact 102-pt OSM outline, with ALL 29 recessed water basins punched out!)
-    #    Top surface strictly at LAND_Z (+0.40 m), bottom at LAKEBED_Z (-0.50 m)
-    park_land = make_extruded_polygon_obj("YMY_Park_Land", park_pts, safe_holes, LAKEBED_Z, LAND_Z, "YMY_Grass", col_root)
-    for c_idx, cor in enumerate(extra_cutters):
-        cutter = make_extruded_polygon_obj(f"_tmp_cutter_{c_idx}", cor, [], LAKEBED_Z - 0.5, LAND_Z + 0.5, "YMY_Water", col_root)
-        if cutter is None:
-            continue
-        mod = park_land.modifiers.new(name=f"Cut_{c_idx}", type="BOOLEAN")
-        mod.operation = "DIFFERENCE"
-        mod.solver = "EXACT"
-        mod.object = cutter
-        bpy.context.view_layer.objects.active = park_land
-        bpy.ops.object.modifier_apply(modifier=mod.name)
-        bpy.data.objects.remove(cutter, do_unlink=True)
+    # 3. Park land slab: start from clean 0-hole watertight 102-pt OSM prism (Z[LAKEBED_Z..LAND_Z]),
+    #    then cut all 29 water basins via EXACT Boolean difference (avoids tessellate_polygon multi-hole bugs!)
+    park_land = make_extruded_polygon_obj("YMY_Park_Land", park_pts, [], LAKEBED_Z, LAND_Z, "YMY_Grass", col_root)
+    bm_cut = bmesh.new()
+    for cor in extra_cutters:
+        loops_vec = [[Vector((x, y, 0.0)) for x, y in cor]]
+        from mathutils.geometry import tessellate_polygon
+        tris = tessellate_polygon(loops_vec)
+        top_v = [bm_cut.verts.new((x, y, LAND_Z + 0.5)) for x, y in cor]
+        bot_v = [bm_cut.verts.new((x, y, LAKEBED_Z - 0.5)) for x, y in cor]
+        for i0, i1, i2 in tris:
+            try:
+                v0, v1, v2 = top_v[i0], top_v[i1], top_v[i2]
+                cz = (v1.co.x - v0.co.x) * (v2.co.y - v0.co.y) - (v1.co.y - v0.co.y) * (v2.co.x - v0.co.x)
+                if cz >= 0:
+                    bm_cut.faces.new((v0, v1, v2))
+                    bm_cut.faces.new((bot_v[i0], bot_v[i2], bot_v[i1]))
+                else:
+                    bm_cut.faces.new((v0, v2, v1))
+                    bm_cut.faces.new((bot_v[i0], bot_v[i1], bot_v[i2]))
+            except ValueError:
+                pass
+        n_c = len(cor)
+        for i in range(n_c):
+            j = (i + 1) % n_c
+            try:
+                bm_cut.faces.new((bot_v[i], bot_v[j], top_v[j], top_v[i]))
+            except ValueError:
+                pass
+    bmesh.ops.recalc_face_normals(bm_cut, faces=bm_cut.faces)
+    cut_mesh = bpy.data.meshes.new("_tmp_water_cutters")
+    bm_cut.to_mesh(cut_mesh)
+    bm_cut.free()
+    cutter_obj = bpy.data.objects.new("_tmp_water_cutters", cut_mesh)
+    col_root.objects.link(cutter_obj)
+    mod = park_land.modifiers.new(name="CutAllWaters", type="BOOLEAN")
+    mod.operation = "DIFFERENCE"
+    mod.solver = "EXACT"
+    mod.use_self = True
+    mod.object = cutter_obj
+    bpy.context.view_layer.objects.active = park_land
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+    bpy.data.objects.remove(cutter_obj, do_unlink=True)
+    bpy.data.meshes.remove(cut_mesh)
 
     # Also build exact park outline reference slab underneath (Z[-0.55..-0.50]) so total park footprint is directly measurable
     make_extruded_polygon_obj("YMY_Park_Footprint_Base", park_pts, [], -0.55, LAKEBED_Z, "YMY_StoneBank", col_root)
@@ -169,7 +195,7 @@ def build_terrain_module():
     # 4. Three-garden outer perimeter palace wall following exact 102-vertex OSM park outline
     #    Leave openings for major palace gates: 大宫门 (~(-566,-560)), 绮春园宫门 (~(520,-750)), 长春园东门 (~(1250,790))
     gate_openings = [
-        (-566.0, -580.0, 28.0),  # 大宫门南口
+        (-566.0, -398.0, 48.0),  # 正大光明轴线南口
         (560.0, -860.0, 28.0),   # 绮春园宫门南口
         (1250.0, 792.0, 24.0),   # 长春园东门
     ]
@@ -188,9 +214,9 @@ def build_terrain_module():
     # 5. Internal partition walls separating 圆明园 / 长春园 / 绮春园 (with gate & canal openings)
     part_walls = {"YMY_RedWall": bmesh.new(), "YMY_GreyTile": bmesh.new()}
     # 圆明园 - 长春园 dividing wall (east of 福海, X ≈ 385, split around water channels)
-    for y0, y1 in [(135.0, 290.0), (350.0, 480.0), (620.0, 700.0), (775.0, 910.0)]:
-        add_wall_strip(part_walls["YMY_RedWall"], (385.0, y0), (385.0, y1), LAND_Z, 3.4, 0.85)
-        add_wall_strip(part_walls["YMY_GreyTile"], (385.0, y0), (385.0, y1), LAND_Z + 3.4, 0.25, 1.1)
+    for y0, y1 in [(135.0, 280.0), (355.0, 480.0), (620.0, 695.0), (785.0, 910.0)]:
+        add_wall_strip(part_walls["YMY_RedWall"], (412.0, y0), (412.0, y1), LAND_Z, 3.4, 0.85)
+        add_wall_strip(part_walls["YMY_GreyTile"], (412.0, y0), (412.0, y1), LAND_Z + 3.4, 0.25, 1.1)
     # 圆明园/长春园 - 绮春园 dividing wall (Y ≈ 115, split around water channels)
     for x0, x1 in [(-280.0, -140.0), (160.0, 310.0), (430.0, 560.0), (720.0, 880.0)]:
         add_wall_strip(part_walls["YMY_RedWall"], (x0, 115.0), (x1, 115.0), LAND_Z, 3.4, 0.85)
@@ -200,20 +226,20 @@ def build_terrain_module():
     # 6. Grounded garden hills (堆山) — every hill strictly seated at LAND_Z (+0.40 m), placed on land away from lakes & core buildings
     #    Format: (name, cx, cy, rx, ry, height, rot_z)
     hill_specs = [
-        ("YMY_Hill_Shoushan",         -566.0, -298.0, 38.0, 14.0,  3.8, 0.0),    # 寿山（正大光明与九洲清晏间屏山）
+        ("YMY_Hill_Shoushan",         -598.0, -304.0, 22.0,  8.0,  3.6, 0.0),    # 寿山（正大光明与九洲清晏间屏山）
         ("YMY_Hill_Houhu_North",      -610.0,  160.0, 68.0, 26.0,  5.8, 0.1),    # 后湖北岸土山
         ("YMY_Hill_Xifeng_Xiuse",     -815.0,  220.0, 55.0, 32.0,  7.2, -0.2),   # 西峰秀色土山
         ("YMY_Hill_Wuling_West",     -1020.0,  180.0, 60.0, 38.0,  7.5, 0.3),    # 西北园山
         ("YMY_Hill_Beiyuan_North",    -760.0,  790.0, 80.0, 32.0,  6.5, 0.05),   # 北远山村北屏山
-        ("YMY_Hill_Fuhai_West",       -245.0,  360.0, 38.0, 75.0,  6.8, 0.08),   # 福海西岸土山
+        ("YMY_Hill_Fuhai_West",       -265.0,  330.0, 30.0, 58.0,  6.5, 0.08),   # 福海西岸土山
         ("YMY_Hill_Fuhai_NW",         -295.0,  680.0, 55.0, 35.0,  6.2, -0.25),  # 廓然大公北土山
         ("YMY_Hill_Fuhai_South",       -55.0,  -45.0, 75.0, 28.0,  5.5, 0.0),    # 福海南岸土山
         ("YMY_Hill_Fuhai_NE",          160.0,  820.0, 65.0, 26.0,  6.0, 0.1),    # 福海北岸方壶胜境西土山
-        ("YMY_Hill_Changchun_South",   730.0,  120.0, 65.0, 28.0,  5.8, 0.0),    # 长春园南屏山
+        ("YMY_Hill_Changchun_South",   730.0,  165.0, 58.0, 24.0,  5.8, 0.0),    # 长春园南屏山
         ("YMY_Hill_Changchun_East",   1135.0,  460.0, 35.0, 85.0,  6.8, 0.05),   # 长春园东岸土山
-        ("YMY_Hill_Xianfashan",        946.7,  780.9, 32.0, 28.0,  7.5, 0.0),    # 西洋楼线法山（OSM实测点位）
-        ("YMY_Hill_Qichun_West",       240.0, -490.0, 55.0, 32.0,  5.4, 0.2),    # 绮春园西土山
-        ("YMY_Hill_Qichun_South",      760.0, -680.0, 62.0, 28.0,  5.0, -0.1),   # 绮春园南土山
+        ("YMY_Hill_Xianfashan",        946.7,  780.9, 32.0, 28.0,  7.18, 0.0),    # 西洋楼线法山（OSM实测点位）
+        ("YMY_Hill_Qichun_West",       240.0, -445.0, 38.0, 24.0,  5.4, 0.2),    # 绮春园西土山
+        ("YMY_Hill_Qichun_South",      745.0, -610.0, 42.0, 22.0,  5.0, -0.1),   # 绮春园南土山
     ]
     for hname, cx, cy, rx, ry, h, rot in hill_specs:
         bm_h = bmesh.new()

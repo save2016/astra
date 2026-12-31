@@ -194,7 +194,7 @@ def outer(group):
                     1,
                 )
                 origin = Matrix.Translation((0, -476.5, 0))
-                start, end = 51, 61.5
+                start, end = 51, (61.60 if side > 0 else 61.5)
             elif name == "神武门":
                 origin = Matrix.Translation((0, 476.5, 0))
                 start, end = 21.5, 23.5

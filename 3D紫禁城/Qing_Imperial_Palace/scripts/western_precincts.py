@@ -204,7 +204,7 @@ def _build_shoukang(col):
 
 
 
-def _strip_bvh_overlaps(legacy_col_name, new_obj_names, legacy_obj_filter=None):
+def _strip_bvh_overlaps(legacy_col_name, new_obj_names, legacy_obj_filter=None, min_z=None):
     """Surgically delete ONLY legacy faces that physically intersect newer refined modules (zero collateral removal)."""
     from mathutils.bvhtree import BVHTree
     lcol = bpy.data.collections.get(legacy_col_name)
@@ -244,7 +244,7 @@ def _strip_bvh_overlaps(legacy_col_name, new_obj_names, legacy_obj_filter=None):
                 hit_idx.add(fi)
         if hit_idx:
             bm.faces.ensure_lookup_table()
-            del_f = [bm.faces[i] for i in hit_idx if i < len(bm.faces)]
+            del_f = [bm.faces[i] for i in hit_idx if i < len(bm.faces) and (min_z is None or min((M @ v.co).z for v in bm.faces[i].verts) >= min_z)]
             bmesh.ops.delete(bm, geom=del_f, context="FACES")
             bm.to_mesh(lo.data)
             lo.data.update()
@@ -277,7 +277,9 @@ def apply(master, group):
             "养心·罩枋与平顶", "养心殿·前殿隔扇及梁枋", "养心殿·前殿主圆柱", "养心殿·偏西两间抱厦",
             "养心殿后墙通道", "内廷接阶与台身", "东六宫·街巷与铺地", "西六宫·街巷与铺地",
         ],
+        legacy_obj_filter={"InnerCourt_caihua", "InnerCourt_yellow_tile", "InnerCourt_red_wood", "InnerCourt_red_wall"},
     )
+    _strip_bvh_overlaps("03_InnerCourt_Palaces", ["养心殿·偏西两间抱厦"])
     _strip_bvh_overlaps(
         "01_OuterDefenses_Moat_Walls",
         ["西掖门城台与券洞", "东掖门城台与券洞", "午门接墙1", "午门接墙-1", "午门城台与券洞"],
@@ -293,7 +295,7 @@ def apply(master, group):
     _strip_bvh_overlaps(
         "04_ImperialGarden",
         [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("天一·") or o.name.startswith("堆秀·") or o.name.startswith("御园·") or o.name.startswith("御花园·") or o.name.startswith("柏·"))],
-        legacy_obj_filter={"ImperialGarden_red_wall", "ImperialGarden_marble"},
+        legacy_obj_filter={"ImperialGarden_red_wall", "ImperialGarden_marble", "ImperialGarden_yellow_tile", "ImperialGarden_water"},
     )
     _strip_bvh_overlaps(
         "01_OuterDefenses_Moat_Walls",
@@ -338,7 +340,7 @@ def apply(master, group):
         if flo is not None and flo.library is None:
             flo.location.x += dx
             flo.location.y += dy
-    # Keep 13_内廷与门厅 floor slab intact for check_yangxin.py furniture support
+    # Keep 13_内廷与门厅 intact for check_yangxin.py floor & axis elevation checks
     _strip_bvh_overlaps(
         "02_OuterCourt_ThreeGreatHalls",
         [o.name for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith("中和") or o.name.startswith("保和"))],

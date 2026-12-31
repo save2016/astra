@@ -2,9 +2,9 @@
   "config": "200a07b74c9bfd80b2bf65bb6aca76a0ec6274f86a6944ca32b82c9cbb8bf11a",
   "files": {
     "blender/宫城_结构校核.blend": {
-      "bytes": 1382080,
-      "input": "6f3b7f92d17609bd60e8e84df47b0ea977b93d708f849cbe9c272fb2f94a2214",
-      "sha256": "de93aa06af8f2f3b96f0c0d4fd2aa344b7fef50fde0e8c88711752843f4be8cd"
+      "bytes": 1382835,
+      "input": "73e13503a7f01b447901a2d88e0343d524ac90068f23631c88f9c9a7134ef9f4",
+      "sha256": "d47dbe3ae5d18c74585afd73b9f4981fcef018f4aeda5f7ee89e5745e32b3ce1"
     },
     "modules/palace/三台与礼器.blend": {
       "bytes": 1377914,
@@ -12,9 +12,9 @@
       "sha256": "5151af213508c4cb5f8bde18c51d9bcf7a9834780aad2a753e39da642fe7c42f"
     },
     "modules/palace/三殿御路.blend": {
-      "bytes": 24155358,
-      "input": "f201239833845090eab7e9846a6a71afea0ce3d8ae3de22d268b977481cb5952",
-      "sha256": "f8503903f39535dd2ab5336534d1a86c49bb5f40f327b58d727f9f83366de00e"
+      "bytes": 24155310,
+      "input": "6443bc3e194581eaa9c41c8a390d80e80e05ff07c63e55fc462ae4e3f6f74d62",
+      "sha256": "8a93707218f74349f6202b567784c3e9ab1bab2f2c13691aefd40c9454614b6e"
     },
     "modules/palace/东六宫.blend": {
       "bytes": 604194,
@@ -166,8 +166,8 @@
       "/宫城母版": "36f7ac51c68cd129cf991e7e9dc00bffe68a7a261b79fa9ab8a349d3263e4b4d",
       "/宫城母版/01_OuterDefenses_Moat_Walls": "6c7795a8d8e1e94c18e06b8ce911f34308ef79aeb9c9156c7b9d8d8f358a032c",
       "/宫城母版/02_OuterCourt_ThreeGreatHalls": "a7580208cbd62af6459a062199a43f326e24566377f067c52a976dfa1d730ef2",
-      "/宫城母版/03_InnerCourt_Palaces": "a879f5c65a0996b951857785f1daf645274776776602cd3264e355f6d2585b52",
-      "/宫城母版/04_ImperialGarden": "1ae35e3b98eaf104bb4c4d453ffec6b5b075837756c9b61401a056386da5138a",
+      "/宫城母版/03_InnerCourt_Palaces": "993dfa554f4c1b6bd4114fc06a53a0d55ffc045ae4cd575f933fa35ed0694f55",
+      "/宫城母版/04_ImperialGarden": "b803a3e9229abd0b2cc5dac765cac14fc6d4fd1c2285ec69635778868e1791cb",
       "/宫城母版/05_Interiors": "fcd4746d35ff49230d9f33595053bc8b8078a396134f9a5c23f15283df167fbd",
       "/宫城母版/09_InnerGardens": "3aba967322c5070394ddaee64419e1f654fe7109246eb641a6c181c6715381c6",
       "/宫城母版/10_城门与接墙": "4d8274986f136b20071acb7b18a34c69f7f228b4ca7ad88e345193623987d5a0",
@@ -180,7 +180,7 @@
       "/宫城母版/23_文华殿区": "b7c2089bd05b702a125f4ea36dd633142a8de811f882f6482df19e607df455c8",
       "/宫城母版/30_太和殿檐脊": "ad81b5b85d6eefb3fd5ec5bca027beb14da6504547bbfc7e1d4a095848986022",
       "/宫城母版/31_中和殿四面": "e9332f92d546aba6e732552f27803cf69427fd0c6b440b2302cdcdf68673c752",
-      "/宫城母版/40_三殿御路": "a01aa729d74290308eb97a0f489bd476df8cbd46306a3611d0d59fae4830cc77",
+      "/宫城母版/40_三殿御路": "70723483745d26b98ddc8552b97f6b4704adc8a7dfb2457c992af14cde33d658",
       "/宫城母版/41_三台石作": "bfe198c96febfd8ce00fb87803264c552723baa156f1cafccfed1171fc3fc10a",
       "/宫城母版/42_月台礼器": "8d67d4c7faf971bb4eb3a4d8ed8cae6d162e274308947869ede42ebecb8beee9",
       "/宫城母版/50_太和殿柱网与门窗": "5f604ae1d4481374405a75380076db55e45116daf2dd7a271842220bc5a85438",
@@ -256,10 +256,10 @@
     },
     "distinct_meshes": 633,
     "instances": {
-      "edges": 26648483,
-      "loops": 53224626,
-      "polygons": 12945250,
-      "vertices": 14524986
+      "edges": 26648623,
+      "loops": 53224982,
+      "polygons": 12945333,
+      "vertices": 14525068
     },
     "material_count": 113,
     "materials": "326db21ec3e542d5dee912bfdedb7c0d3a9a4e8b6927fb825b721a10c5e964f5",
@@ -271,7 +271,7 @@
       "resolution_x": 1920,
       "resolution_y": 1080
     },
-    "unique_faces": 4513894,
+    "unique_faces": 4513977,
     "unique_meshes": 633,
     "world": "a6b642a4d52a2ece4bf4810346aa64fd590088d65808a4a5f40533b1dcc3ec6c"
   }

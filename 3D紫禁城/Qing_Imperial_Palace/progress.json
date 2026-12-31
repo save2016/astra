@@ -1,8 +1,8 @@
 {
   "stage": "整体模型",
-  "completed_batch": 34,
-  "next_batch": 35,
-  "next_task": "剩余跨区穿插清理与实物尺度试材（待新指令）",
+  "completed_batch": 35,
+  "next_batch": 36,
+  "next_task": "清理剩余87对跨区真实穿插（三台台芯流形化与地坪地下开槽）及小黑独立复核跟进",
   "next_prompt": "../评审结果/下一步制作提示词.md",
   "input_revision": "4b0a6beae2ecfce3f4e42dea0662a28fb7955071",
   "assets": [
@@ -10,8 +10,8 @@
     "scenes/北京城_对位.blend"
   ],
   "preview_range": [
-    434,
-    438
+    439,
+    443
   ],
   "checks": [
     [
@@ -200,7 +200,7 @@
       5
     ]
   ],
-  "evidence": "references/第34批依据.md",
+  "evidence": "references/第35批依据.md",
   "pending": [
     "高清 1080p 检查图重出与 Cycles/EEVEE 渲染对比评测已按用户指示顺延留档（当前阶段仅做模型与静态检查）。",
     "宫城外围、城墙与护城河",

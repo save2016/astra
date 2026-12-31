@@ -621,7 +621,7 @@ def build_changchun_module():
 
     # 线法山顶西洋八角亭 + 湖东线法画
     xfs_x, xfs_y = lm_xy(osm, "线法山", (946.68, 780.92))
-    build_pavilion_obj(col_xyl, "YMY_西洋楼_线法山顶西洋八角亭", xfs_x, xfs_y, LAND_Z + 7.18, radius=4.8, eave_h=4.0, roof_h=2.8, platform_h=0.6, sides=8, tile_mat="YMY_BlueTile")
+    build_pavilion_obj(col_xyl, "YMY_西洋楼_线法山顶西洋八角亭", xfs_x, xfs_y, LAND_Z + 7.18, radius=4.8, eave_h=4.0, roof_h=2.8, platform_h=0.6, sides=8, tile_mat="YMY_BlueTile", double_eave=True, xumi=True, railing=True)
     xfh_x, xfh_y = lm_xy(osm, "线法画", (1020.7, 788.5))
     # 湖东线法画 (伊兰泰铜版画第20幅《湖东线法画》: 五段透视画壁 + 汉白玉壁柱与压顶)
     p = new_parts()

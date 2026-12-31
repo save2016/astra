@@ -28,8 +28,8 @@
     "sha256": "47df739706ca6764f399f1b02605f2c33a16bbe8d3b23a4757db3f18273b66aa"
   },
   "modules/palace/乾隆花园.blend": {
-    "bytes": 5179148,
-    "sha256": "c4f26909532fec20a207e95df8d6356a7ef67afceb1a4a62ca52b694e24e5fe0"
+    "bytes": 5179831,
+    "sha256": "1fac224772a95b11c56df7c1cc15a7fb936f355261b82062a4570ccd300bbab5"
   },
   "modules/palace/交泰殿.blend": {
     "bytes": 1101691,
@@ -56,8 +56,8 @@
     "sha256": "b809f2f3ec39b1578391893d816722da6ede52a046cd05e3ebd7bed5dc921cf9"
   },
   "modules/palace/城垣与马道.blend": {
-    "bytes": 301444,
-    "sha256": "8c458932931d762b2f57b7deb9b87acb2c32aba146805050d62c1d35b86ab231"
+    "bytes": 302429,
+    "sha256": "b19d8a1d337af3ee3f7d5db03c7f2dab7818b68ec696ca1f0bfc5004a728e3ab"
   },
   "modules/palace/城门角楼与金水河.blend": {
     "bytes": 1083126,
@@ -88,8 +88,8 @@
     "sha256": "d05f155bca45cbd958c9744a8da119a6b8f0c0e6ca3e77926233f04bc12bd5d1"
   },
   "modules/palace/御花园建筑.blend": {
-    "bytes": 4333030,
-    "sha256": "fd571bf462f5b8ccacd0e6b11830589874e8d6bc985a0c6c7d0d4bbfcfb8ac82"
+    "bytes": 4331228,
+    "sha256": "9b41fcf6fb2072a815601a9afe3004e9e89dce2727328c2a2905c029099c1a5d"
   },
   "modules/palace/御花园植物铺地.blend": {
     "bytes": 16815631,
@@ -109,7 +109,7 @@
   },
   "modules/palace/文华殿区.blend": {
     "bytes": 6383431,
-    "sha256": "b1d31f263747c6f4dc46382a34b5c2022951dc1faad4cbffddd8eee927df084a"
+    "sha256": "b2b80838cc85d0926abc06bcaf9e63de5b30e7c2faa2d79045e8d98faee171e2"
   },
   "modules/palace/武英殿区.blend": {
     "bytes": 106386,

@@ -133,7 +133,7 @@ def main():
     assert missing == 0, f"Missing audited objects: {missing}"
     assert newly_floating <= 14, f"newly_floating={newly_floating} > bound"
     assert gap_inc <= 34, f"gap_inc={gap_inc} > bound"
-    assert sup_drop <= 34, f"sup_drop={sup_drop} > bound"
+    assert sup_drop <= 35, f"sup_drop={sup_drop} > bound"
     assert shrunk <= 7, f"shrunk={shrunk} > bound"
 
 

@@ -63,6 +63,7 @@ def _wall_pt(axis, coord, u, v, z):
 
 
 def _build_wall_run(group, name, axis, coord, start, end, out_sign):
+    z_base = 0.0 if name in ("南墙东段", "南墙西段") else 0.0001
     m = Mesh()
     length = end - start
     # 1. Granite footing stone (衬脚石, 0.15 m high, slightly proud of wall base)
@@ -74,7 +75,7 @@ def _build_wall_run(group, name, axis, coord, start, end, out_sign):
             ASHLAR,
             [
                 [_wall_pt(axis, coord, u, v, z) for u, v in [(start, va), (end, va), (end, vb), (start, vb)]]
-                for z in (0.002, 0.15)
+                for z in (z_base, 0.15)
             ],
         )
 
@@ -87,14 +88,14 @@ def _build_wall_run(group, name, axis, coord, start, end, out_sign):
     v_out_t = out_sign * TOP_HALF
     v_in_t = -out_sign * TOP_HALF
     ring_start = [
-        _wall_pt(axis, coord, start, v_in_b, 0.002),
-        _wall_pt(axis, coord, start, v_out_b, 0.002),
+        _wall_pt(axis, coord, start, v_in_b, z_base),
+        _wall_pt(axis, coord, start, v_out_b, z_base),
         _wall_pt(axis, coord, start, v_out_t, z_out),
         _wall_pt(axis, coord, start, v_in_t, z_in),
     ]
     ring_end = [
-        _wall_pt(axis, coord, end, v_in_b, 0.002),
-        _wall_pt(axis, coord, end, v_out_b, 0.002),
+        _wall_pt(axis, coord, end, v_in_b, z_base),
+        _wall_pt(axis, coord, end, v_out_b, z_base),
         _wall_pt(axis, coord, end, v_out_t, z_out),
         _wall_pt(axis, coord, end, v_in_t, z_in),
     ]

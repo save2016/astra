@@ -215,8 +215,8 @@ def enclosure(group):
         m.box(RIDGE, 330 + 13 * s, -276, 3.34, 12, 1, 0.35)
     o_wh = m.finish("文华与传心院墙", group)
     for v in o_wh.data.vertices:
-        if v.co.z < 0.002:
-            v.co.z = 0.002
+        if v.co.z < 0.0001:
+            v.co.z = 0.0001
     o_wh.data.update()
     hall(group, "传心殿", 330, -252, 21, 9.9, 0.95, 7.22, kind="flush")
     hall(group, "景行门", 330, -276, 13.7, 6.2, 0.46, 5.97, kind="overhang", gate=True, n=3)

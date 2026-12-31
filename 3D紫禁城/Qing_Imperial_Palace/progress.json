@@ -1,8 +1,8 @@
 {
   "stage": "整体模型",
-  "completed_batch": 40,
-  "next_batch": 41,
-  "next_task": "第 41 批：继续压降紫禁城剩余跨区真实穿插与外部可见浅穿插",
+  "completed_batch": 41,
+  "next_batch": 42,
+  "next_task": "第 42 批：继续压降紫禁城剩余跨区真实穿插与外部可见浅穿插",
   "next_prompt": "../评审结果/下一步制作提示词.md",
   "input_revision": "4b0a6beae2ecfce3f4e42dea0662a28fb7955071",
   "assets": [
@@ -10,8 +10,8 @@
     "scenes/北京城_对位.blend"
   ],
   "preview_range": [
-    461,
-    464
+    465,
+    468
   ],
   "checks": [
     [
@@ -200,7 +200,7 @@
       6
     ]
   ],
-  "evidence": "references/第40批依据.md",
+  "evidence": "references/第41批依据.md",
   "pending": [
     "高清 1080p 检查图重出与 Cycles/EEVEE 渲染对比评测已按用户指示顺延留档（当前阶段仅做模型与静态检查）。",
     "宫城外围、城墙与护城河",

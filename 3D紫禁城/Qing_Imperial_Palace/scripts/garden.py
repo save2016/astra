@@ -598,8 +598,7 @@ def cypress(g, index, x, y, h, s=0):
             [0.253, 0.195, 0.14],
             10,
         )
-    z_floor = 0.101 if index in (0, 1) else 0.0
-    o = m.finish(f"柏·{index:02}", g, pose(x, y, z_floor))
+    o = m.finish(f"柏·{index:02}", g, pose(x, y, 0))
     for v in o.data.vertices:
         if v.co.z < 0.0:
             v.co.z = 0.0
@@ -639,7 +638,7 @@ def garden_plants(g):
         (15, 379),
         (28, 413),
         (57.51, 425),
-        (33.50, 420.5),
+        (20.0, 415.0),
         (25.76, 426),
         (-36, 408),
     ]:

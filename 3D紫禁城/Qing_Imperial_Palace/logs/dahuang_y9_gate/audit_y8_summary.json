@@ -7,12 +7,12 @@
     "land_ha": 251.2581
   },
   "y8_counts": {
-    "all_mesh": 259,
-    "bldg_objs": 238,
-    "loose_parts": 3359,
+    "all_mesh": 275,
+    "bldg_objs": 254,
+    "loose_parts": 3572,
     "fp_ha": 356.2867,
-    "water_ha": 92.5133,
-    "land_ha": 263.7734
+    "water_ha": 92.3101,
+    "land_ha": 263.9765
   },
   "check1_clashes_and_gaps": {
     "inter_obj_exact_gt1mm": 0,
@@ -186,21 +186,21 @@
       ]
     ],
     "part_gap_buckets": {
-      "base_seated": 471,
-      "contact_<=5mm": 2888
+      "base_seated": 497,
+      "contact_<=5mm": 3075
     },
     "no_same_obj_support_count": 0,
     "no_same_obj_support_sample": [],
     "large_gap_gt25mm_count": 0,
     "large_gap_gt25mm_sample": [],
-    "y7_to_y8_matched_parts": 1218,
-    "shrink_gt1pct": 483,
-    "shrink_gt5pct": 402,
+    "y7_to_y8_matched_parts": 1052,
+    "shrink_gt1pct": 490,
+    "shrink_gt5pct": 419,
     "shrink_gt10pct": 349,
-    "shrink_z_gt1pct": 292,
+    "shrink_z_gt1pct": 302,
     "shrink_xy_gt1pct": 298,
-    "moved_gt5cm": 1064,
-    "moved_gt50cm": 964,
+    "moved_gt5cm": 899,
+    "moved_gt50cm": 769,
     "shrank_examples": [
       [
         "YMY_上下天光_水榭曲廊",
@@ -281,8 +281,8 @@
       [
         "YMY_九洲清晏_中路东配殿",
         "YMY_九洲清晏_东路寝宫及岛墙",
-        9.98,
-        10.0,
+        0.0,
+        0.0,
         -9.52,
         1.679,
         0.35,
@@ -292,16 +292,16 @@
           4.2
         ],
         [
-          0.44,
-          0.44,
+          0.4,
+          0.4,
           3.8
         ]
       ],
       [
         "YMY_九洲清晏_中路东配殿",
         "YMY_九洲清晏_东路寝宫及岛墙",
-        9.98,
-        10.0,
+        0.0,
+        0.0,
         -9.52,
         2.229,
         0.35,
@@ -311,16 +311,16 @@
           4.2
         ],
         [
-          0.44,
-          0.44,
+          0.4,
+          0.4,
           3.8
         ]
       ],
       [
         "YMY_九洲清晏_中路西配殿",
         "YMY_九洲清晏_西路乐安和清晖阁",
-        9.98,
-        10.0,
+        0.0,
+        0.0,
         -9.52,
         1.552,
         0.35,
@@ -330,8 +330,8 @@
           4.2
         ],
         [
-          0.44,
-          0.44,
+          0.4,
+          0.4,
           3.8
         ]
       ],
@@ -414,8 +414,8 @@
       [
         "YMY_九洲清晏_清晖阁",
         "YMY_九洲清晏_西路乐安和清晖阁",
-        4199.73,
-        2950.05,
+        4049.74,
+        2800.05,
         -80.68,
         0.671,
         2.625,
@@ -425,8 +425,8 @@
           4.4
         ],
         [
-          17.2,
-          12.2,
+          16.6,
+          11.6,
           0.85
         ]
       ],
@@ -434,9 +434,9 @@
         "YMY_九洲清晏_清晖阁",
         "YMY_九洲清晏_西路乐安和清晖阁",
         63.33,
-        -95.45,
+        -95.91,
         -5.56,
-        0.1,
+        0.299,
         0.012,
         [
           2.4,
@@ -445,15 +445,15 @@
         ],
         [
           3.92,
-          2.0,
+          1.8,
           0.43
         ]
       ],
       [
         "YMY_九洲清晏_清晖阁",
         "YMY_九洲清晏_西路乐安和清晖阁",
-        -97.38,
-        -95.0,
+        -97.62,
+        -95.45,
         9.09,
         1.449,
         0.2,
@@ -463,16 +463,16 @@
           4.4
         ],
         [
-          0.44,
-          0.44,
+          0.4,
+          0.4,
           4.8
         ]
       ],
       [
         "YMY_勤政亲贤_东配殿",
         "YMY_勤政亲贤院落",
-        2199.86,
-        3699.77,
+        2049.86,
+        3549.77,
         -84.21,
         2.645,
         2.3,
@@ -482,8 +482,8 @@
           3.8
         ],
         [
-          9.2,
-          15.2,
+          8.6,
+          14.6,
           0.6
         ]
       ]
@@ -522,16 +522,16 @@
         25,
         17,
         27,
-        "L=5.1m,span~2.04m@(-640.8,32.4); L=5.1m,span~2.04m@(-640.8,31.9); L=1.1m,span~0.83m@(-640.8,30.9); L=5.1m,span~4.59m@(-643.0,29.6); L=5.1m,span~4.59m@(-643.0,29.6); L=1.1m,span~0.83m@(-645.2,28.3); L=5.1m,span~2.55m@(-646.5,29.1); L=5.1m,span~2.55m@(-646.5,29.1)"
+        "L=5.0m,span~2.00m@(-640.9,32.4); L=5.0m,span~2.00m@(-640.9,31.9); L=1.1m,span~0.83m@(-640.9,30.9); L=5.0m,span~4.50m@(-643.0,29.7); L=5.0m,span~4.50m@(-643.0,29.7); L=1.1m,span~0.83m@(-645.2,28.4); L=5.0m,span~2.50m@(-646.5,29.2); L=5.0m,span~2.50m@(-646.5,29.2)"
       ]
     ]
   },
   "check4_splitting": {
     "y7_objs": 96,
-    "y8_objs": 238,
+    "y8_objs": 254,
     "y7_parts": 4168,
-    "y8_parts": 3359,
-    "delta_parts": -809,
+    "y8_parts": 3572,
+    "delta_parts": -596,
     "missing_scenes_in_y8": [
       "勤政亲贤院落",
       "大宫门及东西朝房",
@@ -767,21 +767,21 @@
         ]
       },
       {
-        "scene": "洞天深处",
+        "scene": "廓然大公",
         "y7_objs": 1,
         "y8_objs": 3,
-        "y7_parts": 68,
-        "y8_parts": 41,
-        "delta_parts": -27,
-        "y7_verts": 856,
-        "y8_verts": 484,
+        "y7_parts": 72,
+        "y8_parts": 46,
+        "delta_parts": -26,
+        "y7_verts": 914,
+        "y8_verts": 586,
         "y7_names": [
-          "YMY_洞天深处_皇子院落群"
+          "YMY_廓然大公_双鹤斋院落"
         ],
         "y8_names": [
-          "YMY_洞天深处_主殿",
-          "YMY_洞天深处_后书房",
-          "YMY_洞天深处_院墙"
+          "YMY_廓然大公_东配殿",
+          "YMY_廓然大公_双鹤斋",
+          "YMY_廓然大公_西配殿"
         ]
       }
     ],
@@ -847,86 +847,119 @@
         ]
       },
       {
-        "scene": "武陵春色",
+        "scene": "如园",
         "y7_objs": 1,
-        "y8_objs": 5,
-        "y7_parts": 43,
-        "y8_parts": 72,
-        "delta_parts": 29,
-        "y7_verts": 537,
-        "y8_verts": 952,
+        "y8_objs": 8,
+        "y7_parts": 51,
+        "y8_parts": 114,
+        "delta_parts": 63,
+        "y7_verts": 649,
+        "y8_verts": 1470,
         "y7_names": [
-          "YMY_武陵春色_壶中天院落"
+          "YMY_如园_仿瞻园群"
         ],
         "y8_names": [
-          "YMY_武陵春色_东桃花轩",
-          "YMY_武陵春色_北山桃花亭",
-          "YMY_武陵春色_壶中天殿",
-          "YMY_武陵春色_石洞门",
-          "YMY_武陵春色_西桃花轩"
+          "YMY_如园_含碧亭",
+          "YMY_如园_如园宫门",
+          "YMY_如园_延清堂",
+          "YMY_如园_披青崦东配殿",
+          "YMY_如园_挹霞轩西书斋",
+          "YMY_如园_明漪楼",
+          "YMY_如园_西曲廊",
+          "YMY_如园_观丰榭"
         ]
       },
       {
-        "scene": "淡泊宁静",
-        "y7_objs": 0,
-        "y8_objs": 1,
-        "y7_parts": 0,
-        "y8_parts": 27,
-        "delta_parts": 27,
-        "y7_verts": 0,
-        "y8_verts": 216,
-        "y7_names": [],
+        "scene": "思永斋",
+        "y7_objs": 1,
+        "y8_objs": 7,
+        "y7_parts": 45,
+        "y8_parts": 99,
+        "delta_parts": 54,
+        "y7_verts": 551,
+        "y8_verts": 1256,
+        "y7_names": [
+          "YMY_思永斋_院落"
+        ],
         "y8_names": [
-          "YMY_淡泊宁静_田字房"
+          "YMY_思永斋_东游廊",
+          "YMY_思永斋_东配殿",
+          "YMY_思永斋_后照楼",
+          "YMY_思永斋_宫门",
+          "YMY_思永斋_正殿",
+          "YMY_思永斋_西配殿",
+          "YMY_思永斋_镜水亭"
         ]
       },
       {
-        "scene": "奉三无私殿",
-        "y7_objs": 0,
-        "y8_objs": 1,
-        "y7_parts": 0,
-        "y8_parts": 25,
-        "delta_parts": 25,
-        "y7_verts": 0,
-        "y8_verts": 326,
-        "y7_names": [],
+        "scene": "玉玲珑馆",
+        "y7_objs": 1,
+        "y8_objs": 7,
+        "y7_parts": 47,
+        "y8_parts": 89,
+        "delta_parts": 42,
+        "y7_verts": 585,
+        "y8_verts": 1142,
+        "y7_names": [
+          "YMY_玉玲珑馆_院落"
+        ],
         "y8_names": [
-          "YMY_奉三无私殿"
+          "YMY_玉玲珑馆_凝辉堂东殿",
+          "YMY_玉玲珑馆_映翠楼南厅",
+          "YMY_玉玲珑馆_正殿",
+          "YMY_玉玲珑馆_烟霞阁西斋",
+          "YMY_玉玲珑馆_翠微亭",
+          "YMY_玉玲珑馆_西游廊",
+          "YMY_玉玲珑馆_赏石台"
         ]
       },
       {
-        "scene": "正大光明殿",
-        "y7_objs": 0,
-        "y8_objs": 1,
-        "y7_parts": 0,
-        "y8_parts": 25,
-        "delta_parts": 25,
-        "y7_verts": 0,
-        "y8_verts": 326,
-        "y7_names": [],
+        "scene": "茜园",
+        "y7_objs": 1,
+        "y8_objs": 6,
+        "y7_parts": 45,
+        "y8_parts": 80,
+        "delta_parts": 35,
+        "y7_verts": 571,
+        "y8_verts": 1038,
+        "y7_names": [
+          "YMY_茜园_院落"
+        ],
         "y8_names": [
-          "YMY_正大光明殿"
+          "YMY_茜园_东游廊",
+          "YMY_茜园_朗吟阁",
+          "YMY_茜园_朗润堂正殿",
+          "YMY_茜园_清音榭",
+          "YMY_茜园_茜园八角亭",
+          "YMY_茜园_西配轩"
         ]
       },
       {
-        "scene": "九洲清晏殿",
-        "y7_objs": 0,
-        "y8_objs": 1,
-        "y7_parts": 0,
-        "y8_parts": 24,
-        "delta_parts": 24,
-        "y7_verts": 0,
-        "y8_verts": 318,
-        "y7_names": [],
+        "scene": "泽兰堂",
+        "y7_objs": 1,
+        "y8_objs": 6,
+        "y7_parts": 43,
+        "y8_parts": 74,
+        "delta_parts": 31,
+        "y7_verts": 537,
+        "y8_verts": 934,
+        "y7_names": [
+          "YMY_泽兰堂_院落"
+        ],
         "y8_names": [
-          "YMY_九洲清晏殿"
+          "YMY_泽兰堂_东水轩",
+          "YMY_泽兰堂_兰香亭",
+          "YMY_泽兰堂_南敞厅",
+          "YMY_泽兰堂_正殿",
+          "YMY_泽兰堂_西书斋",
+          "YMY_泽兰堂_西游廊"
         ]
       }
     ],
     "duplicate_objs_within_1m": [],
-    "part_repeat_vfd_pct": 74.43,
-    "part_repeat_vf_pct": 99.79,
-    "unique_vfd": 859,
+    "part_repeat_vfd_pct": 72.0,
+    "part_repeat_vf_pct": 99.8,
+    "unique_vfd": 1000,
     "unique_vf": 7
   },
   "check5_islands": {

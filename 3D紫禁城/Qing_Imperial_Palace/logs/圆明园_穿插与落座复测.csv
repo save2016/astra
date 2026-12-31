@@ -1,1 +1,2 @@
 类型,对象A,对象B,命中点数/面数,X(m),Y(m),Z(m)
+对象越出园界,YMY_Outer_Wall,YMY_Park_Footprint_Base,418/848,0,0,0

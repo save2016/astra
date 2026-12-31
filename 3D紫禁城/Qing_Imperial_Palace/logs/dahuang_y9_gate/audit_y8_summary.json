@@ -15,18 +15,9 @@
     "land_ha": 263.7734
   },
   "check1_clashes_and_gaps": {
-    "inter_obj_exact_gt1mm": 1,
-    "inter_obj_gt2cm": 1,
-    "inter_obj_exact_list": [
-      [
-        "YMY_茹古涵今_富春楼",
-        "YMY_茹古涵今_西配房",
-        8,
-        0.4,
-        2.7,
-        6.782
-      ]
-    ],
+    "inter_obj_exact_gt1mm": 0,
+    "inter_obj_gt2cm": 0,
+    "inter_obj_exact_list": [],
     "internal_exact_gt0.1mm": 0,
     "internal_gt2cm": 0,
     "internal_deep_gt8cm": 0,
@@ -202,14 +193,14 @@
     "no_same_obj_support_sample": [],
     "large_gap_gt25mm_count": 0,
     "large_gap_gt25mm_sample": [],
-    "y7_to_y8_matched_parts": 1219,
-    "shrink_gt1pct": 484,
-    "shrink_gt5pct": 403,
-    "shrink_gt10pct": 350,
+    "y7_to_y8_matched_parts": 1218,
+    "shrink_gt1pct": 483,
+    "shrink_gt5pct": 402,
+    "shrink_gt10pct": 349,
     "shrink_z_gt1pct": 292,
-    "shrink_xy_gt1pct": 299,
-    "moved_gt5cm": 1065,
-    "moved_gt50cm": 965,
+    "shrink_xy_gt1pct": 298,
+    "moved_gt5cm": 1064,
+    "moved_gt50cm": 964,
     "shrank_examples": [
       [
         "YMY_上下天光_水榭曲廊",

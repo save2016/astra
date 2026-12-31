@@ -215,7 +215,7 @@ def build_fuhai_module():
 
     xfx, xfy = lm_xy(osm, "含韵斋", (-412.8, 636.8))
     build_chinese_hall(col_nw, "YMY_西峰秀色_含韵斋", xfx, xfy, LAND_Z, 19.0, 9.5, 4.2, 2.8, 0.8, "xieshan", "YMY_GreyTile", bays=5, xumi=True, true_xieshan=True, baosha="front", verandah="front", stairs="front_back")
-    build_pavilion_obj(col_nw, "YMY_西峰秀色_花港亭", xfx + 17.8, xfy - 5.0, LAND_Z, radius=4.0, eave_h=3.4, roof_h=2.4, sides=6, tile_mat="YMY_GreyTile", double_eave=True, xumi=True, railing=True)
+    build_pavilion_obj(col_nw, "YMY_西峰秀色_花港亭", xfx + 16.0, xfy - 5.0, LAND_Z, radius=4.0, eave_h=3.4, roof_h=2.4, sides=6, tile_mat="YMY_GreyTile", double_eave=True, xumi=True, railing=True)
 
     # 鸿慈永祜 (安佑宫, 西北角 -1135, 584.9)
     hcx, hcy = (-1135.0, 584.9)

@@ -668,7 +668,24 @@
     }
   ],
   "check4_geometry_audit": {
-    "inter_clashes_gt8cm": [],
+    "inter_clashes_gt8cm": [
+      {
+        "a": "YMY_西峰秀色_含韵斋",
+        "b": "YMY_西峰秀色_花港亭",
+        "hits": 6,
+        "ox": 0.334,
+        "oy": 10.7,
+        "oz": 8.602
+      },
+      {
+        "a": "YMY_天心水面_临水亭",
+        "b": "YMY_天心水面_主殿",
+        "hits": 6,
+        "ox": 0.401,
+        "oy": 9.7,
+        "oz": 8.72
+      }
+    ],
     "inter_clashes_le8cm_count": 0,
     "inter_clashes_le8cm_sample": [],
     "on_water_non_whitelisted": [
@@ -2719,7 +2736,7 @@
           "n_verts": 184,
           "n_faces": 122,
           "n_parts": 15,
-          "cx": -470.9,
+          "cx": -472.4,
           "cy": 123.9,
           "dx": 8.6,
           "dy": 14.9,
@@ -2769,7 +2786,7 @@
           "n_verts": 184,
           "n_faces": 122,
           "n_parts": 15,
-          "cx": -505.9,
+          "cx": -504.4,
           "cy": 123.9,
           "dx": 8.6,
           "dy": 14.9,
@@ -4248,7 +4265,7 @@
           "n_verts": 200,
           "n_faces": 136,
           "n_parts": 18,
-          "cx": -395.0,
+          "cx": -396.8,
           "cy": 631.8,
           "dx": 9.3,
           "dy": 10.7,

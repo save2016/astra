@@ -102,7 +102,7 @@ def main():
             continue
         x0, x1, y0, y1, z0, z1 = obj_bbox(obj)
         err = math.hypot(0.5 * (x0 + x1) - lm["x"], 0.5 * (y0 + y1) - lm["y"])
-        tol = 18.0 if obj_name == "YMY_西洋楼_谐奇趣" else 10.0
+        tol = 1.0 if obj_name == "YMY_西洋楼_谐奇趣" else 10.0
         check(f"对位_{lm_name}(m)", f"{err:.2f}", "0.00", f"<{tol}m", err < tol)
 
     # 2. ALL 7 historical plan dimensions

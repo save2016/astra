@@ -104,8 +104,8 @@ def build_fuhai_module():
     build_pavilion_obj(col_fh, "YMY_澡身浴德_临水亭", zsx - 15.0, zsy + 2.0, LAND_Z, radius=3.8, eave_h=3.2, roof_h=2.3, sides=6, tile_mat="YMY_GreyTile")
 
     syx, syy = lm_xy(osm, "四宜书屋", (-215.0, 130.0))
-    build_chinese_hall(col_fh, "YMY_四宜书屋_主殿", syx, syy, LAND_Z, 17.0, 8.8, 4.1, 2.7, 0.75, "xieshan", "YMY_GreyTile", bays=5)
-    build_chinese_hall(col_fh, "YMY_四宜书屋_后轩", syx, syy + 15.0, LAND_Z, 13.0, 6.5, 3.5, 2.2, 0.65, "yingshan", "YMY_GreyTile", bays=3, stairs=False)
+    build_chinese_hall(col_fh, "YMY_四宜书屋_主殿", syx, syy, LAND_Z, 24.0, 11.5, 4.5, 3.2, 0.9, "xieshan", "YMY_GreyTile", bays=5)
+    build_chinese_hall(col_fh, "YMY_四宜书屋_后轩", syx, syy + 17.0, LAND_Z, 18.0, 9.0, 4.0, 2.7, 0.8, "yingshan", "YMY_GreyTile", bays=5, stairs=False)
 
     qyx, qyy = (-340.0, -30.0)
     build_chinese_hall(col_fh, "YMY_曲院风荷_主殿", qyx, qyy, LAND_Z, 18.0, 9.0, 4.2, 2.8, 0.8, "xieshan", "YMY_GreenTile", bays=5)
@@ -248,9 +248,9 @@ def build_fuhai_module():
 
     # 洞天深处 (OSM: -190.6, -256.1)
     dtx, dty = lm_xy(osm, "洞天深处", (-190.6, -256.1))
-    build_courtyard_enclosure(col_nw, "YMY_洞天深处_院墙", dtx, dty, LAND_Z, 44.0, 40.0, wall_h=3.2, thick=0.6, gate_south=7.0)
-    build_chinese_hall(col_nw, "YMY_洞天深处_主殿", dtx, dty + 2.0, LAND_Z, 18.0, 9.0, 4.2, 2.7, 0.8, "xieshan", "YMY_GreyTile", bays=5)
-    build_chinese_hall(col_nw, "YMY_洞天深处_后书房", dtx, dty + 14.0, LAND_Z, 14.0, 6.8, 3.6, 2.2, 0.65, "yingshan", "YMY_GreyTile", bays=3, stairs=False)
+    build_courtyard_enclosure(col_nw, "YMY_洞天深处_院墙", dtx, dty, LAND_Z, 56.0, 48.0, wall_h=3.2, thick=0.6, gate_south=7.0)
+    build_chinese_hall(col_nw, "YMY_洞天深处_主殿", dtx, dty - 5.0, LAND_Z, 24.0, 11.0, 4.4, 3.1, 0.9, "xieshan", "YMY_GreyTile", bays=5)
+    build_chinese_hall(col_nw, "YMY_洞天深处_后书房", dtx, dty + 13.0, LAND_Z, 18.0, 9.0, 4.0, 2.7, 0.8, "yingshan", "YMY_GreyTile", bays=5, stairs=False)
 
     out_path = MOD_DIR / "福海与四十景.blend"
     size = save_module(out_path)

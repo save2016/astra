@@ -320,9 +320,9 @@ def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
                    front_terrace=None, stairs=True):
     """Append a multi-material Chinese hall with 0.5 mm contact joints (0–1 mm support, ZERO overlap, Y7 real dims)."""
     GAP = 0.0005
-    BEAM_H = 0.45
-    plat_sx = length + 3.2
-    plat_sy = depth + 3.2
+    BEAM_H = 0.40
+    plat_sx = length + 2.6
+    plat_sy = depth + 2.6
     add_box(parts["YMY_Marble"], cx, cy, z0, plat_sx, plat_sy, platform_h, rot_z=rot_z)
     tf = Matrix.Translation((cx, cy, 0.0)) @ Matrix.Rotation(rot_z, 4, "Z")
 
@@ -331,20 +331,20 @@ def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
         fc = tf @ Vector((0.0, -(plat_sy * 0.5 + ft_d * 0.5 + GAP), 0.0))
         add_box(parts["YMY_Marble"], fc.x, fc.y, z0, ft_w, ft_d, platform_h, rot_z=rot_z)
         if stairs:
-            st_d = 2.6
+            st_d = 2.2
             sc = tf @ Vector((0.0, -(plat_sy * 0.5 + ft_d + st_d * 0.5 + 2.0 * GAP), 0.0))
-            add_box(parts["YMY_Marble"], sc.x, sc.y, z0, min(ft_w * 0.35, 6.0), st_d, platform_h * 0.55, rot_z=rot_z)
+            add_box(parts["YMY_Marble"], sc.x, sc.y, z0, min(ft_w * 0.35, 5.5), st_d, platform_h * 0.55, rot_z=rot_z)
     elif stairs:
-        st_d = 2.0
+        st_d = 1.8
         sc = tf @ Vector((0.0, -(plat_sy * 0.5 + st_d * 0.5 + GAP), 0.0))
-        add_box(parts["YMY_Marble"], sc.x, sc.y, z0, min(length * 0.28, 4.5), st_d, platform_h * 0.5, rot_z=rot_z)
+        add_box(parts["YMY_Marble"], sc.x, sc.y, z0, min(length * 0.28, 4.0), st_d, platform_h * 0.5, rot_z=rot_z)
 
     z_floor = z0 + platform_h + GAP
     col_h = eave_h
-    col_r = 0.22
-    # Core wall inset cleanly inside colonnade while matching Y7 real dimensions
-    core_w = max(0.8, min(length - 1.4, length * 0.96 - 2.0 * col_r - 0.02))
-    core_d = max(0.8, min(depth - 1.4, depth * 0.96 - 2.0 * col_r - 0.02))
+    col_r = 0.20
+    # Core wall inset cleanly inside colonnade while matching Y7 real dimensions (length - 1.2)
+    core_w = max(1.0, min(length - 1.2, length * 0.96 - 2.0 * col_r - 0.002))
+    core_d = max(1.0, min(depth - 1.2, depth * 0.96 - 2.0 * col_r - 0.002))
     add_box(parts[wall_mat], cx, cy, z_floor, core_w, core_d, col_h, rot_z=rot_z)
 
     n_x = max(3, bays + 1)
@@ -361,16 +361,16 @@ def add_hall_parts(parts, cx, cy, z0, length, depth, eave_h=4.4, roof_h=3.0,
     if double_eave:
         skirt_h = roof_h * 0.42
         up_sx, up_sy = length * 0.78, depth * 0.72
-        add_truncated_hip_skirt(parts[tile_mat], cx, cy, z_roof, length + 2.8, depth + 2.8, up_sx + 0.2, up_sy + 0.2, skirt_h, rot_z=rot_z)
+        add_truncated_hip_skirt(parts[tile_mat], cx, cy, z_roof, length + 2.4, depth + 2.4, up_sx + 0.2, up_sy + 0.2, skirt_h, rot_z=rot_z)
         z_up = z_roof + skirt_h + GAP
         up_h = eave_h * 0.36
         add_box(parts["YMY_RedWood"], cx, cy, z_up, up_sx, up_sy, up_h, rot_z=rot_z)
         z_top_eave = z_up + up_h + GAP
-        add_pitched_roof(parts[tile_mat], cx, cy, z_top_eave, length * 0.92 + 1.8, depth * 0.86 + 1.8, roof_h * 0.68, roof_type=roof_type, rot_z=rot_z)
-        ridge_len = max(1.0, (length * 0.92 + 1.8) - (depth * 0.86 + 1.8) * (0.45 if roof_type == "xieshan" else 0.85))
+        add_pitched_roof(parts[tile_mat], cx, cy, z_top_eave, length * 0.92 + 1.6, depth * 0.86 + 1.6, roof_h * 0.68, roof_type=roof_type, rot_z=rot_z)
+        ridge_len = max(1.0, (length * 0.92 + 1.6) - (depth * 0.86 + 1.6) * (0.45 if roof_type == "xieshan" else 0.85))
         add_box(parts["YMY_Gold"], cx, cy, z_top_eave + roof_h * 0.68 + GAP, ridge_len, 0.42, 0.45, rot_z=rot_z)
     else:
-        add_pitched_roof(parts[tile_mat], cx, cy, z_roof, length + 2.4, depth + 2.4, roof_h, roof_type=roof_type, rot_z=rot_z)
+        add_pitched_roof(parts[tile_mat], cx, cy, z_roof, length + 2.2, depth + 2.2, roof_h, roof_type=roof_type, rot_z=rot_z)
         if roof_type == "cuanjian":
             add_cylinder(parts["YMY_Gold"], cx, cy, z_roof + roof_h + GAP, 0.35, 1.1, segs=8)
         else:
@@ -398,7 +398,7 @@ def add_pavilion_parts(parts, cx, cy, z0, radius=4.5, eave_h=3.6, roof_h=2.8,
     """Append a polygonal garden pavilion with 0.5 mm contact joints and zero overlaps."""
     GAP = 0.0005
     BEAM_H = 0.35
-    add_cylinder(parts["YMY_Marble"], cx, cy, z0, radius + 1.1, platform_h, segs=sides)
+    add_cylinder(parts["YMY_Marble"], cx, cy, z0, radius + 1.0, platform_h, segs=sides)
     z_floor = z0 + platform_h + GAP
     col_h = eave_h
     for k in range(sides):
@@ -406,7 +406,7 @@ def add_pavilion_parts(parts, cx, cy, z0, radius=4.5, eave_h=3.6, roof_h=2.8,
         add_cylinder(parts["YMY_RedWood"], cx + math.cos(ang) * radius * 0.85,
                      cy + math.sin(ang) * radius * 0.85, z_floor, 0.18, col_h, segs=8)
     z_beam = z_floor + col_h + GAP
-    add_cylinder(parts["YMY_RedWood"], cx, cy, z_beam, radius + 0.2, BEAM_H, segs=sides)
+    add_cylinder(parts["YMY_RedWood"], cx, cy, z_beam, radius * 0.95, BEAM_H, segs=sides)
     z_roof = z_beam + BEAM_H + GAP
 
     def add_cone_roof(bm, r_bot, r_top, z_b, h):
@@ -415,16 +415,16 @@ def add_pavilion_parts(parts, cx, cy, z0, radius=4.5, eave_h=3.6, roof_h=2.8,
 
     if double_eave:
         skirt_h = roof_h * 0.42
-        add_cone_roof(parts[tile_mat], radius + 1.3, radius * 0.72, z_roof, skirt_h)
+        add_cone_roof(parts[tile_mat], radius + 1.2, radius * 0.72, z_roof, skirt_h)
         z_up = z_roof + skirt_h + GAP
         up_h = eave_h * 0.34
         add_cylinder(parts["YMY_RedWood"], cx, cy, z_up, radius * 0.68, up_h, segs=sides)
         z_top = z_up + up_h + GAP
         add_cone_roof(parts[tile_mat], radius * 0.92 + 0.8, 0.05, z_top, roof_h * 0.68)
-        add_cylinder(parts["YMY_Gold"], cx, cy, z_top + roof_h * 0.68 + GAP, 0.26, 0.85, segs=8)
+        add_cylinder(parts["YMY_Gold"], cx, cy, z_top + roof_h * 0.68 + GAP, 0.35, 0.85, segs=8)
     else:
         add_cone_roof(parts[tile_mat], radius + 1.2, 0.05, z_roof, roof_h)
-        add_cylinder(parts["YMY_Gold"], cx, cy, z_roof + roof_h + GAP, 0.24, 0.75, segs=8)
+        add_cylinder(parts["YMY_Gold"], cx, cy, z_roof + roof_h + GAP, 0.35, 0.85, segs=8)
 
 
 def build_pavilion_obj(col, name, cx, cy, z0, radius=4.5, eave_h=3.6, roof_h=2.8,

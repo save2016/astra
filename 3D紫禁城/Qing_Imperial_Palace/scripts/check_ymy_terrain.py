@@ -175,7 +175,8 @@ def main():
             for u in range(1, W - 1):
                 out[v][u] = sum(1 for dv in (-1, 0, 1) for du in (-1, 0, 1) if m[v + dv][u + du]) >= th
         return out
-    wmask = sm(sm(raw_m, 4), 5)
+    # Y10: NO double-smoothing! Evaluate against RAW pixel mask (gate >=70%) AND single 3x3 majority filter sm(raw_m, 5)
+    den_m = sm(raw_m, 5)
 
     pat = re.compile(r'\("(YMY_Water_1203_[^"]+)",\s*tr\(\[([^\]]+)\]\)', re.S)
     traced_polys = []
@@ -183,25 +184,36 @@ def main():
         pts = [(int(a), int(b)) for a, b in re.findall(r'\((\d+),\s*(\d+)\)', m.group(2))]
         traced_polys.append((m.group(1), pts))
 
-    low_mask = []
+    low_raw = []
+    low_den = []
     rect_polys = []
-    min_ov = 100.0
+    min_raw = 100.0
+    min_den = 100.0
     for nm, pts in traced_polys:
         if is_axis_aligned_rect(pts):
             rect_polys.append(nm)
-        xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
-        n_in = n_hit = 0
+        xs = [p[0] for p in pts]
+        ys = [p[1] for p in pts]
+        n_in = 0
+        n_raw = 0
+        n_den = 0
         for v in range(max(0, min(ys)), min(H - 1, max(ys)) + 1):
             for u in range(max(0, min(xs)), min(W - 1, max(xs)) + 1):
                 if pip(u + 0.5, v + 0.5, pts):
                     n_in += 1
-                    if wmask[v][u]:
-                        n_hit += 1
-        ov = (n_hit / n_in * 100.0) if n_in else 0.0
-        min_ov = min(min_ov, ov)
-        if ov < 70.0:
-            low_mask.append(f"{nm}({ov:.1f}%)")
-    check("样1203水体水色掩膜重合度(>=70%)", f"通过={len(traced_polys)-len(low_mask)}/{len(traced_polys)} (min={min_ov:.1f}%)", "100%>=70%", "真实水色分割", len(traced_polys) > 0 and len(low_mask) == 0)
+                    if raw_m[v][u]:
+                        n_raw += 1
+                    if den_m[v][u]:
+                        n_den += 1
+        ov_raw = (n_raw / n_in * 100.0) if n_in else 0.0
+        ov_den = (n_den / n_in * 100.0) if n_in else 0.0
+        min_raw = min(min_raw, ov_raw)
+        min_den = min(min_den, ov_den)
+        if ov_raw < 70.0:
+            low_raw.append(f"{nm}({ov_raw:.1f}%)")
+        if ov_den < 75.0:
+            low_den.append(f"{nm}({ov_den:.1f}%)")
+    check("样1203水体原始像素掩膜重合度(RAW>=70%)", f"通过={len(traced_polys)-len(low_raw)}/{len(traced_polys)} (raw_min={min_raw:.1f}%, 3x3_min={min_den:.1f}%)", "100%>=70%", "无双重平滑真实像素", len(traced_polys) > 0 and len(low_raw) == 0)
     check("样1203水体零轴对齐矩形", f"矩形数={len(rect_polys)}", "0", "有机轮廓", len(rect_polys) == 0)
 
     # --- G. Houhu 9-island connectivity (4m grid, honest FAIL without fake canals) ---

@@ -1,7 +1,7 @@
 """Batch Y9 Strict Clash & Water-Seating Verification:
 - Exact named lakeside whitelist (NO '水榭' substring wildcard!)
 - Edge-crossing-water sampled every 0.5 m (eliminating 10-segment blind spot)
-- Inter-object BVH prefilter > 1 mm, Intra-object loose-part BVH prefilter > 0.1 mm
+- Inter-object BVH prefilter > 0.0 mm (Y16 tightened), Intra-object loose-part BVH prefilter > 0.0 mm (Y14 tightened)
 - Outer wall overhang honestly reported (not exempted)
 """
 
@@ -127,7 +127,7 @@ def main():
             bvhs[o.name] = make_bvh(o)
         return bvhs[o.name]
 
-    # 1. Inter-object BVH clash (> 1 mm)
+    # 1. Inter-object BVH clash (strict > 0.0 mm, Y16 tightened)
     clashes = []
     n = len(objs)
     for i in range(n):
@@ -137,10 +137,10 @@ def main():
             ox = min(ai[1], aj[1]) - max(ai[0], aj[0])
             oy = min(ai[3], aj[3]) - max(ai[2], aj[2])
             oz = min(ai[5], aj[5]) - max(ai[4], aj[4])
-            if ox > 0.001 and oy > 0.001 and oz > 0.001:
+            if ox > 0.0 and oy > 0.0 and oz > 0.0:
                 hits = get_bvh(oi).overlap(get_bvh(oj))
                 if hits:
-                    clashes.append(("对象间BVH穿插(>1mm)", oi.name, oj.name, f"{len(hits)} faces", round(ox, 3), round(oy, 3), round(oz, 3)))
+                    clashes.append(("对象间BVH穿插(>0.0mm)", oi.name, oj.name, f"{len(hits)} faces", round(ox, 6), round(oy, 6), round(oz, 6)))
 
     # 2. Intra-object loose-part BVH clash (strict > 0.0 mm, Y14 tightened)
     int_total = 0
@@ -201,7 +201,7 @@ def main():
         w.writerows(all_issues)
 
     bldg_out = [r for r in out_of_park if r[1] != "YMY_Outer_Wall"]
-    print(f"Y9 STRICT CLASH GATE ({n} objs): obj_clashes(>1mm)={len(clashes)}, internal_all(>0.0mm)={int_total} (deep>8cm={int_deep}), water_verts={len(water_v_overlaps)}, water_edges(0.5m)={len(water_e_overlaps)}, bldg_out_of_park={len(bldg_out)}, wall_overhang={len(out_of_park)-len(bldg_out)}")
+    print(f"Y9 STRICT CLASH GATE ({n} objs): obj_clashes(>0.0mm)={len(clashes)}, internal_all(>0.0mm)={int_total} (deep>8cm={int_deep}), water_verts={len(water_v_overlaps)}, water_edges(0.5m)={len(water_e_overlaps)}, bldg_out_of_park={len(bldg_out)}, wall_overhang={len(out_of_park)-len(bldg_out)}")
     for c in all_issues[:40]:
         print(f"  [{c[0]}] {c[1]} <-> {c[2]} ({c[3]})")
 

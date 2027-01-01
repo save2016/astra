@@ -1,8 +1,15 @@
 {
   "stage": "整体模型",
+  "landscape_edition": {
+    "index": "../整体模型/README.md",
+    "report": "../整体模型/增量复测.csv",
+    "scenes": 10,
+    "source_revision": "47f93666ee398588cff0557a1531595a014591b1",
+    "scope": "只做建模，影像另行启动"
+  },
   "completed_batch": 48,
   "next_batch": 49,
-  "next_task": "宫城四组机位选景与光影测试，跳过不入镜的结构细节",
+  "next_task": "整体建模复核，按区域检查建筑群、院落、水岸与植被",
   "next_prompt": "../评审结果/下一步制作提示词.md",
   "input_revision": "9ba8a269c94c92681995ee4f9aef47a748685366",
   "assets": [
